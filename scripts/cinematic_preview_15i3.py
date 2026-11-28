@@ -246,14 +246,14 @@ def comparison(original, target, start, output):
     labels = ("15G · ÖNCE","15I.3 · SONRA")
     filters = []
     for i, label in enumerate(labels):
-        filters += [f"[{i}:v]setsar=1,setpts=PTS-STARTPTS,drawtext=text='{label}':font=DejaVu Sans:"
+        filters += [f"[{i}:v]setsar=1,fps=30,settb=1/30,setpts=N,drawtext=text='{label}':font=DejaVu Sans:"
                     f"fontsize=27:fontcolor=white:shadowcolor=black:shadowx=2:shadowy=2:x=104:y=168[v{i}]",
-                    f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,asetpts=PTS-STARTPTS[a{i}]"]
+                    f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur=20,atrim=duration=20,asetpts=PTS-STARTPTS[a{i}]"]
     filters.append("[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]")
     ff("-threads",2,"-ss",start/FPS,"-t",20,"-i",original,"-threads",2,"-t",20,"-i",target,
        "-filter_complex_threads",2,"-filter_complex",";".join(filters),"-map","[v]","-map","[a]",
        "-c:v","libx264","-threads",3,"-preset","veryfast","-crf",19,"-c:a","aac","-b:a","160k",
-       "-movflags","+faststart",output)
+       "-t",40,"-r",30,"-fps_mode","cfr","-frames:v",1200,"-movflags","+faststart",output)
 
 
 def defect_scopes(qa, plan):

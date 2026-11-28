@@ -463,3 +463,20 @@ Her MP4 1080×1920, 30 fps ve altı farklı çözümlenmiş kare içerir. Sürel
 Günlük yol `CINEMATIC_EXECUTION.json` raporunu hazırlar. Çıktı ve makbuzları `CINEMATIC_SCENES` altında tutar. Sahne tarifi, kaynak özeti ve çıktı özeti aynıysa başarılı katman yeniden kullanılır. Eksik, değiştirilmiş veya başarısız bir katman yalnız kendi sahnesini yeniden üretir. Onarım geçerliyse etkilenen dışındaki bütün görüntü kareleri ve ses özeti korunur. Seçilemeyen veya başarısız özel sahne, tam ekran Remotion katmanına döner.
 
 Yerel üretimde palet, dil ve platform güvenli alanı birbirinden bağımsız girişlerdir. Yeni uzman ya da sosyal medya yayını kurulmasına gerek kalmadan tasarım profili tanımlanabilir. Mevcut 40 uzman, dört tarih destek görevi ve 175 Registry kaydı değişmedi. 249 Python, 233 medyasız Python, 2 JavaScript testi ve TypeScript kontrolü geçti. Tam Reels ve toplu üretim çalıştırılmadı. Ücretli API çağrısı 0. Codex, Work veya OpenAI API günlük görsel üretim bağımlılığı değildir. Instagram otomatik paylaşımı kapalıdır.
+
+## 15I.3 · Gerçek sinematik önizlemeler
+
+28 Kasım 2026. `stage-15i-cinematic` dalında doğrulanmış `382ca40` ve onunla eşleşen Graphify 0.9.121 code-only grafiği kullanıldı. Geniş ilişkiler grafikten, bilinen girişler Git Grep ile doğrulandı. İki gerçek 20 saniye, 1080×1920 ve 30 FPS önizleme hazırlandı. Eski 15G sürümleriyle aynı kaynak zaman aralıkları 40 saniyelik önce–sonra MP4'lerde art arda izlenebilir.
+
+| Önizleme | Onaylı ses | 15G kaynak aralığı | Teknik sonuç |
+| --- | --- | --- | --- |
+| Kültepe kil tableti | Charon | 02,30–22,30 sn | 600 kare, 9/9 mobil altyazı, en düşük 16,6:1 kontrast, -16,53 LUFS |
+| Göz makyajı aplikatörü | Sulafat | 00,00–20,00 sn | 600 kare, 10/10 mobil altyazı, en düşük 17,63:1 kontrast, -17,04 LUFS |
+
+[Ölçüm, kare ve motor makbuzları](CINEMATIC_15I3_EVIDENCE.json) son dosyaların sayısal değerlerini, süreleri, SHA-256 özetlerini ve kaynak aralıklarını tutar. WAV ve altyazı mevcut onaylı 15G paketlerinden alındı. Arşivlenmiş konuşma çapalarına göre zaman ekseni korundu. Kültepe fotoğrafının The Met tarafından sunulan aynı katalog ve boyuttaki JPEG varyantı makbuzda ayrıca işaretlendi. Stok görüntünün dosya özeti 15G ile eşleşir. Müzik ve kesme sesleri yerelde üretildi ve konuşma duyulduğunda arka plan kısıldı.
+
+Genel Yayın Yönetmeni iki konuyu da yerel kurallarla inceledi ve 175 Registry kaydıyla 40 ana rolün eşleşmesini raporladı. Mevcut editoryal senaryo indeksi Kültepe için 94, güzellik için 98. Teknik ve estetik değerlendirme ayrıdır. Tarihte Depth Anything V2 Small, HyperFrames, Three.js, Remotion ve GSAP; güzellikte Blender, FFmpeg, Remotion ve GSAP konuya uygun sahnelerde çalıştı. İki ses miksini ve MP4 karşılaştırmasını FFmpeg tamamladı. Cilt modeli yerine markasız aplikatör canlandırması yapıldı. Genel kil zarf şeması gerçek arşiv fotoğrafı olarak sunulmadı.
+
+Gerçek kare incelemesi Kültepe'de boş kalan bağlam sahnesini ve fazla düzgün kil yüzeyini tespit etti. Yalnız `s02` ve `s04` yeniden işlendi. Kayıpsız montajda dışarıdaki 334 karenin çözülmüş özeti ve AAC ses verisi aynen eşleşti. Dağıtım MP4'ü bu montajdan kodlandı. Güzellikte aynı izinli stok çekimin iki farklı zaman penceresi kullanıldığı estetik raporda belirtilir. Teknik kapılar geçildi. İçerik ve estetik onay kullanıcıda.
+
+Manim 0.22.1 için izole wheel ön kontrolü yapıldı. Uyumlu ManimPango wheel'i ve yerel Cairo/Pango geliştirme ortamı bulunmadığından test ertelendi. 252 Python testi, 236 medyasız test, 2 JavaScript testi ve TypeScript kontrolü tamamlandı. 40 ana uzman, dört tarih destek görevi ve 175 Registry kaydı korundu. Model ve ücretli API çağrısı 0. Tam Reels ya da toplu üretim çalıştırılmadı. `main` birleşimi ve Instagram otomatik paylaşımı açılmadı.

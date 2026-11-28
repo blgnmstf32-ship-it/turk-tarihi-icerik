@@ -200,7 +200,7 @@ def record_composition(routes, shots, output, *, wall_seconds, root):
     for route, shot in zip(routes, shots, strict=True):
         route["executed"].append({"engine": REMOTION, "status": "rendered", "scope": "shared_composition",
                                   "wall_seconds": wall_seconds, "artifacts": [artifact.copy()]})
-        if shot["motion"] != "native" or shot["start"] == 0:
+        if shot["motion"] != "native" or shot["start"] == 0 or shot.get("contextTitle"):
             route["executed"].append({"engine": GSAP, "role": "per_frame_camera_curve",
                                       "status": "embedded_in_remotion", "scope": "shared_composition",
                                       "wall_seconds": wall_seconds, "artifacts": [artifact.copy()]})

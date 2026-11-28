@@ -1,0 +1,1420 @@
+{
+  "stage": "15I.3",
+  "approval": "pending",
+  "model_requests_in_production": 0,
+  "paid_api_calls": 0,
+  "instagram_auto_publish": false,
+  "workprints": {
+    "history": {
+      "topic": "kultepe-kil-borc-kaydi",
+      "voice": "Charon",
+      "approval": "pending",
+      "source_interval_seconds": [
+        2.3,
+        22.3
+      ],
+      "wav_sha256": "99b2dee4bfd02f712f1d03ad09453e92d9a64995f5c336b426239b941dc55983",
+      "previous_mp4_sha256": "2994a164fcc48b2157920f7bb342e59854eb3409bc0f1c9809414c6c65d5becd",
+      "original_srt_sha256": "288c9981b6f19913f0d197d87fa0243302a33fbf2ef9618858326137b58593c4",
+      "asset_receipts": {
+        "kultepe-kapanis.jpg": {
+          "file": "kultepe-kapanis.jpg",
+          "topic": "kultepe-kil-borc-kaydi",
+          "attribution": "The Met, 66.245.16a",
+          "license": "CC0-1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "original_page": "https://www.metmuseum.org/art/collection/search/325857",
+          "media_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/325857/713233/main-image",
+          "purpose": "archive",
+          "review": "candidate_only",
+          "size": [
+            900,
+            1200
+          ],
+          "sha256": "555b134906c27cd397a4c0e4b5bc640af0d930d5e2dacbf716cf08b4428fba59",
+          "status": "downloaded_verified_format",
+          "bytes": 98795,
+          "preview_frame_reviewed": true,
+          "delivered_sha256": "7c9cac4a3340dd2409a6d427f3b2ac51d42e82c0908353bdba2cc80355e9315f",
+          "matches_15g_delivery_sha256": false
+        },
+        "kultepe-borc.jpg": {
+          "file": "kultepe-borc.jpg",
+          "topic": "kultepe-kil-borc-kaydi",
+          "attribution": "The Met, 66.245.14a",
+          "license": "CC0-1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "original_page": "https://www.metmuseum.org/art/collection/search/325855",
+          "media_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/325855/691434/main-image",
+          "purpose": "archive",
+          "review": "candidate_only",
+          "size": [
+            800,
+            683
+          ],
+          "sha256": "620c357e11aa9854f881384e075d09549066d50634447be82143727f4277f269",
+          "status": "downloaded_verified_format",
+          "bytes": 67676,
+          "preview_frame_reviewed": true,
+          "delivered_sha256": "620c357e11aa9854f881384e075d09549066d50634447be82143727f4277f269",
+          "matches_15g_delivery_sha256": true
+        },
+        "tablet-portrait.jpg": {
+          "file": "kultepe-kapanis.jpg",
+          "topic": "kultepe-kil-borc-kaydi",
+          "attribution": "The Met, 66.245.16a",
+          "license": "CC0-1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "original_page": "https://www.metmuseum.org/art/collection/search/325857",
+          "media_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/325857/713233/main-image",
+          "purpose": "archive",
+          "review": "candidate_only",
+          "size": [
+            900,
+            1200
+          ],
+          "sha256": "555b134906c27cd397a4c0e4b5bc640af0d930d5e2dacbf716cf08b4428fba59",
+          "status": "downloaded_verified_format",
+          "bytes": 98795,
+          "preview_frame_reviewed": true,
+          "delivered_sha256": "fbc5ccffd4833e2a7e5cf9c017cde8c07f358f2505c1716c595ae729d497f68b",
+          "matches_15g_delivery_sha256": false,
+          "parent_sha256": "7c9cac4a3340dd2409a6d427f3b2ac51d42e82c0908353bdba2cc80355e9315f",
+          "treatment": "original tablet pixels with replaced neutral backdrop and editorial crop"
+        },
+        "tablet-inscription.jpg": {
+          "file": "kultepe-kapanis.jpg",
+          "topic": "kultepe-kil-borc-kaydi",
+          "attribution": "The Met, 66.245.16a",
+          "license": "CC0-1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "original_page": "https://www.metmuseum.org/art/collection/search/325857",
+          "media_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/325857/713233/main-image",
+          "purpose": "archive",
+          "review": "candidate_only",
+          "size": [
+            900,
+            1200
+          ],
+          "sha256": "555b134906c27cd397a4c0e4b5bc640af0d930d5e2dacbf716cf08b4428fba59",
+          "status": "downloaded_verified_format",
+          "bytes": 98795,
+          "preview_frame_reviewed": true,
+          "delivered_sha256": "167f3df6528105c23d984166c0ba3446a44db31a92b0f2f63353464271558fae",
+          "matches_15g_delivery_sha256": false,
+          "parent_sha256": "7c9cac4a3340dd2409a6d427f3b2ac51d42e82c0908353bdba2cc80355e9315f",
+          "treatment": "original tablet pixels with replaced neutral backdrop and editorial crop"
+        }
+      },
+      "scenes": [
+        {
+          "scene": "s01",
+          "span": [
+            0,
+            132
+          ],
+          "treatment": "source_image",
+          "recipe": null,
+          "motion": "push",
+          "primary": "motion:depth-small",
+          "requested": "motion:depth-small",
+          "fallback": null,
+          "planned": [
+            "motion:depth-small",
+            "media:remotion",
+            "media:gsap"
+          ],
+          "binding_details": [
+            {
+              "id": "motion:depth-small",
+              "hardware": "CPU, ONNX Runtime ve özeti sabitlenmiş yerel Small ağırlığı",
+              "license": "Apache-2.0",
+              "registry_evidence": "adapter_contract_only",
+              "review_role_id": 13,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:depth_layers"
+            },
+            {
+              "id": "media:remotion",
+              "hardware": "CPU, Node ve Chromium",
+              "license": "Remotion License; kullanım hakkı ekip ve kullanım koşullarına bağlı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx"
+            },
+            {
+              "id": "media:gsap",
+              "hardware": "CPU, mevcut HTML veya Three.js zaman çizelgesi",
+              "license": "GSAP Standard License",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx:Scene"
+            }
+          ],
+          "review_skills": [
+            "openmontage-15f:evidence-insert",
+            "openmontage-15f:sound-cause"
+          ],
+          "source": "tablet-portrait.jpg",
+          "executed": [
+            {
+              "engine": "motion:depth-small",
+              "status": "rendered",
+              "wall_seconds": 2.459,
+              "original_wall_seconds": 2.459,
+              "artifact_sha256": "9c68828f8c2d0d39c89fef3687b0fd24f3c77b1114f1be209520d6a1f198ec44",
+              "artifacts": [
+                {
+                  "path": "s01/a362bb8d86918470abcc4e0420279dfc10a9cbcef87ec0a1fb22f084b98e8edb/depth.png",
+                  "sha256": "9c68828f8c2d0d39c89fef3687b0fd24f3c77b1114f1be209520d6a1f198ec44",
+                  "travel_px": 0
+                },
+                {
+                  "path": "s01/a362bb8d86918470abcc4e0420279dfc10a9cbcef87ec0a1fb22f084b98e8edb/layer-1.png",
+                  "sha256": "3e80b28a906f24d8aa39503e7e9a3cb3cff401453332424d1c72aa27320c998b",
+                  "travel_px": 5
+                },
+                {
+                  "path": "s01/a362bb8d86918470abcc4e0420279dfc10a9cbcef87ec0a1fb22f084b98e8edb/layer-2.png",
+                  "sha256": "6ec7560ac01f13129fb158dfc35a53b867b0d65375cba813970292e5b82df0d0",
+                  "travel_px": 9
+                }
+              ]
+            },
+            {
+              "engine": "media:remotion",
+              "status": "rendered",
+              "scope": "shared_composition",
+              "wall_seconds": 123.101,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "28c9dd62d010f42c20c79dafe407f672b0344080ab4fdffa9adc0c2cb678a78e"
+                }
+              ]
+            },
+            {
+              "engine": "media:gsap",
+              "role": "per_frame_camera_curve",
+              "status": "embedded_in_remotion",
+              "scope": "shared_composition",
+              "wall_seconds": 123.101,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "28c9dd62d010f42c20c79dafe407f672b0344080ab4fdffa9adc0c2cb678a78e"
+                }
+              ]
+            }
+          ],
+          "source_interval_seconds": [
+            2.3,
+            6.7
+          ],
+          "visual_intent": "Bir borcun kapanışı"
+        },
+        {
+          "scene": "s02",
+          "span": [
+            132,
+            222
+          ],
+          "treatment": "representative_graphic",
+          "recipe": "editorial_texture",
+          "motion": "native",
+          "primary": "media:hyperframes",
+          "requested": "media:hyperframes",
+          "fallback": null,
+          "planned": [
+            "media:hyperframes",
+            "media:remotion"
+          ],
+          "binding_details": [
+            {
+              "id": "media:hyperframes",
+              "hardware": "CPU, sabit HyperFrames 0.9.90, Node ve Chromium",
+              "license": "Apache-2.0",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:hyperframes_clip"
+            },
+            {
+              "id": "media:remotion",
+              "hardware": "CPU, Node ve Chromium",
+              "license": "Remotion License; kullanım hakkı ekip ve kullanım koşullarına bağlı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx"
+            }
+          ],
+          "review_skills": [
+            "openmontage-15f:evidence-insert",
+            "openmontage-15f:sound-cause"
+          ],
+          "source": "tablet-inscription.jpg",
+          "executed": [
+            {
+              "engine": "media:hyperframes",
+              "status": "rendered",
+              "wall_seconds": 12.226,
+              "original_wall_seconds": 12.226,
+              "artifact_sha256": "bbcce13bfa678408d3ccfe3add06be17a0486fb1b2fc0b25a69b25b4be657e6c",
+              "artifacts": [
+                {
+                  "path": "s02/2a368450a3a84ddcaf9e7b21fdae97d744ecde69fb837f52ca5eb5f341143f55/layer.mp4",
+                  "sha256": "bbcce13bfa678408d3ccfe3add06be17a0486fb1b2fc0b25a69b25b4be657e6c",
+                  "travel_px": 0
+                }
+              ]
+            },
+            {
+              "engine": "media:remotion",
+              "status": "rendered",
+              "scope": "scoped_composition",
+              "wall_seconds": 27.879,
+              "artifacts": [
+                {
+                  "path": "aesthetic-review/s02.mp4",
+                  "sha256": "8b7074f9f6b5fbdb197db2423512f61030758ceeb19dd33926b2b9d0fa2582b1"
+                }
+              ]
+            },
+            {
+              "engine": "media:gsap",
+              "status": "embedded_in_remotion",
+              "scope": "scoped_composition",
+              "wall_seconds": 27.879,
+              "artifacts": [
+                {
+                  "path": "aesthetic-review/s02.mp4",
+                  "sha256": "8b7074f9f6b5fbdb197db2423512f61030758ceeb19dd33926b2b9d0fa2582b1"
+                }
+              ],
+              "role": "context_title_camera_curve"
+            }
+          ],
+          "source_interval_seconds": [
+            6.7,
+            9.7
+          ],
+          "visual_intent": "Kültepe?"
+        },
+        {
+          "scene": "s03",
+          "span": [
+            222,
+            424
+          ],
+          "treatment": "source_image",
+          "recipe": null,
+          "motion": "track",
+          "primary": "media:remotion",
+          "requested": "media:remotion",
+          "fallback": null,
+          "planned": [
+            "media:remotion",
+            "media:gsap"
+          ],
+          "binding_details": [
+            {
+              "id": "media:remotion",
+              "hardware": "CPU, Node ve Chromium",
+              "license": "Remotion License; kullanım hakkı ekip ve kullanım koşullarına bağlı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx"
+            },
+            {
+              "id": "media:gsap",
+              "hardware": "CPU, mevcut HTML veya Three.js zaman çizelgesi",
+              "license": "GSAP Standard License",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx:Scene"
+            }
+          ],
+          "review_skills": [
+            "openmontage-15f:evidence-insert",
+            "openmontage-15f:sound-cause"
+          ],
+          "source": "tablet-inscription.jpg",
+          "executed": [
+            {
+              "engine": "media:remotion",
+              "status": "rendered",
+              "scope": "shared_composition",
+              "wall_seconds": 123.101,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "28c9dd62d010f42c20c79dafe407f672b0344080ab4fdffa9adc0c2cb678a78e"
+                }
+              ]
+            },
+            {
+              "engine": "media:gsap",
+              "role": "per_frame_camera_curve",
+              "status": "embedded_in_remotion",
+              "scope": "shared_composition",
+              "wall_seconds": 123.101,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "28c9dd62d010f42c20c79dafe407f672b0344080ab4fdffa9adc0c2cb678a78e"
+                }
+              ]
+            }
+          ],
+          "source_interval_seconds": [
+            9.7,
+            16.433333333333334
+          ],
+          "visual_intent": "Gümüş borcu"
+        },
+        {
+          "scene": "s04",
+          "span": [
+            424,
+            600
+          ],
+          "treatment": "representative_graphic",
+          "recipe": "kil_zarf",
+          "motion": "native",
+          "primary": "media:three-js",
+          "requested": "media:three-js",
+          "fallback": null,
+          "planned": [
+            "media:three-js",
+            "media:remotion"
+          ],
+          "binding_details": [
+            {
+              "id": "media:three-js",
+              "hardware": "Chromium WebGL; CPU render doğrulandı",
+              "license": "MIT",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:three_clip"
+            },
+            {
+              "id": "media:remotion",
+              "hardware": "CPU, Node ve Chromium",
+              "license": "Remotion License; kullanım hakkı ekip ve kullanım koşullarına bağlı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx"
+            }
+          ],
+          "review_skills": [
+            "openmontage-15f:evidence-insert",
+            "openmontage-15f:sound-cause"
+          ],
+          "source": null,
+          "executed": [
+            {
+              "engine": "media:three-js",
+              "status": "rendered",
+              "wall_seconds": 28.497,
+              "original_wall_seconds": 28.497,
+              "artifact_sha256": "883024ffb804dce4bca6540be510eee0c858219b214802a2e5c1c050e5927f47",
+              "artifacts": [
+                {
+                  "path": "s04/55ad62f4a31e962daaff92e8b6a7a489fad430d9ecfd13f103bb565951c10738/layer.mp4",
+                  "sha256": "883024ffb804dce4bca6540be510eee0c858219b214802a2e5c1c050e5927f47",
+                  "travel_px": 0
+                }
+              ]
+            },
+            {
+              "engine": "media:remotion",
+              "status": "rendered",
+              "scope": "scoped_composition",
+              "wall_seconds": 34.741,
+              "artifacts": [
+                {
+                  "path": "aesthetic-review/s04.mp4",
+                  "sha256": "91dd9043026295c7aa1e1b7d6d39d67c0268ddaf5227a22a2e692a10025ba975"
+                }
+              ]
+            }
+          ],
+          "source_interval_seconds": [
+            16.433333333333334,
+            22.3
+          ],
+          "visual_intent": "Kil zarf"
+        }
+      ],
+      "mobile": {
+        "visible_cues": 9,
+        "expected": 9,
+        "min_contrast": 16.6,
+        "horizontal_safe_violations": 0,
+        "cue_quantization_max_ms": 26.67
+      },
+      "audio": {
+        "integrated_lufs": -16.53,
+        "true_peak_dbtp": -1.78,
+        "narration_pre_mix_lufs": -16.5,
+        "music_effects_lufs": -26.86,
+        "voice_over_bed_margin_db": 25.25
+      },
+      "frame_count": 600,
+      "geometry": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "synchronization": {
+        "kind": "archived_speech_anchor_same_wav_trimmed_and_frame_quantized",
+        "max_offset_ms": 33.33,
+        "per_cue_ms": [
+          20.0,
+          6.67,
+          33.33,
+          20.0,
+          13.33,
+          26.67,
+          13.33,
+          6.67,
+          20.0
+        ]
+      },
+      "technical_gates": {
+        "no_black_or_freeze_candidate": true,
+        "captions_visible": true,
+        "mobile_contrast": true,
+        "safe_area": true,
+        "audio": true,
+        "timed_cuts": true
+      },
+      "picture_diagnostics": {
+        "before": {
+          "scenes": [
+            {
+              "id": "s01",
+              "frames": [
+                0,
+                132
+              ],
+              "median_motion_luma": 0.178,
+              "low_motion_pairs_below_point_15": 2,
+              "edge_detail_luma": 6.93,
+              "center_detail_luma": 5.225
+            },
+            {
+              "id": "s02",
+              "frames": [
+                132,
+                222
+              ],
+              "median_motion_luma": 0.191,
+              "low_motion_pairs_below_point_15": 0,
+              "edge_detail_luma": 8.303,
+              "center_detail_luma": 5.924
+            },
+            {
+              "id": "s03",
+              "frames": [
+                222,
+                424
+              ],
+              "median_motion_luma": 0.068,
+              "low_motion_pairs_below_point_15": 199,
+              "edge_detail_luma": 2.437,
+              "center_detail_luma": 1.376
+            },
+            {
+              "id": "s04",
+              "frames": [
+                424,
+                600
+              ],
+              "median_motion_luma": 0.06,
+              "low_motion_pairs_below_point_15": 169,
+              "edge_detail_luma": 4.701,
+              "center_detail_luma": 1.768
+            }
+          ],
+          "cuts": [
+            {
+              "planned": 132,
+              "observed_peak": 134,
+              "delta_frames": 2,
+              "luma_change_at_cut": 0.194
+            },
+            {
+              "planned": 222,
+              "observed_peak": 222,
+              "delta_frames": 0,
+              "luma_change_at_cut": 131.455
+            },
+            {
+              "planned": 424,
+              "observed_peak": 424,
+              "delta_frames": 0,
+              "luma_change_at_cut": 72.794
+            }
+          ],
+          "first_three_seconds_mean_motion": 1.122,
+          "median_rgb_difference_between_scenes": 78.769,
+          "pixel_diagnostics_are_advisory": true
+        },
+        "after": {
+          "scenes": [
+            {
+              "id": "s01",
+              "frames": [
+                0,
+                132
+              ],
+              "median_motion_luma": 2.387,
+              "low_motion_pairs_below_point_15": 0,
+              "edge_detail_luma": 19.616,
+              "center_detail_luma": 15.41
+            },
+            {
+              "id": "s02",
+              "frames": [
+                132,
+                222
+              ],
+              "median_motion_luma": 1.038,
+              "low_motion_pairs_below_point_15": 1,
+              "edge_detail_luma": 11.531,
+              "center_detail_luma": 11.416
+            },
+            {
+              "id": "s03",
+              "frames": [
+                222,
+                424
+              ],
+              "median_motion_luma": 1.199,
+              "low_motion_pairs_below_point_15": 7,
+              "edge_detail_luma": 17.465,
+              "center_detail_luma": 16.804
+            },
+            {
+              "id": "s04",
+              "frames": [
+                424,
+                600
+              ],
+              "median_motion_luma": 1.332,
+              "low_motion_pairs_below_point_15": 1,
+              "edge_detail_luma": 3.542,
+              "center_detail_luma": 3.175
+            }
+          ],
+          "cuts": [
+            {
+              "planned": 132,
+              "observed_peak": 132,
+              "delta_frames": 0,
+              "luma_change_at_cut": 42.658
+            },
+            {
+              "planned": 222,
+              "observed_peak": 222,
+              "delta_frames": 0,
+              "luma_change_at_cut": 48.541
+            },
+            {
+              "planned": 424,
+              "observed_peak": 424,
+              "delta_frames": 0,
+              "luma_change_at_cut": 53.937
+            }
+          ],
+          "first_three_seconds_mean_motion": 2.541,
+          "median_rgb_difference_between_scenes": 40.413,
+          "pixel_diagnostics_are_advisory": true
+        }
+      },
+      "aesthetic_review": {
+        "opening": "Gölgeden çıkan gerçek tablet ve yavaş göreceli derinlik hareketi, önceki küçük fotoğraf kutusunun yerini aldı.",
+        "composition": "Yazıt makrosu ve temsili zarf aynı toprak tonunda. Kültepe olası buluntu yeri olarak işaretlendi.",
+        "pace": "Örneği göster, olası yeri belirt, yazıya yaklaş, zarfı ayır sırası izlendi. Aynı yazıt iki çekim arasında görsel bağ kuruyor.",
+        "limitation": "Zarf genel bir 3B şemadır; özgün zarfın yüzey veya yazıt rekonstrüksiyonu değildir."
+      },
+      "scoped_repair": {
+        "status": "accepted",
+        "reasons": {
+          "s02": "empty contextual center",
+          "s04": "featureless clay surface"
+        },
+        "unchanged_decoded_frames_in_lossless_master": 334,
+        "audio_identical": true,
+        "master_sha256": "c6a8491dd0d363e9d08162c0846c353810a38c26ea34ee1729d3ebb42206f374",
+        "delivery_encoded_from_master": true
+      },
+      "measurements": {
+        "runner": {
+          "logical_cpus": 9,
+          "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+          "physical_ram_mib": 9967,
+          "github_run_id": null
+        },
+        "stages": {
+          "s01_depth-small": {
+            "status": "completed",
+            "wall_seconds": 2.459,
+            "cpu_seconds": 3.439,
+            "mean_core_equivalents": 1.399,
+            "peak_tree_rss_mib": 363.1
+          },
+          "s02_hyperframes": {
+            "status": "completed",
+            "wall_seconds": 12.225,
+            "cpu_seconds": 23.347,
+            "mean_core_equivalents": 1.91,
+            "peak_tree_rss_mib": 3029.4
+          },
+          "s04_three-js": {
+            "status": "completed",
+            "wall_seconds": 28.497,
+            "cpu_seconds": 31.979,
+            "mean_core_equivalents": 1.122,
+            "peak_tree_rss_mib": 2310.9
+          },
+          "remotion": {
+            "status": "completed",
+            "wall_seconds": 123.101,
+            "cpu_seconds": 82.964,
+            "mean_core_equivalents": 0.674,
+            "peak_tree_rss_mib": 4344.9
+          },
+          "audio_mix": {
+            "status": "completed",
+            "wall_seconds": 1.043,
+            "cpu_seconds": 1.105,
+            "mean_core_equivalents": 1.06,
+            "peak_tree_rss_mib": 309.4
+          },
+          "frame_quality": {
+            "status": "completed",
+            "wall_seconds": 12.692,
+            "cpu_seconds": 18.861,
+            "mean_core_equivalents": 1.486,
+            "peak_tree_rss_mib": 357.1
+          },
+          "comparison": {
+            "status": "completed",
+            "wall_seconds": 11.094,
+            "cpu_seconds": 29.387,
+            "mean_core_equivalents": 2.649,
+            "peak_tree_rss_mib": 600.9
+          },
+          "revised_s02": {
+            "status": "completed",
+            "wall_seconds": 27.879,
+            "cpu_seconds": 32.192,
+            "mean_core_equivalents": 1.155,
+            "peak_tree_rss_mib": 3631.0
+          },
+          "revised_s04": {
+            "status": "completed",
+            "wall_seconds": 34.741,
+            "cpu_seconds": 31.836,
+            "mean_core_equivalents": 0.916,
+            "peak_tree_rss_mib": 3529.8
+          },
+          "scoped_splice": {
+            "status": "completed",
+            "wall_seconds": 19.249,
+            "cpu_seconds": 76.828,
+            "mean_core_equivalents": 3.991,
+            "peak_tree_rss_mib": 809.0
+          },
+          "review_encode": {
+            "status": "completed",
+            "wall_seconds": 16.495,
+            "cpu_seconds": 57.7,
+            "mean_core_equivalents": 3.498,
+            "peak_tree_rss_mib": 596.4
+          },
+          "revised_frame_quality": {
+            "status": "completed",
+            "wall_seconds": 10.603,
+            "cpu_seconds": 20.834,
+            "mean_core_equivalents": 1.965,
+            "peak_tree_rss_mib": 258.3
+          },
+          "revised_comparison": {
+            "status": "completed",
+            "wall_seconds": 7.691,
+            "cpu_seconds": 32.37,
+            "mean_core_equivalents": 4.209,
+            "peak_tree_rss_mib": 529.6
+          }
+        },
+        "rss": "peak sampled parent and descendant RSS summed every 0.20 s",
+        "comparison_cfr_wall_seconds": 7.927
+      },
+      "output_files": {
+        "Kultepe_15I3.mp4": {
+          "sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685",
+          "frames": 600,
+          "seconds": 20.0
+        },
+        "Kultepe_15G_15I3.mp4": {
+          "sha256": "d8d58fe70b936fddbb38e3379202731085645529875e60aa51734ccd30f5652b",
+          "frames": 1200,
+          "seconds": 40.0
+        }
+      }
+    },
+    "beauty": {
+      "topic": "goz-makyaji-aplikatoru",
+      "voice": "Sulafat",
+      "approval": "pending",
+      "source_interval_seconds": [
+        0.0,
+        20.0
+      ],
+      "wav_sha256": "4ee43b60805e05269dd96eb069de25de9c05fe79d3ad9dcfea621b0eb8f1aa62",
+      "previous_mp4_sha256": "aa36d604e5c661f978a22e4234973ebb9714a83895a8951bd50c6b0bfb6bfc6c",
+      "original_srt_sha256": "ec0e3ca4b7c9bb6699abe825bfa32b06abbaecb8ff96f6bc24d277c5391c5bdc",
+      "asset_receipts": {
+        "makyaj-fircalari.mp4": {
+          "file": "makyaj-fircalari.mp4",
+          "topic": "goz-makyaji-aplikatoru",
+          "attribution": "Rachel Claire / Pexels",
+          "license": "Pexels Content License",
+          "license_url": "https://www.pexels.com/license/",
+          "original_page": "https://www.pexels.com/video/close-up-of-makeup-brushes-8854950/",
+          "media_url": "https://videos.pexels.com/video-files/8854950/8854950-hd_1920_1080_25fps.mp4",
+          "purpose": "illustrative_b_roll",
+          "review": "candidate_only",
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_type": "video",
+                "width": 1920,
+                "height": 1080,
+                "avg_frame_rate": "25/1"
+              },
+              {
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0"
+              }
+            ],
+            "format": {
+              "duration": "7.018333"
+            }
+          },
+          "sha256": "56827ea9282b24731546f4f0f9f18b23b531672e339052612747facb1e7bb413",
+          "status": "downloaded_verified_format",
+          "bytes": 4820210,
+          "preview_frame_reviewed": true,
+          "delivered_sha256": "56827ea9282b24731546f4f0f9f18b23b531672e339052612747facb1e7bb413",
+          "matches_15g_delivery_sha256": true
+        }
+      },
+      "scenes": [
+        {
+          "scene": "s01",
+          "span": [
+            0,
+            55
+          ],
+          "treatment": "representative_graphic",
+          "recipe": "spoolie_macro",
+          "motion": "native",
+          "primary": "media:blender",
+          "requested": "media:blender",
+          "fallback": null,
+          "planned": [
+            "media:blender",
+            "media:remotion"
+          ],
+          "binding_details": [
+            {
+              "id": "media:blender",
+              "hardware": "CPU ve Blender CLI",
+              "license": "GPL-2.0-or-later; 3B varlıklar ayrı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 13,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:blender_clip"
+            },
+            {
+              "id": "media:remotion",
+              "hardware": "CPU, Node ve Chromium",
+              "license": "Remotion License; kullanım hakkı ekip ve kullanım koşullarına bağlı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx"
+            }
+          ],
+          "review_skills": [
+            "openmontage-15f:progressive-graphics",
+            "openmontage-15f:sound-cause"
+          ],
+          "source": null,
+          "executed": [
+            {
+              "engine": "media:blender",
+              "status": "rendered",
+              "wall_seconds": 27.742,
+              "original_wall_seconds": 27.742,
+              "artifact_sha256": "b641295cd3f56dde67e9a6c0a7c30774cc7939f974806c1b530610f1e5f0dd8d",
+              "artifacts": [
+                {
+                  "path": "s01/2e031e73428679e85f4909e31b8e8af4e7e3abc7d8532f1c7a215cd92215578e/layer.mp4",
+                  "sha256": "b641295cd3f56dde67e9a6c0a7c30774cc7939f974806c1b530610f1e5f0dd8d",
+                  "travel_px": 0
+                }
+              ]
+            },
+            {
+              "engine": "media:remotion",
+              "status": "rendered",
+              "scope": "shared_composition",
+              "wall_seconds": 107.864,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "f0de2ccf537d2c6e78bab7ac4f3b90cc7db01d62e86156402f654fedee6fc09d"
+                }
+              ]
+            },
+            {
+              "engine": "media:gsap",
+              "role": "per_frame_camera_curve",
+              "status": "embedded_in_remotion",
+              "scope": "shared_composition",
+              "wall_seconds": 107.864,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "f0de2ccf537d2c6e78bab7ac4f3b90cc7db01d62e86156402f654fedee6fc09d"
+                }
+              ]
+            }
+          ],
+          "source_interval_seconds": [
+            0.0,
+            1.8333333333333333
+          ],
+          "visual_intent": "Aplikatörün temiz mi?"
+        },
+        {
+          "scene": "s02",
+          "span": [
+            55,
+            235
+          ],
+          "treatment": "stock_action",
+          "recipe": null,
+          "motion": "native",
+          "primary": "media:ffmpeg",
+          "requested": "media:ffmpeg",
+          "fallback": null,
+          "planned": [
+            "media:ffmpeg",
+            "media:remotion"
+          ],
+          "binding_details": [
+            {
+              "id": "media:ffmpeg",
+              "hardware": "CPU, FFmpeg ve ffprobe",
+              "license": "Derlemeye göre LGPL/GPL",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_visuals.py:reframe_stock"
+            },
+            {
+              "id": "media:remotion",
+              "hardware": "CPU, Node ve Chromium",
+              "license": "Remotion License; kullanım hakkı ekip ve kullanım koşullarına bağlı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx"
+            }
+          ],
+          "review_skills": [
+            "openmontage-15f:progressive-graphics",
+            "openmontage-15f:sound-cause"
+          ],
+          "source": "makyaj-fircalari.mp4",
+          "executed": [
+            {
+              "engine": "media:ffmpeg",
+              "status": "rendered",
+              "wall_seconds": 12.415,
+              "original_wall_seconds": 12.415,
+              "artifact_sha256": "88852c8ab17f072684390f517befe322c5564681f485d54baf89f371394bb1e4",
+              "artifacts": [
+                {
+                  "path": "s02/5f207ac431111a84be21cc58fc33cefed8fda27bd5845ed0a1502b26d5ff1b4d/layer.mp4",
+                  "sha256": "88852c8ab17f072684390f517befe322c5564681f485d54baf89f371394bb1e4",
+                  "travel_px": 0
+                }
+              ]
+            },
+            {
+              "engine": "media:remotion",
+              "status": "rendered",
+              "scope": "shared_composition",
+              "wall_seconds": 107.864,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "f0de2ccf537d2c6e78bab7ac4f3b90cc7db01d62e86156402f654fedee6fc09d"
+                }
+              ]
+            }
+          ],
+          "source_interval_seconds": [
+            1.8333333333333333,
+            7.833333333333333
+          ],
+          "visual_intent": "Etiketi oku"
+        },
+        {
+          "scene": "s03",
+          "span": [
+            235,
+            418
+          ],
+          "treatment": "stock_action",
+          "recipe": null,
+          "motion": "native",
+          "primary": "media:ffmpeg",
+          "requested": "media:ffmpeg",
+          "fallback": null,
+          "planned": [
+            "media:ffmpeg",
+            "media:remotion"
+          ],
+          "binding_details": [
+            {
+              "id": "media:ffmpeg",
+              "hardware": "CPU, FFmpeg ve ffprobe",
+              "license": "Derlemeye göre LGPL/GPL",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_visuals.py:reframe_stock"
+            },
+            {
+              "id": "media:remotion",
+              "hardware": "CPU, Node ve Chromium",
+              "license": "Remotion License; kullanım hakkı ekip ve kullanım koşullarına bağlı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx"
+            }
+          ],
+          "review_skills": [
+            "openmontage-15f:progressive-graphics",
+            "openmontage-15f:evidence-insert",
+            "openmontage-15f:sound-cause"
+          ],
+          "source": "makyaj-fircalari.mp4",
+          "executed": [
+            {
+              "engine": "media:ffmpeg",
+              "status": "rendered",
+              "wall_seconds": 14.257,
+              "original_wall_seconds": 14.257,
+              "artifact_sha256": "70bc9255b300593784e9da57f76a4ef5484f05ca7ee56fdfa7302a49bc9fe510",
+              "artifacts": [
+                {
+                  "path": "s03/b87f62a9c2fb467278415dfb68e4126bb267c0255f0f08b4216513a087488b4a/layer.mp4",
+                  "sha256": "70bc9255b300593784e9da57f76a4ef5484f05ca7ee56fdfa7302a49bc9fe510",
+                  "travel_px": 0
+                }
+              ]
+            },
+            {
+              "engine": "media:remotion",
+              "status": "rendered",
+              "scope": "shared_composition",
+              "wall_seconds": 107.864,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "f0de2ccf537d2c6e78bab7ac4f3b90cc7db01d62e86156402f654fedee6fc09d"
+                }
+              ]
+            }
+          ],
+          "source_interval_seconds": [
+            7.833333333333333,
+            13.933333333333334
+          ],
+          "visual_intent": "Temiz uç kullan"
+        },
+        {
+          "scene": "s04",
+          "span": [
+            418,
+            600
+          ],
+          "treatment": "representative_graphic",
+          "recipe": "paired_spoolies",
+          "motion": "native",
+          "primary": "media:blender",
+          "requested": "media:blender",
+          "fallback": null,
+          "planned": [
+            "media:blender",
+            "media:remotion"
+          ],
+          "binding_details": [
+            {
+              "id": "media:blender",
+              "hardware": "CPU ve Blender CLI",
+              "license": "GPL-2.0-or-later; 3B varlıklar ayrı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 13,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:blender_clip"
+            },
+            {
+              "id": "media:remotion",
+              "hardware": "CPU, Node ve Chromium",
+              "license": "Remotion License; kullanım hakkı ekip ve kullanım koşullarına bağlı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx"
+            }
+          ],
+          "review_skills": [
+            "openmontage-15f:progressive-graphics",
+            "openmontage-15f:sound-cause"
+          ],
+          "source": null,
+          "executed": [
+            {
+              "engine": "media:blender",
+              "status": "rendered",
+              "wall_seconds": 102.932,
+              "original_wall_seconds": 102.932,
+              "artifact_sha256": "00cba9f8626002117f52ff8ad5679a8614f3df48f1f0b869e3a6b3b6a8434302",
+              "artifacts": [
+                {
+                  "path": "s04/8c69ae714193503e4d1a2e14eb343e7c733fc108316537f87b8d5c2ef70db435/layer.mp4",
+                  "sha256": "00cba9f8626002117f52ff8ad5679a8614f3df48f1f0b869e3a6b3b6a8434302",
+                  "travel_px": 0
+                }
+              ]
+            },
+            {
+              "engine": "media:remotion",
+              "status": "rendered",
+              "scope": "shared_composition",
+              "wall_seconds": 107.864,
+              "artifacts": [
+                {
+                  "path": "visual.mp4",
+                  "sha256": "f0de2ccf537d2c6e78bab7ac4f3b90cc7db01d62e86156402f654fedee6fc09d"
+                }
+              ]
+            }
+          ],
+          "source_interval_seconds": [
+            13.933333333333334,
+            20.0
+          ],
+          "visual_intent": "Kişisel tut"
+        }
+      ],
+      "mobile": {
+        "visible_cues": 10,
+        "expected": 10,
+        "min_contrast": 17.63,
+        "horizontal_safe_violations": 0,
+        "cue_quantization_max_ms": 26.67
+      },
+      "audio": {
+        "integrated_lufs": -17.04,
+        "true_peak_dbtp": -1.9,
+        "narration_pre_mix_lufs": -17.01,
+        "music_effects_lufs": -25.27,
+        "voice_over_bed_margin_db": 23.15
+      },
+      "frame_count": 600,
+      "geometry": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "synchronization": {
+        "kind": "archived_speech_anchor_same_wav_trimmed_and_frame_quantized",
+        "max_offset_ms": 26.67,
+        "per_cue_ms": [
+          0.0,
+          13.33,
+          26.67,
+          20.0,
+          13.33,
+          26.67,
+          26.67,
+          13.33,
+          13.33,
+          13.33
+        ]
+      },
+      "technical_gates": {
+        "no_black_or_freeze_candidate": true,
+        "captions_visible": true,
+        "mobile_contrast": true,
+        "safe_area": true,
+        "audio": true,
+        "timed_cuts": true
+      },
+      "picture_diagnostics": {
+        "before": {
+          "scenes": [
+            {
+              "id": "s01",
+              "frames": [
+                0,
+                55
+              ],
+              "median_motion_luma": 2.299,
+              "low_motion_pairs_below_point_15": 0,
+              "edge_detail_luma": 5.166,
+              "center_detail_luma": 2.82
+            },
+            {
+              "id": "s02",
+              "frames": [
+                55,
+                235
+              ],
+              "median_motion_luma": 0.086,
+              "low_motion_pairs_below_point_15": 148,
+              "edge_detail_luma": 6.219,
+              "center_detail_luma": 2.478
+            },
+            {
+              "id": "s03",
+              "frames": [
+                235,
+                418
+              ],
+              "median_motion_luma": 0.624,
+              "low_motion_pairs_below_point_15": 9,
+              "edge_detail_luma": 4.515,
+              "center_detail_luma": 2.697
+            },
+            {
+              "id": "s04",
+              "frames": [
+                418,
+                600
+              ],
+              "median_motion_luma": 0.073,
+              "low_motion_pairs_below_point_15": 167,
+              "edge_detail_luma": 4.064,
+              "center_detail_luma": 2.19
+            }
+          ],
+          "cuts": [
+            {
+              "planned": 55,
+              "observed_peak": 55,
+              "delta_frames": 0,
+              "luma_change_at_cut": 101.442
+            },
+            {
+              "planned": 235,
+              "observed_peak": 235,
+              "delta_frames": 0,
+              "luma_change_at_cut": 100.074
+            },
+            {
+              "planned": 418,
+              "observed_peak": 418,
+              "delta_frames": 0,
+              "luma_change_at_cut": 95.889
+            }
+          ],
+          "first_three_seconds_mean_motion": 2.389,
+          "median_rgb_difference_between_scenes": 94.101,
+          "pixel_diagnostics_are_advisory": true
+        },
+        "after": {
+          "scenes": [
+            {
+              "id": "s01",
+              "frames": [
+                0,
+                55
+              ],
+              "median_motion_luma": 0.131,
+              "low_motion_pairs_below_point_15": 28,
+              "edge_detail_luma": 6.137,
+              "center_detail_luma": 6.813
+            },
+            {
+              "id": "s02",
+              "frames": [
+                55,
+                235
+              ],
+              "median_motion_luma": 1.032,
+              "low_motion_pairs_below_point_15": 17,
+              "edge_detail_luma": 1.76,
+              "center_detail_luma": 2.673
+            },
+            {
+              "id": "s03",
+              "frames": [
+                235,
+                418
+              ],
+              "median_motion_luma": 0.512,
+              "low_motion_pairs_below_point_15": 58,
+              "edge_detail_luma": 1.572,
+              "center_detail_luma": 2.558
+            },
+            {
+              "id": "s04",
+              "frames": [
+                418,
+                600
+              ],
+              "median_motion_luma": 0.133,
+              "low_motion_pairs_below_point_15": 108,
+              "edge_detail_luma": 13.494,
+              "center_detail_luma": 1.801
+            }
+          ],
+          "cuts": [
+            {
+              "planned": 55,
+              "observed_peak": 55,
+              "delta_frames": 0,
+              "luma_change_at_cut": 109.711
+            },
+            {
+              "planned": 235,
+              "observed_peak": 235,
+              "delta_frames": 0,
+              "luma_change_at_cut": 42.275
+            },
+            {
+              "planned": 418,
+              "observed_peak": 418,
+              "delta_frames": 0,
+              "luma_change_at_cut": 44.995
+            }
+          ],
+          "first_three_seconds_mean_motion": 2.821,
+          "median_rgb_difference_between_scenes": 61.087,
+          "pixel_diagnostics_are_advisory": true
+        }
+      },
+      "aesthetic_review": {
+        "opening": "Gül altın yansıması, eğik makro kadraj ve ayrık başlıkla markasız aplikatör ilk karelerde tanınıyor.",
+        "composition": "Gül tonlu ürün çekimleri iki doğal stok kadrajını çevreliyor. Kapanıştaki iki ayrı aplikatör paylaşmama mesajına bağlanıyor.",
+        "pace": "İlk soru kısa ürün planıyla, etiket ve hijyen anlatısı daha uzun stok planlarıyla, paylaşmama önerisi ayrı ürün planıyla eşleşti.",
+        "limitation": "Orta iki planda farklı zaman pencereleri ve kırpmalarla aynı stok çekim kullanıldı."
+      },
+      "scoped_repair": {
+        "status": "not_needed"
+      },
+      "measurements": {
+        "runner": {
+          "logical_cpus": 9,
+          "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+          "physical_ram_mib": 9967,
+          "github_run_id": null
+        },
+        "stages": {
+          "s01_blender": {
+            "status": "completed",
+            "wall_seconds": 27.742,
+            "cpu_seconds": 72.631,
+            "mean_core_equivalents": 2.618,
+            "peak_tree_rss_mib": 318.9
+          },
+          "s02_ffmpeg": {
+            "status": "completed",
+            "wall_seconds": 12.414,
+            "cpu_seconds": 29.245,
+            "mean_core_equivalents": 2.356,
+            "peak_tree_rss_mib": 363.7
+          },
+          "s03_ffmpeg": {
+            "status": "completed",
+            "wall_seconds": 14.257,
+            "cpu_seconds": 28.316,
+            "mean_core_equivalents": 1.986,
+            "peak_tree_rss_mib": 364.1
+          },
+          "s04_blender": {
+            "status": "completed",
+            "wall_seconds": 102.931,
+            "cpu_seconds": 252.249,
+            "mean_core_equivalents": 2.451,
+            "peak_tree_rss_mib": 327.7
+          },
+          "remotion": {
+            "status": "completed",
+            "wall_seconds": 107.864,
+            "cpu_seconds": 100.292,
+            "mean_core_equivalents": 0.93,
+            "peak_tree_rss_mib": 5940.7
+          },
+          "audio_mix": {
+            "status": "completed",
+            "wall_seconds": 1.035,
+            "cpu_seconds": 1.052,
+            "mean_core_equivalents": 1.017,
+            "peak_tree_rss_mib": 103.3
+          },
+          "frame_quality": {
+            "status": "completed",
+            "wall_seconds": 10.071,
+            "cpu_seconds": 20.25,
+            "mean_core_equivalents": 2.011,
+            "peak_tree_rss_mib": 358.9
+          },
+          "comparison": {
+            "status": "completed",
+            "wall_seconds": 7.936,
+            "cpu_seconds": 32.804,
+            "mean_core_equivalents": 4.134,
+            "peak_tree_rss_mib": 624.0
+          }
+        },
+        "rss": "peak sampled parent and descendant RSS summed every 0.20 s",
+        "comparison_cfr_wall_seconds": 7.777
+      },
+      "output_files": {
+        "Goz_Aplikatoru_15I3.mp4": {
+          "sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b",
+          "frames": 600,
+          "seconds": 20.0
+        },
+        "Goz_Aplikatoru_15G_15I3.mp4": {
+          "sha256": "dc6617827f78f67a8fc05e0d7bb4f4f3f8fa3dace78ff47b64514770bd78d3b1",
+          "frames": 1200,
+          "seconds": 40.0
+        }
+      }
+    }
+  }
+}
