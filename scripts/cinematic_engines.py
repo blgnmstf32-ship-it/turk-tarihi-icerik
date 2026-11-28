@@ -37,7 +37,15 @@ def _encode(inputs, target, frames, *, rate=1):
              "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", str(target)], cwd=target.parent, isolated=True)
 
 
-def blender_clip(target, frames):
+def blender_clip(target, frames, recipe="skin_cross_section"):
+    if recipe in {"spoolie_macro", "paired_spoolies"}:
+        source = target.parent / "product"
+        source_frames = max(2, math.ceil(frames * 8 / 30))
+        command(["blender", "-b", "-noaudio", "--threads", "3", "--python-exit-code", "1",
+                 "-P", str(ROOT / "scripts/cinematic_preview_props.py"), "--", str(source),
+                 str(source_frames), recipe], cwd=ROOT, log=target.parent / "product.log", isolated=True)
+        _encode(["-framerate", "8", "-i", str(source / "product-%04d.png")], target, frames)
+        return
     # Preserve the pilot's 12-frame sequence per second as the output camera rate.
     source = target.parent / "blender"
     render_skin_frames(source, max(2, math.ceil(frames * 12 / 30)), 216, isolated=True)
@@ -49,6 +57,8 @@ def three_clip(target, frames, browser, recipe, title):
     if recipe == "skin_barrier":
         composition, props = "BeautySkinBarrier", {"kind": "barrier", "continuous": True}
         native_fps = 24
+    elif recipe == "kil_zarf":
+        composition, props, native_fps = "ArchiveEnvelope", {}, 30
     else:
         composition, props = "History3DPreview", {"kind": recipe, "title": title, "labels": []}
         native_fps = 30
@@ -61,9 +71,9 @@ def three_clip(target, frames, browser, recipe, title):
     _encode(["-i", str(source)], target, frames, rate=min(1, native_frames * 30 / (frames * native_fps)))
 
 
-def hyperframes_clip(target, frames, browser, brand, title, *, language, look):
+def hyperframes_clip(target, frames, browser, brand, title, *, language, look, photo=None):
     output, result = render_collage(brand, title, max(frames, 6) / 30, target.parent / "hyperframes.mp4",
-                                    browser=str(browser), full_bleed=True, language=language, look=look)
+                                    browser=str(browser), full_bleed=True, language=language, look=look, photo=photo)
     if not output:
         raise RuntimeError("HyperFrames: " + result["reason"])
     _encode(["-i", str(output)], target, frames)

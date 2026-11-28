@@ -57,11 +57,12 @@ def _span(value, end):
     return value
 
 
-def _scene_index(plan):
+def _scene_index(plan, *, workprint=False):
     from scripts import scene_director as director
 
+    minimum, maximum = (600, 600) if workprint else (900, 2700)
     if (plan["brand"] not in QA_ROLES or plan["fps"] != director.FPS or plan["resolution"] != [1080, 1920]
-            or type(plan["duration_frames"]) is not int or not 900 <= plan["duration_frames"] <= 2700):
+            or type(plan["duration_frames"]) is not int or not minimum <= plan["duration_frames"] <= maximum):
         raise ValueError("Unsupported Scene Director timeline")
     scenes = plan["scenes"]
     if not 2 <= len(scenes) <= 40:
@@ -387,11 +388,11 @@ def _detected_intervals(log, name, duration, fps):
     return spans
 
 
-def collect_ffmpeg(path, plan):
+def collect_ffmpeg(path, plan, *, workprint=False):
     """Optional local measurement of an existing MP4. No render or output media."""
     from scripts import scene_director as director
 
-    _scene_index(plan)
+    _scene_index(plan, workprint=workprint)
     media = Path(path).resolve(strict=True)
     if media.suffix.casefold() != ".mp4" or not media.is_file() or media.stat().st_size > 1_000_000_000:
         raise ValueError("Expected an existing local MP4 of up to 1 GB")
@@ -421,6 +422,13 @@ def collect_ffmpeg(path, plan):
     with media.open("rb") as handle:
         asset_id = file_digest(handle, "sha256").hexdigest()
     return {"plan_sha256": director._digest(plan), "asset_sha256": asset_id, "observations": observations}
+
+
+def review_workprint(path, previous, plan, cues, dry, bed, output):
+    from scripts.cinematic_workprint_qa import review
+
+    _scene_index(plan, workprint=True)
+    return review(path, previous, plan, cues, dry, bed, output, collect_ffmpeg)
 
 
 def main(argv=None):

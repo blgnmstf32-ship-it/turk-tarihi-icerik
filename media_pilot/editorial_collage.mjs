@@ -26,14 +26,14 @@ export function collageHTML({brand, title, credit = '', seconds, photo = false, 
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'">
 <style>body{margin:0;background:${shade}} #paper-board{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff9ed}
 .texture{position:absolute;inset:-8%;background:repeating-linear-gradient(121deg,transparent 0 23px,#fff1 24px 25px),radial-gradient(ellipse at 72% 29%,${tint},${shade} 64%)}
-.texture img{width:100%;height:100%;object-fit:cover} .shade{position:absolute;inset:0;background:linear-gradient(0deg,#100d0cd9,transparent 68%)}
-h1{position:absolute;left:110px;right:150px;top:800px;font:60px/1.06 Georgia,serif;text-shadow:0 4px 18px #100d0c;overflow-wrap:anywhere}
+.texture img{width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.83)} .shade{position:absolute;inset:0;background:linear-gradient(0deg,#100d0cd9,transparent 68%);z-index:1}
+h1{position:absolute;left:110px;right:150px;top:800px;font:60px/1.06 Georgia,serif;z-index:2;text-shadow:0 4px 18px #100d0c;overflow-wrap:anywhere}
 </style><main id="paper-board" data-composition-id="paper-board" data-width="1080" data-height="1920" data-start="0" data-duration="${seconds}">
-<div class="texture">${photo ? '<img src="photo.jpg" alt="">' : ''}</div><div class="shade"></div><h1>${escape(title)}</h1></main>
+<div class="texture">${photo ? '<img src="photo.jpg" alt="">' : ''}</div><div class="shade"></div>${photo ? '' : '<h1>'+escape(title)+'</h1>'}</main>
 <script src="gsap.min.js"></script><script>
 window.__timelines = {'paper-board': gsap.timeline({paused:true})
 .fromTo('.texture',{scale:1.08,x:-25},{scale:1.19,x:25,duration:${seconds},ease:'sine.inOut'},0)
-.fromTo('h1',{y:48,opacity:.65},{y:0,opacity:1,duration:${seconds * .65},ease:'power2.out'},0)};
+${photo ? '' : `.fromTo('h1',{y:48,opacity:.65},{y:0,opacity:1,duration:${seconds * .65},ease:'power2.out'},0)`}};
 </script></html>`;
   }
   return `<!doctype html><html lang="tr"><meta charset="utf-8">

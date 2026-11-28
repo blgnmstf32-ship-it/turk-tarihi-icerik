@@ -21,36 +21,39 @@ SPATIAL = {"media:blender", "media:three-js"}
 FPS = 30
 
 
-def reframe_stock(source, target, *, frames, rate, focus):
+def reframe_stock(source, target, *, frames, rate, focus, offset=0, grade="standard"):
     """Produce a full-bleed vertical stock layer without its original audio."""
     if (not isinstance(frames, int) or not 1 <= frames <= 2250 or not .05 <= rate <= 1 or
             len(focus) != 2 or any(not 0 <= value <= 100 for value in focus)):
         raise ValueError("Invalid stock scene geometry or duration")
     x, y = (value / 100 for value in focus)
+    color = ("colorbalance=rm=.028:bm=.024:rh=.016:bh=.016,eq=contrast=1.07:saturation=.79:brightness=.008"
+             if grade == "rose" else "eq=contrast=1.045:saturation=0.95")
     filters = (
         f"setpts=(PTS-STARTPTS)/{rate:.8f},fps={FPS},"
         f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)*{x:.3f}:(ih-oh)*{y:.3f},"
-        "setsar=1,eq=contrast=1.045:saturation=0.95,tpad=stop_mode=clone:stop=2"
+        f"setsar=1,{color},tpad=stop_mode=clone:stop=2"
     )
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-threads", "2", "-i", str(source),
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-threads", "2", "-ss", str(offset), "-i", str(source),
                     "-filter_threads", "2", "-vf", filters, "-an", "-frames:v", str(frames),
                     "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "17",
                     "-pix_fmt", "yuv420p", str(target)], check=True, timeout=120)
     engines.checked_clip(target, frames)
 
 
-def _render_video(engine, output, shot, route, *, brand, presentation, public, browser):
+def _render_video(engine, output, shot, route, *, brand, presentation, public, browser, photo=None):
     frames = shot["end"] - shot["start"]
     if engine == FFMPEG:
-        reframe_stock(public / shot["footage"], output, frames=frames, rate=shot["rate"], focus=shot["focus"])
+        reframe_stock(public / shot["footage"], output, frames=frames, rate=shot["rate"], focus=shot["focus"],
+                      offset=shot.get("offset", 0), grade=shot.get("grade", "standard"))
         return
     if engine == "media:blender":
-        engines.blender_clip(output, frames)
+        engines.blender_clip(output, frames, route["recipe"])
     elif engine == "media:three-js":
         engines.three_clip(output, frames, browser, route["recipe"], shot["title"])
     elif engine == "media:hyperframes":
         engines.hyperframes_clip(output, frames, browser, brand, shot["title"],
-                                 language=presentation.get("language", "tr"), look=presentation.get("look"))
+                                 language=presentation.get("language", "tr"), look=presentation.get("look"), photo=photo)
     else:
         raise ValueError("No local scene video binding")
     engines.checked_clip(output, frames)
@@ -76,7 +79,7 @@ def _cached(directory, signature):
 
 def _render_layer(plan, shot, route, public, evidence, meter, *, browser, model, licenses):
     engine = route["primary"]
-    source = shot["footage"] or shot["image"]
+    source = shot["footage"] or shot["image"] or shot.get("collagePhoto")
     source_receipt = licenses.get(source, {})
     signature = scene_director._digest({"revision": 1, "engine": engine, "recipe": route["recipe"],
                                       "shot": shot, "source": source_receipt, "brand": plan["brand"],
@@ -95,7 +98,9 @@ def _render_layer(plan, shot, route, public, evidence, meter, *, browser, model,
                                                      engines.depth_receipt(source_receipt), model)
                 return [(plane, 0), *layers]
             target = work / "layer.mp4"
-            _render_video(engine, target, shot, route, brand=plan["brand"],
+            photo = ((public / shot["collagePhoto"], engines.depth_receipt(source_receipt))
+                     if shot.get("collagePhoto") else None)
+            _render_video(engine, target, shot, route, brand=plan["brand"], photo=photo,
                           presentation=plan.get("presentation", {}), public=public, browser=browser)
             return [(target, 0)]
 
@@ -143,7 +148,7 @@ def prepare(plan, shots, assets, licenses, public, meter, *, browser=None, depth
     public.mkdir()
     evidence = evidence or (public.parent / (public.name + "-evidence"))
     evidence.mkdir(parents=True, exist_ok=True)
-    paths = {name for shot in shots for name in (shot["image"], shot["footage"]) if name}
+    paths = {name for shot in shots for name in (shot["image"], shot["footage"], shot.get("collagePhoto")) if name}
     for name in paths:
         row = licenses.get(name)
         if (Path(name).name != name or not row or not row.get("preview_frame_reviewed")
@@ -167,7 +172,7 @@ def prepare(plan, shots, assets, licenses, public, meter, *, browser=None, depth
                                                use_depth=use_depth, spatial_budget=spatial_used < 3)
         item = {**shot, "focus": shot.get("focus", [50, 50]), "motion": route["motion"]}
         receipt = {"scene": scene_id, "span": [item["start"], item["end"]], **route,
-                   "source": item["footage"] or item["image"], "executed": []}
+                   "source": item["footage"] or item["image"] or item.get("collagePhoto"), "executed": []}
         if route["primary"] in engines.VIDEO_ENGINES | {DEPTH}:
             started = perf_counter()
             try:

@@ -275,6 +275,11 @@ def cinematic_brief(scene, shot, *, brand=None, topic=None, use_depth=False):
                "mechanism": "artifact_gears" if mode == "artifact_gears" else None,
                "barrier": "skin_barrier" if brand == "bakim" else None}
     recipe = recipes.get(kind)
+    topic_id = (topic or {}).get("id")
+    if primary == "media:three-js" and kind == "mechanism" and topic_id == "kultepe-kil-borc-kaydi":
+        recipe = "kil_zarf"
+    if primary == "media:blender" and kind == "macro" and topic_id == "goz-makyaji-aplikatoru":
+        recipe = "spoolie_macro" if opening else "paired_spoolies"
     if primary == "media:hyperframes" and kind == "collage":
         recipe = "editorial_texture"
     if primary == "media:blender" and brand == "bakim" and kind == "diagram" and mode == "layer_diagram":

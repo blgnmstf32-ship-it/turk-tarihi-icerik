@@ -5,6 +5,7 @@ import {DocumentaryReel, DocumentaryProps, FPS, HEIGHT, WIDTH} from './Documenta
 import {BeautySkinScene} from './BeautySkinScene';
 import {History3DScene} from './History3DScene';
 import {EditorialCharacter} from './EditorialCharacter';
+import {ArchiveEnvelope} from './ArchiveEnvelope';
 
 const schema = z.object({
   durationSec: z.number(),
@@ -38,6 +39,7 @@ const Root: React.FC = () => (
     fps={24} durationInFrames={192} defaultProps={{kind: 'cream'}} />
   <Composition id="EditorialCharacter" component={EditorialCharacter} width={WIDTH} height={HEIGHT}
     fps={FPS} durationInFrames={150} defaultProps={{brand: 'tarih'}} />
+  <Composition id="ArchiveEnvelope" component={ArchiveEnvelope} width={540} height={960} fps={30} durationInFrames={180}/>
   <Composition id="History3DPreview" component={History3DScene} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={9 * FPS}
     defaultProps={{kind: 'battle_map', title: 'KUŞBAKIŞI 3D SAVAŞ HARİTASI', labels: ['SELÇUKLU ORDUSU', 'BİZANS ORDUSU']}} />
   </>

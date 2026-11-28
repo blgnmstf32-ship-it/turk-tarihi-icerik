@@ -13,6 +13,9 @@ const shot = z.object({
   focus: z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]).default([50, 50]),
   layers: z.array(z.object({name: z.string(), travel: z.number().min(0).max(12)})).max(2).optional(),
   openingEffect: z.literal('lines-reveal').optional(),
+  titleStyle: z.literal('product').optional(),
+  captionShade: z.boolean().optional(),
+  contextTitle: z.string().optional(),
 });
 const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
 const theme = z.object({ink: color, accent: color, light: color});
@@ -78,10 +81,18 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, t
         }}>{point}</div>)}
       </AbsoluteFill>}
     <AbsoluteFill style={{background: 'linear-gradient(to bottom,#0b0909a8 0%,transparent 22%,transparent 56%,#0b0909a0 70%,#0b0909f8 80%,#0b0909e8 89%,#0b09097a 100%)'}}/>
+    {s.captionShade && <AbsoluteFill style={{background: 'linear-gradient(to bottom,transparent 63%,#100c0cb8 73%,#100c0ce8 84%,transparent 100%)'}}/>}
+    {s.contextTitle && s.footage && <div dir="auto" style={{
+      position: 'absolute', top: 434, left: safe.left, right: safe.right,
+      fontFamily: 'DejaVu Serif,serif', fontSize: 105, lineHeight: 1.02,
+      color: palette.light, textShadow: '0 3px 22px #100c0cee',
+      transform: `translateY(${(1 - ease(Math.min(1, frame / 16))) * 20}px)`,
+    }}>{s.contextTitle}</div>}
     {s.start === 0 && <div dir="auto" style={{
-      position: 'absolute', top: safe.titleTop, left: safe.left, right: safe.right,
+      position: 'absolute', top: s.titleStyle === 'product' ? 437 : safe.titleTop,
+      left: s.titleStyle === 'product' ? 448 : safe.left, right: safe.right,
       textShadow: '0 3px 24px #130d0cee', fontFamily: 'DejaVu Serif,serif',
-      fontSize: 77, lineHeight: 1.04, color: '#fff9ed',
+      fontSize: s.titleStyle === 'product' ? 62 : 77, lineHeight: 1.04, color: '#fff9ed',
       opacity: s.openingEffect ? .65 + titleProgress * .35 : 1,
       transform: `translateY(${(s.openingEffect ? opening.distance_px : 12) * (1 - titleProgress)}px)`,
     }}>{s.title}</div>}
