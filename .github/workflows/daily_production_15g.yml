@@ -61,6 +61,7 @@ jobs:
         output/15g-reel/*.srt
         output/15g-reel/*.otio
         output/15g-reel/REMOTION.log
+        output/15g-reel/CINEMATIC_SCENES/**
     concurrency:
       group: daily-production-15g-${{ github.ref }}-${{ matrix.topic }}
       cancel-in-progress: false

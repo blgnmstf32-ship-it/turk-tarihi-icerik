@@ -1,0 +1,223 @@
+{
+  "verified_code_commit": "e23212a8a8f545872a331ba6bec68cfa33d369b9",
+  "test_type": "local_synthetic_media",
+  "production_reels": 0,
+  "paid_api_calls": 0,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "video_frames_per_test": 6
+  },
+  "after_recovery_scope_test": "failed_s02_retried_and_valid_s01_reused",
+  "unavailable": [
+    {
+      "engine": "motion:manim",
+      "status": "runtime_unavailable",
+      "reason": "manim_executable_not_found; Cairo/Pango development metadata unavailable",
+      "wall_seconds": 0.001
+    },
+    {
+      "engine": "motion:animefx",
+      "status": "package_not_executed",
+      "reason": "registry_reference_only; local lines-reveal preset applied by Remotion"
+    }
+  ],
+  "cases": {
+    "blender": {
+      "requested": "media:blender",
+      "primary": "media:blender",
+      "recipe": "skin_cross_section",
+      "fallback": null,
+      "local_opening_preset": null,
+      "executed": [
+        {
+          "engine": "media:blender",
+          "status": "reused",
+          "wall_seconds": 0,
+          "original_wall_seconds": 2.578,
+          "artifact_sha256": "23b971d9b87943edf6b491310eebc9c713769f1ab5323a3af52a132b3d03aa0f",
+          "artifacts": [
+            {
+              "path": "Blender_6_kare.mp4",
+              "sha256": "23b971d9b87943edf6b491310eebc9c713769f1ab5323a3af52a132b3d03aa0f",
+              "travel_px": 0,
+              "frames": 6,
+              "distinct_decoded_frames": 6
+            }
+          ],
+          "measured_render_seconds": 2.578
+        }
+      ]
+    },
+    "three": {
+      "requested": "media:three-js",
+      "primary": "media:three-js",
+      "recipe": "skin_barrier",
+      "fallback": null,
+      "local_opening_preset": null,
+      "executed": [
+        {
+          "engine": "media:three-js",
+          "status": "reused",
+          "wall_seconds": 0,
+          "original_wall_seconds": 5.115,
+          "artifact_sha256": "e8271f4044ad6824be9f1cac6b3021c6d07a39c1be1c4c818dc6062526b2cb59",
+          "artifacts": [
+            {
+              "path": "ThreeJS_Bakim_6_kare.mp4",
+              "sha256": "e8271f4044ad6824be9f1cac6b3021c6d07a39c1be1c4c818dc6062526b2cb59",
+              "travel_px": 0,
+              "frames": 6,
+              "distinct_decoded_frames": 6
+            }
+          ],
+          "measured_render_seconds": 5.115
+        }
+      ]
+    },
+    "three-history": {
+      "requested": "media:three-js",
+      "primary": "media:three-js",
+      "recipe": "artifact_gears",
+      "fallback": null,
+      "local_opening_preset": null,
+      "executed": [
+        {
+          "engine": "media:three-js",
+          "status": "reused",
+          "wall_seconds": 0,
+          "original_wall_seconds": 4.572,
+          "artifact_sha256": "ac661102352f44b7a6cabc0813804fe91c4eb9a60b936929410c7665c057aace",
+          "artifacts": [
+            {
+              "path": "ThreeJS_Tarih_6_kare.mp4",
+              "sha256": "ac661102352f44b7a6cabc0813804fe91c4eb9a60b936929410c7665c057aace",
+              "travel_px": 0,
+              "frames": 6,
+              "distinct_decoded_frames": 6
+            }
+          ],
+          "measured_render_seconds": 4.572
+        }
+      ]
+    },
+    "hyperframes": {
+      "requested": "media:hyperframes",
+      "primary": "media:hyperframes",
+      "recipe": "editorial_texture",
+      "fallback": null,
+      "local_opening_preset": null,
+      "executed": [
+        {
+          "engine": "media:hyperframes",
+          "status": "reused",
+          "wall_seconds": 0,
+          "original_wall_seconds": 3.055,
+          "artifact_sha256": "5b09cf0cd3714273ce8e88f4d25400308012cef5fe49aad798e6fe32ef7dd439",
+          "artifacts": [
+            {
+              "path": "HyperFrames_6_kare.mp4",
+              "sha256": "5b09cf0cd3714273ce8e88f4d25400308012cef5fe49aad798e6fe32ef7dd439",
+              "travel_px": 0,
+              "frames": 6,
+              "distinct_decoded_frames": 6
+            }
+          ],
+          "measured_render_seconds": 3.055
+        }
+      ]
+    },
+    "depth": {
+      "requested": "motion:depth-small",
+      "primary": "motion:depth-small",
+      "recipe": null,
+      "fallback": null,
+      "local_opening_preset": "lines-reveal",
+      "executed": [
+        {
+          "engine": "motion:depth-small",
+          "status": "reused",
+          "wall_seconds": 0,
+          "original_wall_seconds": 1.242,
+          "artifact_sha256": "3c336aca1ecc8fdb57576dbde2d21628c6148ea399d4bbe27780a3f1c26c1fd6",
+          "artifacts": [
+            {
+              "path": "Depth_depth.png",
+              "sha256": "3c336aca1ecc8fdb57576dbde2d21628c6148ea399d4bbe27780a3f1c26c1fd6",
+              "travel_px": 0
+            },
+            {
+              "path": "Depth_layer-1.png",
+              "sha256": "5fe6d1b26145ab28490391df39176fff869d35853f5fe1ad0984c90ef0e5a7bd",
+              "travel_px": 5
+            },
+            {
+              "path": "Depth_layer-2.png",
+              "sha256": "0b08534a315dc9903f97aa27b627d121ea87b9c8883af96b7264396cb639c16f",
+              "travel_px": 9
+            }
+          ],
+          "measured_render_seconds": 1.242
+        },
+        {
+          "engine": "media:remotion",
+          "status": "rendered",
+          "scope": "shared_composition",
+          "wall_seconds": 5.764,
+          "artifacts": [
+            {
+              "path": "Depth_Remotion_6_kare.mp4",
+              "sha256": "bd1b96526dded92147b7f4f2f72931165cdccac365c0a16038a6b5128a3c3752",
+              "frames": 6,
+              "distinct_decoded_frames": 6
+            }
+          ],
+          "measured_render_seconds": 5.764
+        },
+        {
+          "engine": "media:gsap",
+          "role": "per_frame_camera_curve",
+          "status": "embedded_in_remotion",
+          "scope": "shared_composition",
+          "wall_seconds": 5.764,
+          "artifacts": [
+            {
+              "path": "Depth_Remotion_6_kare.mp4",
+              "sha256": "bd1b96526dded92147b7f4f2f72931165cdccac365c0a16038a6b5128a3c3752",
+              "frames": 6,
+              "distinct_decoded_frames": 6
+            }
+          ],
+          "measured_render_seconds": 5.764
+        }
+      ]
+    },
+    "stock": {
+      "requested": "media:ffmpeg",
+      "primary": "media:ffmpeg",
+      "recipe": null,
+      "fallback": null,
+      "local_opening_preset": null,
+      "executed": [
+        {
+          "engine": "media:ffmpeg",
+          "status": "rendered",
+          "wall_seconds": 0.226,
+          "original_wall_seconds": 0.226,
+          "artifact_sha256": "5567680b659067acd05789ff8f71c449005f8177fca9a872eaf59cc3734d35ff",
+          "artifacts": [
+            {
+              "path": "FFmpeg_6_kare.mp4",
+              "sha256": "5567680b659067acd05789ff8f71c449005f8177fca9a872eaf59cc3734d35ff",
+              "travel_px": 0,
+              "frames": 6,
+              "distinct_decoded_frames": 6
+            }
+          ],
+          "measured_render_seconds": 0.226
+        }
+      ]
+    }
+  }
+}

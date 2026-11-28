@@ -444,3 +444,22 @@ Marka görünümü ve dikey platform güvenli alanı, görsel katmandan ayrı gi
 Grafik başlangıçta tam dal commit'i `de1ddc6` ile eşleşti. Kod commit'i `d0b71f8` için Graphify 0.9.121 code-only ile yeniden çıkarılıp doğrulandı. 130 dosya, 1.413 düğüm ve 4.580 kenar içerir. Grafik SHA-256 özeti `65886c40f6f7778aca1f215773ac89b9f42c7e2c3b7cec925e1d5d87c592c3a1`. Mimari sorgu Graphify, bilinen simgeler Git Grep ile kontrol edildi. Grafik model isteği 0.
 
 247 Python testi, 2 JavaScript testi ve TypeScript kontrolü geçti. Medyasız kapı 231 testi çalıştırır, 16 medya testini tam pakete bırakır. Yerel Remotion testi sentetik yatay kaynağın 1080×1920 tek karede sağ ve sol kenarı doldurduğunu, FFmpeg testi de aynı boyutta altı kareyi ve çıktı özetini doğruladı. Toplu render, yeni gerçek Reel veya ücretli API çağrısı yapılmadı. Gerçek konu üzerinde sinematik estetik değerlendirmesi ayrı aşamadır.
+
+## 15I.2 · Sahne bazında gerçek animasyon motorları
+
+28 Kasım 2026. Çalışma `cb1e004` üzerinden sürdü. Genel Yayın Yönetmeni, onaylı stok görüntüyü ve arşiv fotoğrafını korur. Görsel kaynak verilmeyen sahnelerde konu ve Scene Plan aynı yöntemi destekliyorsa HyperFrames kolajını, Blender cilt kesitini ya da Three.js katman, harita, şehir veya mekanizma tarifini seçebilir. Scene Director süre ve 3B sahne sınırını, Tool Router mevcut envanterdeki rol, lisans, güvenlik ve ücretsiz kullanım şartlarını denetler.
+
+| Motor | Kısa yerel medya kanıtı |
+| --- | --- |
+| Blender 4.3.2 | Temsilî cilt kesiti, 6 kare, 2,578 sn. |
+| Three.js | Bakım katmanı 5,115 sn ve tarih mekanizması 4,572 sn. İkisinde de 6 kare. |
+| HyperFrames 0.9.90 | Kart kullanmayan tam ekran kolaj, 6 kare, 3,055 sn. |
+| Depth Anything V2 Small | SHA-256 ile sabitlenmiş Apache-2.0 ONNX. CPU derinlik haritası ve iki RGBA katmanı, 1,242 sn. |
+| Remotion ve GSAP | Derinlik katmanları ve yerel satır açılışı, 6 kare, paylaşılan toplam 5,764 sn. |
+| FFmpeg | Stok katmanını yeniden kadrajlama, 6 kare, 0,226 sn. |
+
+Her MP4 1080×1920, 30 fps ve altı farklı çözümlenmiş kare içerir. Süreler aynı koşucuda sahne kapısının ve yerel çıktı dönüştürmesinin duvar saatidir. [Test makbuzları](CINEMATIC_15I2_TESTS.json) dosya adlarını, süreleri, SHA-256 değerlerini ve tekrar doğrulamasında hangi ara çıktının yeniden kullanıldığını kaydeder. Manim MIT lisanslı mevcut girişte denendi. Koşucuda Manim çalıştırılabilir dosyası bulunmadı ve günlük etkinleştirme yapılmadı. AnimeFX paketinin Registry kaydı referans olarak kaldı. Yerel `lines-reveal` uyarlaması Remotion içinde gerçek karelerde sınandı.
+
+Günlük yol `CINEMATIC_EXECUTION.json` raporunu hazırlar. Çıktı ve makbuzları `CINEMATIC_SCENES` altında tutar. Sahne tarifi, kaynak özeti ve çıktı özeti aynıysa başarılı katman yeniden kullanılır. Eksik, değiştirilmiş veya başarısız bir katman yalnız kendi sahnesini yeniden üretir. Onarım geçerliyse etkilenen dışındaki bütün görüntü kareleri ve ses özeti korunur. Seçilemeyen veya başarısız özel sahne, tam ekran Remotion katmanına döner.
+
+Yerel üretimde palet, dil ve platform güvenli alanı birbirinden bağımsız girişlerdir. Yeni uzman ya da sosyal medya yayını kurulmasına gerek kalmadan tasarım profili tanımlanabilir. Mevcut 40 uzman, dört tarih destek görevi ve 175 Registry kaydı değişmedi. 249 Python, 233 medyasız Python, 2 JavaScript testi ve TypeScript kontrolü geçti. Tam Reels ve toplu üretim çalıştırılmadı. Ücretli API çağrısı 0. Codex, Work veya OpenAI API günlük görsel üretim bağımlılığı değildir. Instagram otomatik paylaşımı kapalıdır.
