@@ -103,15 +103,19 @@ def _local_photo(photo, work):
     return receipt["attribution"]
 
 
-def render_collage(brand, title, seconds, output, *, photo=None):
+def hyperframes_ready(browser):
+    return bool(browser and Path(browser).is_file() and shutil.which("node") and shutil.which("ffprobe")
+                and (PILOT / "node_modules/.bin/hyperframes").is_file()
+                and (PILOT / "node_modules/gsap/dist/gsap.min.js").is_file())
+
+
+def render_collage(brand, title, seconds, output, *, photo=None, browser=None, full_bleed=False, language="tr", look=None):
     """Use installed local tools only. Returns an optional path and an honest status."""
     hyperframes = PILOT / "node_modules/.bin/hyperframes"
-    gsap = PILOT / "node_modules/gsap/dist/gsap.min.js"
-    browser = os.getenv("HYPERFRAMES_BROWSER_PATH") or shutil.which("chromium") or shutil.which("google-chrome")
-    if not (gsap.is_file() and hyperframes.is_file() and browser and Path(browser).is_file()
-            and shutil.which("node") and shutil.which("ffprobe")):
+    browser = browser or os.getenv("HYPERFRAMES_BROWSER_PATH") or shutil.which("chromium") or shutil.which("google-chrome")
+    if not hyperframes_ready(browser):
         return None, {"stage": "optional_unavailable", "reason": "local_hyperframes_or_browser_missing"}
-    if not 3 <= seconds <= 9:
+    if not (0.2 if full_bleed else 3) <= seconds <= 9:
         return None, {"stage": "optional_unavailable", "reason": "unsupported_duration"}
     env = {key: os.environ[key] for key in ("HOME", "PATH", "LANG", "TMPDIR") if key in os.environ}
     env["HYPERFRAMES_BROWSER_PATH"] = browser
@@ -122,7 +126,8 @@ def render_collage(brand, title, seconds, output, *, photo=None):
             work = Path(tmp)
             credit = _local_photo(photo, work)
             (work / "collage.json").write_text(json.dumps({"brand": brand, "title": str(title)[:170],
-                        "seconds": seconds, "photo": bool(credit), "credit": credit}, ensure_ascii=False),
+                        "seconds": seconds, "photo": bool(credit), "credit": credit, "fullBleed": full_bleed,
+                        "language": language, "look": look}, ensure_ascii=False),
                         encoding="utf-8")
             subprocess.run(["node", str(PILOT / "editorial_collage.mjs"), str(work)],
                            env=env, check=True, timeout=20, capture_output=True)

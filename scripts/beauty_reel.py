@@ -102,8 +102,10 @@ def inputs(directory):
     return audio, picture, narrator, art, duration, cues
 
 
-def command(args, *, cwd, log=None):
-    env = os.environ.copy()
+def command(args, *, cwd, log=None, isolated=False):
+    env = {key: os.environ[key] for key in ("PATH", "HOME", "LANG", "TMPDIR") if key in os.environ} if isolated else os.environ.copy()
+    if isolated:
+        env["DO_NOT_TRACK"] = "1"
     env["NODE_OPTIONS"] = (env.get("NODE_OPTIONS", "") +
                            f" --require={ROOT / 'scripts/remotion_node_compat.cjs'}").strip()
     env["REMOTION_FORCE_LOOPBACK_NETWORK"] = "1"
@@ -123,16 +125,20 @@ def ffmpeg(directory, *args):
              "-filter_threads", "2", "-filter_complex_threads", "2", *args], cwd=directory)
 
 
+def render_skin_frames(folder, frames, width, *, isolated=False):
+    command(["blender", "-b", "-noaudio", "--threads", "4", "--python-exit-code", "1",
+             "--python", str(ROOT / "scripts/beauty_model.py"), "--", "--out", str(folder),
+             "--frames", str(frames), "--width", str(width)], cwd=ROOT, log=folder.with_suffix(".log"),
+            isolated=isolated)
+    if not all((folder / f"skin-{i:04d}.png").is_file() for i in range(1, frames+1)):
+        raise ValueError("Blender 3D dizisi eksik.")
+
+
 def render_models(work, *, browser, continuous=False):
     measured = {}
     start = time.monotonic()
-    model = work / "blender"
-    command(["blender", "-b", "-noaudio", "--threads", "4", "--python-exit-code", "1",
-             "--python", str(ROOT / "scripts/beauty_model.py"), "--", "--out", str(model),
-             "--frames", str(BLENDER_FRAMES), "--width", "432"], cwd=ROOT, log=work/"blender.log")
+    render_skin_frames(work / "blender", BLENDER_FRAMES, 432)
     measured["blender"] = round(time.monotonic()-start, 2)
-    if not all((model / f"skin-{i:04d}.png").is_file() for i in range(1, BLENDER_FRAMES+1)):
-        raise ValueError("Blender 3D dizisi eksik.")
     for key, composition in THREE.items():
         start = time.monotonic()
         args = ["npx", "--no-install", "remotion", "render", "remotion/index.tsx",
