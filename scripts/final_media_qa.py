@@ -14,7 +14,6 @@ import threading
 from time import perf_counter
 
 from PIL import Image, ImageDraw, ImageFilter
-import psutil
 
 from scripts import animation_styles, media_pilot
 from scripts.auto_produce import audio_mix_command, performance_script, render_motion_or_base
@@ -44,7 +43,10 @@ def cpu():
 
 class Measurements:
     def __init__(self, path):
+        import psutil
+
         self.path = path
+        self._measurement_error = psutil.Error
         self.stages = {}
         self.process = psutil.Process()
         self.host = {"logical_cpus": len(self.process.cpu_affinity()), "cpu_model": cpu_model(),
@@ -66,7 +68,7 @@ class Measurements:
                 for proc in [self.process, *self.process.children(recursive=True)]:
                     try:
                         resident += proc.memory_info().rss
-                    except psutil.Error:
+                    except self._measurement_error:
                         pass
                 peak = max(peak, resident)
                 stopped.wait(.20)
