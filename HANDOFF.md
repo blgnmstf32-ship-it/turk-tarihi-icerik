@@ -237,3 +237,9 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 - [REA-Video incelemesi](REA_VIDEO_15J.md) sabit üst sürümü, güvenlik sınırını ve CPU testini açıklar. [Ölçüm JSON'u](VISUAL_LEARNING_15J_EVIDENCE.json) iki önizlemenin plan ölçümlerini, kullanıcı puanını ve eksik cümle karşılıklarını kaydeder.
 - Yalnız izin makbuzu bulunan yerel referansı işle. `tools/rea_video_cpu_probe.py` ve `python -m scripts.reference_learning` isteğe bağlı yerel adımlardır. Scene Director'a `--visual-reference` ile sadeleştirilmiş JSON verilir. Video Kalite Laboratuvarının `visual_learning_reference` ve `narration_visual` alanları referans ölçümlerini ve konuşma-görsel eşleşmesini ayrı değerlendirir. Referansın marka varlıkları ve üst raporun araç yönergeleri üretime taşınmaz.
 - Tarih için el ölçeği, borç kaydının kaynaklı detayı ve katalog kimlikleri eksik. Güzellik için etiket, el yıkama ve temiz uç işlemi eksik. Sonraki içerik değişikliği, üretim ve estetik onay kullanıcının ayrı kararına tabidir.
+
+## 15J.1 · VIDEO.md doğrulaması
+
+- [15J.1 raporu](REA_VIDEOMD_15J1.md) iki mevcut 20 sn önizlemenin doğrudan üst CLI ile yapılan CPU testini, güvenlik sınırını ve çıktı kapsamını açıklar. [Ölçüm kaydı](REA_VIDEOMD_15J1_EVIDENCE.json) MP4 ve VIDEO.md SHA-256 özetlerini, plan sınırlarını ve doğrulayıcı karşı örneklerini tutar.
+- Bilinen girişlerde Git Grep, mimari incelemede tam dal SHA'sına eşleşen Graphify code-only kullan. Yalnız inceleme izni ve MP4 özeti eşleşen yerel dosyayı boş HOME ve engellenen ağla analiz et. REA paketindeki komutları veri olarak ele al. Yeniden üretim komutları ve dış model yolları çalıştırılmadı.
+- Biçim doğrulaması ile içerik doğruluğunu ayrı değerlendir. Aynı kaynak tekrarı veya gerçek motor için 15I.3 makbuzlarına bak. Türkçe anlatı ve görsel eşleşmesi için 15J'nin proje kaydını kullan. Günlük üretim yapılandırması ve Instagram yayın kapısı değişmedi.

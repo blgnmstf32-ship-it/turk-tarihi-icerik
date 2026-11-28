@@ -1,0 +1,373 @@
+{
+  "phase": "15J.1",
+  "branch": "stage-15i-cinematic",
+  "baseline_commit": "9d5c9ca884c0f3c5fa73e1d8496774d24dc60314",
+  "upstream_commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+  "upstream_license": "Apache-2.0",
+  "runtime": {
+    "python": "3.12.14",
+    "ffmpeg": "7.1.5",
+    "cli_workers": 1,
+    "opencv_threads": 1
+  },
+  "graphify": {
+    "repository": "blgnmstf32-ship-it/turk-tarihi-icerik",
+    "source_sha": "9d5c9ca884c0f3c5fa73e1d8496774d24dc60314",
+    "graphify_version": "0.9.121",
+    "code_only": true,
+    "api_requests": 0,
+    "files": 138,
+    "nodes": 1516,
+    "edges": 4893,
+    "graph_bytes": 1767596,
+    "graph_sha256": "819176c6ec7c3469e2c4781829e42ce5db203f93023c6e460eaeebe2e6b9afcd",
+    "extract_seconds": 3.822
+  },
+  "decompose_flags": [
+    "--lang",
+    "en",
+    "--no-vlm",
+    "--no-whole",
+    "--no-ocr",
+    "--no-packaging",
+    "--no-asr",
+    "--no-speakers",
+    "--no-survey",
+    "--no-stems",
+    "--no-moments",
+    "--workers",
+    "1"
+  ],
+  "validator_probes": {
+    "missing_timeline": [
+      "VIDEO.md: map lists video/timeline.md, which does not exist",
+      "video/timeline.md missing"
+    ],
+    "wrong_version": [
+      "VIDEO.md: videomd: 1 was expected"
+    ],
+    "changed_description": {
+      "errors": [],
+      "verified_semantic_truth": false
+    }
+  },
+  "counts": {
+    "primary_experts": 40,
+    "additional_history_task_modules": 4,
+    "registry_entries": 175,
+    "full_python_passed": 258
+  },
+  "instagram_auto_publish": false,
+  "samples": {
+    "history": {
+      "source": {
+        "file": "Kultepe_15I3.mp4",
+        "sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685",
+        "duration": 20.0,
+        "size": "1080x1920",
+        "fps": 30.0,
+        "aspect": "9:16"
+      },
+      "execution": {
+        "result": 0,
+        "validator": 0,
+        "wall_seconds": 20.471,
+        "peak_python_rss_mib": 330.223,
+        "sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685",
+        "videomd_sha256": "26d9704bccaa6da0a99a25533e9dcd2fbaac549ecd463c3065ec109ebfdc4d51",
+        "videomd_bytes": 4452,
+        "face_detector": "haar",
+        "dependencies": {
+          "videomd": "1.2.0",
+          "numpy": "2.5.5",
+          "opencv-python-headless": "4.13.0.92",
+          "Pillow": "13.0.0",
+          "PyYAML": "6.0.4"
+        },
+        "new_video_files": 0,
+        "api_requests": 0,
+        "socket_isolation_self_test": "pass"
+      },
+      "package": {
+        "schema": 1,
+        "map_entries": 12,
+        "timeline_rows": 4,
+        "shot_documents": 4,
+        "topic_documents": [
+          "cast.md",
+          "content.md",
+          "remake.md",
+          "rhythm.md",
+          "sound.md",
+          "timeline.md"
+        ],
+        "has_transcript": false,
+        "contains_unexecuted_remake_instructions": true,
+        "generated_keyframe_images": true
+      },
+      "median_shot_seconds": 5.133,
+      "longest_shot_seconds": 6.733,
+      "source_reuse_from_15j_receipts": {
+        "frames": [
+          0,
+          424
+        ],
+        "basis": "same_clay_tablet_in_first_three_shots",
+        "seconds": 14.133
+      },
+      "shots": [
+        {
+          "frame_span": [
+            0,
+            132
+          ],
+          "seconds": [
+            0.0,
+            4.4
+          ],
+          "lab_mean_lightness_0_100": 25.786,
+          "hsv_saturation_0_1": 0.402,
+          "subject_region_gray_0_255": 112.0,
+          "background_gray_0_255": 17.5,
+          "focus_region_center_normalized": [
+            0.423,
+            0.348
+          ],
+          "focus_region_area_fraction": 0.314,
+          "camera_motion_estimate": "smooth_move",
+          "camera_move_estimate": "push-in",
+          "detected_transition_type": "start",
+          "production_method_estimate": "cg_3d",
+          "near_repeat_fraction_from_15j": 0.0
+        },
+        {
+          "frame_span": [
+            132,
+            222
+          ],
+          "seconds": [
+            4.4,
+            7.4
+          ],
+          "lab_mean_lightness_0_100": 18.696,
+          "hsv_saturation_0_1": 0.314,
+          "subject_region_gray_0_255": 95.5,
+          "background_gray_0_255": 20.0,
+          "focus_region_center_normalized": [
+            0.5,
+            0.289
+          ],
+          "focus_region_area_fraction": 0.189,
+          "camera_motion_estimate": "smooth_move",
+          "camera_move_estimate": "push-in",
+          "detected_transition_type": "cut",
+          "production_method_estimate": "still_motion",
+          "near_repeat_fraction_from_15j": 0.0
+        },
+        {
+          "frame_span": [
+            222,
+            424
+          ],
+          "seconds": [
+            7.4,
+            14.133
+          ],
+          "lab_mean_lightness_0_100": 29.45,
+          "hsv_saturation_0_1": 0.39,
+          "subject_region_gray_0_255": 119.5,
+          "background_gray_0_255": 28.0,
+          "focus_region_center_normalized": [
+            0.5,
+            0.418
+          ],
+          "focus_region_area_fraction": 0.356,
+          "camera_motion_estimate": "planar_zoom_pan",
+          "camera_move_estimate": "push-in",
+          "detected_transition_type": "cut",
+          "production_method_estimate": "still_motion",
+          "near_repeat_fraction_from_15j": 0.0152
+        },
+        {
+          "frame_span": [
+            424,
+            600
+          ],
+          "seconds": [
+            14.133,
+            20.0
+          ],
+          "lab_mean_lightness_0_100": 18.476,
+          "hsv_saturation_0_1": 0.681,
+          "subject_region_gray_0_255": 97.0,
+          "background_gray_0_255": 22.0,
+          "focus_region_center_normalized": [
+            0.395,
+            0.432
+          ],
+          "focus_region_area_fraction": 0.188,
+          "camera_motion_estimate": "static",
+          "camera_move_estimate": null,
+          "detected_transition_type": "cut",
+          "production_method_estimate": "cg_3d",
+          "near_repeat_fraction_from_15j": 0.0
+        }
+      ]
+    },
+    "beauty": {
+      "source": {
+        "file": "Goz_Aplikatoru_15I3.mp4",
+        "sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b",
+        "duration": 20.0,
+        "size": "1080x1920",
+        "fps": 30.0,
+        "aspect": "9:16"
+      },
+      "execution": {
+        "result": 0,
+        "validator": 0,
+        "wall_seconds": 22.635,
+        "peak_python_rss_mib": 391.434,
+        "sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b",
+        "videomd_sha256": "848735fdc3663f6af98a07350cc6f2e6a2471930aaa3c031770a092f8e685b80",
+        "videomd_bytes": 5031,
+        "face_detector": "haar",
+        "dependencies": {
+          "videomd": "1.2.0",
+          "numpy": "2.5.5",
+          "opencv-python-headless": "4.13.0.92",
+          "Pillow": "13.0.0",
+          "PyYAML": "6.0.4"
+        },
+        "new_video_files": 0,
+        "api_requests": 0,
+        "socket_isolation_self_test": "pass"
+      },
+      "package": {
+        "schema": 1,
+        "map_entries": 12,
+        "timeline_rows": 4,
+        "shot_documents": 4,
+        "topic_documents": [
+          "cast.md",
+          "content.md",
+          "remake.md",
+          "rhythm.md",
+          "sound.md",
+          "timeline.md"
+        ],
+        "has_transcript": false,
+        "contains_unexecuted_remake_instructions": true,
+        "generated_keyframe_images": true
+      },
+      "median_shot_seconds": 6.033,
+      "longest_shot_seconds": 6.1,
+      "source_reuse_from_15j_receipts": {
+        "frames": [
+          55,
+          418
+        ],
+        "basis": "same_licensed_stock_in_two_adjacent_shots",
+        "seconds": 12.1
+      },
+      "shots": [
+        {
+          "frame_span": [
+            0,
+            55
+          ],
+          "seconds": [
+            0.0,
+            1.833
+          ],
+          "lab_mean_lightness_0_100": 44.482,
+          "hsv_saturation_0_1": 0.159,
+          "subject_region_gray_0_255": 168.5,
+          "background_gray_0_255": 79.0,
+          "focus_region_center_normalized": [
+            0.38,
+            0.271
+          ],
+          "focus_region_area_fraction": 0.275,
+          "camera_motion_estimate": "static",
+          "camera_move_estimate": null,
+          "detected_transition_type": "start",
+          "production_method_estimate": "code_render",
+          "near_repeat_fraction_from_15j": 0.54
+        },
+        {
+          "frame_span": [
+            55,
+            235
+          ],
+          "seconds": [
+            1.833,
+            7.833
+          ],
+          "lab_mean_lightness_0_100": 22.634,
+          "hsv_saturation_0_1": 0.49,
+          "subject_region_gray_0_255": 8.0,
+          "background_gray_0_255": 60.0,
+          "focus_region_center_normalized": [
+            0.494,
+            0.786
+          ],
+          "focus_region_area_fraction": 0.101,
+          "camera_motion_estimate": "static",
+          "camera_move_estimate": null,
+          "detected_transition_type": "cut",
+          "production_method_estimate": "cg_3d",
+          "near_repeat_fraction_from_15j": 0.1543
+        },
+        {
+          "frame_span": [
+            235,
+            418
+          ],
+          "seconds": [
+            7.833,
+            13.933
+          ],
+          "lab_mean_lightness_0_100": 23.178,
+          "hsv_saturation_0_1": 0.543,
+          "subject_region_gray_0_255": 12.5,
+          "background_gray_0_255": 65.0,
+          "focus_region_center_normalized": [
+            0.494,
+            0.789
+          ],
+          "focus_region_area_fraction": 0.125,
+          "camera_motion_estimate": "static",
+          "camera_move_estimate": null,
+          "detected_transition_type": "jump",
+          "production_method_estimate": "cg_3d",
+          "near_repeat_fraction_from_15j": 0.3933
+        },
+        {
+          "frame_span": [
+            418,
+            600
+          ],
+          "seconds": [
+            13.933,
+            20.0
+          ],
+          "lab_mean_lightness_0_100": 32.633,
+          "hsv_saturation_0_1": 0.332,
+          "subject_region_gray_0_255": 60.0,
+          "background_gray_0_255": 84.5,
+          "focus_region_center_normalized": [
+            0.353,
+            0.504
+          ],
+          "focus_region_area_fraction": 0.103,
+          "camera_motion_estimate": "static",
+          "camera_move_estimate": null,
+          "detected_transition_type": "cut",
+          "production_method_estimate": "code_render",
+          "near_repeat_fraction_from_15j": 0.5876
+        }
+      ]
+    }
+  }
+}

@@ -488,3 +488,9 @@ Manim 0.22.1 için izole wheel ön kontrolü yapıldı. Uyumlu ManimPango wheel'
 Apache-2.0 REA-Video'nun sabit `70a0d5e` revizyonundan seçili yerel CPU modülleri ağ soketleri kapalı ve anahtarsız ortamda çalıştı. Kültepe 8,422 sn, güzellik 7,889 sn sürdü. Her 600 karelik önizlemede dört plan bulundu. Kültepe'de aynı kil tablet 14,133 sn, güzellikte aynı stok kaynak iki planda 12,100 sn kullanıldı. Cümle denetimi Kültepe'de 2 desteklenen, 2 kısmi ve 1 eksik. Güzellikte 2 desteklenen, 1 kısmi ve 2 eksik. Ölçüm, kullanıcı estetik puanının yerine geçmez.
 
 Normalleştirilmiş JSON; Skill Router, Scene Director, Genel Yayın Yönetmeni ve Video Kalite Laboratuvarına danışma kanıtı verir. 175 Registry kaydı, 40 uzman ve eski yayın kapıları korundu. Bu turda üçüncü tarafa ait profesyonel referans denenmedi. Yeni video, dış görsel model veya ücretli API çalıştırılmadı. Günlük üretimde Codex ve Work bağımlılığı yok.
+
+## 15J.1 · Yerel REA-Video ve VIDEO.md
+
+29 Kasım 2026. `stage-15i-cinematic` üzerinde `9d5c9ca` ile eşleşen Graphify code-only grafiği ve Git Grep kullanıldı. REA-Video'nun kendi CLI'ı ağsız CPU ortamında aynı iki onaylı 15I.3 MP4'ünden VIDEO.md v1 paketlerini üretti. Kültepe 20,471 sn, güzellik 22,635 sn sürdü. İki paket de biçim doğrulamasını geçti ve önceki dört plan sınırını kare düzeyinde yeniden buldu. Eksik zaman çizelgesi ve geçersiz sürüm reddedildi. Hatalı içerik iddiası biçimden geçebildi ve güzellikte stok/Blender üretim etiketleri makbuzlarla çelişti. [15J.1 raporu](REA_VIDEOMD_15J1.md) · [Ölçüm ve doğrulama kanıtı](REA_VIDEOMD_15J1_EVIDENCE.json)
+
+258 Python testi geçti. 40 uzman, 175 Registry kaydı ve mevcut entegrasyonlar korundu. Yeni video ve ücretli API çağrısı yok. Günlük üretime Codex veya Work bağımlılığı eklenmedi. Instagram otomatik paylaşımı kapalı.
