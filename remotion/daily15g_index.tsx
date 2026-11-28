@@ -1,68 +1,104 @@
 import React from 'react';
-import {AbsoluteFill, Composition, Img, OffthreadVideo, Sequence, interpolate, registerRoot, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Composition, Img, OffthreadVideo, Sequence, registerRoot, staticFile, useCurrentFrame} from 'remotion';
+import gsap from 'gsap';
 import {z} from 'zod';
 
-const shot = z.object({id:z.string(), start:z.number(), end:z.number(), title:z.string(), proof:z.array(z.string()),
-  image:z.string().nullable(), footage:z.string().nullable(), label:z.string(), credit:z.string(), rate:z.number(), layout:z.number()});
-const cue = z.object({start:z.number(), end:z.number(), text:z.string(), wordStarts:z.array(z.number())});
-const schema = z.object({brand:z.enum(['tarih','bakim']), frames:z.number(), shots:z.array(shot), captions:z.array(cue)});
+const fps = 30;
+const shot = z.object({
+  id: z.string(), start: z.number(), end: z.number(), title: z.string(), proof: z.array(z.string()),
+  image: z.string().nullable(), footage: z.string().nullable(), label: z.string(), credit: z.string(),
+  rate: z.number(), layout: z.number(),
+  motion: z.enum(['push', 'reveal', 'track', 'wide', 'macro', 'native']).default('push'),
+  focus: z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]).default([50, 50]),
+});
+const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
+const theme = z.object({ink: color, accent: color, light: color});
+const safeArea = z.object({
+  left: z.number().int().min(54).max(200), right: z.number().int().min(54).max(240),
+  titleTop: z.number().int().min(190).max(435), captionTop: z.number().int().min(1420).max(1515),
+});
+const cue = z.object({start: z.number(), end: z.number(), text: z.string(), wordStarts: z.array(z.number())});
+const schema = z.object({
+  brand: z.string().min(1), frames: z.number(), shots: z.array(shot), captions: z.array(cue),
+  look: theme.optional(), safeArea: safeArea.optional(),
+});
 type Props = z.infer<typeof schema>;
 type Shot = z.infer<typeof shot>;
-const fps = 30;
-const themes = {
-  tarih:[['#101e26','#2d5656','#d9c18b'],['#291e1a','#69472d','#f7d199'],['#151d36','#444e75','#c0d4f2'],['#261d27','#60425a','#f3ceae'],['#142d29','#376c58','#b5f0d5']],
-  bakim:[['#281c2d','#805971','#ffdae7'],['#142923','#486f5b','#c6f1d6'],['#291e3b','#65508c','#e6dcff'],['#3a2225','#885760','#ffded0'],['#22283d','#5868a0','#e0e6ff']],
+type Theme = z.infer<typeof theme>;
+type SafeArea = z.infer<typeof safeArea>;
+const ease = gsap.parseEase('sine.inOut');
+const themes: Record<string, Theme> = {
+  tarih: {ink: '#211915', light: '#ffd7a0', accent: '#b78148'},
+  bakim: {ink: '#201218', light: '#ffe5e8', accent: '#eb9cb4'},
 };
+const defaultArea = {left: 108, right: 122, titleTop: 286, captionTop: 1468};
 
-const Scene: React.FC<{shot:Shot; brand:Props['brand']}> = ({shot:s,brand}) => {
-  const fr = useCurrentFrame();
-  const duration = Math.max(1,s.end-s.start-1);
-  const [ink,paint,tint] = themes[brand][s.layout%5];
-  const light = s.layout%2 === 1;
-  const accent = light ? paint : tint;
-  const backdrop = light ? `linear-gradient(${49+s.layout*15}deg,#fffaee,${tint})` :
-    `radial-gradient(ellipse at ${18+(s.layout*23)%70}% ${26+(s.layout*17)%50}%,${paint},${ink} 72%)`;
-  const dx = (s.layout%2 ? -1:1)*interpolate(fr,[0,duration],[-28,28]);
-  const media = {width:'100%',height:'100%',objectFit:s.footage?'cover' as const:'contain' as const,
-    transform:`translateX(${dx}px) scale(${1.12+fr/duration*.15})`};
-  const crop = [{top:521,left:114,width:852,height:757},{top:553,left:162,width:741,height:653},
-    {top:574,left:112,width:855,height:643},{top:517,left:131,width:690,height:760},{top:536,left:216,width:735,height:669}][s.layout%5];
-  return <AbsoluteFill style={{background:backdrop,color:light?ink:'#fffbf3',fontFamily:'DejaVu Sans,sans-serif'}}>
-    <div style={{position:'absolute',top:225,left:112,right:112,fontWeight:700,fontSize:28,letterSpacing:4,color:accent}}>
-      {brand==='tarih'?'TARİHİN BİLİNMEYEN GERÇEKLERİ':'GÜZELLİK VE KİŞİSEL BAKIM'}</div>
-    <div style={{position:'absolute',top:287,left:112,right:112,fontFamily:'DejaVu Serif,serif',lineHeight:1.07,fontSize:68}}>{s.title}</div>
-    <div style={{position:'absolute',top:472,left:112,width:150+480*fr/duration,height:6,background:accent}} />
-    <div style={{position:'absolute',...crop,overflow:'hidden',border:`2px solid ${tint}88`,borderRadius:35,background:paint}}>
-      {s.footage ? <OffthreadVideo src={staticFile(s.footage)} muted playbackRate={s.rate} style={media} /> :
-        s.image ? <Img src={staticFile(s.image)} style={media} /> :
-        <AbsoluteFill style={{padding:58,gap:22,alignItems:'center',justifyContent:'center',display:'flex',
-          flexDirection:s.layout%3===2?'row':'column',transform:`translateX(${dx*.8}px) scale(${1+.18*fr/duration})`}}>
-          {s.proof.map((point,i)=><div key={`${i}-${point}`} style={{padding:23,fontWeight:700,fontSize:37,
-            lineHeight:1.12,minHeight:82,alignContent:'center',textAlign:'center',color:tint,
-            width:s.layout%3===2?'31%':`${90-i*4}%`,border:`2px solid ${tint}90`,
-            borderRadius:24,background:i%2?ink:paint,opacity:interpolate(fr,[i*9,i*9+19],[.20,1],
-            {extrapolateLeft:'clamp',extrapolateRight:'clamp'})}}>{point}</div>)}
-        </AbsoluteFill>}
-    </div>
-    <div style={{position:'absolute',top:1303,left:115,right:115,fontSize:25,lineHeight:1.25,color:accent}}>
-      <div style={{fontWeight:700,letterSpacing:1.4}}>{s.label}</div><div>{s.credit}</div></div>
+const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, theme: palette, safe}) => {
+  const frame = useCurrentFrame();
+  const t = ease(frame / Math.max(1, s.end - s.start - 1));
+  const zoom = {
+    push: 1.12 + t * .34, reveal: 1.26 - t * .17, track: 1.18 + t * .14,
+    wide: 1.03 + t * .04, macro: 2.22 + t * .35, native: 1,
+  }[s.motion];
+  const slide = s.motion === 'track' ? -42 + 84 * t : s.motion === 'macro' ? 145 - 160 * t : 0;
+  const rise = s.motion === 'macro' ? -120 + 105 * t : 0;
+  const media: React.CSSProperties = {
+    width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${s.focus[0]}% ${s.focus[1]}%`,
+    transform: `translate(${slide}px,${rise}px) scale(${zoom})`,
+  };
+  return <AbsoluteFill style={{backgroundColor: palette.ink, color: '#fff9ed', fontFamily: 'DejaVu Sans,sans-serif', overflow: 'hidden'}}>
+    {s.footage ? <OffthreadVideo src={staticFile(s.footage)} muted playbackRate={s.rate} style={media}/> :
+      s.image ? <Img src={staticFile(s.image)} style={media}/> :
+      <AbsoluteFill style={{
+        background: `radial-gradient(ellipse at ${34 + 24 * t}% 39%,${palette.accent}90,${palette.ink} 65%),${palette.ink}`,
+        justifyContent: 'center', padding: '0 128px 200px',
+      }}>
+        <svg aria-hidden width="1080" height="1920" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}} fill="none">
+          <path d="M -50,1370 Q 360,510 1180,625 M -80,1450 Q 390,590 1180,690" stroke={palette.light}
+            strokeWidth="2" strokeOpacity=".48" strokeDasharray="2400" strokeDashoffset={1200 - t * 900}/>
+        </svg>
+        {s.proof.map((point, i) => <div key={`${i}-${point}`} style={{
+          fontFamily: 'DejaVu Serif,serif', position: 'relative', margin: '18px 0', maxWidth: 770,
+          fontSize: i === 0 ? 73 : 45, lineHeight: 1.14, color: i === 0 ? '#fff9ed' : palette.light,
+          opacity: Math.min(1, Math.max(0, (frame - i * 11) / 12)), textShadow: '0 4px 19px #191012',
+        }}>{point}</div>)}
+      </AbsoluteFill>}
+    <AbsoluteFill style={{background: 'linear-gradient(to bottom,#0b0909a8 0%,transparent 22%,transparent 56%,#0b0909a0 70%,#0b0909f8 80%,#0b0909e8 89%,#0b09097a 100%)'}}/>
+    {s.start === 0 && <div style={{
+      position: 'absolute', top: safe.titleTop, left: safe.left, right: safe.right,
+      textShadow: '0 3px 24px #130d0cee', fontFamily: 'DejaVu Serif,serif',
+      fontSize: 77, lineHeight: 1.04, color: '#fff9ed',
+      transform: `translateY(${12 * (1 - ease(Math.min(1, frame / 14)))}px)`,
+    }}>{s.title}</div>}
+    <div style={{
+      position: 'absolute', top: safe.titleTop - 44, left: safe.left, right: safe.right,
+      fontSize: 23, fontWeight: 700, letterSpacing: 1, color: palette.light,
+      textShadow: '0 2px 12px #141011, 0 2px 4px #141011',
+    }}>{[s.label, s.credit].filter(Boolean).join(' · ')}</div>
   </AbsoluteFill>;
 };
 
-const Reel:React.FC<Props> = ({brand,shots,captions}) => {
-  const fr=useCurrentFrame(), at=fr/fps;
-  const caption=captions.find(item=>item.start<=at&&at<item.end);
-  const active=caption?.wordStarts.reduce((index,start,i)=>start<=at?i:index,-1);
+const Reel: React.FC<Props> = ({brand, shots, captions, look, safeArea: safe = defaultArea}) => {
+  const frame = useCurrentFrame();
+  const at = frame / fps;
+  const caption = captions.find(item => item.start <= at && at < item.end);
+  const palette = look ?? themes[brand] ?? themes.tarih;
+  const active = caption?.wordStarts.reduce((index, start, i) => start <= at ? i : index, -1);
   return <AbsoluteFill>
-    {shots.map(s=><Sequence key={s.id} from={s.start} durationInFrames={s.end-s.start}><Scene brand={brand} shot={s}/></Sequence>)}
-    {caption&&<div style={{position:'absolute',top:1457,left:106,right:106,padding:'14px 24px',minHeight:78,
-      background:'#100e13',color:'#fff9e8',borderRadius:24,fontFamily:'DejaVu Sans,sans-serif',fontWeight:700,
-      fontSize:45,lineHeight:1.15,textAlign:'center'}}>{caption.text.split(' ').map((word,i)=><React.Fragment key={i}>
-        <span style={{color:i===active?'#ffdc8f':'#fff9e8'}}>{word}</span>{' '}</React.Fragment>)}</div>}
+    {shots.map(s => <Sequence key={s.id} from={s.start} durationInFrames={s.end - s.start} premountFor={12}>
+      <Scene theme={palette} safe={safe} shot={s}/>
+    </Sequence>)}
+    {caption && <div style={{
+      position: 'absolute', top: safe.captionTop, left: safe.left, right: safe.right, color: '#fff9ed',
+      textShadow: '0 3px 5px #100c0d, 0 1px 13px #100c0d', fontFamily: 'DejaVu Sans,sans-serif',
+      fontWeight: 700, fontSize: 44, lineHeight: 1.16, textAlign: 'center',
+    }}>{caption.text.split(' ').map((word, i) => <React.Fragment key={i}>
+      <span style={{color: i === active ? palette.light : '#fff9ed'}}>{word}</span>{' '}
+    </React.Fragment>)}</div>}
   </AbsoluteFill>;
 };
 
-const Root:React.FC=()=> <Composition id="DailyReel15G" component={Reel} width={1080} height={1920} fps={fps}
-  durationInFrames={1} schema={schema} defaultProps={{brand:'tarih',frames:2100,shots:[],captions:[]}}
-  calculateMetadata={({props})=>({durationInFrames:props.frames})}/>;
+const Root: React.FC = () => <Composition id="DailyReel15G" component={Reel} width={1080} height={1920} fps={fps}
+  durationInFrames={1} schema={schema} defaultProps={{brand: 'tarih', frames: 2100, shots: [], captions: []}}
+  calculateMetadata={({props}) => ({durationInFrames: props.frames})}/>;
 registerRoot(Root);

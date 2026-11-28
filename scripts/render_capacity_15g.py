@@ -173,16 +173,17 @@ def adopted_plan(key, lines, cuts):
     return plan
 
 
-def render(props, assets, browser, output, log, span=None):
+def render(props, assets, browser, output, log, span=None, *, legacy=False):
     prop_file=output.parent/'props.json'
     batch.write(prop_file,props)
-    cmd=[str(batch.ROOT/'node_modules/.bin/remotion'),'render','remotion/daily15g_index.tsx','DailyReel15G',str(output),
+    composition = 'remotion/legacy15g_index.tsx' if legacy else 'remotion/daily15g_index.tsx'
+    cmd=[str(batch.ROOT/'node_modules/.bin/remotion'),'render',composition,'DailyReel15G',str(output),
          '--props',str(prop_file),'--public-dir',str(assets),f'--browser-executable={browser}',
          '--codec=h264','--muted','--concurrency=2','--gl=swangle','--log=error','--license-key=free-license']
     if span:
         cmd.append(f'--frames={span[0]}-{span[1]-1}')
     env={name:os.environ[name] for name in ('PATH','HOME','LANG','TMPDIR','DO_NOT_TRACK') if name in os.environ}
-    env.update(NODE_OPTIONS=f"--require={batch.ROOT/'scripts/remotion_node_compat.cjs'}",REMOTION_FORCE_LOOPBACK_NETWORK='1')
+    env.update(NODE_OPTIONS=f"--require={batch.ROOT/'scripts/remotion_node_compat.cjs'}",REMOTION_FORCE_LOOPBACK_NETWORK='1',DO_NOT_TRACK='1')
     with log.open('a') as stream:
         subprocess.run(cmd,cwd=batch.ROOT,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=1000)
 
@@ -237,7 +238,8 @@ def passes(report):
             and observed['subtitle_max_ms']<=350 and observed['subtitle_measured']==observed['mobile_measured']==observed['caption_count'])
 
 
-def animate(video, clip, start, end):
+def animate_legacy_inspection(video, clip, start, end):
+    """Preserve the framing of a hash-bound pre-15I inspection artifact."""
     filter_graph=(f"[0:v]split[base][card];[card]crop=900:784:90:500,zoompan=z='1+.16*on/{max(end-start-1,1)}':"
                   "x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=900x784:fps=30[moving];"
                   "[base][moving]overlay=90:500:shortest=1[out]")
@@ -267,7 +269,7 @@ def combine_short_mobile_cues(cues, samples, shots):
     return spans
 
 
-def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log):
+def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log, *, legacy=False):
     cues=props['captions']
     measured=result['actual']
     indices=[i for i,cue in enumerate(measured['cue_matches']) if cue['offset_ms'] is not None and cue['offset_ms']>350]
@@ -289,11 +291,17 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
         start,end=s['start'],s['end']
         redraw,move=changes[s['id']]
         clip=work/f'repair-{start}.mp4'
-        rendered=work/f'caption-{start}.mp4' if move else clip
-        if redraw:
-            render({**props,'captions':new_cues},assets,browser,rendered,log,(start,end))
-        if move:
-            animate(rendered if redraw else video,clip,0 if redraw else start,end-start if redraw else end)
+        if legacy:
+            rendered = work / f'caption-{start}.mp4' if move else clip
+            if redraw:
+                render({**props, 'captions': new_cues}, assets, browser, rendered, log, (start, end), legacy=True)
+            if move:
+                animate_legacy_inspection(rendered if redraw else video, clip, 0 if redraw else start,
+                                          end-start if redraw else end)
+        else:
+            shots = [{**shot, 'motion': 'track' if shot.get('motion') != 'track' else 'reveal'}
+                     if move and shot['id'] == s['id'] else shot for shot in props['shots']]
+            render({**props, 'shots': shots, 'captions': new_cues}, assets, browser, clip, log, (start, end))
         clips.append((start,end,clip))
     trial=work/'candidate.mp4'
     repair.compose(video,clips,(0,1920),trial)
@@ -421,7 +429,7 @@ def run(opts):
             try:
                 stage = 'resumed_bounded_scene_repair' if baseline else 'bounded_scene_repair'
                 qa,cues,repair_report=meter.measure(stage,recover,final,plan,props,prior,qa,speech,state,dry,
-                                                   model,assets,opts.browser.resolve(),work,log)
+                                                   model,assets,opts.browser.resolve(),work,log,legacy=bool(baseline))
             except (ValueError,RuntimeError,subprocess.SubprocessError) as error:
                 repair_report={'status':'original_retained','reason':str(error)}
     create_timed(cues,out/'TR.srt')
