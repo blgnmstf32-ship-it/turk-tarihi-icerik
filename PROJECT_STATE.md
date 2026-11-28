@@ -432,3 +432,15 @@ Graphify 0.9.121 `4056667672d4eb132726fb2abae7009d3e81ccba` üzerinde 125 dosya,
 28 Kasım 2026. [Video Shotcraft incelemesi](SHOTCRAFT_15H.md) Apache-2.0 lisanslı `457f3a1` aynasını ve 152 çekim kartının kategorilerini kapsar. Masaüstü yeniden kadraj, okunur üçlü ayrıntı, kareye bağlı SVG çizimi ve kesme ile ses olayı farkı için dört yerel beceri eklendi. Önceki 171 kayıt birebir korunarak toplam 175’e ulaşıldı. 40 ana uzman ve mevcut medya entegrasyonları korundu.
 
 Skill Router seçimleri Scene Director ve Video Kalite Laboratuvarına bağlandı. Sağlanan kare gözlemlerinden kesme/plan, kesme/ses ve ızgara/ses farkları ayrı raporlanır. Teknik eşikler ve sahne süreleri mevcut hatla belirlenir. Üst deponun şablonu ve medya varlıkları eklenmedi. Önceki beş Reels ve 20 hikâye yeniden üretilmedi. Yerel 243 Python testi geçti. Ücretli API çağrısı 0. Instagram otomatik paylaşımı kapalı.
+
+## 15I.1 · Sinematik üretim temeli
+
+28 Kasım 2026. `stage-15i-cinematic` dalındaki yeni 15G tarzı taslaklar 1080×1920 tam tuvali kullanır. Görsel çerçevesi, sunum kartı ve `contain` yerleşimi yeni üretim yolundan kaldırıldı. Sahne başına odak noktası ve kamera hareketi, markaya göre palet, altyazı ve kaynak etiketi kullanılır. Çerçeveli eski kompozisyon, SHA-256 ile eşleşen 15G onarım dosyalarını kendi düzeninde korumak için ayrı girişte durur.
+
+Genel Yayın Yönetmeni görsel yöntemi yerelde önerir. Scene Director seçimi, Tool Router onaylı çalıştırılabilir bağlantıyı ve mevcut ortamı denetler. Görsel sahnelerde Remotion ve GSAP, lisansı kayıtlı stok sahnelerde FFmpeg yeniden kadrajı kullanılır. `CINEMATIC_EXECUTION.json` talep edilen ve seçilen motoru, varsa geri dönüş gerekçesini ve ilk görsel yürütmenin çıktı özetini ayrı kaydeder. Blender, Three.js ve HyperFrames mevcut bağımsız girişlerinde korunur. Günlük sahne adaptörü eksik motorlar bu akışta Remotion'a döner ve raporda çalışmış sayılmaz. Shotcraft ve OpenMontage uzman notu olarak kalır.
+
+Marka görünümü ve dikey platform güvenli alanı, görsel katmandan ayrı girişlerdir. Uzman veya platform ekleme yetkilendirmesi bu aşamaya dahil değildir. Günlük görsel yönlendirme yerel çalışır. Codex, Work veya OpenAI API üretim bağımlılığı eklenmedi. 40 ana uzman, dört mevcut tarih destek görevi ve 175 Registry kaydı doğrulandı. Otomatik Instagram paylaşımı kapalıdır.
+
+Grafik başlangıçta tam dal commit'i `de1ddc6` ile eşleşti. Kod commit'i `d0b71f8` için Graphify 0.9.121 code-only ile yeniden çıkarılıp doğrulandı. 130 dosya, 1.413 düğüm ve 4.580 kenar içerir. Grafik SHA-256 özeti `65886c40f6f7778aca1f215773ac89b9f42c7e2c3b7cec925e1d5d87c592c3a1`. Mimari sorgu Graphify, bilinen simgeler Git Grep ile kontrol edildi. Grafik model isteği 0.
+
+247 Python testi, 2 JavaScript testi ve TypeScript kontrolü geçti. Yerel Remotion testi sentetik yatay kaynağın 1080×1920 tek karede sağ ve sol kenarı doldurduğunu, FFmpeg testi de aynı boyutta altı kareyi ve çıktı özetini doğruladı. Toplu render, yeni gerçek Reel veya ücretli API çağrısı yapılmadı. Gerçek konu üzerinde sinematik estetik değerlendirmesi ayrı aşamadır.
