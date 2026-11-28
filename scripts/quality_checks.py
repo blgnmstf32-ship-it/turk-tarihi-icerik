@@ -12,6 +12,7 @@ import wave
 MEDIA_FIXTURES = {
     "test_auto_produce.AutomaticProductionTests.test_twenty_four_roles_ten_scenes_and_malazgirt_3d_plan": "image",
     "test_beauty_studio.BeautyStudioTest.test_brand_identity_calendar_and_silent_review_drafts": "image",
+    "test_cinematic_visuals.CinematicRoutingTests.test_preparer_renders_full_frame_vertical_stock_and_hashes_output": "video",
     "test_commons_media.CommonsLicenseTests.test_wide_framing_preserves_both_edges_and_resize_is_near_duplicate": "image",
     "test_daily_editorial.DailyEditorialTests.test_real_silent_vertical_story_package_and_date_guard": "image",
     "test_dual_provider.DualProviderTests.test_completed_documented_rest_batch_shape_is_decoded": "image",
