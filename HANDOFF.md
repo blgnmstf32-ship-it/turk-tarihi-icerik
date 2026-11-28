@@ -248,3 +248,8 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 
 - [Üç referansın izin ve ölçüm kaydı](PRO_REFERENCE_15J2.json) içindeki `normalized_reference` mevcut Scene Director, Skill Router, Genel Yayın Yönetmeni ve kalite değerlendirmesinde kullanılabilir. Referans varlıklarını ve yeniden üretim komutlarını üretime bağlama.
 - Final makbuzları için `source_receipts` girdisini kullan. Görüntü benzerliği, kaynak SHA-256 özeti ve insanın anlatı gözlemi farklı kanıtlardır. [15J.2 kararları ve sınırlar](PRO_REFERENCE_15J2.md)
+
+## 15K · REA geliştirme laboratuvarı
+
+- [15K kanıtı ve çalıştırma sınırları](REA_SOFTWARE_15K.md). Yalnız izinli JavaScript kaynak çıktısı ve incelenmiş sabit REA paketiyle `python -m tools.rea_software_probe` kullan.
+- REA grafiğini Git Grep ile ilgili kaynak satırlarına bağla. Ham çıktı, analiz komutları ve REA/MCP kurulumunu günlük üretime taşıma.
