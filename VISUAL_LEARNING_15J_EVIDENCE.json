@@ -1,0 +1,1209 @@
+{
+  "phase": "15J",
+  "upstream_commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+  "baseline_commit": "c2ae130962a920b3a62aaf7a364aa2d586e0b5bf",
+  "schema": "local_normalized_reference_json",
+  "network": "socket_policy_test_passed",
+  "model_requests": 0,
+  "new_video_created": false,
+  "professional_third_party_reference_tested": false,
+  "features": {
+    "executed": [
+      "shot_boundaries",
+      "screen_space_camera_motion",
+      "luma_contrast",
+      "palette",
+      "framing_proxies",
+      "sequence_rhythm",
+      "first_shot_motion_events",
+      "timed_narration_visual_coverage"
+    ],
+    "not_executed": [
+      "VLM",
+      "OCR",
+      "ASR",
+      "stems",
+      "video_generation",
+      "remake",
+      "Codex_plugin_install"
+    ],
+    "human_review": [
+      "lighting_setup",
+      "camera_equipment",
+      "3d_realism",
+      "narration_semantic_ground_truth"
+    ]
+  },
+  "samples": {
+    "history": {
+      "file": "Kultepe_15I3.mp4",
+      "user_aesthetic_rating_out_of_10": 5.5,
+      "authorization_receipt": {
+        "basis": "user_requested_analysis_of_own_project_workprint",
+        "expected_file": "Kultepe_15I3.mp4",
+        "media_sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685"
+      },
+      "wall_seconds": 8.422,
+      "analysis": {
+        "schema_version": 1,
+        "brand": "tarih",
+        "source_sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685",
+        "permission": "owned_media",
+        "permission_sha256": "bb197c1760c7714952dd7539c77091a25d17ff917f82d066fd778c08c9b78805",
+        "engine": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "fps": [
+          30,
+          1
+        ],
+        "duration_frames": 600,
+        "shots": [
+          {
+            "frames": [
+              0,
+              132
+            ],
+            "motion": "push",
+            "transition": "start",
+            "moving_fraction": 0.9606,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 114.0,
+              "background": 19.0
+            },
+            "framing": {
+              "center_x": 0.425,
+              "center_y": 0.346,
+              "area": 0.34
+            },
+            "palette": [
+              "#140f0e",
+              "#69503f",
+              "#90715b",
+              "#382921",
+              "#bb9e85"
+            ]
+          },
+          {
+            "frames": [
+              132,
+              222
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 0.8706,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 95.0,
+              "background": 20.0
+            },
+            "framing": {
+              "center_x": 0.5,
+              "center_y": 0.29,
+              "area": 0.19
+            },
+            "palette": [
+              "#130e0d",
+              "#4a3b32",
+              "#6d5b4e",
+              "#2b221e",
+              "#927f70"
+            ]
+          },
+          {
+            "frames": [
+              222,
+              424
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 0.8376,
+            "near_repeat_fraction": 0.0152,
+            "light_luma": {
+              "subject": 120.0,
+              "background": 28.0
+            },
+            "framing": {
+              "center_x": 0.5,
+              "center_y": 0.415,
+              "area": 0.354
+            },
+            "palette": [
+              "#191210",
+              "#362721",
+              "#8f705a",
+              "#614b3b",
+              "#bd9d83"
+            ]
+          },
+          {
+            "frames": [
+              424,
+              600
+            ],
+            "motion": "locked",
+            "transition": "cut",
+            "moving_fraction": 0.9357,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 104.0,
+              "background": 21.0
+            },
+            "framing": {
+              "center_x": 0.333,
+              "center_y": 0.401,
+              "area": 0.191
+            },
+            "palette": [
+              "#120d0c",
+              "#a15c2e",
+              "#2e1c17",
+              "#8b4b24",
+              "#572d19"
+            ]
+          }
+        ],
+        "animation_candidates": 2
+      },
+      "style_summary": {
+        "reference_sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685",
+        "permission": "owned_media",
+        "shot_count": 4,
+        "median_shot_seconds": 5.133,
+        "longest_shot_seconds": 6.733,
+        "motion_counts": {
+          "push": 3,
+          "locked": 1
+        },
+        "transition_counts": {
+          "start": 1,
+          "cut": 3
+        },
+        "animation_candidates_first_shot": 2,
+        "asset_reuse_approved": false,
+        "human_interpretation_required": true
+      },
+      "narration_evidence": {
+        "asset_sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685",
+        "sentences": [
+          {
+            "frames": [
+              2,
+              106
+            ],
+            "required_tags": [
+              "archive_artifact",
+              "palm_scale"
+            ]
+          },
+          {
+            "frames": [
+              106,
+              200
+            ],
+            "required_tags": [
+              "archive_artifact",
+              "qualified_location"
+            ]
+          },
+          {
+            "frames": [
+              222,
+              403
+            ],
+            "required_tags": [
+              "inscription_detail",
+              "debt_settlement_evidence"
+            ]
+          },
+          {
+            "frames": [
+              424,
+              495
+            ],
+            "required_tags": [
+              "labelled_clay_envelope"
+            ]
+          },
+          {
+            "frames": [
+              495,
+              598
+            ],
+            "required_tags": [
+              "two_catalogue_identifiers"
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "frames": [
+              0,
+              132
+            ],
+            "tags": [
+              "archive_artifact"
+            ]
+          },
+          {
+            "frames": [
+              132,
+              222
+            ],
+            "tags": [
+              "archive_artifact",
+              "qualified_location"
+            ]
+          },
+          {
+            "frames": [
+              222,
+              424
+            ],
+            "tags": [
+              "archive_artifact",
+              "inscription_detail"
+            ]
+          },
+          {
+            "frames": [
+              424,
+              600
+            ],
+            "tags": [
+              "labelled_clay_envelope"
+            ]
+          }
+        ]
+      },
+      "narration_visual": {
+        "method": "human_observations_aligned_to_timed_sentences",
+        "minimum_fraction_per_required_tag": 0.25,
+        "human_approval_required": true,
+        "counts": {
+          "partial": 2,
+          "supported": 2,
+          "missing": 1
+        },
+        "sentences": [
+          {
+            "sentence": 1,
+            "frames": [
+              2,
+              106
+            ],
+            "status": "partial",
+            "unmet_tags": [
+              "palm_scale"
+            ],
+            "reviewed_frames": 104,
+            "matched_frames": {
+              "archive_artifact": 104,
+              "palm_scale": 0
+            }
+          },
+          {
+            "sentence": 2,
+            "frames": [
+              106,
+              200
+            ],
+            "status": "supported",
+            "unmet_tags": [],
+            "reviewed_frames": 94,
+            "matched_frames": {
+              "archive_artifact": 94,
+              "qualified_location": 68
+            }
+          },
+          {
+            "sentence": 3,
+            "frames": [
+              222,
+              403
+            ],
+            "status": "partial",
+            "unmet_tags": [
+              "debt_settlement_evidence"
+            ],
+            "reviewed_frames": 181,
+            "matched_frames": {
+              "debt_settlement_evidence": 0,
+              "inscription_detail": 181
+            }
+          },
+          {
+            "sentence": 4,
+            "frames": [
+              424,
+              495
+            ],
+            "status": "supported",
+            "unmet_tags": [],
+            "reviewed_frames": 71,
+            "matched_frames": {
+              "labelled_clay_envelope": 71
+            }
+          },
+          {
+            "sentence": 5,
+            "frames": [
+              495,
+              598
+            ],
+            "status": "missing",
+            "unmet_tags": [
+              "two_catalogue_identifiers"
+            ],
+            "reviewed_frames": 103,
+            "matched_frames": {
+              "two_catalogue_identifiers": 0
+            }
+          }
+        ]
+      },
+      "manual_frame_review_basis": "actual_15I3_first_last_and_mid_shot_frames_and_approved_caption_word_anchors",
+      "observed_source_reuse": {
+        "frames": [
+          0,
+          424
+        ],
+        "basis": "same_clay_tablet_in_first_three_shots",
+        "seconds": 14.133
+      },
+      "scene_director_reference": {
+        "observations": {
+          "reference_sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685",
+          "permission": "owned_media",
+          "shot_count": 4,
+          "median_shot_seconds": 5.133,
+          "longest_shot_seconds": 6.733,
+          "motion_counts": {
+            "push": 3,
+            "locked": 1
+          },
+          "transition_counts": {
+            "start": 1,
+            "cut": 3
+          },
+          "animation_candidates_first_shot": 2,
+          "asset_reuse_approved": false,
+          "human_interpretation_required": true
+        },
+        "skill_ids": [
+          "cinecode:reference-form",
+          "openmontage-15f:reference-shot-log"
+        ],
+        "assignment": "Check one distinct visual proof for each narration sentence before choosing motion or shot length."
+      },
+      "editorial_reference": {
+        "reference_sha256": "9ca2fe1739d74962eb5354a8acc52ab2c16aa6c157af40b5f573e27281f7d685",
+        "permission": "owned_media",
+        "shot_count": 4,
+        "median_shot_seconds": 5.133,
+        "longest_shot_seconds": 6.733,
+        "motion_counts": {
+          "push": 3,
+          "locked": 1
+        },
+        "transition_counts": {
+          "start": 1,
+          "cut": 3
+        },
+        "animation_candidates_first_shot": 2,
+        "asset_reuse_approved": false,
+        "human_interpretation_required": true
+      },
+      "primary_roles_considered": 40,
+      "primary_roles_routed_advice": 14,
+      "role_routing": {
+        "tarih:1": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:2": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:3": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:4": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:5": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:6": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:7": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:8": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:9": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form"
+          ]
+        },
+        "tarih:10": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:11": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:12": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:13": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:14": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:15": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:16": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:17": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:18": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form"
+          ]
+        },
+        "tarih:19": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "tarih:20": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:1": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:2": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:3": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:4": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:5": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:6": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:7": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:8": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:9": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:10": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:11": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:12": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:13": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:14": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:15": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:16": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:17": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:18": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:19": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:20": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        }
+      },
+      "proposed_visual_revisions": [
+        "Add a reviewed scale cue during the size line.",
+        "Put a source-backed reading or proof insert on the debt settlement line.",
+        "Show both catalogue IDs while they are spoken. Keep the envelope labelled as a representation."
+      ]
+    },
+    "beauty": {
+      "file": "Goz_Aplikatoru_15I3.mp4",
+      "user_aesthetic_rating_out_of_10": 6,
+      "authorization_receipt": {
+        "basis": "user_requested_analysis_of_own_project_workprint",
+        "expected_file": "Goz_Aplikatoru_15I3.mp4",
+        "media_sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b"
+      },
+      "wall_seconds": 7.889,
+      "analysis": {
+        "schema_version": 1,
+        "brand": "bakim",
+        "source_sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b",
+        "permission": "owned_media",
+        "permission_sha256": "5c9603071d8ae897b19bfe30de819afd48da189ea863506ffc77b7abb26cc3be",
+        "engine": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "fps": [
+          30,
+          1
+        ],
+        "duration_frames": 600,
+        "shots": [
+          {
+            "frames": [
+              0,
+              55
+            ],
+            "motion": "locked",
+            "transition": "start",
+            "moving_fraction": 0.26,
+            "near_repeat_fraction": 0.54,
+            "light_luma": {
+              "subject": 169.0,
+              "background": 79.0
+            },
+            "framing": {
+              "center_x": 0.38,
+              "center_y": 0.271,
+              "area": 0.277
+            },
+            "palette": [
+              "#c5aaab",
+              "#181314",
+              "#605252",
+              "#8d7b7c",
+              "#392f30"
+            ]
+          },
+          {
+            "frames": [
+              55,
+              235
+            ],
+            "motion": "locked",
+            "transition": "cut",
+            "moving_fraction": 0.7543,
+            "near_repeat_fraction": 0.1543,
+            "light_luma": {
+              "subject": 8.0,
+              "background": 59.0
+            },
+            "framing": {
+              "center_x": 0.492,
+              "center_y": 0.779,
+              "area": 0.106
+            },
+            "palette": [
+              "#07090b",
+              "#473326",
+              "#9c6c40",
+              "#725237",
+              "#97867d"
+            ]
+          },
+          {
+            "frames": [
+              235,
+              418
+            ],
+            "motion": "locked",
+            "transition": "jump",
+            "moving_fraction": 0.4888,
+            "near_repeat_fraction": 0.3933,
+            "light_luma": {
+              "subject": 14.0,
+              "background": 65.0
+            },
+            "framing": {
+              "center_x": 0.494,
+              "center_y": 0.789,
+              "area": 0.118
+            },
+            "palette": [
+              "#0b0a0c",
+              "#7b4e26",
+              "#38281f",
+              "#573d2c",
+              "#8d7970"
+            ]
+          },
+          {
+            "frames": [
+              418,
+              600
+            ],
+            "motion": "locked",
+            "transition": "cut",
+            "moving_fraction": 0.2429,
+            "near_repeat_fraction": 0.5876,
+            "light_luma": {
+              "subject": 106.0,
+              "background": 74.0
+            },
+            "framing": {
+              "center_x": 0.231,
+              "center_y": 0.28,
+              "area": 0.122
+            },
+            "palette": [
+              "#a87076",
+              "#150e10",
+              "#53393d",
+              "#7a565b",
+              "#322124"
+            ]
+          }
+        ],
+        "animation_candidates": 1
+      },
+      "style_summary": {
+        "reference_sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b",
+        "permission": "owned_media",
+        "shot_count": 4,
+        "median_shot_seconds": 6.033,
+        "longest_shot_seconds": 6.1,
+        "motion_counts": {
+          "locked": 4
+        },
+        "transition_counts": {
+          "start": 1,
+          "cut": 2,
+          "jump": 1
+        },
+        "animation_candidates_first_shot": 1,
+        "asset_reuse_approved": false,
+        "human_interpretation_required": true
+      },
+      "narration_evidence": {
+        "asset_sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b",
+        "sentences": [
+          {
+            "frames": [
+              0,
+              38
+            ],
+            "required_tags": [
+              "applicator_detail"
+            ]
+          },
+          {
+            "frames": [
+              55,
+              213
+            ],
+            "required_tags": [
+              "eye_product_label"
+            ]
+          },
+          {
+            "frames": [
+              235,
+              397
+            ],
+            "required_tags": [
+              "hand_washing",
+              "clean_tool_step"
+            ]
+          },
+          {
+            "frames": [
+              418,
+              530
+            ],
+            "required_tags": [
+              "applicator_detail",
+              "transfer_visual"
+            ]
+          },
+          {
+            "frames": [
+              530,
+              581
+            ],
+            "required_tags": [
+              "separate_tools"
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "frames": [
+              0,
+              55
+            ],
+            "tags": [
+              "applicator_detail"
+            ]
+          },
+          {
+            "frames": [
+              55,
+              235
+            ],
+            "tags": [
+              "applicator_detail"
+            ]
+          },
+          {
+            "frames": [
+              235,
+              418
+            ],
+            "tags": [
+              "applicator_detail"
+            ]
+          },
+          {
+            "frames": [
+              418,
+              600
+            ],
+            "tags": [
+              "applicator_detail",
+              "separate_tools"
+            ]
+          }
+        ]
+      },
+      "narration_visual": {
+        "method": "human_observations_aligned_to_timed_sentences",
+        "minimum_fraction_per_required_tag": 0.25,
+        "human_approval_required": true,
+        "counts": {
+          "supported": 2,
+          "missing": 2,
+          "partial": 1
+        },
+        "sentences": [
+          {
+            "sentence": 1,
+            "frames": [
+              0,
+              38
+            ],
+            "status": "supported",
+            "unmet_tags": [],
+            "reviewed_frames": 38,
+            "matched_frames": {
+              "applicator_detail": 38
+            }
+          },
+          {
+            "sentence": 2,
+            "frames": [
+              55,
+              213
+            ],
+            "status": "missing",
+            "unmet_tags": [
+              "eye_product_label"
+            ],
+            "reviewed_frames": 158,
+            "matched_frames": {
+              "eye_product_label": 0
+            }
+          },
+          {
+            "sentence": 3,
+            "frames": [
+              235,
+              397
+            ],
+            "status": "missing",
+            "unmet_tags": [
+              "clean_tool_step",
+              "hand_washing"
+            ],
+            "reviewed_frames": 162,
+            "matched_frames": {
+              "clean_tool_step": 0,
+              "hand_washing": 0
+            }
+          },
+          {
+            "sentence": 4,
+            "frames": [
+              418,
+              530
+            ],
+            "status": "partial",
+            "unmet_tags": [
+              "transfer_visual"
+            ],
+            "reviewed_frames": 112,
+            "matched_frames": {
+              "applicator_detail": 112,
+              "transfer_visual": 0
+            }
+          },
+          {
+            "sentence": 5,
+            "frames": [
+              530,
+              581
+            ],
+            "status": "supported",
+            "unmet_tags": [],
+            "reviewed_frames": 51,
+            "matched_frames": {
+              "separate_tools": 51
+            }
+          }
+        ]
+      },
+      "manual_frame_review_basis": "actual_15I3_first_last_and_mid_shot_frames_and_approved_caption_word_anchors",
+      "observed_source_reuse": {
+        "frames": [
+          55,
+          418
+        ],
+        "basis": "same_licensed_stock_in_two_adjacent_shots",
+        "seconds": 12.1
+      },
+      "scene_director_reference": {
+        "observations": {
+          "reference_sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b",
+          "permission": "owned_media",
+          "shot_count": 4,
+          "median_shot_seconds": 6.033,
+          "longest_shot_seconds": 6.1,
+          "motion_counts": {
+            "locked": 4
+          },
+          "transition_counts": {
+            "start": 1,
+            "cut": 2,
+            "jump": 1
+          },
+          "animation_candidates_first_shot": 1,
+          "asset_reuse_approved": false,
+          "human_interpretation_required": true
+        },
+        "skill_ids": [
+          "cinecode:reference-form",
+          "openmontage-15f:reference-shot-log"
+        ],
+        "assignment": "Check one distinct visual proof for each narration sentence before choosing motion or shot length."
+      },
+      "editorial_reference": {
+        "reference_sha256": "98ee976eae07d199c7dab6c96ce8d75254198314423559f5ad2bbb5252d9494b",
+        "permission": "owned_media",
+        "shot_count": 4,
+        "median_shot_seconds": 6.033,
+        "longest_shot_seconds": 6.1,
+        "motion_counts": {
+          "locked": 4
+        },
+        "transition_counts": {
+          "start": 1,
+          "cut": 2,
+          "jump": 1
+        },
+        "animation_candidates_first_shot": 1,
+        "asset_reuse_approved": false,
+        "human_interpretation_required": true
+      },
+      "primary_roles_considered": 40,
+      "primary_roles_routed_advice": 16,
+      "role_routing": {
+        "tarih:1": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:2": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:3": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:4": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:5": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:6": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:7": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:8": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:9": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:10": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:11": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:12": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:13": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:14": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:15": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:16": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:17": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:18": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:19": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "tarih:20": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:1": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:2": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:3": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:4": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:5": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form"
+          ]
+        },
+        "bakim:6": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:7": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:8": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:9": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:10": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:11": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:12": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:13": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:14": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:15": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:16": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:17": {
+          "reference_advice_routed": false,
+          "skill_ids": []
+        },
+        "bakim:18": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:19": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "openmontage-15f:reference-shot-log"
+          ]
+        },
+        "bakim:20": {
+          "reference_advice_routed": true,
+          "skill_ids": [
+            "cinecode:reference-form",
+            "openmontage-15f:reference-shot-log"
+          ]
+        }
+      },
+      "proposed_visual_revisions": [
+        "Show a readable eye-area label during the label line.",
+        "Use separate authorized hand-washing and clean-applicator inserts.",
+        "Show the sharing risk by a simple labelled illustration and keep the two-applicator ending."
+      ]
+    }
+  },
+  "registry": {
+    "entries": 175,
+    "primary_experts": 40
+  }
+}

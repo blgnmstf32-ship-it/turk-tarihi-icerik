@@ -147,3 +147,18 @@ def select_knowledge(context):
             selected[identifier] = {"id": identifier, "guidance": row["task"], "reason": reason}
             remaining -= len(row["task"])
     return list(selected.values())
+
+
+def reference_guidance(context, report):
+    """Give relevant specialists technique measurements and existing registry notes."""
+    from scripts.reference_learning import summarize
+
+    summary = summarize(report, brand=context.brand)
+    purpose = RouteContext(context.brand, context.role_id, "reference-review", context.scene, context.category)
+    notes = select_knowledge(purpose)
+    if not notes and context.task in {"visuals", "edit", "media-review", "render-plan", "story-sequence"}:
+        notes = select_knowledge(context)
+    if not notes:
+        return None
+    return {"observations": summary, "skill_ids": [note["id"] for note in notes],
+            "assignment": "Check one distinct visual proof for each narration sentence before choosing motion or shot length."}

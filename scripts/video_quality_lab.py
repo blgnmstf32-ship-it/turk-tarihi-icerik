@@ -196,6 +196,17 @@ def _rhythm_review(review, asset_id, plan):
             "events": list(compared.values()), "release_gate": False}
 
 
+def review_visual_learning(*, brand, asset_sha256, frames, reference=None, narration_visual=None):
+    from scripts.reference_learning import narrative_coverage, summarize
+
+    result = {}
+    if reference is not None:
+        result["professional_reference"] = summarize(reference, brand=brand, excluded_sha256=asset_sha256)
+    if narration_visual is not None:
+        result["narration_visual"] = narrative_coverage(narration_visual, asset_sha256=asset_sha256, frames=frames)
+    return result
+
+
 def inspect_snapshot(snapshot, *, brand):
     """Allowlisted Tool Router entrypoint. It interprets evidence and has no I/O."""
     from scripts import scene_director as director
@@ -219,6 +230,9 @@ def inspect_snapshot(snapshot, *, brand):
     reference = _reference_review(evidence.get("reference_review"), asset_id)
     planned_reviews = _pending_review_skills(scenes)
     editor_review = {"scenes": planned_reviews, "reference": reference}
+    editor_review.update(review_visual_learning(brand=brand, asset_sha256=asset_id, frames=duration,
+                                              reference=evidence.get("visual_learning_reference"),
+                                              narration_visual=evidence.get("narration_visual")))
     if "rhythm_review" in evidence:
         editor_review["rhythm"] = _rhythm_review(evidence["rhythm_review"], asset_id, plan)
     observations = evidence.get("observations", {})
@@ -350,7 +364,8 @@ def evaluate(plan, *, evidence=None, topic=None, performance=(), state=None, pre
         if (topic["id"] != plan["topic"]["id"] or lines != [line.strip() for line in topic[script]]
                 or director._topic_sources(topic) != plan["sources"]):
             raise ValueError("Editorial input does not match the planned script and sources")
-        rating = reels_editorial.review(topic, brand, lines, fixed_recording=True)
+        rating = reels_editorial.review(topic, brand, lines, fixed_recording=True,
+                                        visual_reference=(evidence or {}).get("visual_learning_reference"))
         edit.update(status=rating["status"], score=rating["best"]["total"], blockers=rating["blockers"],
                     hook_score=rating["best"]["scores"]["hook"], hook_candidates=len(rating["hooks"]),
                     scenario_candidates=len(rating["scenarios"]))

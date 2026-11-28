@@ -27,9 +27,9 @@ def playbook():
     return json.loads((ROOT / "config/reels_playbook.json").read_text(encoding="utf-8"))
 
 
-def specialist_guidance(role, brand, topic=None):
+def specialist_guidance(role, brand, topic=None, *, visual_reference=None):
     from scripts.skill_registry import editorial_method
-    from scripts.skill_router import select_knowledge, specialist_context
+    from scripts.skill_router import reference_guidance, select_knowledge, specialist_context
 
     guide = playbook()
     focus = role.get("reels_review", {})
@@ -38,9 +38,14 @@ def specialist_guidance(role, brand, topic=None):
         "method": editorial_method(focus.get("technique")),
         "brand_strategy": guide["brands"][brand]["topic_strategy"],
     }
-    notes = select_knowledge(specialist_context(role, brand, topic))
+    context = specialist_context(role, brand, topic)
+    notes = select_knowledge(context)
     if notes:
         guidance["skill_notes"] = [note["guidance"] for note in notes]
+    if visual_reference is not None:
+        assignment = reference_guidance(context, visual_reference)
+        if assignment is not None:
+            guidance["visual_reference"] = assignment
     return guidance
 
 
@@ -189,7 +194,7 @@ def _score(candidate, links, topic, plan, core):
     return {dimension: sum(points for points, met in checks if met) for dimension, checks in features.items()}
 
 
-def review(topic, brand, narration, *, fixed_recording=False):
+def review(topic, brand, narration, *, fixed_recording=False, visual_reference=None):
     """Evaluate the 5×3 matrix. Keep the source-bound body and its original order."""
     lines = [line.strip() for line in narration if line and line.strip()]
     if not lines:
@@ -205,6 +210,11 @@ def review(topic, brand, narration, *, fixed_recording=False):
         blockers.append("evidence_body_missing")
     hooks = _hooks(topic, brand, lines)
     plan = media_direction(topic, brand)
+    if visual_reference is not None:
+        from scripts.reference_learning import summarize
+
+        plan["visual_reference"] = summarize(visual_reference, brand=brand)
+        plan["narration_visual_review"] = "pending_time_aligned_editor_review"
     rounds = []
     finalists = {}
     pending = [(structure, opening) for structure in profile["scenarios"] for opening in hooks]

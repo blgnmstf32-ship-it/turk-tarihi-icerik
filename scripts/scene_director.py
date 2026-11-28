@@ -146,7 +146,7 @@ def _cuts(scenes):
             for a, b in zip(scenes, scenes[1:])]
 
 
-def build_plan(brand, topic, *, duration_frames=2100, overrides=None, end_frames=None):
+def build_plan(brand, topic, *, duration_frames=2100, overrides=None, end_frames=None, visual_reference=None):
     """Return an integer-frame dry plan for existing script text and declared provenance."""
     if not isinstance(topic, dict):
         raise ValueError("Topic must be a JSON object")
@@ -231,7 +231,12 @@ def build_plan(brand, topic, *, duration_frames=2100, overrides=None, end_frames
     for index, scene in enumerate(scenes):
         scene["transition_in"] = cuts[index - 1]["id"] if index else None
         scene["transition_out"] = cuts[index]["id"] if index < len(cuts) else None
-    return {"schema_version": VERSION, "brand": brand, "topic": {"id": topic_id, "title": topic["title"],
+    learning = {}
+    if visual_reference is not None:
+        from scripts.skill_router import reference_guidance
+
+        learning["visual_reference"] = reference_guidance(RouteContext(brand, ROLES[brand], "visuals"), visual_reference)
+    return {**learning, "schema_version": VERSION, "brand": brand, "topic": {"id": topic_id, "title": topic["title"],
             "category": category, "visual_mode": mode}, "fps": FPS, "duration_frames": duration_frames,
             "resolution": [1080, 1920], "timing": "supplied_frame_boundaries" if end_frames else "estimated_from_script", "sources": sources,
             "quality_policy": {"minimum_scenes_for_release": 10, "opening_max_frames": 90,
@@ -385,13 +390,16 @@ def main(argv=None):
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--duration-frames", type=int, default=2100)
     parser.add_argument("--overrides", type=Path)
+    parser.add_argument("--visual-reference", type=Path, help="Read-only normalized local reference JSON")
     parser.add_argument("--failures", type=Path, help="JSON mapping failed scene IDs to approved reason codes")
     parser.add_argument("--otio", action="store_true", help="Write an optional frame-only OTIO interchange file")
     args = parser.parse_args(argv)
     try:
         topic = _load_topic(args.brand, args.topic, args.topic_file)
         overrides = _read(args.overrides) if args.overrides else None
-        plan = build_plan(args.brand, topic, duration_frames=args.duration_frames, overrides=overrides)
+        reference = _read(args.visual_reference) if args.visual_reference else None
+        plan = build_plan(args.brand, topic, duration_frames=args.duration_frames, overrides=overrides,
+                          visual_reference=reference)
         previous = _read(args.out / REPORT)["report_sha256"] if args.failures else None
         failures = _read(args.failures) if args.failures else None
         args.out.mkdir(parents=True, exist_ok=True)

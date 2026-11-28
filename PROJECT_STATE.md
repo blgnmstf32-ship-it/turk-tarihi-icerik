@@ -480,3 +480,11 @@ Genel Yayın Yönetmeni iki konuyu da yerel kurallarla inceledi ve 175 Registry 
 Gerçek kare incelemesi Kültepe'de boş kalan bağlam sahnesini ve fazla düzgün kil yüzeyini tespit etti. Yalnız `s02` ve `s04` yeniden işlendi. Kayıpsız montajda dışarıdaki 334 karenin çözülmüş özeti ve AAC ses verisi aynen eşleşti. Dağıtım MP4'ü bu montajdan kodlandı. Güzellikte aynı izinli stok çekimin iki farklı zaman penceresi kullanıldığı estetik raporda belirtilir. Teknik kapılar geçildi. İçerik ve estetik onay kullanıcıda.
 
 Manim 0.22.1 için izole wheel ön kontrolü yapıldı. Uyumlu ManimPango wheel'i ve yerel Cairo/Pango geliştirme ortamı bulunmadığından test ertelendi. 252 Python testi, 236 medyasız test, 2 JavaScript testi ve TypeScript kontrolü tamamlandı. 40 ana uzman, dört tarih destek görevi ve 175 Registry kaydı korundu. Model ve ücretli API çağrısı 0. Tam Reels ya da toplu üretim çalıştırılmadı. `main` birleşimi ve Instagram otomatik paylaşımı açılmadı.
+
+## 15J · REA-Video ve görsel öğrenme laboratuvarı
+
+28 Kasım 2026. `c2ae130` ile eşleşen Graphify code-only grafiği ve Git Grep kullanıldı. Kullanıcı değerlendirmesi Kültepe 5,5/10, göz makyajı aplikatörü 6/10. Teknik önizlemeler geçerli, estetik onay bekliyor. [REA-Video incelemesi](REA_VIDEO_15J.md) ve [gerçek ölçüm kaydı](VISUAL_LEARNING_15J_EVIDENCE.json) güncel.
+
+Apache-2.0 REA-Video'nun sabit `70a0d5e` revizyonundan seçili yerel CPU modülleri ağ soketleri kapalı ve anahtarsız ortamda çalıştı. Kültepe 8,422 sn, güzellik 7,889 sn sürdü. Her 600 karelik önizlemede dört plan bulundu. Kültepe'de aynı kil tablet 14,133 sn, güzellikte aynı stok kaynak iki planda 12,100 sn kullanıldı. Cümle denetimi Kültepe'de 2 desteklenen, 2 kısmi ve 1 eksik. Güzellikte 2 desteklenen, 1 kısmi ve 2 eksik. Ölçüm, kullanıcı estetik puanının yerine geçmez.
+
+Normalleştirilmiş JSON; Skill Router, Scene Director, Genel Yayın Yönetmeni ve Video Kalite Laboratuvarına danışma kanıtı verir. 175 Registry kaydı, 40 uzman ve eski yayın kapıları korundu. Bu turda üçüncü tarafa ait profesyonel referans denenmedi. Yeni video, dış görsel model veya ücretli API çalıştırılmadı. Günlük üretimde Codex ve Work bağımlılığı yok.
