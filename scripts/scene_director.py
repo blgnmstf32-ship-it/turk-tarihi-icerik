@@ -95,11 +95,12 @@ def _ends(lines, duration_frames):
     return ends
 
 
-def _engine(identifier, brand, entries):
+def _engine(identifier, brand, entries, *, optional_contract=False):
     row = entries.get(identifier)
+    evidence = {"historical_pass", "adapter_contract_only"} if optional_contract else {"historical_pass"}
     if (not row or row["kind"] != "tool" or row["security"]["status"] != "existing_adapter_only"
             or row["cost"]["metered_or_paid_allowed"] or row["cost"]["category"] != "no_service_fee"
-            or row["test"]["status"] != "historical_pass"):
+            or row["test"]["status"] not in evidence):
         raise ValueError("Scene renderer requires a reviewed Registry entry and historical evidence")
     roles = sorted(int(key.split(":")[1]) for key in row["expert_ids"] if key.startswith(brand + ":"))
     if not roles:
@@ -331,12 +332,12 @@ def preflight(plan, state, *, previous_id=None, failures=None, available=None):
     return {**report, "report_sha256": report_id}
 
 
-def cinematic_route(scene, shot, brand, *, available):
+def cinematic_route(scene, shot, brand, *, available, topic=None, use_depth=False, spatial_budget=True):
     """Resolve the visual brief with explicit runtime state and audited entry points."""
     from scripts.reels_editorial import cinematic_brief
     from scripts.tool_router import cinematic_binding
 
-    brief = cinematic_brief(scene, shot)
+    brief = cinematic_brief(scene, shot, brand=brand, topic=topic, use_depth=use_depth)
     primary = brief["primary"]
     planned = list(dict.fromkeys((primary, "media:remotion", "media:gsap")))
     bindings = {identifier: cinematic_binding(identifier, brand) for identifier in planned}
@@ -347,10 +348,17 @@ def cinematic_route(scene, shot, brand, *, available):
         blocked = "no_daily_scene_binding"
     elif primary not in available:
         blocked = "renderer_unavailable"
+    elif primary in {"media:blender", "media:three-js", "media:hyperframes"}:
+        if not brief.get("recipe"):
+            blocked = "no_subject_matched_recipe"
+        elif shot.get("end", 1) - shot.get("start", 0) > 270:
+            blocked = "scene_exceeds_insert_budget"
+        elif primary in {"media:blender", "media:three-js"} and not spatial_budget:
+            blocked = "spatial_scene_budget_reached"
     selected = "media:remotion" if blocked else primary
-    motion = "track" if blocked and shot["footage"] else brief["motion"]
+    motion = ("track" if shot["footage"] else "reveal") if blocked and brief["motion"] == "native" else brief["motion"]
     executed_recipe = [selected, "media:remotion", *(["media:gsap"] if motion != "native" else [])]
-    return {"treatment": brief["treatment"], "motion": motion, "primary": selected, "requested": primary,
+    return {"treatment": brief["treatment"], "recipe": brief.get("recipe"), "motion": motion, "primary": selected, "requested": primary,
             "fallback": blocked, "planned": list(dict.fromkeys(executed_recipe)),
             "binding_details": [bindings[name] for name in dict.fromkeys(executed_recipe)],
             "review_skills": scene.get("review_skills", [])}

@@ -222,6 +222,10 @@ CINEMATIC_BINDINGS = {
     "media:remotion": "remotion/daily15g_index.tsx",
     "media:gsap": "remotion/daily15g_index.tsx:Scene",
     "media:ffmpeg": "scripts/cinematic_visuals.py:reframe_stock",
+    "media:blender": "scripts/cinematic_engines.py:blender_clip",
+    "media:three-js": "scripts/cinematic_engines.py:three_clip",
+    "media:hyperframes": "scripts/cinematic_engines.py:hyperframes_clip",
+    "motion:depth-small": "scripts/cinematic_engines.py:depth_layers",
 }
 
 
@@ -231,4 +235,5 @@ def cinematic_binding(identifier, brand):
     entrypoint = CINEMATIC_BINDINGS.get(identifier)
     if entrypoint is None:
         return None
-    return {**_engine(identifier, brand, registry_view()["entries"]), "entrypoint": entrypoint}
+    return {**_engine(identifier, brand, registry_view()["entries"],
+                      optional_contract=identifier == "motion:depth-small"), "entrypoint": entrypoint}

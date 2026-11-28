@@ -285,6 +285,7 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
         return result,cues,{'status':'no_supported_local_repair','before':result}
     check=director.preflight(plan,state,previous_id=prior['report_sha256'],failures={s:'quality_failed' for s in changes})
     clips=[]
+    renderers = set()
     for s in props['shots']:
         if s['id'] not in check['evaluated_scene_ids']:
             continue
@@ -295,6 +296,7 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
             rendered = work / f'caption-{start}.mp4' if move else clip
             if redraw:
                 render({**props, 'captions': new_cues}, assets, browser, rendered, log, (start, end), legacy=True)
+                renderers.add('Remotion')
             if move:
                 animate_legacy_inspection(rendered if redraw else video, clip, 0 if redraw else start,
                                           end-start if redraw else end)
@@ -302,6 +304,7 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
             shots = [{**shot, 'motion': 'track' if shot.get('motion') != 'track' else 'reveal'}
                      if move and shot['id'] == s['id'] else shot for shot in props['shots']]
             render({**props, 'shots': shots, 'captions': new_cues}, assets, browser, clip, log, (start, end))
+            renderers.add('Remotion')
         clips.append((start,end,clip))
     trial=work/'candidate.mp4'
     repair.compose(video,clips,(0,1920),trial)
@@ -315,7 +318,8 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
         trial.replace(video)
     return after if accepted else result,new_cues if accepted else cues,{
         'status':'accepted' if accepted else 'original_retained','touched':list(changes),'identical_frames':len(preserved),
-        'aac_identical':True,'rechecked_transitions':check['evaluated_transition_ids'],'before':result,'after':after}
+        'aac_identical':True,'rechecked_transitions':check['evaluated_transition_ids'],
+        'renderers_executed': sorted(renderers | {'FFmpeg'}), 'before':result,'after':after}
 
 
 def run(opts):
@@ -390,6 +394,12 @@ def run(opts):
             'label':'STOK · TEMSİLÎ UYGULAMA' if video else 'ARŞİV GÖRÜNTÜSÜ' if item else 'TEMSİLÎ ŞEMA',
             'credit':item['attribution'] if item else 'Özgün çizim · Kaynaklar ekte'})
     props={'brand':topic['brand'],'frames':cuts[-1],'shots':shots,'captions':cues}
+    if opts.presentation and not baseline:
+        presentation = director._read(opts.presentation)
+        if not isinstance(presentation, dict) or presentation.keys() - {'look', 'safeArea', 'language'}:
+            raise ValueError('Presentation may only provide look, safeArea and language')
+        props.update(presentation)
+        plan = {**plan, 'presentation': presentation}
     state=EditorialState(out/'.state.sqlite3')
     prior=director.preflight(plan,state)
     for name,value in [('SCENE_PLAN',plan),('SCENE_PREFLIGHT',prior),('EDITORIAL_REVIEW',verdict),('ATTRIBUTION',licenses),
@@ -423,13 +433,24 @@ def run(opts):
             meter.measure('resume_normalize_voice',normalize)
         else:
             public = work / 'cinematic-assets'
-            props['shots'], routed = cinematic_visuals.prepare(plan, shots, assets, licenses, public, meter)
+            scene_root = out / 'CINEMATIC_SCENES'
+            props['shots'], routed = cinematic_visuals.prepare(
+                plan, shots, assets, licenses, public, meter, browser=opts.browser.resolve(),
+                depth_model=opts.depth_model, evidence=scene_root,
+            )
             assets = public
+            execution = {'scenes': routed, 'artifact_root': scene_root.name, 'api_calls': 0,
+                         'scope': 'scene_preparation'}
+            batch.write(out/'CINEMATIC_EXECUTION.json', execution)
             meter.measure('remotion',render,props,assets,opts.browser.resolve(),visual,log)
-            batch.write(out/'CINEMATIC_EXECUTION.json', {
-                'scenes': cinematic_visuals.record_composition(routed, props['shots'], visual),
-                'api_calls': 0, 'scope': 'initial_visual_render',
-            })
+            # Keep the exact visual stream described by the receipt even if the final mix is repaired.
+            initial = scene_root / ('initial-' + batch.digest(visual) + '.mp4')
+            visual.replace(initial)
+            visual = initial
+            cinematic_visuals.record_composition(
+                routed, props['shots'], visual, wall_seconds=meter.stages['remotion']['wall_seconds'], root=scene_root,
+            )
+            batch.write(out/'CINEMATIC_EXECUTION.json', {**execution, 'scope': 'initial_visual_render'})
             meter.measure('ffmpeg_mix',mix)
             qa,speech=meter.measure('actual_video_qa',evidence,final,plan,cues,dry,state,model)
         repair_report={'status':'unnecessary'}
@@ -448,9 +469,16 @@ def run(opts):
     checked=passes(qa) and media['audio_codec']=='aac' and media['video_frames']==cuts[-1]
     if checked:
         final.rename(out/'REVIEW_REQUIRED_REEL.mp4')
-    renderers = ['Remotion', 'FFmpeg']
-    if routed and any(row['engine'] == cinematic_visuals.GSAP for scene in routed for row in scene['executed']):
-        renderers.append('GSAP')
+    renderers = ['Remotion', 'FFmpeg'] if routed else ['FFmpeg']
+    if baseline and 'Remotion' in repair_report.get('renderers_executed', ()):
+        renderers.append('Remotion')
+    if routed:
+        executed = {row['engine'] for scene in routed for row in scene['executed'] if row['status'] != 'reused'}
+        for engine, name in (('media:gsap', 'GSAP'), ('media:blender', 'Blender'),
+                             ('media:three-js', 'Three.js'), ('media:hyperframes', 'HyperFrames'),
+                             ('motion:depth-small', 'Depth Anything V2 Small')):
+            if engine in executed:
+                renderers.append(name)
     outcome={'topic':key,'voice':take['voice'],'seconds':media['seconds'],'video_sha256':media['sha256'],'passed':checked,
              'editorial_score':verdict['best']['total'],'renderers_executed':renderers,'api_calls_in_render':0,
              'instagram_published':False,'human_approval_required':True,'repair_status':repair_report['status']}
@@ -475,6 +503,8 @@ def main():
     cli.add_argument('--assets',type=Path,required=True)
     cli.add_argument('--fetch-assets',action='store_true')
     cli.add_argument('--resume-inspection',type=Path)
+    cli.add_argument('--presentation',type=Path,help='Local JSON with look, safeArea and language')
+    cli.add_argument('--depth-model',type=Path,help='Optional pinned local Depth Anything V2 Small ONNX')
     for arg in ('model','voices','browser','out'):
         cli.add_argument('--'+arg,type=Path)
     opt=cli.parse_args()

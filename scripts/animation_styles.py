@@ -118,7 +118,7 @@ def render_collage(brand, title, seconds, output, *, photo=None, browser=None, f
     if not (0.2 if full_bleed else 3) <= seconds <= 9:
         return None, {"stage": "optional_unavailable", "reason": "unsupported_duration"}
     env = {key: os.environ[key] for key in ("HOME", "PATH", "LANG", "TMPDIR") if key in os.environ}
-    env["HYPERFRAMES_BROWSER_PATH"] = browser
+    env["HYPERFRAMES_BROWSER_PATH"] = str(browser)
     env["DO_NOT_TRACK"] = "1"
     output = Path(output).absolute()
     try:

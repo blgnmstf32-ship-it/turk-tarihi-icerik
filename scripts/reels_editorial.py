@@ -255,15 +255,29 @@ def write_review(output, topic, brand, narration, *, fixed_recording=False):
     return result
 
 
-def cinematic_brief(scene, shot):
-    """Choose a visual approach from the beat and its reviewed source."""
+def cinematic_brief(scene, shot, *, brand=None, topic=None, use_depth=False):
+    """Choose a visual approach without inventing an illustration for unrelated copy."""
     opening = scene["start_frame"] == 0
+    kind = scene.get("kind")
     if shot["footage"]:
         return {"treatment": "stock_detail" if opening else "stock_action",
                 "primary": "media:ffmpeg", "motion": "native"}
     if shot["image"]:
         motion = "push" if opening else {"macro": "macro", "collage": "reveal"}.get(
-            scene.get("kind"), "wide" if shot["layout"] % 2 else "track")
-        return {"treatment": "source_image", "primary": "media:remotion", "motion": motion}
-    return {"treatment": "representative_graphic", "primary": scene["render"]["primary"]["id"],
-            "motion": "reveal"}
+            kind, "wide" if shot["layout"] % 2 else "track")
+        return {"treatment": "source_image", "primary": "motion:depth-small" if use_depth else "media:remotion",
+                "motion": motion}
+
+    primary = scene["render"]["primary"]["id"]
+    mode = (topic or {}).get("visual_mode")
+    recipes = {"map": mode if mode in {"battle_map", "atlantic_atlas"} else None,
+               "city": mode if mode in {"city_flyover", "siege"} else None,
+               "mechanism": "artifact_gears" if mode == "artifact_gears" else None,
+               "barrier": "skin_barrier" if brand == "bakim" else None}
+    recipe = recipes.get(kind)
+    if primary == "media:hyperframes" and kind == "collage":
+        recipe = "editorial_texture"
+    if primary == "media:blender" and brand == "bakim" and kind == "diagram" and mode == "layer_diagram":
+        recipe = "skin_cross_section"
+    return {"treatment": "representative_graphic", "primary": primary, "recipe": recipe,
+            "motion": "native" if recipe else "reveal"}

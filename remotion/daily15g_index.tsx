@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Composition, Img, OffthreadVideo, Sequence, registerRoot, staticFile, useCurrentFrame} from 'remotion';
 import gsap from 'gsap';
 import {z} from 'zod';
+import motionPresets from '../media_pilot/motion_presets.json';
 
 const fps = 30;
 const shot = z.object({
@@ -10,6 +11,8 @@ const shot = z.object({
   rate: z.number(), layout: z.number(),
   motion: z.enum(['push', 'reveal', 'track', 'wide', 'macro', 'native']).default('push'),
   focus: z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]).default([50, 50]),
+  layers: z.array(z.object({name: z.string(), travel: z.number().min(0).max(12)})).max(2).optional(),
+  openingEffect: z.literal('lines-reveal').optional(),
 });
 const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
 const theme = z.object({ink: color, accent: color, light: color});
@@ -21,6 +24,7 @@ const cue = z.object({start: z.number(), end: z.number(), text: z.string(), word
 const schema = z.object({
   brand: z.string().min(1), frames: z.number(), shots: z.array(shot), captions: z.array(cue),
   look: theme.optional(), safeArea: safeArea.optional(),
+  language: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/).optional(),
 });
 type Props = z.infer<typeof schema>;
 type Shot = z.infer<typeof shot>;
@@ -48,9 +52,17 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, t
     width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${focus[0]}% ${focus[1]}%`,
     transform: `translate(${slide}px,${rise}px) scale(${zoom})`,
   };
+  const opening = motionPresets['lines-reveal'];
+  const titleProgress = ease(Math.min(1, frame / (s.openingEffect ? opening.duration_ms * fps / 1000 : 14)));
   return <AbsoluteFill style={{backgroundColor: palette.ink, color: '#fff9ed', fontFamily: 'DejaVu Sans,sans-serif', overflow: 'hidden'}}>
     {s.footage ? <OffthreadVideo src={staticFile(s.footage)} muted playbackRate={s.rate} style={media}/> :
-      s.image ? <Img src={staticFile(s.image)} style={media}/> :
+      s.image ? <>
+        <Img src={staticFile(s.image)} style={media}/>
+        {s.layers?.map(layer => <Img key={layer.name} src={staticFile(layer.name)} style={{
+          ...media, position: 'absolute', inset: 0,
+          transform: `translate(${slide + layer.travel * (2 * t - 1)}px,${rise}px) scale(${zoom})`,
+        }}/>)}
+      </> :
       <AbsoluteFill style={{
         background: `radial-gradient(ellipse at ${34 + 24 * t}% 39%,${palette.accent}90,${palette.ink} 65%),${palette.ink}`,
         justifyContent: 'center', padding: '0 128px 200px',
@@ -66,11 +78,12 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, t
         }}>{point}</div>)}
       </AbsoluteFill>}
     <AbsoluteFill style={{background: 'linear-gradient(to bottom,#0b0909a8 0%,transparent 22%,transparent 56%,#0b0909a0 70%,#0b0909f8 80%,#0b0909e8 89%,#0b09097a 100%)'}}/>
-    {s.start === 0 && <div style={{
+    {s.start === 0 && <div dir="auto" style={{
       position: 'absolute', top: safe.titleTop, left: safe.left, right: safe.right,
       textShadow: '0 3px 24px #130d0cee', fontFamily: 'DejaVu Serif,serif',
       fontSize: 77, lineHeight: 1.04, color: '#fff9ed',
-      transform: `translateY(${12 * (1 - ease(Math.min(1, frame / 14)))}px)`,
+      opacity: s.openingEffect ? .65 + titleProgress * .35 : 1,
+      transform: `translateY(${(s.openingEffect ? opening.distance_px : 12) * (1 - titleProgress)}px)`,
     }}>{s.title}</div>}
     <div style={{
       position: 'absolute', top: safe.titleTop - 44, left: safe.left, right: safe.right,
@@ -80,17 +93,17 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, t
   </AbsoluteFill>;
 };
 
-const Reel: React.FC<Props> = ({brand, shots, captions, look, safeArea: safe = defaultArea}) => {
+const Reel: React.FC<Props> = ({brand, shots, captions, look, language = 'tr', safeArea: safe = defaultArea}) => {
   const frame = useCurrentFrame();
   const at = frame / fps;
   const caption = captions.find(item => item.start <= at && at < item.end);
   const palette = look ?? (Object.hasOwn(themes, brand) ? themes[brand] : themes.tarih);
   const active = caption?.wordStarts.reduce((index, start, i) => start <= at ? i : index, -1);
-  return <AbsoluteFill>
+  return <AbsoluteFill lang={language}>
     {shots.map(s => <Sequence key={s.id} from={s.start} durationInFrames={s.end - s.start} premountFor={12}>
       <Scene theme={palette} safe={safe} shot={s}/>
     </Sequence>)}
-    {caption && <div style={{
+    {caption && <div dir="auto" style={{
       position: 'absolute', top: safe.captionTop, left: safe.left, right: safe.right, color: '#fff9ed',
       textShadow: '0 3px 5px #100c0d, 0 1px 13px #100c0d', fontFamily: 'DejaVu Sans,sans-serif',
       fontWeight: 700, fontSize: 44, lineHeight: 1.16, textAlign: 'center',

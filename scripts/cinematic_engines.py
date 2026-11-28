@@ -9,11 +9,10 @@ import subprocess
 
 from scripts.animation_styles import hyperframes_ready, render_collage
 from scripts.beauty_reel import ROOT, command, render_skin_frames
-from scripts.motion_layers import estimate_depth, prepare_parallax
+from scripts.motion_layers import DEPTH_MODEL_SHA256, depth_model, estimate_depth, prepare_parallax
 from scripts.motion_toolkit import COMMERCIAL_LICENSES
 
 VIDEO_ENGINES = {"media:ffmpeg", "media:blender", "media:three-js", "media:hyperframes"}
-MAX_INSERT_FRAMES = 270
 
 
 def available(browser):
@@ -77,6 +76,11 @@ def depth_receipt(row):
                                         and license_name in COMMERCIAL_LICENSES),
             "license": license_name, "source": row.get("original_page"),
             "attribution": row.get("attribution"), "sha256": row.get("delivered_sha256")}
+
+
+def verified_model_sha256(model):
+    depth_model(model)
+    return DEPTH_MODEL_SHA256
 
 
 def depth_layers(folder, source, receipt, model):
