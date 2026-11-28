@@ -69,6 +69,7 @@ def summarize(report, *, brand, excluded_sha256=None):
     if not isinstance(shots,list) or not 1<=len(shots)<=MAX_SHOTS:
         raise ValueError("Invalid visual shot count")
     cursor, seconds, movement, transitions = 0, [], Counter(), Counter()
+    repeats, contrast, focus_areas = [], [], []
     for shot in shots:
         _object(shot, "frames motion transition moving_fraction near_repeat_fraction light_luma framing palette")
         start,end = _span(shot["frames"],frames)
@@ -90,6 +91,10 @@ def summarize(report, *, brand, excluded_sha256=None):
                 or any(not isinstance(c,str) or not PALETTE.fullmatch(c) for c in colors)):
             raise ValueError("Invalid measured palette")
         seconds.append((end-start)*fps[1]/fps[0])
+        repeats.append(shot["near_repeat_fraction"])
+        light = shot["light_luma"]
+        contrast.append(light["subject"] - light["background"])
+        focus_areas.append(shot["framing"]["area"])
     if cursor!=frames:
         raise ValueError("Incomplete visual shot coverage")
     animation=report["animation_candidates"]
@@ -99,6 +104,17 @@ def summarize(report, *, brand, excluded_sha256=None):
             "median_shot_seconds":round(median(seconds),3),"longest_shot_seconds":round(max(seconds),3),
             "motion_counts":dict(movement),"transition_counts":dict(transitions),
             "animation_candidates_first_shot":animation,
+            "pixel_observations":{
+                "max_near_repeat_fraction":max(repeats),
+                "subject_minus_background_gray_range":[min(contrast),max(contrast)],
+                "focus_area_range":[min(focus_areas),max(focus_areas)],
+            },
+            "editorial_checks":[
+                "show_claim_with_distinct_visual_evidence",
+                "compare_adjacent_shot_source_receipts",
+                "compare_subject_separation_and_framing",
+                "review_cut_positions_against_narration_beats",
+            ],
             "asset_reuse_approved":False,"human_interpretation_required":True}
 
 
@@ -170,12 +186,15 @@ def narrative_coverage(evidence, *, asset_sha256, frames):
         hits=Counter({tag:0 for tag in required})
         reviewed=0
         captions_only=0
+        first_evidence={}
         for left,right,tags in visible:
             shared=max(0,min(right,end)-max(left,start))
             reviewed += shared
             captions_only += shared if tags=={"caption_only"} else 0
-            for tag in required & tags:
-                hits[tag] += shared
+            if shared:
+                for tag in required & tags:
+                    hits[tag] += shared
+                    first_evidence.setdefault(tag, max(left,start))
         minimum=max(1,COVERAGE_REQUIRED*(end-start))
         missing=sorted(tag for tag, count in hits.items() if count<minimum)
         if reviewed < end-start:
@@ -187,9 +206,56 @@ def narrative_coverage(evidence, *, asset_sha256, frames):
         else:
             status="partial" if any(hits.values()) else "missing"
         results.append({"sentence":index,"frames":[start,end],"status":status,"unmet_tags":missing,
-                        "reviewed_frames":reviewed,"matched_frames":dict(sorted(hits.items()))})
+                        "reviewed_frames":reviewed,"matched_frames":dict(sorted(hits.items())),
+                        "first_support_frames":dict(sorted(first_evidence.items())),
+                        "late_support_tags":sorted(tag for tag, first in first_evidence.items()
+                                                   if first - start >= (end-start)/2)})
     return {"method":"human_observations_aligned_to_timed_sentences","minimum_fraction_per_required_tag":COVERAGE_REQUIRED,
             "human_approval_required":True,"counts":dict(Counter(row["status"] for row in results)),"sentences":results}
+
+
+
+def source_reuse(evidence, *, asset_sha256, frames):
+    """Count reuse from receipt-backed source hashes on the final cut timebase."""
+    _object(evidence, "asset_sha256 shots")
+    if _fingerprint(evidence["asset_sha256"]) != _fingerprint(asset_sha256):
+        raise ValueError("Source reuse evidence must match the evaluated media")
+    shots = evidence["shots"]
+    if not isinstance(shots,list) or not 1 <= len(shots) <= MAX_SHOTS:
+        raise ValueError("Invalid source receipt count")
+    cursor = 0
+    groups = {}
+    unknown_frames = 0
+    for shot in shots:
+        _object(shot, "frames source_sha256 receipt_sha256")
+        start,end = _span(shot["frames"],frames)
+        if start != cursor:
+            raise ValueError("Source receipts must describe a contiguous timeline")
+        cursor = end
+        source, receipt = shot["source_sha256"], shot["receipt_sha256"]
+        if source is None and receipt is None:
+            unknown_frames += end-start
+            continue
+        source = _fingerprint(source)
+        _fingerprint(receipt)
+        groups.setdefault(source, []).append([start,end])
+    if cursor != frames:
+        raise ValueError("Source receipts do not cover the evaluated timeline")
+    repeated = []
+    for source, spans in groups.items():
+        if len(spans) < 2:
+            continue
+        runs = []
+        for start, end in spans:
+            if runs and runs[-1][1] == start:
+                runs[-1][1] = end
+            else:
+                runs.append([start,end])
+        repeated.append({"source_sha256":source,"shot_count":len(spans),"spans":spans,
+                         "total_frames":sum(end-start for start,end in spans),
+                         "longest_contiguous_frames":max(end-start for start,end in runs)})
+    return {"method":"source_hashes_from_supplied_production_receipts","unknown_frames":unknown_frames,
+            "repeated_sources":repeated,"human_approval_required":True}
 
 
 def normalize_rea(raw, *, brand, permission, permission_sha256, expected_sha256):

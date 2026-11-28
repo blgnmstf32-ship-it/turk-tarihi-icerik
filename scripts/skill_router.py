@@ -161,4 +161,4 @@ def reference_guidance(context, report):
     if not notes:
         return None
     return {"observations": summary, "skill_ids": [note["id"] for note in notes],
-            "assignment": "Check one distinct visual proof for each narration sentence before choosing motion or shot length."}
+            "assignment": "Check distinct visual proof before or during each claim. Verify repeated footage against source receipts before choosing cuts, framing or camera moves."}

@@ -196,14 +196,16 @@ def _rhythm_review(review, asset_id, plan):
             "events": list(compared.values()), "release_gate": False}
 
 
-def review_visual_learning(*, brand, asset_sha256, frames, reference=None, narration_visual=None):
-    from scripts.reference_learning import narrative_coverage, summarize
+def review_visual_learning(*, brand, asset_sha256, frames, reference=None, narration_visual=None, source_receipts=None):
+    from scripts.reference_learning import narrative_coverage, source_reuse, summarize
 
     result = {}
     if reference is not None:
         result["professional_reference"] = summarize(reference, brand=brand, excluded_sha256=asset_sha256)
     if narration_visual is not None:
         result["narration_visual"] = narrative_coverage(narration_visual, asset_sha256=asset_sha256, frames=frames)
+    if source_receipts is not None:
+        result["source_reuse"] = source_reuse(source_receipts, asset_sha256=asset_sha256, frames=frames)
     return result
 
 
@@ -232,7 +234,8 @@ def inspect_snapshot(snapshot, *, brand):
     editor_review = {"scenes": planned_reviews, "reference": reference}
     editor_review.update(review_visual_learning(brand=brand, asset_sha256=asset_id, frames=duration,
                                               reference=evidence.get("visual_learning_reference"),
-                                              narration_visual=evidence.get("narration_visual")))
+                                              narration_visual=evidence.get("narration_visual"),
+                                              source_receipts=evidence.get("source_receipts")))
     if "rhythm_review" in evidence:
         editor_review["rhythm"] = _rhythm_review(evidence["rhythm_review"], asset_id, plan)
     observations = evidence.get("observations", {})

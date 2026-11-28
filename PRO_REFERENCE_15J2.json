@@ -1,0 +1,1379 @@
+{
+  "stage": "15J.2",
+  "reference_asset_reuse_allowed": false,
+  "video_rendered": false,
+  "model_api_calls": 0,
+  "references": {
+    "history": {
+      "permission_receipt": {
+        "source": "NASA Kennedy Space Center, Apollo 11 retrospective",
+        "url": "https://commons.wikimedia.org/wiki/File:KSC-04-S-00294_(ksc_080504_apollo).webm",
+        "license": "PD-USGov-NASA",
+        "access": "Original 320x212 WebM. Local ASR and contact sheet reviewed descriptive audio/visual correspondence.",
+        "scope": "local_analysis_only"
+      },
+      "analysis_wall_seconds": 8.823,
+      "input_sha256": "5d4f2b58201f058c6dfb9a3b05d2489603daab6c631f5d9b4d3a6ba396ef2774",
+      "estimated_spans_shorter_than_200_ms": 0,
+      "color_sample_ranges": {
+        "sat": [
+          0.029,
+          0.455
+        ],
+        "mean_l": [
+          0.784,
+          58.196
+        ]
+      },
+      "summary": {
+        "reference_sha256": "5d4f2b58201f058c6dfb9a3b05d2489603daab6c631f5d9b4d3a6ba396ef2774",
+        "permission": "licensed_analysis",
+        "shot_count": 25,
+        "median_shot_seconds": 3.667,
+        "longest_shot_seconds": 13.417,
+        "motion_counts": {
+          "locked": 10,
+          "pull": 4,
+          "tilt": 4,
+          "push": 7
+        },
+        "transition_counts": {
+          "start": 1,
+          "dissolve": 17,
+          "fade": 3,
+          "cut": 1,
+          "jump": 2,
+          "other": 1
+        },
+        "animation_candidates_first_shot": 4,
+        "pixel_observations": {
+          "max_near_repeat_fraction": 0.1818,
+          "subject_minus_background_gray_range": [
+            -51.0,
+            121.0
+          ],
+          "focus_area_range": [
+            0.144,
+            0.535
+          ]
+        },
+        "editorial_checks": [
+          "show_claim_with_distinct_visual_evidence",
+          "compare_adjacent_shot_source_receipts",
+          "compare_subject_separation_and_framing",
+          "review_cut_positions_against_narration_beats"
+        ],
+        "asset_reuse_approved": false,
+        "human_interpretation_required": true
+      },
+      "normalized_reference": {
+        "schema_version": 1,
+        "brand": "tarih",
+        "source_sha256": "5d4f2b58201f058c6dfb9a3b05d2489603daab6c631f5d9b4d3a6ba396ef2774",
+        "permission": "licensed_analysis",
+        "permission_sha256": "096ca7e8e7070151eff192d8b54f5a4c3daee98d9d967c889d6438d8af67d596",
+        "engine": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "fps": [
+          12,
+          1
+        ],
+        "duration_frames": 1400,
+        "shots": [
+          {
+            "frames": [
+              0,
+              4
+            ],
+            "motion": "locked",
+            "transition": "start",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 9.5,
+              "background": 0.0
+            },
+            "framing": {
+              "center_x": 0.378,
+              "center_y": 0.534,
+              "area": 0.222
+            },
+            "palette": [
+              "#000002",
+              "#090d0f",
+              "#06090d",
+              "#131415",
+              "#1a1b1c"
+            ]
+          },
+          {
+            "frames": [
+              4,
+              78
+            ],
+            "motion": "locked",
+            "transition": "dissolve",
+            "moving_fraction": 0.4493,
+            "near_repeat_fraction": 0.0725,
+            "light_luma": {
+              "subject": 80.0,
+              "background": 0.0
+            },
+            "framing": {
+              "center_x": 0.353,
+              "center_y": 0.517,
+              "area": 0.227
+            },
+            "palette": [
+              "#010308",
+              "#1d2435",
+              "#5c6874",
+              "#334c6d",
+              "#93a9ba"
+            ]
+          },
+          {
+            "frames": [
+              78,
+              182
+            ],
+            "motion": "locked",
+            "transition": "fade",
+            "moving_fraction": 0.7273,
+            "near_repeat_fraction": 0.1818,
+            "light_luma": {
+              "subject": 75.0,
+              "background": 79.0
+            },
+            "framing": {
+              "center_x": 0.487,
+              "center_y": 0.509,
+              "area": 0.235
+            },
+            "palette": [
+              "#3e3f42",
+              "#6d6e6a",
+              "#a1a397",
+              "#000204",
+              "#7095d9"
+            ]
+          },
+          {
+            "frames": [
+              182,
+              208
+            ],
+            "motion": "pull",
+            "transition": "dissolve",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 106.0,
+              "background": 66.0
+            },
+            "framing": {
+              "center_x": 0.273,
+              "center_y": 0.634,
+              "area": 0.299
+            },
+            "palette": [
+              "#3c3232",
+              "#a9a69c",
+              "#090a0c",
+              "#5f5751",
+              "#837e74"
+            ]
+          },
+          {
+            "frames": [
+              208,
+              256
+            ],
+            "motion": "tilt",
+            "transition": "dissolve",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 33.0,
+              "background": 28.0
+            },
+            "framing": {
+              "center_x": 0.222,
+              "center_y": 0.729,
+              "area": 0.153
+            },
+            "palette": [
+              "#191d1d",
+              "#000204",
+              "#393e42",
+              "#b7cac8",
+              "#69787e"
+            ]
+          },
+          {
+            "frames": [
+              256,
+              317
+            ],
+            "motion": "push",
+            "transition": "dissolve",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 160.0,
+              "background": 187.0
+            },
+            "framing": {
+              "center_x": 0.505,
+              "center_y": 0.646,
+              "area": 0.535
+            },
+            "palette": [
+              "#bacab2",
+              "#959e85",
+              "#000202",
+              "#443c31",
+              "#6d6b54"
+            ]
+          },
+          {
+            "frames": [
+              317,
+              357
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 0.9714,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 107.0,
+              "background": 136.0
+            },
+            "framing": {
+              "center_x": 0.75,
+              "center_y": 0.5,
+              "area": 0.144
+            },
+            "palette": [
+              "#8893a9",
+              "#bcb7c4",
+              "#453526",
+              "#6d573c",
+              "#020305"
+            ]
+          },
+          {
+            "frames": [
+              357,
+              465
+            ],
+            "motion": "push",
+            "transition": "dissolve",
+            "moving_fraction": 0.9223,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 147.0,
+              "background": 114.0
+            },
+            "framing": {
+              "center_x": 0.32,
+              "center_y": 0.5,
+              "area": 0.402
+            },
+            "palette": [
+              "#89a1b5",
+              "#b5d1d3",
+              "#65738d",
+              "#010308",
+              "#3a3f5c"
+            ]
+          },
+          {
+            "frames": [
+              465,
+              489
+            ],
+            "motion": "tilt",
+            "transition": "dissolve",
+            "moving_fraction": 0.9474,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 127.0,
+              "background": 52.0
+            },
+            "framing": {
+              "center_x": 0.419,
+              "center_y": 0.573,
+              "area": 0.275
+            },
+            "palette": [
+              "#302c2a",
+              "#535853",
+              "#5bcc95",
+              "#449167",
+              "#030303"
+            ]
+          },
+          {
+            "frames": [
+              489,
+              510
+            ],
+            "motion": "locked",
+            "transition": "dissolve",
+            "moving_fraction": 0.75,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 150.0,
+              "background": 29.0
+            },
+            "framing": {
+              "center_x": 0.741,
+              "center_y": 0.408,
+              "area": 0.395
+            },
+            "palette": [
+              "#121412",
+              "#342921",
+              "#b7b1c0",
+              "#908181",
+              "#665148"
+            ]
+          },
+          {
+            "frames": [
+              510,
+              552
+            ],
+            "motion": "tilt",
+            "transition": "dissolve",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 74.0,
+              "background": 60.0
+            },
+            "framing": {
+              "center_x": 0.605,
+              "center_y": 0.307,
+              "area": 0.286
+            },
+            "palette": [
+              "#3e3d37",
+              "#595851",
+              "#1d1f1d",
+              "#000002",
+              "#7c7c7e"
+            ]
+          },
+          {
+            "frames": [
+              552,
+              614
+            ],
+            "motion": "push",
+            "transition": "dissolve",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 65.0,
+              "background": 24.0
+            },
+            "framing": {
+              "center_x": 0.672,
+              "center_y": 0.302,
+              "area": 0.2
+            },
+            "palette": [
+              "#191917",
+              "#2e2619",
+              "#000000",
+              "#594e3e",
+              "#8c8781"
+            ]
+          },
+          {
+            "frames": [
+              614,
+              638
+            ],
+            "motion": "push",
+            "transition": "jump",
+            "moving_fraction": 0.9474,
+            "near_repeat_fraction": 0.0526,
+            "light_luma": {
+              "subject": 53.0,
+              "background": 25.0
+            },
+            "framing": {
+              "center_x": 0.685,
+              "center_y": 0.223,
+              "area": 0.153
+            },
+            "palette": [
+              "#191a17",
+              "#362c1e",
+              "#000002",
+              "#5a4e3c",
+              "#878079"
+            ]
+          },
+          {
+            "frames": [
+              638,
+              720
+            ],
+            "motion": "tilt",
+            "transition": "fade",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 111.0,
+              "background": 80.0
+            },
+            "framing": {
+              "center_x": 0.763,
+              "center_y": 0.5,
+              "area": 0.345
+            },
+            "palette": [
+              "#05070c",
+              "#a3a38c",
+              "#7f7d6a",
+              "#d1d3c4",
+              "#47473d"
+            ]
+          },
+          {
+            "frames": [
+              720,
+              815
+            ],
+            "motion": "locked",
+            "transition": "dissolve",
+            "moving_fraction": 0.8333,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 71.0,
+              "background": 68.0
+            },
+            "framing": {
+              "center_x": 0.345,
+              "center_y": 0.724,
+              "area": 0.279
+            },
+            "palette": [
+              "#343439",
+              "#4f4f5d",
+              "#6b6a7e",
+              "#000002",
+              "#b2b0c2"
+            ]
+          },
+          {
+            "frames": [
+              815,
+              976
+            ],
+            "motion": "locked",
+            "transition": "dissolve",
+            "moving_fraction": 0.5321,
+            "near_repeat_fraction": 0.0385,
+            "light_luma": {
+              "subject": 54.0,
+              "background": 38.0
+            },
+            "framing": {
+              "center_x": 0.389,
+              "center_y": 0.552,
+              "area": 0.467
+            },
+            "palette": [
+              "#1d242d",
+              "#343a55",
+              "#000204",
+              "#595e84",
+              "#a0a2c3"
+            ]
+          },
+          {
+            "frames": [
+              976,
+              1005
+            ],
+            "motion": "pull",
+            "transition": "dissolve",
+            "moving_fraction": 0.875,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 68.0,
+              "background": 31.0
+            },
+            "framing": {
+              "center_x": 0.522,
+              "center_y": 0.585,
+              "area": 0.373
+            },
+            "palette": [
+              "#1c2026",
+              "#31364f",
+              "#494e77",
+              "#000102",
+              "#999dbf"
+            ]
+          },
+          {
+            "frames": [
+              1005,
+              1111
+            ],
+            "motion": "locked",
+            "transition": "dissolve",
+            "moving_fraction": 0.7228,
+            "near_repeat_fraction": 0.1188,
+            "light_luma": {
+              "subject": 71.0,
+              "background": 29.0
+            },
+            "framing": {
+              "center_x": 0.541,
+              "center_y": 0.606,
+              "area": 0.169
+            },
+            "palette": [
+              "#191d18",
+              "#384436",
+              "#9dc3b6",
+              "#000100",
+              "#6a7f6d"
+            ]
+          },
+          {
+            "frames": [
+              1111,
+              1216
+            ],
+            "motion": "push",
+            "transition": "dissolve",
+            "moving_fraction": 0.95,
+            "near_repeat_fraction": 0.05,
+            "light_luma": {
+              "subject": 86.0,
+              "background": 64.0
+            },
+            "framing": {
+              "center_x": 0.431,
+              "center_y": 0.363,
+              "area": 0.219
+            },
+            "palette": [
+              "#797263",
+              "#27261e",
+              "#aaa393",
+              "#4f4c3f",
+              "#000204"
+            ]
+          },
+          {
+            "frames": [
+              1216,
+              1241
+            ],
+            "motion": "locked",
+            "transition": "dissolve",
+            "moving_fraction": 0.1,
+            "near_repeat_fraction": 0.1,
+            "light_luma": {
+              "subject": 142.0,
+              "background": 37.0
+            },
+            "framing": {
+              "center_x": 0.416,
+              "center_y": 0.592,
+              "area": 0.333
+            },
+            "palette": [
+              "#afa169",
+              "#26241e",
+              "#4b3e28",
+              "#86693b",
+              "#000202"
+            ]
+          },
+          {
+            "frames": [
+              1241,
+              1265
+            ],
+            "motion": "push",
+            "transition": "dissolve",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 63.0,
+              "background": 102.0
+            },
+            "framing": {
+              "center_x": 0.248,
+              "center_y": 0.632,
+              "area": 0.277
+            },
+            "palette": [
+              "#312b2b",
+              "#605855",
+              "#807c77",
+              "#a9aea7",
+              "#020202"
+            ]
+          },
+          {
+            "frames": [
+              1265,
+              1318
+            ],
+            "motion": "locked",
+            "transition": "other",
+            "moving_fraction": 0.9792,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 149.0,
+              "background": 200.0
+            },
+            "framing": {
+              "center_x": 0.389,
+              "center_y": 0.5,
+              "area": 0.465
+            },
+            "palette": [
+              "#d2d8b4",
+              "#a2a88e",
+              "#3f3f2c",
+              "#707359",
+              "#000202"
+            ]
+          },
+          {
+            "frames": [
+              1318,
+              1362
+            ],
+            "motion": "locked",
+            "transition": "fade",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 138.0,
+              "background": 171.0
+            },
+            "framing": {
+              "center_x": 0.33,
+              "center_y": 0.571,
+              "area": 0.347
+            },
+            "palette": [
+              "#afb4b7",
+              "#807e70",
+              "#565750",
+              "#000204",
+              "#e1dac1"
+            ]
+          },
+          {
+            "frames": [
+              1362,
+              1370
+            ],
+            "motion": "pull",
+            "transition": "dissolve",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 120.0,
+              "background": 71.0
+            },
+            "framing": {
+              "center_x": 0.767,
+              "center_y": 0.311,
+              "area": 0.227
+            },
+            "palette": [
+              "#333135",
+              "#515154",
+              "#85858a",
+              "#cbcace",
+              "#040404"
+            ]
+          },
+          {
+            "frames": [
+              1370,
+              1400
+            ],
+            "motion": "pull",
+            "transition": "jump",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 124.0,
+              "background": 56.0
+            },
+            "framing": {
+              "center_x": 0.667,
+              "center_y": 0.307,
+              "area": 0.238
+            },
+            "palette": [
+              "#373339",
+              "#5a585d",
+              "#8a8a90",
+              "#cecfd5",
+              "#030406"
+            ]
+          }
+        ],
+        "animation_candidates": 4
+      }
+    },
+    "beauty-spot-local": {
+      "permission_receipt": {
+        "source": "Amirreza Vanaiy, Radfar Beauty Clinic promotional teaser",
+        "url": "https://vimeo.com/1084068041",
+        "license": "CC BY (as listed by the editor)",
+        "access": "Public 360x640 HLS rendition, stream copied without encoding. No verified spoken narration.",
+        "scope": "local_analysis_only"
+      },
+      "analysis_wall_seconds": 10.818,
+      "input_sha256": "4b2e04b21f7c21618b20d46994162dd46ee0fd520e6725afaac25e1072a47926",
+      "estimated_spans_shorter_than_200_ms": 4,
+      "color_sample_ranges": {
+        "sat": [
+          0.239,
+          0.493
+        ],
+        "mean_l": [
+          24.398,
+          63.12
+        ]
+      },
+      "summary": {
+        "reference_sha256": "4b2e04b21f7c21618b20d46994162dd46ee0fd520e6725afaac25e1072a47926",
+        "permission": "licensed_analysis",
+        "shot_count": 16,
+        "median_shot_seconds": 1.802,
+        "longest_shot_seconds": 3.37,
+        "motion_counts": {
+          "pull": 1,
+          "locked": 1,
+          "pan": 2,
+          "tilt": 1,
+          "push": 11
+        },
+        "transition_counts": {
+          "start": 1,
+          "cut": 14,
+          "jump": 1
+        },
+        "animation_candidates_first_shot": 2,
+        "pixel_observations": {
+          "max_near_repeat_fraction": 0.2692,
+          "subject_minus_background_gray_range": [
+            -35.5,
+            91.0
+          ],
+          "focus_area_range": [
+            0.137,
+            0.342
+          ]
+        },
+        "editorial_checks": [
+          "show_claim_with_distinct_visual_evidence",
+          "compare_adjacent_shot_source_receipts",
+          "compare_subject_separation_and_framing",
+          "review_cut_positions_against_narration_beats"
+        ],
+        "asset_reuse_approved": false,
+        "human_interpretation_required": true
+      },
+      "normalized_reference": {
+        "schema_version": 1,
+        "brand": "bakim",
+        "source_sha256": "4b2e04b21f7c21618b20d46994162dd46ee0fd520e6725afaac25e1072a47926",
+        "permission": "licensed_analysis",
+        "permission_sha256": "730ee562eeb94166babcaa6b24eb4848a2e029d94f71e2e22081dac3690232f3",
+        "engine": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "fps": [
+          30000,
+          1001
+        ],
+        "duration_frames": 743,
+        "shots": [
+          {
+            "frames": [
+              0,
+              70
+            ],
+            "motion": "pull",
+            "transition": "start",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 114.0,
+              "background": 86.0
+            },
+            "framing": {
+              "center_x": 0.438,
+              "center_y": 0.235,
+              "area": 0.151
+            },
+            "palette": [
+              "#815042",
+              "#130a0a",
+              "#4d2c23",
+              "#9b7063",
+              "#b7b8b4"
+            ]
+          },
+          {
+            "frames": [
+              70,
+              128
+            ],
+            "motion": "locked",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 78.0,
+              "background": 23.0
+            },
+            "framing": {
+              "center_x": 0.728,
+              "center_y": 0.759,
+              "area": 0.271
+            },
+            "palette": [
+              "#080506",
+              "#342624",
+              "#624236",
+              "#c99887",
+              "#906354"
+            ]
+          },
+          {
+            "frames": [
+              128,
+              154
+            ],
+            "motion": "pan",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 121.0,
+              "background": 30.0
+            },
+            "framing": {
+              "center_x": 0.5,
+              "center_y": 0.602,
+              "area": 0.305
+            },
+            "palette": [
+              "#080506",
+              "#6b757f",
+              "#b9bab6",
+              "#512b1b",
+              "#2d3646"
+            ]
+          },
+          {
+            "frames": [
+              154,
+              242
+            ],
+            "motion": "tilt",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 126.0,
+              "background": 64.0
+            },
+            "framing": {
+              "center_x": 0.5,
+              "center_y": 0.68,
+              "area": 0.316
+            },
+            "palette": [
+              "#040205",
+              "#887269",
+              "#62463d",
+              "#3c2a2c",
+              "#b3a69e"
+            ]
+          },
+          {
+            "frames": [
+              242,
+              295
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 0.7292,
+            "near_repeat_fraction": 0.25,
+            "light_luma": {
+              "subject": 159.0,
+              "background": 130.0
+            },
+            "framing": {
+              "center_x": 0.65,
+              "center_y": 0.798,
+              "area": 0.286
+            },
+            "palette": [
+              "#c6a699",
+              "#90776c",
+              "#d7d4cf",
+              "#604841",
+              "#221514"
+            ]
+          },
+          {
+            "frames": [
+              295,
+              299
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 135.0,
+              "background": 170.5
+            },
+            "framing": {
+              "center_x": 0.5,
+              "center_y": 0.919,
+              "area": 0.162
+            },
+            "palette": [
+              "#fcf2d8",
+              "#f0aa95",
+              "#f27464",
+              "#76564c",
+              "#261c1b"
+            ]
+          },
+          {
+            "frames": [
+              299,
+              356
+            ],
+            "motion": "pan",
+            "transition": "cut",
+            "moving_fraction": 0.7115,
+            "near_repeat_fraction": 0.2692,
+            "light_luma": {
+              "subject": 22.0,
+              "background": 29.0
+            },
+            "framing": {
+              "center_x": 0.5,
+              "center_y": 0.456,
+              "area": 0.331
+            },
+            "palette": [
+              "#00030a",
+              "#bf8975",
+              "#422720",
+              "#86655c",
+              "#c4bdb5"
+            ]
+          },
+          {
+            "frames": [
+              356,
+              410
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 166.0,
+              "background": 134.0
+            },
+            "framing": {
+              "center_x": 0.804,
+              "center_y": 0.801,
+              "area": 0.157
+            },
+            "palette": [
+              "#dd9880",
+              "#9a7569",
+              "#c1bbb4",
+              "#150d0d",
+              "#594542"
+            ]
+          },
+          {
+            "frames": [
+              410,
+              414
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 159.0,
+              "background": 153.0
+            },
+            "framing": {
+              "center_x": 0.587,
+              "center_y": 0.793,
+              "area": 0.342
+            },
+            "palette": [
+              "#fa8b75",
+              "#845850",
+              "#fcf3db",
+              "#1c1414",
+              "#9793a9"
+            ]
+          },
+          {
+            "frames": [
+              414,
+              471
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 118.0,
+              "background": 98.0
+            },
+            "framing": {
+              "center_x": 0.368,
+              "center_y": 0.415,
+              "area": 0.185
+            },
+            "palette": [
+              "#a47360",
+              "#040205",
+              "#845341",
+              "#afada4",
+              "#4e2d24"
+            ]
+          },
+          {
+            "frames": [
+              471,
+              526
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 0.98,
+            "near_repeat_fraction": 0.02,
+            "light_luma": {
+              "subject": 146.0,
+              "background": 104.0
+            },
+            "framing": {
+              "center_x": 0.478,
+              "center_y": 0.859,
+              "area": 0.272
+            },
+            "palette": [
+              "#101013",
+              "#cdcfc6",
+              "#987568",
+              "#d29880",
+              "#67463f"
+            ]
+          },
+          {
+            "frames": [
+              526,
+              530
+            ],
+            "motion": "push",
+            "transition": "jump",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 142.0,
+              "background": 149.5
+            },
+            "framing": {
+              "center_x": 0.607,
+              "center_y": 0.881,
+              "area": 0.187
+            },
+            "palette": [
+              "#171215",
+              "#f5fdf4",
+              "#f47d6d",
+              "#8f635a",
+              "#f2c599"
+            ]
+          },
+          {
+            "frames": [
+              530,
+              584
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 0.7347,
+            "near_repeat_fraction": 0.2449,
+            "light_luma": {
+              "subject": 133.0,
+              "background": 109.0
+            },
+            "framing": {
+              "center_x": 0.76,
+              "center_y": 0.859,
+              "area": 0.137
+            },
+            "palette": [
+              "#03060a",
+              "#e0c2b0",
+              "#9e644d",
+              "#d3987d",
+              "#3c2c28"
+            ]
+          },
+          {
+            "frames": [
+              584,
+              588
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 181.5,
+              "background": 108.5
+            },
+            "framing": {
+              "center_x": 0.5,
+              "center_y": 0.429,
+              "area": 0.28
+            },
+            "palette": [
+              "#0f0a0d",
+              "#fef6af",
+              "#f37459",
+              "#955138",
+              "#fcb689"
+            ]
+          },
+          {
+            "frames": [
+              588,
+              642
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 1.0,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 134.0,
+              "background": 122.0
+            },
+            "framing": {
+              "center_x": 0.307,
+              "center_y": 0.361,
+              "area": 0.295
+            },
+            "palette": [
+              "#c17b66",
+              "#e2a28d",
+              "#965b46",
+              "#0d070b",
+              "#633322"
+            ]
+          },
+          {
+            "frames": [
+              642,
+              743
+            ],
+            "motion": "push",
+            "transition": "cut",
+            "moving_fraction": 0.9792,
+            "near_repeat_fraction": 0.0,
+            "light_luma": {
+              "subject": 137.0,
+              "background": 144.0
+            },
+            "framing": {
+              "center_x": 0.556,
+              "center_y": 0.262,
+              "area": 0.263
+            },
+            "palette": [
+              "#030303",
+              "#c3c0b8",
+              "#c07f6b",
+              "#9d9d98",
+              "#744b3f"
+            ]
+          }
+        ],
+        "animation_candidates": 2
+      }
+    },
+    "beauty": {
+      "permission_receipt": {
+        "source": "cottonbro studio, A Cosmetic Product on the Sand",
+        "url": "https://www.pexels.com/video/a-cosmetic-product-on-the-sand-9748744/",
+        "license": "Pexels License",
+        "access": "Original 4096x2160 silent stock take. Used as lighting and focus reference only.",
+        "scope": "local_analysis_only"
+      },
+      "analysis_wall_seconds": 11.779,
+      "input_sha256": "59bd8c5aa293d202d9357f21a4448039df69a184fc1ac508add013376a54a23c",
+      "estimated_spans_shorter_than_200_ms": 0,
+      "color_sample_ranges": {
+        "sat": [
+          0.446,
+          0.446
+        ],
+        "mean_l": [
+          59.425,
+          59.425
+        ]
+      },
+      "summary": {
+        "reference_sha256": "59bd8c5aa293d202d9357f21a4448039df69a184fc1ac508add013376a54a23c",
+        "permission": "licensed_analysis",
+        "shot_count": 1,
+        "median_shot_seconds": 39.4,
+        "longest_shot_seconds": 39.4,
+        "motion_counts": {
+          "locked": 1
+        },
+        "transition_counts": {
+          "start": 1
+        },
+        "animation_candidates_first_shot": 0,
+        "pixel_observations": {
+          "max_near_repeat_fraction": 0.0031,
+          "subject_minus_background_gray_range": [
+            2.0,
+            2.0
+          ],
+          "focus_area_range": [
+            0.368,
+            0.368
+          ]
+        },
+        "editorial_checks": [
+          "show_claim_with_distinct_visual_evidence",
+          "compare_adjacent_shot_source_receipts",
+          "compare_subject_separation_and_framing",
+          "review_cut_positions_against_narration_beats"
+        ],
+        "asset_reuse_approved": false,
+        "human_interpretation_required": true
+      },
+      "normalized_reference": {
+        "schema_version": 1,
+        "brand": "bakim",
+        "source_sha256": "59bd8c5aa293d202d9357f21a4448039df69a184fc1ac508add013376a54a23c",
+        "permission": "licensed_analysis",
+        "permission_sha256": "1ae5c056a3611e00e0ba1d3cb5a9a4b444f69c9b31b9b89cfad6b831aaed2e59",
+        "engine": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "fps": [
+          25,
+          1
+        ],
+        "duration_frames": 985,
+        "shots": [
+          {
+            "frames": [
+              0,
+              985
+            ],
+            "motion": "locked",
+            "transition": "start",
+            "moving_fraction": 0.0439,
+            "near_repeat_fraction": 0.0031,
+            "light_luma": {
+              "subject": 145.0,
+              "background": 143.0
+            },
+            "framing": {
+              "center_x": 0.577,
+              "center_y": 0.591,
+              "area": 0.368
+            },
+            "palette": [
+              "#b48562",
+              "#9a6e4a",
+              "#c6a281",
+              "#dbbea2",
+              "#442d1b"
+            ]
+          }
+        ],
+        "animation_candidates": 0
+      }
+    }
+  },
+  "existing_15i3_receipt_review": {
+    "history": {
+      "method": "source_hashes_from_supplied_production_receipts",
+      "unknown_frames": 176,
+      "repeated_sources": [
+        {
+          "source_sha256": "555b134906c27cd397a4c0e4b5bc640af0d930d5e2dacbf716cf08b4428fba59",
+          "shot_count": 3,
+          "spans": [
+            [
+              0,
+              132
+            ],
+            [
+              132,
+              222
+            ],
+            [
+              222,
+              424
+            ]
+          ],
+          "total_frames": 424,
+          "longest_contiguous_frames": 424
+        }
+      ],
+      "human_approval_required": true
+    },
+    "beauty": {
+      "method": "source_hashes_from_supplied_production_receipts",
+      "unknown_frames": 237,
+      "repeated_sources": [
+        {
+          "source_sha256": "56827ea9282b24731546f4f0f9f18b23b531672e339052612747facb1e7bb413",
+          "shot_count": 2,
+          "spans": [
+            [
+              55,
+              235
+            ],
+            [
+              235,
+              418
+            ]
+          ],
+          "total_frames": 363,
+          "longest_contiguous_frames": 363
+        }
+      ],
+      "human_approval_required": true
+    }
+  }
+}

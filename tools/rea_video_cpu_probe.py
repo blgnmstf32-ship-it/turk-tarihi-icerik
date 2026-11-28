@@ -84,14 +84,14 @@ def main(argv):
     source, expected, output=argv
     source=Path(source).resolve(strict=True)
     output=Path(output)
-    if source.suffix.lower() != ".mp4" or not source.is_file() or source.stat().st_size > 240_000_000:
-        raise ValueError("Use a permitted local MP4 excerpt of at most 240 MB")
+    if source.suffix.lower() not in {".mp4", ".webm"} or not source.is_file() or source.stat().st_size > 240_000_000:
+        raise ValueError("Use a permitted local MP4 or WebM excerpt of at most 240 MB")
     if output.exists() or output.suffix != ".json":
         raise ValueError("Choose a new JSON output file")
     with source.open("rb") as stream:
         digest=file_digest(stream,"sha256").hexdigest()
     if digest != expected:
-        raise ValueError("Reviewed preview digest changed")
+        raise ValueError("Reviewed reference digest changed")
     start=perf_counter()
     info=video_info(source)
     if not 0 < info.duration <= 120 or not 1 <= info.fps <= 120:

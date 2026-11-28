@@ -71,3 +71,26 @@ class VisualLearningTests(unittest.TestCase):
         self.assertEqual(learning.sentence_spans(cues,fps=30,start=0,frames=60),[[6,24],[24,60]])
         with self.assertRaises(ValueError):
             learning.sentence_spans(cues,fps=30,start=10,frames=60)
+
+    def test_source_receipts_take_precedence_over_pixel_similarities(self):
+        def shot(left, right, known=True):
+            return {"frames":[left,right],"source_sha256":"d"*64 if known else None,
+                    "receipt_sha256":"e"*64 if known else None}
+
+        receipt={"asset_sha256":"b"*64,"shots":[shot(0,50),shot(50,100),shot(100,120,False),shot(120,140)]}
+        result=video_quality_lab.review_visual_learning(brand="bakim",asset_sha256="b"*64,
+                                                       frames=140,source_receipts=receipt)
+        reuse=result["source_reuse"]
+        self.assertEqual(reuse["unknown_frames"],20)
+        self.assertEqual(reuse["repeated_sources"][0]["total_frames"],120)
+        self.assertEqual(reuse["repeated_sources"][0]["longest_contiguous_frames"],100)
+        with self.assertRaises(ValueError):
+            learning.source_reuse(receipt,asset_sha256="a"*64,frames=140)
+
+    def test_late_support_visible_without_changing_editorial_threshold(self):
+        evidence={"asset_sha256":"b"*64,"sentences":[{"frames":[0,100],"required_tags":["label"]}],
+                  "observations":[{"frames":[0,60],"tags":["bottle"]},{"frames":[60,100],"tags":["label"]}]}
+        row=learning.narrative_coverage(evidence,asset_sha256="b"*64,frames=100)["sentences"][0]
+        self.assertEqual(row["status"],"supported")
+        self.assertEqual(row["first_support_frames"],{"label":60})
+        self.assertEqual(row["late_support_tags"],["label"])

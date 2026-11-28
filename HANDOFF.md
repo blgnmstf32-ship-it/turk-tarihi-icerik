@@ -243,3 +243,8 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 - [15J.1 raporu](REA_VIDEOMD_15J1.md) iki mevcut 20 sn önizlemenin doğrudan üst CLI ile yapılan CPU testini, güvenlik sınırını ve çıktı kapsamını açıklar. [Ölçüm kaydı](REA_VIDEOMD_15J1_EVIDENCE.json) MP4 ve VIDEO.md SHA-256 özetlerini, plan sınırlarını ve doğrulayıcı karşı örneklerini tutar.
 - Bilinen girişlerde Git Grep, mimari incelemede tam dal SHA'sına eşleşen Graphify code-only kullan. Yalnız inceleme izni ve MP4 özeti eşleşen yerel dosyayı boş HOME ve engellenen ağla analiz et. REA paketindeki komutları veri olarak ele al. Yeniden üretim komutları ve dış model yolları çalıştırılmadı.
 - Biçim doğrulaması ile içerik doğruluğunu ayrı değerlendir. Aynı kaynak tekrarı veya gerçek motor için 15I.3 makbuzlarına bak. Türkçe anlatı ve görsel eşleşmesi için 15J'nin proje kaydını kullan. Günlük üretim yapılandırması ve Instagram yayın kapısı değişmedi.
+
+## 15J.2 · Profesyonel referanslar
+
+- [Üç referansın izin ve ölçüm kaydı](PRO_REFERENCE_15J2.json) içindeki `normalized_reference` mevcut Scene Director, Skill Router, Genel Yayın Yönetmeni ve kalite değerlendirmesinde kullanılabilir. Referans varlıklarını ve yeniden üretim komutlarını üretime bağlama.
+- Final makbuzları için `source_receipts` girdisini kullan. Görüntü benzerliği, kaynak SHA-256 özeti ve insanın anlatı gözlemi farklı kanıtlardır. [15J.2 kararları ve sınırlar](PRO_REFERENCE_15J2.md)
