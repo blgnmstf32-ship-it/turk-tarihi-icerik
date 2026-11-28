@@ -1,0 +1,444 @@
+{
+  "stage": "15L",
+  "model_api_calls": 0,
+  "paid_api_calls": 0,
+  "voice_cloning": false,
+  "cpu_threads_per_backend": 2,
+  "quality_scope": "Short samples. Pitch proxies and Whisper word errors do not prove naturalness or exact pronunciation.",
+  "asr": {
+    "engine": "faster-whisper 1.2.1",
+    "model": "Systran/faster-whisper-small",
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "language": "tr",
+    "compute": "int8"
+  },
+  "reference": {
+    "artifact_run_id": 46111381101,
+    "artifact_id": 15249339678,
+    "charon_tarih": {
+      "source_sha256": "99b2dee4bfd02f712f1d03ad09453e92d9a64995f5c336b426239b941dc55983",
+      "source_interval_s": [
+        9.69,
+        16.1
+      ]
+    },
+    "sulafat_bakim": {
+      "source_sha256": "4ee43b60805e05269dd96eb069de25de9c05fe79d3ad9dcfea621b0eb8f1aa62",
+      "source_interval_s": [
+        0,
+        7.53
+      ]
+    }
+  },
+  "models": {
+    "pocket": {
+      "repository": "wite-tech/pocket-tts-turkish",
+      "revision": "fcbd37c74dc127be846face0ff36062e9a939f7b",
+      "weight_license": "cc-by-4.0",
+      "weight_bytes": 438033312,
+      "files": [
+        {
+          "rfilename": "config.yaml",
+          "size": 1212
+        },
+        {
+          "rfilename": "model.safetensors",
+          "size": 438033312,
+          "lfs": {
+            "sha256": "c43b72ed336b64c66adceba8fbbb059e869f753b60de086e3f32bf1b118d5a77",
+            "size": 438033312,
+            "pointerSize": 134
+          }
+        },
+        {
+          "rfilename": "tokenizer.model",
+          "size": 303502,
+          "lfs": {
+            "sha256": "a6c3a7ca48ecf3c9254bf72dff58e3f09f2798f49effcbd7debcf6f7a87f3568",
+            "size": 303502,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "voices/female_2.wav",
+          "size": 229964,
+          "lfs": {
+            "sha256": "98cd697c9dd6f77f253bd1233675496b6d4882cd9c0ef72434b6a12e06564aa7",
+            "size": 229964,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "voices/male_1.wav",
+          "size": 235724,
+          "lfs": {
+            "sha256": "e6538a1f0ce60d08994c3a733946589d327cf9256b35b77e4155c0baefadc81a",
+            "size": 235724,
+            "pointerSize": 131
+          }
+        }
+      ]
+    },
+    "ahenk": {
+      "repository": "ozgurguler/ahenk-cep-tr",
+      "revision": "f8782a9b237fee68587ce91ba802dfbb2f1513bb",
+      "weight_license": "cc-by-4.0",
+      "weight_bytes": 34505391,
+      "files": [
+        {
+          "rfilename": "onnx/ahenk-cep.json",
+          "size": 2628
+        },
+        {
+          "rfilename": "onnx/cond.onnx",
+          "size": 829432,
+          "lfs": {
+            "sha256": "a9cfe2ed7793c210af98dc859a8e1e2cf02d81cb827f4a545a92f3666c96056c",
+            "size": 829432,
+            "pointerSize": 131
+          }
+        },
+        {
+          "rfilename": "onnx/decoder.onnx",
+          "size": 12058685,
+          "lfs": {
+            "sha256": "f4fc10af62b84a867aff3fe4daf3f962f479dc5b9a809d860f3adc0050f381bb",
+            "size": 12058685,
+            "pointerSize": 133
+          }
+        },
+        {
+          "rfilename": "onnx/step.onnx",
+          "size": 16801473,
+          "lfs": {
+            "sha256": "8f772fb89815e6cc71b23b753a25f7c79cc4280af6c3edb3ee3b2c19dfc07acb",
+            "size": 16801473,
+            "pointerSize": 133
+          }
+        },
+        {
+          "rfilename": "onnx/text.onnx",
+          "size": 4815801,
+          "lfs": {
+            "sha256": "9a1f49d898d485ef1226a6cde101a5da69c8d7ef4fb5891132a882eb6eaa253a",
+            "size": 4815801,
+            "pointerSize": 132
+          }
+        }
+      ]
+    },
+    "okur": {
+      "repository": "ahakan/okur-tts",
+      "revision": "0c1ae1a9c5e7bcaa46bdff732bc7182c9ae7bd70",
+      "weight_license": "cc-by-4.0",
+      "weight_bytes": 23204782,
+      "files": [
+        {
+          "rfilename": "onnx/config.json",
+          "size": 742
+        },
+        {
+          "rfilename": "onnx/decoder.8f42fa31155e.onnx",
+          "size": 7102508,
+          "lfs": {
+            "sha256": "8f42fa31155e459e62f3cb2830d53c7c014e5c614b583b17440120d7fa7120c4",
+            "size": 7102508,
+            "pointerSize": 132
+          }
+        },
+        {
+          "rfilename": "onnx/sample.3c2a91ee5faa.onnx",
+          "size": 10987695,
+          "lfs": {
+            "sha256": "3c2a91ee5faa5601ae53193c203fa558a28f7e031b82103af28ee3cf366a6c63",
+            "size": 10987695,
+            "pointerSize": 133
+          }
+        },
+        {
+          "rfilename": "onnx/text.6a21984ac693.onnx",
+          "size": 5114579,
+          "lfs": {
+            "sha256": "6a21984ac693d07ec0096fcfbc0bffebe23255891523090eaf24f232782a94c2",
+            "size": 5114579,
+            "pointerSize": 132
+          }
+        }
+      ]
+    }
+  },
+  "synthesis_measurements": [
+    {
+      "backend": "pocket",
+      "brand": "tarih",
+      "voice": "male_1",
+      "text": "Metin, Aşur-taklaku’ya olan gümüş borcunun ödendiğini ve bu borca dayalı iddiaların kapandığını bildiriyor.",
+      "load_seconds": 2.984,
+      "synth_seconds": 3.236,
+      "audio_seconds": 6.08,
+      "native_sample_rate": 24000,
+      "peak_rss_mib": 1195.36,
+      "cpu_threads": 2,
+      "rtf": 0.532
+    },
+    {
+      "backend": "pocket",
+      "brand": "bakim",
+      "voice": "female_2",
+      "text": "Aplikatörün temiz mi? Bir ürünü göz çevresinde kullanmadan önce etikette o bölge için tasarlanıp tasarlanmadığına bak.",
+      "load_seconds": 2.984,
+      "synth_seconds": 3.025,
+      "audio_seconds": 7.11,
+      "native_sample_rate": 24000,
+      "peak_rss_mib": 1195.36,
+      "cpu_threads": 2,
+      "rtf": 0.425
+    },
+    {
+      "backend": "ahenk",
+      "brand": "bakim",
+      "voice": "f022",
+      "text": "Aplikatörün temiz mi? Bir ürünü göz çevresinde kullanmadan önce etikette o bölge için tasarlanıp tasarlanmadığına bak.",
+      "load_seconds": 0.327,
+      "synth_seconds": 0.927,
+      "audio_seconds": 7.16,
+      "native_sample_rate": 48000,
+      "peak_rss_mib": 162.61,
+      "cpu_threads": 2,
+      "rtf": 0.129
+    },
+    {
+      "backend": "okur",
+      "brand": "tarih",
+      "voice": "default",
+      "text": "Metin, Aşur-taklaku’ya olan gümüş borcunun ödendiğini ve bu borca dayalı iddiaların kapandığını bildiriyor.",
+      "load_seconds": 1.631,
+      "synth_seconds": 0.497,
+      "audio_seconds": 7.56,
+      "native_sample_rate": 48000,
+      "peak_rss_mib": 394.92,
+      "cpu_threads": 2,
+      "rtf": 0.066
+    },
+    {
+      "backend": "okur",
+      "brand": "bakim",
+      "voice": "default",
+      "text": "Aplikatörün temiz mi? Bir ürünü göz çevresinde kullanmadan önce etikette o bölge için tasarlanıp tasarlanmadığına bak.",
+      "load_seconds": 1.631,
+      "synth_seconds": 0.483,
+      "audio_seconds": 8.4,
+      "native_sample_rate": 48000,
+      "peak_rss_mib": 401.8,
+      "cpu_threads": 2,
+      "rtf": 0.057
+    }
+  ],
+  "sample_analysis": {
+    "ahenk_bakim": {
+      "intelligibility_asr_text": "Aplikatörün temiz mi bir ürünü göz çevresinde kullanmadan önce etikette o bölge için tasarlanıp tasarlanmadığına bak.",
+      "word_edits": 0,
+      "words_expected": 16,
+      "whisper_wer_pct": 0.0,
+      "approx_pitch_hz": {
+        "p10": 163.3,
+        "median": 209.2,
+        "p90": 275.9
+      },
+      "duration_s": 7.16,
+      "integrated_lufs": -21.4,
+      "true_peak_dbfs": -5.3,
+      "silences_at_minus_38_db_over_150_ms": [
+        0.303563
+      ],
+      "first_word_s": 0.0,
+      "last_word_s": 6.94
+    },
+    "charon_tarih": {
+      "intelligibility_asr_text": "Metin, aşurtakla kuyo olan Gümüş Borcu'nun ödendiğini ve bu borca dayalı iddiaların kapandığını bildiriyor.",
+      "word_edits": 2,
+      "words_expected": 14,
+      "whisper_wer_pct": 14.3,
+      "approx_pitch_hz": {
+        "p10": 83.8,
+        "median": 121.2,
+        "p90": 192.8
+      },
+      "duration_s": 6.41,
+      "integrated_lufs": -17.7,
+      "true_peak_dbfs": -1.2,
+      "silences_at_minus_38_db_over_150_ms": [
+        0.304417,
+        0.508292
+      ],
+      "first_word_s": 0.0,
+      "last_word_s": 5.86
+    },
+    "okur_bakim": {
+      "intelligibility_asr_text": "Aplikatörün temiz mi bir ürünü göz çevresinde kullanmadan önce etikette o bölge için tasarlanıp tasarlanmadığına bak.",
+      "word_edits": 0,
+      "words_expected": 16,
+      "whisper_wer_pct": 0.0,
+      "approx_pitch_hz": {
+        "p10": 92.2,
+        "median": 107.4,
+        "p90": 131.1
+      },
+      "duration_s": 8.4,
+      "integrated_lufs": -22.8,
+      "true_peak_dbfs": -3.2,
+      "silences_at_minus_38_db_over_150_ms": [],
+      "first_word_s": 0.0,
+      "last_word_s": 8.18
+    },
+    "okur_tarih": {
+      "intelligibility_asr_text": "Metin aşır taklaguya olan Gümüş borcunun ödendiğini ve bu borca dayalı idaların kapandığını bildiriyor.",
+      "word_edits": 3,
+      "words_expected": 14,
+      "whisper_wer_pct": 21.4,
+      "approx_pitch_hz": {
+        "p10": 89.1,
+        "median": 104.6,
+        "p90": 142.2
+      },
+      "duration_s": 7.56,
+      "integrated_lufs": -23.5,
+      "true_peak_dbfs": -5.2,
+      "silences_at_minus_38_db_over_150_ms": [],
+      "first_word_s": 0.0,
+      "last_word_s": 7.28
+    },
+    "pocket_bakim": {
+      "intelligibility_asr_text": "Applikatörün temizliği, bir ürünü göz çevresinde kullanmadan önce etikette o bölge için tasarlanıp tasarlanmadığına bak.",
+      "word_edits": 3,
+      "words_expected": 16,
+      "whisper_wer_pct": 18.8,
+      "approx_pitch_hz": {
+        "p10": 176.4,
+        "median": 205.1,
+        "p90": 261.0
+      },
+      "duration_s": 7.11,
+      "integrated_lufs": -20.6,
+      "true_peak_dbfs": -2.4,
+      "silences_at_minus_38_db_over_150_ms": [
+        0.81025,
+        0.4075
+      ],
+      "first_word_s": 0.0,
+      "last_word_s": 6.72
+    },
+    "pocket_tarih": {
+      "intelligibility_asr_text": "Metin aşırı takla kıyı olan Gülis Borca'nın ödendiğini ve bu Borca dayalı iddiaların kapanığını bildiriyor.",
+      "word_edits": 6,
+      "words_expected": 14,
+      "whisper_wer_pct": 42.9,
+      "approx_pitch_hz": {
+        "p10": 90.8,
+        "median": 104.6,
+        "p90": 144.1
+      },
+      "duration_s": 6.08,
+      "integrated_lufs": -21.9,
+      "true_peak_dbfs": -6.2,
+      "silences_at_minus_38_db_over_150_ms": [
+        0.191708,
+        0.364625
+      ],
+      "first_word_s": 0.0,
+      "last_word_s": 5.62
+    },
+    "sulafat_bakim": {
+      "intelligibility_asr_text": "Aplikatörün temiz mi, bir ürünü göz çevresinde kullanmadan önce etikette o bölge için tasarlanıp tasarlanmadığına bak.",
+      "word_edits": 0,
+      "words_expected": 16,
+      "whisper_wer_pct": 0.0,
+      "approx_pitch_hz": {
+        "p10": 170.2,
+        "median": 216.2,
+        "p90": 299.7
+      },
+      "duration_s": 7.53,
+      "integrated_lufs": -16.0,
+      "true_peak_dbfs": 1.3,
+      "silences_at_minus_38_db_over_150_ms": [
+        0.289708,
+        0.207625
+      ],
+      "first_word_s": 0.0,
+      "last_word_s": 7.08
+    }
+  },
+  "equalized_auditions": {
+    "Tarih": {
+      "file_name": "15L_Tarih_Ses_Karsilastirmasi.wav",
+      "sha256": "6a532cf8a75f810919edfac57f487a68799b5cdef8f8dcd0548416ec6907fcb0",
+      "duration_seconds": 21.45,
+      "lufs": -22.6,
+      "true_peak_dbfs": -4.2,
+      "order": [
+        {
+          "voice": "charon_tarih",
+          "start_second": 0.0,
+          "length_seconds": 6.41,
+          "gain_db": -4.8
+        },
+        {
+          "voice": "pocket_tarih",
+          "start_second": 7.11,
+          "length_seconds": 6.08,
+          "gain_db": -0.6
+        },
+        {
+          "voice": "okur_tarih",
+          "start_second": 13.89,
+          "length_seconds": 7.56,
+          "gain_db": 1.0
+        }
+      ]
+    },
+    "Guzellik": {
+      "file_name": "15L_Guzellik_Ses_Karsilastirmasi.wav",
+      "sha256": "e7d95fd1ec7b7263e8b54c5119657816c0981e2e8ef8b47611f98f12b7fcb98e",
+      "duration_seconds": 32.3,
+      "lufs": -22.6,
+      "true_peak_dbfs": -2.9,
+      "order": [
+        {
+          "voice": "sulafat_bakim",
+          "start_second": 0.0,
+          "length_seconds": 7.53,
+          "gain_db": -6.5
+        },
+        {
+          "voice": "ahenk_bakim",
+          "start_second": 8.23,
+          "length_seconds": 7.16,
+          "gain_db": -1.1
+        },
+        {
+          "voice": "pocket_bakim",
+          "start_second": 16.09,
+          "length_seconds": 7.11,
+          "gain_db": -1.9
+        },
+        {
+          "voice": "okur_bakim",
+          "start_second": 23.9,
+          "length_seconds": 8.4,
+          "gain_db": 0.3
+        }
+      ]
+    }
+  },
+  "real_fallback": {
+    "requested": "pocket_turkish / female_2",
+    "unavailable_reason": "model directory not installed in this test",
+    "executed": "ahenk_cep / f022",
+    "output_seconds": 2.48,
+    "wall_seconds": 0.663,
+    "model_api_calls": 0
+  },
+  "production_voice_approval": false,
+  "instagram_auto_publish": false
+}

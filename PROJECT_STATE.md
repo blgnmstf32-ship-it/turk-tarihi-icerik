@@ -502,3 +502,7 @@ NASA Apollo 11 belgeseli, CC BY Radfar güzellik tanıtımı ve Pexels ürün ç
 ## 15K · Geliştirme için REA yazılım analizi
 
 REA 6.10.1, MIT lisanslı FFmpeg Concat kaynağını ağsız olarak inceledi. 16 dosya, 15 JS ayrıştırması, 121 bulgu ve 156 grafik ilişkisi kaydedildi. Yerel geliştirme komutu gerçek kaynak ve simge bağlantısı kapısıyla test edildi. Günlük üretim ve MCP ayarları değişmedi. [15K raporu](REA_SOFTWARE_15K.md)
+
+## 15L · Yerel Türkçe TTS karşılaştırması
+
+Pocket TTS Turkish, Ahenk Cep ve Okur ile beş gerçek CPU okuması üretildi. SHA-256 doğrulanan mevcut Charon ve Sulafat kayıtları aynı metinden dinleme karşılaştırmalarına alındı. Ahenk Cep güzellik örneğinde 16/16 kelime eşleşmesi verdi. Tarih adayları özel ad ve akıcılık incelemesi gerektiriyor. Açıkça izinli yerel yedek güzellik testinde gerçek WAV üretti. 21 hedefli test geçti. Günlük anlatıcılar ve Instagram ayarı değişmedi. [Rapor](LOCAL_TTS_15L.md) · [Ölçümler](LOCAL_TTS_15L_EVIDENCE.json)

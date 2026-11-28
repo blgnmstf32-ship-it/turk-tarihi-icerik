@@ -253,3 +253,9 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 
 - [15K kanıtı ve çalıştırma sınırları](REA_SOFTWARE_15K.md). Yalnız izinli JavaScript kaynak çıktısı ve incelenmiş sabit REA paketiyle `python -m tools.rea_software_probe` kullan.
 - REA grafiğini Git Grep ile ilgili kaynak satırlarına bağla. Ham çıktı, analiz komutları ve REA/MCP kurulumunu günlük üretime taşıma.
+
+## 15L · Ücretsiz yerel ses denemeleri
+
+- [Aday, lisans, dinleme sırası ve süreler](LOCAL_TTS_15L.md) · [TTS ve kaynak makbuzları](LOCAL_TTS_15L_EVIDENCE.json). Yeni anlatıcı onayı için iki karşılaştırmayı dinlet.
+- Geliştirme ortamında sabitlenmiş paket, doğrulanmış yerel ağırlıklar ve tasarlanmış seslerle `python -m tools.local_tts_audition` kullanılabilir. `--fallback` yalnız isteğe bağlı yerel deneme için açıkça seçilir. Üretimin onaylı Gemini anlatıcıları değişmedi.
+- Üretimde Piper, dış ses klonlama, ücretli hizmet, kontrolsüz sağlayıcı geçişi veya otomatik paylaşım açma.
