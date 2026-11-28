@@ -214,3 +214,21 @@ def run_tool(context, *, topic, state, snapshots=None, preferred=None, cpu_avail
         if row["alternative"] in BINDINGS:
             agenda.append(row["alternative"])
     return report
+
+
+# These entry points are wired into the daily renderer. Other reviewed tools keep
+# their own entry points until a scene-level input contract is explicitly added.
+CINEMATIC_BINDINGS = {
+    "media:remotion": "remotion/daily15g_index.tsx",
+    "media:gsap": "remotion/daily15g_index.tsx:Scene",
+    "media:ffmpeg": "scripts/cinematic_visuals.py:reframe_stock",
+}
+
+
+def cinematic_binding(identifier, brand):
+    from scripts.scene_director import _engine
+
+    entrypoint = CINEMATIC_BINDINGS.get(identifier)
+    if entrypoint is None:
+        return None
+    return {**_engine(identifier, brand, registry_view()["entries"]), "entrypoint": entrypoint}

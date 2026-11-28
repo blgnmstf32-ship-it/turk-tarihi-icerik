@@ -35,15 +35,17 @@ const defaultArea = {left: 108, right: 122, titleTop: 286, captionTop: 1468};
 
 const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, theme: palette, safe}) => {
   const frame = useCurrentFrame();
+  const motion = s.motion ?? 'push';
+  const focus = s.focus ?? [50, 50];
   const t = ease(frame / Math.max(1, s.end - s.start - 1));
   const zoom = {
     push: 1.12 + t * .34, reveal: 1.26 - t * .17, track: 1.18 + t * .14,
     wide: 1.03 + t * .04, macro: 2.22 + t * .35, native: 1,
-  }[s.motion];
-  const slide = s.motion === 'track' ? -42 + 84 * t : s.motion === 'macro' ? 145 - 160 * t : 0;
-  const rise = s.motion === 'macro' ? -120 + 105 * t : 0;
+  }[motion];
+  const slide = motion === 'track' ? -42 + 84 * t : motion === 'macro' ? 145 - 160 * t : 0;
+  const rise = motion === 'macro' ? -120 + 105 * t : 0;
   const media: React.CSSProperties = {
-    width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${s.focus[0]}% ${s.focus[1]}%`,
+    width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${focus[0]}% ${focus[1]}%`,
     transform: `translate(${slide}px,${rise}px) scale(${zoom})`,
   };
   return <AbsoluteFill style={{backgroundColor: palette.ink, color: '#fff9ed', fontFamily: 'DejaVu Sans,sans-serif', overflow: 'hidden'}}>
@@ -82,7 +84,7 @@ const Reel: React.FC<Props> = ({brand, shots, captions, look, safeArea: safe = d
   const frame = useCurrentFrame();
   const at = frame / fps;
   const caption = captions.find(item => item.start <= at && at < item.end);
-  const palette = look ?? themes[brand] ?? themes.tarih;
+  const palette = look ?? (Object.hasOwn(themes, brand) ? themes[brand] : themes.tarih);
   const active = caption?.wordStarts.reduce((index, start, i) => start <= at ? i : index, -1);
   return <AbsoluteFill>
     {shots.map(s => <Sequence key={s.id} from={s.start} durationInFrames={s.end - s.start} premountFor={12}>

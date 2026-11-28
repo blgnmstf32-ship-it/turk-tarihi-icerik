@@ -331,6 +331,31 @@ def preflight(plan, state, *, previous_id=None, failures=None, available=None):
     return {**report, "report_sha256": report_id}
 
 
+def cinematic_route(scene, shot, brand, *, available):
+    """Resolve the visual brief with explicit runtime state and audited entry points."""
+    from scripts.reels_editorial import cinematic_brief
+    from scripts.tool_router import cinematic_binding
+
+    brief = cinematic_brief(scene, shot)
+    primary = brief["primary"]
+    planned = list(dict.fromkeys((primary, "media:remotion", "media:gsap")))
+    bindings = {identifier: cinematic_binding(identifier, brand) for identifier in planned}
+    if not {"media:remotion", "media:gsap"} <= available:
+        raise ValueError("The daily composition runtime is unavailable")
+    blocked = None
+    if bindings[primary] is None:
+        blocked = "no_daily_scene_binding"
+    elif primary not in available:
+        blocked = "renderer_unavailable"
+    selected = "media:remotion" if blocked else primary
+    motion = "track" if blocked and shot["footage"] else brief["motion"]
+    executed_recipe = [selected, "media:remotion", *(["media:gsap"] if motion != "native" else [])]
+    return {"treatment": brief["treatment"], "motion": motion, "primary": selected, "requested": primary,
+            "fallback": blocked, "planned": list(dict.fromkeys(executed_recipe)),
+            "binding_details": [bindings[name] for name in dict.fromkeys(executed_recipe)],
+            "review_skills": scene.get("review_skills", [])}
+
+
 def _load_topic(brand, topic_id, custom):
     if custom is not None:
         return _read(custom)

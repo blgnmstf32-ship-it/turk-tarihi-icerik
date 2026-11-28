@@ -16,7 +16,7 @@ import wave
 
 import numpy as np
 
-from scripts import audio_bed, capacity_15b as batch, gemini_tts, scene_director as director
+from scripts import audio_bed, capacity_15b as batch, cinematic_visuals, gemini_tts, scene_director as director
 from scripts import pilot_media_measure as measure, pilot_scene_repair as repair, video_quality_lab as lab
 from scripts.approved_pilot_replay import _timeline
 from scripts.auto_produce import audio_mix_command
@@ -398,6 +398,7 @@ def run(opts):
     _timeline(plan,out)
     final=out/'INSPECTION_REQUIRED.mp4'
     log=out/'REMOTION.log'
+    routed = None
     with TemporaryDirectory(dir=out) as temporary:
         work=Path(temporary)
         visual=work/'visual.mp4'
@@ -421,7 +422,14 @@ def run(opts):
             speech = None
             meter.measure('resume_normalize_voice',normalize)
         else:
+            public = work / 'cinematic-assets'
+            props['shots'], routed = cinematic_visuals.prepare(plan, shots, assets, licenses, public, meter)
+            assets = public
             meter.measure('remotion',render,props,assets,opts.browser.resolve(),visual,log)
+            batch.write(out/'CINEMATIC_EXECUTION.json', {
+                'scenes': cinematic_visuals.record_composition(routed, props['shots'], visual),
+                'api_calls': 0, 'scope': 'initial_visual_render',
+            })
             meter.measure('ffmpeg_mix',mix)
             qa,speech=meter.measure('actual_video_qa',evidence,final,plan,cues,dry,state,model)
         repair_report={'status':'unnecessary'}
@@ -440,8 +448,11 @@ def run(opts):
     checked=passes(qa) and media['audio_codec']=='aac' and media['video_frames']==cuts[-1]
     if checked:
         final.rename(out/'REVIEW_REQUIRED_REEL.mp4')
+    renderers = ['Remotion', 'FFmpeg']
+    if routed and any(row['engine'] == cinematic_visuals.GSAP for scene in routed for row in scene['executed']):
+        renderers.append('GSAP')
     outcome={'topic':key,'voice':take['voice'],'seconds':media['seconds'],'video_sha256':media['sha256'],'passed':checked,
-             'editorial_score':verdict['best']['total'],'renderers_executed':['Remotion','FFmpeg'],'api_calls_in_render':0,
+             'editorial_score':verdict['best']['total'],'renderers_executed':renderers,'api_calls_in_render':0,
              'instagram_published':False,'human_approval_required':True,'repair_status':repair_report['status']}
     if source_video:
         outcome['initial_video_sha256'] = status['video_sha256']

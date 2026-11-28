@@ -253,3 +253,17 @@ def write_review(output, topic, brand, narration, *, fixed_recording=False):
     if result["blockers"] or (not fixed_recording and result["status"] != "passes_edit_index"):
         raise ValueError(f"Reels editoryal ön kontrolü: {result['status']}. Rapor: {path}")
     return result
+
+
+def cinematic_brief(scene, shot):
+    """Choose a visual approach from the beat and its reviewed source."""
+    opening = scene["start_frame"] == 0
+    if shot["footage"]:
+        return {"treatment": "stock_detail" if opening else "stock_action",
+                "primary": "media:ffmpeg", "motion": "native"}
+    if shot["image"]:
+        motion = "push" if opening else {"macro": "macro", "collage": "reveal"}.get(
+            scene.get("kind"), "wide" if shot["layout"] % 2 else "track")
+        return {"treatment": "source_image", "primary": "media:remotion", "motion": motion}
+    return {"treatment": "representative_graphic", "primary": scene["render"]["primary"]["id"],
+            "motion": "reveal"}
