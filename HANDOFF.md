@@ -259,3 +259,9 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 - [Aday, lisans, dinleme sırası ve süreler](LOCAL_TTS_15L.md) · [TTS ve kaynak makbuzları](LOCAL_TTS_15L_EVIDENCE.json). Yeni anlatıcı onayı için iki karşılaştırmayı dinlet.
 - Geliştirme ortamında sabitlenmiş paket, doğrulanmış yerel ağırlıklar ve tasarlanmış seslerle `python -m tools.local_tts_audition` kullanılabilir. `--fallback` yalnız isteğe bağlı yerel deneme için açıkça seçilir. Üretimin onaylı Gemini anlatıcıları değişmedi.
 - Üretimde Piper, dış ses klonlama, ücretli hizmet, kontrolsüz sağlayıcı geçişi veya otomatik paylaşım açma.
+
+## 15M · AI video laboratuvarı
+
+- [15M model ve erişim karşılaştırması](AI_VIDEO_15M.md) · [Gerçek video, kaynak ve ölçüm makbuzları](AI_VIDEO_15M_EVIDENCE.json). Anonim Wan2.2 ZeroGPU iki kısa I2V klibi döndürdü. LTX T2V kota reddi ayrı kayıtlıdır.
+- `scene_director.plan_ai_video_insert` ve `tool_router.review_ai_video_preview` açıkça seçilen tek kısa sahneye ait laboratuvar girişleridir. Günlük sahne motoru ve Registry değişmedi. Demo ve üçüncü taraf ağırlık lisansını tekrar kontrol etmeden ticari yayın kararı verme.
+- Efes'i canlandırma olarak etiketle ve CC BY-SA atfını koru. Kozmetik örneği yalnız ürün görselleştirmesidir. Ücretli GPU, yeni anlatıcı, Piper, tam Reels ve otomatik yayın tetiklenmedi.

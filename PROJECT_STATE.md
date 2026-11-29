@@ -506,3 +506,9 @@ REA 6.10.1, MIT lisanslı FFmpeg Concat kaynağını ağsız olarak inceledi. 16
 ## 15L · Yerel Türkçe TTS karşılaştırması
 
 Pocket TTS Turkish, Ahenk Cep ve Okur ile beş gerçek CPU okuması üretildi. SHA-256 doğrulanan mevcut Charon ve Sulafat kayıtları aynı metinden dinleme karşılaştırmalarına alındı. Ahenk Cep güzellik örneğinde 16/16 kelime eşleşmesi verdi. Tarih adayları özel ad ve akıcılık incelemesi gerektiriyor. Açıkça izinli yerel yedek güzellik testinde gerçek WAV üretti. 21 hedefli test geçti. Günlük anlatıcılar ve Instagram ayarı değişmedi. [Rapor](LOCAL_TTS_15L.md) · [Ölçümler](LOCAL_TTS_15L_EVIDENCE.json)
+
+## 15M · Ücretsiz yapay zekâ video motoru
+
+Hugging Face'in herkese açık Wan2.2 I2V-A14B Lightning demosunda iki gerçek 3,3125 sn örnek üretildi. Efes ve kozmetik kliplerinin doğal kare hızı, siyah/donmuş kare sinyalleri ve REA hareket çıktıları yerelde ölçüldü. LTX metinden video denemesi 120 sn isteğe karşı 56 sn kota nedeniyle çıktı oluşturmadı. [Motorlar, lisans ve GPU erişim raporu](AI_VIDEO_15M.md) · [Ölçüm ve kaynak makbuzları](AI_VIDEO_15M_EVIDENCE.json)
+
+AI Video Router, Scene Director ve Tool Router'a ücretli çağrı içermeyen isteğe bağlı laboratuvar kararı ve yerel kalite incelemesi ekler. Girdi hash'i, dönüştürme izni ve ücret/kota doğrulaması ayrı kapılardır. Yeni günlük üretim rotası, tam Reels, ücretli hizmet veya otomatik yayın açılmadı. Mevcut motorlar, 40 uzman, 175 Registry girdisi, Charon ve Sulafat korundu.

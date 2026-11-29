@@ -1,0 +1,390 @@
+{
+  "phase": "15M",
+  "stage_branch": "stage-15i-cinematic",
+  "baseline_commit": "d2ad99732addc37848b72a710429d214f73fd251",
+  "baseline_graph": {
+    "repository": "blgnmstf32-ship-it/turk-tarihi-icerik",
+    "source_sha": "d2ad99732addc37848b72a710429d214f73fd251",
+    "graphify_version": "0.9.121",
+    "code_only": true,
+    "api_requests": 0,
+    "files": 140,
+    "nodes": 1537,
+    "edges": 4939,
+    "graph_bytes": 1787836,
+    "graph_sha256": "77bea6385f9404a4ef95535076c490eedd215264319fec7eccc878ca2dadf587",
+    "extract_seconds": 4.168
+  },
+  "runtime_provenance": {
+    "free_calls_only": true,
+    "provider_api_calls": 3,
+    "paid_api_calls": 0,
+    "paid_gpu_seconds": 0,
+    "known_provider_cost_usd": 0,
+    "public_route": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+    "public_app_revision": "1ff7432a88d7827eb787ef10c15cbc5c85c841a2",
+    "account_authenticated": false,
+    "local_cuda_detected": false,
+    "local_system_ram_gib_approx": 9.7,
+    "local_logical_cpus": 9,
+    "provider_actual_gpu_time_observed": false,
+    "provider_actual_vram_ram_observed": false,
+    "wall_time_includes_client_queue_inference_and_download": true,
+    "t2v": {
+      "provider": "Lightricks/ltx-video-distilled",
+      "app_revision": "8a42e93469c66b62d794b83a4233f5fc8439e2b5",
+      "status": "quota_denied",
+      "quota_requested_seconds": 120,
+      "quota_remaining_seconds": 56,
+      "elapsed_wall_seconds": 16.507,
+      "media_generated": false
+    }
+  },
+  "verified_model_cards": [
+    {
+      "id": "Kijai/WanVideo_comfy",
+      "revision": "8260d429d19fd7a72304cad059160b95d843913f",
+      "license_field": null
+    },
+    {
+      "id": "Lightricks/LTX-2.5",
+      "revision": "69ecadd4932572caf956135d41cbcdbd697aa442",
+      "license_field": "other"
+    },
+    {
+      "id": "Lightricks/LTX-Video",
+      "revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+      "license_field": "other"
+    },
+    {
+      "id": "Wan-AI/Wan2.1-T2V-1.3B",
+      "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+      "license_field": "apache-2.0"
+    },
+    {
+      "id": "Wan-AI/Wan2.2-I2V-A14B",
+      "revision": "206a9ee1b7bfaaf8f7e4d81335650533490646a3",
+      "license_field": "apache-2.0"
+    },
+    {
+      "id": "Wan-AI/Wan2.2-T2V-A14B",
+      "revision": "c8c270b13ee05bfa474194ac9fb07a5868a97cea",
+      "license_field": "apache-2.0"
+    },
+    {
+      "id": "Wan-AI/Wan2.2-TI2V-5B",
+      "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+      "license_field": "apache-2.0"
+    },
+    {
+      "id": "cbensimon/Wan2.2-I2V-A14B-bf16-Diffusers",
+      "revision": "1f424b0caf6617cfb63822bb0298331bcf44e0e1",
+      "license_field": null
+    },
+    {
+      "id": "cbensimon/WanTransformer3DModel-sm120-cu130-raa",
+      "revision": "81e794f80b118f78d9f1f7fec4efe445c392eb61",
+      "license_field": null
+    },
+    {
+      "id": "lightx2v/Wan2.2-Lightning",
+      "revision": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e",
+      "license_field": "apache-2.0"
+    },
+    {
+      "id": "tencent/HunyuanVideo-1.5",
+      "revision": "9b49404b3f5df2a8f0b31df27a0c7ab872e7b038",
+      "license_field": "other"
+    },
+    {
+      "id": "tencent/HunyuanVideo",
+      "revision": "6204ad6aea1a77ff5aba337c88278bb9500eb37d",
+      "license_field": "other"
+    }
+  ],
+  "reviewed_project_source_revisions": {
+    "Wan2.2": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+    "WanGP": "f1fcb1e169d86abfcefe6aeb72cd670c25090456",
+    "LTX-Video": "50f0aef1297574a4b29acbdb874e3a363a6d5f2e",
+    "HunyuanVideo": "4eda9cb44c3be82a6b9c4261897cb6bd3cfb084e",
+    "ComfyUI": "5f0d863aa0c52425ff27d48747bc45f9ab83c454",
+    "MoneyPrinterTurbo": "349192015052bdc076b8534aa932d24c0f64fd5f",
+    "Wan2.1": "9737cba9c1c3c4d04b33fcad41c111989865d315",
+    "HunyuanVideo-1.5": "60783e704160023913bee78f0b47036d393d4dfa",
+    "LTX-2": "c3a7efb18256cba2d76cc32f5b47811d7c9ad642"
+  },
+  "real_samples": {
+    "history": {
+      "provider_test": {
+        "case": "history",
+        "outcome": "video_returned",
+        "wall_seconds": 54.696,
+        "provider_seed": 3225,
+        "bytes": 782046
+      },
+      "model": "Wan2.2-I2V-A14B / Lightning",
+      "frame_request_seconds": 3.2,
+      "steps": 4,
+      "guidance": [
+        1,
+        1
+      ],
+      "mode": "i2v",
+      "input": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ephesus_Celsus_Library.jpg",
+        "author": "Xayala Mammadli",
+        "license": "CC BY-SA 4.0",
+        "uploaded_crop_sha256": "21ce82bca567c4d8cf2b29b367a30fc72b6f4a5654fc121a18c9b7cb06deba52",
+        "approved_scope": "public reference for a short lab trial"
+      },
+      "local_trial_decision": {
+        "status": "manual_trial_candidate",
+        "reasons": [],
+        "model": "wan22-i2v-a14b-lightning",
+        "mode": "i2v",
+        "brand": "tarih",
+        "label": "Yapay zekâ ile temsili canlandırma",
+        "weights_license": "Apache-2.0 upstream",
+        "input_sha256": "21ce82bca567c4d8cf2b29b367a30fc72b6f4a5654fc121a18c9b7cb06deba52",
+        "review_required": true,
+        "automatic_generation": false,
+        "production_approved": false,
+        "scene_id": "s01",
+        "scene_plan_sha256": "2d65d154eb9cb8e90f5e23ce69a3ddfeae93feb49af0d604d6f2f81fcbc4ebdb"
+      },
+      "raw_clip_quality_lab": {
+        "scope": "picture_only",
+        "asset_sha256": "f78e9face35cfb312835e6599380b9205c98e7f2d3f5aa7265acf30d8b8e1f78",
+        "resolution": [
+          832,
+          624
+        ],
+        "fps": [
+          16,
+          1
+        ],
+        "duration_frames": 53,
+        "duration_seconds": 3.3125,
+        "observations": {
+          "black_frames": [
+            {
+              "collector": "ffmpeg-blackdetect",
+              "values": {
+                "unexpected_black_frames": 0
+              }
+            }
+          ],
+          "frozen_frames": [
+            {
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              }
+            }
+          ]
+        },
+        "human_approval_required": true,
+        "publication_ready": false
+      },
+      "rea": {
+        "upstream_commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "duration_wall_seconds": 1.45,
+        "model_calls": 0,
+        "shot_count": 1,
+        "measured_motion": {
+          "camera_traj": "pan_left",
+          "zoom_per_s": 0.0027925564235573574,
+          "pan_px_per_s": 31.212121407499296,
+          "pair_mad_median": 8.671440972222221,
+          "moving_pair_ratio": 1.0,
+          "start_end_mad": 38.03097152709961,
+          "dup_ratio": 0.0,
+          "sign_flip_rate": 0.0
+        },
+        "inferred_camera": {
+          "support": "fixed",
+          "motion": "planar_zoom_pan",
+          "move": "pan / track",
+          "trajectory": "pan_left",
+          "shake": 0.0
+        }
+      },
+      "delivery": {
+        "file": "15M_Efes_Temsili_Canlandirma.mp4",
+        "encoded_only_for_label": true,
+        "quality_lab": {
+          "scope": "picture_only",
+          "asset_sha256": "53caeee2c121e1fcfa3339e3b7ade865a724d83192966c1a49f298294848b9dc",
+          "resolution": [
+            832,
+            624
+          ],
+          "fps": [
+            16,
+            1
+          ],
+          "duration_frames": 53,
+          "duration_seconds": 3.3125,
+          "observations": {
+            "black_frames": [
+              {
+                "collector": "ffmpeg-blackdetect",
+                "values": {
+                  "unexpected_black_frames": 0
+                }
+              }
+            ],
+            "frozen_frames": [
+              {
+                "collector": "ffmpeg-freezedetect",
+                "values": {
+                  "unexpected_frozen_frames": 0
+                }
+              }
+            ]
+          },
+          "human_approval_required": true,
+          "publication_ready": false
+        },
+        "sha256": "53caeee2c121e1fcfa3339e3b7ade865a724d83192966c1a49f298294848b9dc"
+      }
+    },
+    "beauty": {
+      "provider_test": {
+        "case": "beauty",
+        "outcome": "video_returned",
+        "wall_seconds": 54.615,
+        "provider_seed": 4215,
+        "bytes": 154400
+      },
+      "model": "Wan2.2-I2V-A14B / Lightning",
+      "frame_request_seconds": 3.2,
+      "steps": 4,
+      "guidance": [
+        1,
+        1
+      ],
+      "mode": "i2v",
+      "input": {
+        "source": "https://www.pexels.com/photo/close-up-of-a-dropper-with-skincare-serum-30229017/",
+        "author": "Ani Coloca",
+        "license": "Pexels License",
+        "uploaded_crop_sha256": "02019ce666c557a967e8979b0eaa72db6ccee6bc6b9bc6e57cef5d4ab47852b5",
+        "approved_scope": "public reference for a short lab trial"
+      },
+      "local_trial_decision": {
+        "status": "manual_trial_candidate",
+        "reasons": [],
+        "model": "wan22-i2v-a14b-lightning",
+        "mode": "i2v",
+        "brand": "bakim",
+        "label": "Yapay zekâ ile ürün görselleştirmesi",
+        "weights_license": "Apache-2.0 upstream",
+        "input_sha256": "02019ce666c557a967e8979b0eaa72db6ccee6bc6b9bc6e57cef5d4ab47852b5",
+        "review_required": true,
+        "automatic_generation": false,
+        "production_approved": false,
+        "scene_id": "s01",
+        "scene_plan_sha256": "4dd9eee7dad5aff850005d545bdfc842c83d4a4508bc175675ccb9c6bd36a8c3"
+      },
+      "raw_clip_quality_lab": {
+        "scope": "picture_only",
+        "asset_sha256": "ebf56e50a1e394822fa21806e848e4c8e1ace7c87b0d37d833781d5701356798",
+        "resolution": [
+          624,
+          832
+        ],
+        "fps": [
+          16,
+          1
+        ],
+        "duration_frames": 53,
+        "duration_seconds": 3.3125,
+        "observations": {
+          "black_frames": [
+            {
+              "collector": "ffmpeg-blackdetect",
+              "values": {
+                "unexpected_black_frames": 0
+              }
+            }
+          ],
+          "frozen_frames": [
+            {
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              }
+            }
+          ]
+        },
+        "human_approval_required": true,
+        "publication_ready": false
+      },
+      "rea": {
+        "upstream_commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "duration_wall_seconds": 1.583,
+        "model_calls": 0,
+        "shot_count": 1,
+        "measured_motion": {
+          "camera_traj": "push_in",
+          "zoom_per_s": 5.773104945205887e-07,
+          "pan_px_per_s": 0.14868222785160065,
+          "pair_mad_median": 1.297470703125,
+          "moving_pair_ratio": 0.9791666666666666,
+          "start_end_mad": 22.719287872314453,
+          "dup_ratio": 0.0,
+          "sign_flip_rate": 0.6923076923076923
+        },
+        "inferred_camera": {
+          "support": "fixed",
+          "motion": "static_with_subject_motion",
+          "move": "push-in",
+          "trajectory": "push_in",
+          "shake": 0.692
+        }
+      },
+      "delivery": {
+        "file": "15M_Kozmetik_Makro.mp4",
+        "encoded_only_for_label": true,
+        "quality_lab": {
+          "scope": "picture_only",
+          "asset_sha256": "e369e0661c599f0582ebe1fb9c3161528838d525698157d61876e0ebd2b64d24",
+          "resolution": [
+            624,
+            832
+          ],
+          "fps": [
+            16,
+            1
+          ],
+          "duration_frames": 53,
+          "duration_seconds": 3.3125,
+          "observations": {
+            "black_frames": [
+              {
+                "collector": "ffmpeg-blackdetect",
+                "values": {
+                  "unexpected_black_frames": 0
+                }
+              }
+            ],
+            "frozen_frames": [
+              {
+                "collector": "ffmpeg-freezedetect",
+                "values": {
+                  "unexpected_frozen_frames": 0
+                }
+              }
+            ]
+          },
+          "human_approval_required": true,
+          "publication_ready": false
+        },
+        "sha256": "e369e0661c599f0582ebe1fb9c3161528838d525698157d61876e0ebd2b64d24"
+      }
+    }
+  },
+  "publish_approved": false,
+  "instagram_auto_publish": false
+}
