@@ -553,3 +553,7 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 - Yeni hesap açılmadı. Mevcut takipçi, gönderi ve medya dosyalarına dokunulmadı. 16B profil paketinde seçilen iki profil fotoğrafı, logolar ve kopyalanabilir profil metinleri bulunur.
 - Reels ve JPEG/MP4 hikâyeler için marka bazlı hesap kontrolü ve insan onaylı paket işleme eklendi. Salt okunur verify, yayınlanmamış prepare ve ayrıca izin verilen publish aşamaları ayrıdır. Yeniden denemede aynı Meta kapsayıcısı ve yayın durumu kullanılır.
 - GitHub'da marka ortamları, Meta uygulaması izinleri ve dosya sunucusu doğrulaması bekliyor. Her iki Meta bağlantısı verify ile görülmeden canlı çalışır kabul etme. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
+
+### 16B · Facebook Sayfası gerektirmeyen yol
+
+Kullanıcı her iki mevcut Instagram hesabını telefonunda açabildiğini doğruladı. Unified Login, mevcut hesapları Meta işletme portföyü üzerinden kurulum yoluna ekler. Salt okunur doğrulama doğru portföy, atanmış hesap ID'si, kullanıcı adı ve yayın kotasını kontrol eder. Facebook Sayfası bağlantısı mevcut varsayılan olarak korunur. İki yetkilendirme ve canlı doğrulama portföy bağlantısını bekler. Gerçek yayın kapalı. [Kurulum](INSTAGRAM_16B.md#facebook-sayfası-olmadan-bağlantı)

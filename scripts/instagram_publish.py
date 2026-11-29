@@ -19,6 +19,7 @@ import requests
 from scripts.instagram_brand import profiles
 
 META = "https://graph.facebook.com/v25.0"
+META_UNIFIED = "https://graph.facebook.com/v27.0"
 BRANDS = ("tarih", "bakim")
 APPROVE = "I_APPROVE_THIS_POST"
 TYPES = {"reel": (".mp4", "video/mp4"), "story_video": (".mp4", "video/mp4"),
@@ -123,6 +124,8 @@ def check_media(item, *, requester=requests, clock=time.monotonic):
 class MetaClient:
     def __init__(self, kind, env, *, session=None):
         self.brand = kind
+        self.auth_mode = env.get("IG_AUTH_MODE") or "facebook_page"
+        self.business_id = env.get("IG_BUSINESS_ID")
         self.page_id = env.get("IG_PAGE_ID")
         self.account_id = env.get("IG_USER_ID")
         self.username = env.get("IG_EXPECTED_USERNAME", "").lower()
@@ -130,15 +133,22 @@ class MetaClient:
         self.account_type = env.get("IG_ACCOUNT_TYPE", "")
         self.token = env.get("IG_ACCESS_TOKEN")
         self.session = session or requests.Session()
-        if not self.token or not numeric_id(self.page_id) or not numeric_id(self.account_id):
-            raise PermissionError("Configure the Meta Page ID, Instagram ID and Page token in the brand environment")
+        if self.auth_mode not in {"facebook_page", "unified"}:
+            raise ValueError("Unsupported Instagram authentication mode")
+        self.api = META_UNIFIED if self.auth_mode == "unified" else META
+        if not self.token or not numeric_id(self.account_id):
+            raise PermissionError("Configure the Instagram account ID and authorized Meta token")
+        if self.auth_mode == "unified" and not numeric_id(self.business_id):
+            raise PermissionError("Configure the linked Meta business portfolio ID")
+        if self.auth_mode == "facebook_page" and not numeric_id(self.page_id):
+            raise PermissionError("Configure the linked Facebook Page ID")
         if not re.fullmatch(r"[a-z0-9._]{1,30}", self.username):
             raise PermissionError("Confirm the existing Instagram handle in the protected brand environment")
 
     def request(self, method, route, data=None):
         try:
             kwargs = {"params" if method == "GET" else "data": data}
-            response = self.session.request(method, f"{META}/{route}", allow_redirects=False, timeout=(8, 30),
+            response = self.session.request(method, f"{self.api}/{route}", allow_redirects=False, timeout=(8, 30),
                                             headers={"Authorization": f"Bearer {self.token}"}, **kwargs)
         except requests.RequestException:
             raise RuntimeError(f"Meta {method} request failed. Check status before any retry.") from None
@@ -152,13 +162,25 @@ class MetaClient:
             raise RuntimeError(f"Meta {method} did not confirm the operation")
         return result
 
+    def authorized_account(self):
+        if self.auth_mode == "facebook_page":
+            page = self.request("GET", self.page_id, {"fields": "instagram_business_account{id,username}"})
+            return page.get("instagram_business_account") or {}
+        business = self.request("GET", "me", {"fields": "client_business_id"})
+        if business.get("client_business_id") != self.business_id:
+            raise PermissionError("Meta token belongs to an unexpected business portfolio")
+        assigned = self.request("GET", "me/assigned_instagram_accounts", {"fields": "id,username", "limit": 100})
+        accounts = assigned.get("data")
+        if not isinstance(accounts, list):
+            raise RuntimeError("Meta did not return the assigned Instagram accounts")
+        return next((row for row in accounts if isinstance(row, dict) and row.get("id") == self.account_id), {})
+
     def verify(self):
-        page = self.request("GET", self.page_id, {"fields": "instagram_business_account{id,username}"})
-        account = page.get("instagram_business_account") or {}
+        account = self.authorized_account()
         handle = account.get("username")
         if account.get("id") != self.account_id or not isinstance(handle, str) or handle.lower() not in {
                 self.username, self.target}:
-            raise PermissionError("Meta Page is linked to an unexpected Instagram account or handle")
+            raise PermissionError("Meta is linked to an unexpected Instagram account or handle")
         rows = self.request("GET", f"{self.account_id}/content_publishing_limit",
                             {"fields": "quota_usage,config"}).get("data", [])
         if len(rows) != 1:
@@ -166,7 +188,7 @@ class MetaClient:
         used, cap = rows[0].get("quota_usage"), rows[0].get("config", {}).get("quota_total")
         if type(used) is not int or type(cap) is not int or not 0 <= used <= cap:
             raise RuntimeError("Meta publishing quota response was invalid")
-        return {"brand": self.brand, "account_link_verified": True, "handle_matched": True,
+        return {"brand": self.brand, "auth_mode": self.auth_mode, "account_link_verified": True, "handle_matched": True,
                 "target_handle_active": handle.lower() == self.target, "available_api_posts": cap - used,
                 "business_type_declared_by_owner": self.account_type == "BUSINESS"}
 

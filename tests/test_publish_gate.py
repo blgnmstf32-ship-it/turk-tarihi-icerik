@@ -69,6 +69,41 @@ class ApprovedBatchTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.client.verify()
 
+    def unified_client(self):
+        return self.api.MetaClient("bakim", {
+            "IG_AUTH_MODE": "unified", "IG_BUSINESS_ID": "330", "IG_USER_ID": "220",
+            "IG_EXPECTED_USERNAME": "example.user", "IG_ACCESS_TOKEN": "sandbox-token",
+        }, session=self.session)
+
+    def test_unified_verifies_no_page_with_derived_portfolio_and_account(self):
+        client = self.unified_client()
+        self.responses({"client_business_id": "330"},
+                       {"data": [{"id": "221", "username": "other"}, {"id": "220", "username": "example.user"}]},
+                       self.quota())
+        result = client.verify()
+        self.assertEqual(result["auth_mode"], "unified")
+        self.assertEqual(result["available_api_posts"], 96)
+        self.assertEqual([call.args for call in self.session.request.call_args_list], [
+            ("GET", self.api.META_UNIFIED + "/me"),
+            ("GET", self.api.META_UNIFIED + "/me/assigned_instagram_accounts"),
+            ("GET", self.api.META_UNIFIED + "/220/content_publishing_limit"),
+        ])
+
+    def test_unified_wrong_portfolio_does_not_read_assets_or_publish(self):
+        client = self.unified_client()
+        self.responses({"client_business_id": "331"})
+        with self.assertRaisesRegex(PermissionError, "portfolio"):
+            client.verify()
+        self.session.request.assert_called_once()
+
+    def test_unified_does_not_accept_matching_username_on_another_account(self):
+        client = self.unified_client()
+        self.responses({"client_business_id": "330"},
+                       {"data": [{"id": "221", "username": "example.user"}]})
+        with self.assertRaisesRegex(PermissionError, "unexpected Instagram account"):
+            client.verify()
+        self.assertEqual(self.session.request.call_count, 2)
+
     def test_approval_binds_digest_media_host_account_and_expiry(self):
         path = self.folder / "approval.json"
         self.assertEqual(self.api.load_approval(path, self.digest, "tarih", "media.example.com"), self.approval)
