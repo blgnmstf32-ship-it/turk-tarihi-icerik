@@ -281,3 +281,10 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 29 Kasım 2026. `c4620fb` tabanından Reşit Taşı ve Güneş Koruyucu Etiketi için ayrı 20 saniyelik inceleme kopyaları üretildi. İkisi de 1080×1920, 30 FPS ve 600 kare. Mevcut Charon ve Sulafat ses paketleri, ilk 20 saniyedeki altyazılar ve seçilen önceki çekimler doğrulandı. 15N tam Reels ve hikâye dosyaları korundu. 15N.1 dosyaları görsel ve ses onayı bekliyor. 16A beklemede. [Önizleme raporu](CINEMATIC_15N1.md) · [Makine okunur kanıt](CINEMATIC_15N1_EVIDENCE.json)
 
 - Girdi sürümlerini ve iki yeni önizleme SHA-256 değerini `CINEMATIC_15N1_EVIDENCE.json` üzerinden doğrula. Tam video kararı için kullanıcı onayı bekle. 15N.1 ayrı bir önizleme yolu olarak kuruldu. Günlük medya ve Instagram iş akışları kapalı durumlarını koruyor.
+
+
+## 15N.2 · Tam sinematik inceleme kopyaları
+
+29 Kasım 2026. İki tam Reels 64,63 ve 69,53 saniye olarak ayrı incelemeye sunuldu. Charon ve Sulafat AAC zaman damgaları ile önceki başarılı sahneler doğrulandı. 20 hikâye, 40 uzman ve 175 Registry kaydı korundu. Genel Yayın Yönetmeni üçer açılış arasından seçim yaptı. Markaya bağlı öğrenme kayıtları, Scene Director, Skill Router ve Video Kalite Laboratuvarı gelecek üretimlerde aynı değerlendirmeyi alır. Merak hedefi kullanıcı onayı için ayrıca açık. 16A beklemede. [Kalite ve karşılaştırma](CINEMATIC_15N2.md) · [Kanıt](CINEMATIC_15N2_EVIDENCE.json)
+
+- 15N.2 dosya özetlerini kanıtla eşleştir ve kullanıcı onayını bekle. Günlük yayın rotasını açmadan önce ayrı yetki gerekir. Acil ilerleme için 15N veya 15N.1 seslerini yeniden üretme.

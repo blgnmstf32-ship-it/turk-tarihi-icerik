@@ -1,6 +1,6 @@
 import unittest
 
-from scripts import reels_editorial, scene_director, viewer_retention
+from scripts import reels_editorial, render_capacity_15g, scene_director, viewer_retention
 
 
 TOPIC = {
@@ -50,3 +50,15 @@ class ViewerRetentionTests(unittest.TestCase):
         self.assertEqual(result["below_targets"], ["curiosity"])
         with self.assertRaises(ValueError):
             viewer_retention.assess("b" * 64, observation, technical_passed=True)
+
+
+class ExistingMediaPlanTests(unittest.TestCase):
+    def test_new_editorial_fields_preserve_existing_media_comparison(self):
+        old = {"duration_frames": 100, "scenes": [{"start_frame": 0, "end_frame": 100}]}
+        new = {"duration_frames": 100, "viewer_retention": {"status": "new"},
+               "scenes": [{"start_frame": 0, "end_frame": 100, "viewer_review": {"phase": "opening"}}]}
+        self.assertEqual(render_capacity_15g.comparable_media_plan(old),
+                         render_capacity_15g.comparable_media_plan(new))
+        new["scenes"][0]["end_frame"] = 99
+        self.assertNotEqual(render_capacity_15g.comparable_media_plan(old),
+                            render_capacity_15g.comparable_media_plan(new))

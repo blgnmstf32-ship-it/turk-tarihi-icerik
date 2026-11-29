@@ -158,6 +158,14 @@ def load_assets(key, out):
     batch.write(out/'ATTRIBUTION.json', selected)
 
 
+def comparable_media_plan(plan):
+    """Ignore new editorial-only fields when checking an existing locked render."""
+    restored = {key: value for key, value in plan.items() if key != "viewer_retention"}
+    restored["scenes"] = [{key: value for key, value in scene.items() if key != "viewer_review"}
+                          for scene in plan["scenes"]]
+    return restored
+
+
 def adopted_plan(key, lines, cuts):
     plan=director._read(batch.ROOT/'data/capacity_15g_input.json')['plans'][key]
     if lines!=[s['narration']['text'] for s in plan['scenes']] or len(cuts)!=len(plan['scenes']) or len(cuts)!=10:
@@ -511,7 +519,8 @@ def run(opts, *, profile=None):
             scene['approved_visual'] = {'archive_index': index, 'shot': index}
     else:
         plan=adopted_plan(key,lines,cuts)
-    if baseline and (plan != old_plan or cuts[-1] != math.ceil(duration*FPS)):
+    if baseline and (comparable_media_plan(plan) != comparable_media_plan(old_plan)
+                     or cuts[-1] != math.ceil(duration*FPS)):
         raise ValueError('The prior video plan and approved scene frames do not match')
     verdict=review({**topic,'sources':plan['sources'],'evidence_boundary':topic['boundary']},topic['brand'],lines,fixed_recording=True,
                    visual_reference=profile['reference'] if profile else None)
@@ -551,7 +560,8 @@ def run(opts, *, profile=None):
         prior_licenses = director._read(recheck/'ATTRIBUTION.json')
         changed = {name for name,item in licenses.items() if prior_licenses.get(name) != item}
         may_change = {f'scene-{key[1:]}.jpg' for key in picture}
-        if (completed != plan or director._read(recheck/'TTS_TAKE.json') != take
+        if (comparable_media_plan(completed) != comparable_media_plan(plan)
+                or director._read(recheck/'TTS_TAKE.json') != take
                 or prior_licenses.keys() != licenses.keys() or not changed.issubset(may_change)):
             raise ValueError('Preserved media, scene boundaries, voice or attribution diverged')
         resumed_mp4 = recheck/'INSPECTION_REQUIRED.mp4'

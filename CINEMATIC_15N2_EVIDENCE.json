@@ -1,0 +1,2227 @@
+{
+  "date_tr": "2026-11-29",
+  "branch": "stage-15i-cinematic",
+  "base_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+  "retention_core_commit": "360ea6609ccc017e2eca1c9a688df6eda13a3413",
+  "graphify_baseline": {
+    "repository": "blgnmstf32-ship-it/turk-tarihi-icerik",
+    "source_sha": "db60821e0fbc2c6c270a66afad175879ff16074d",
+    "graphify_version": "0.9.121",
+    "code_only": true,
+    "api_requests": 0,
+    "files": 150,
+    "nodes": 1651,
+    "edges": 5327,
+    "graph_bytes": 1923367,
+    "graph_sha256": "f74a2111d75e672b217e8acb8673a764f44576982aa3e22790b3754df9a95be9",
+    "extract_seconds": 4.601
+  },
+  "previous_aesthetics_15n1": {
+    "tarih": 7,
+    "bakim": 7.5
+  },
+  "cost_usd": 0,
+  "gpu_jobs": 0,
+  "paid_api_calls": 0,
+  "tts_calls": 0,
+  "piper_used": false,
+  "preserved_stories": 20,
+  "specialists": 40,
+  "registry_entries": 175,
+  "python_tests_passed": 275,
+  "viewers_measured_on_instagram": false,
+  "human_approval_pending": true,
+  "instagram_published": false,
+  "stage_16a_started": false,
+  "new_engine_evidence": {
+    "ffmpeg": "CPU source crop, feathered subtitle masks, lossless whole-frame splice, AAC packet copy",
+    "blender_cpu": {
+      "label40": {
+        "frames": 12,
+        "first": {
+          "file": "frame-0001.png",
+          "sha256": "c8c92d815c3b7368b3b9e8db9d6c12c0ed5339d8026873a98dc709b00eba16cd",
+          "bytes": 623070
+        },
+        "middle": {
+          "file": "frame-0007.png",
+          "sha256": "4471e7842a2011cb980740f6825c7ec03cefe4f74a1b63a6b2879707f8e04ab3",
+          "bytes": 620541
+        },
+        "last": {
+          "file": "frame-0012.png",
+          "sha256": "a87e0e869211835da436ca3a9f84527d59b16374489324013fcbc57a04b47206",
+          "bytes": 618103
+        }
+      },
+      "label80": {
+        "frames": 12,
+        "first": {
+          "file": "frame-0001.png",
+          "sha256": "61c6f1352b4b77cfc2dee2cacc8b604e90f49a40421444574599d47d29188290",
+          "bytes": 628512
+        },
+        "middle": {
+          "file": "frame-0007.png",
+          "sha256": "cbefa4621d8ce3c64f365ecb6f8617580635561a671f93fc6aa8032ae80b8ca6",
+          "bytes": 624412
+        },
+        "last": {
+          "file": "frame-0012.png",
+          "sha256": "aca3fe239da2d2315287acd757b4002d94569d0b868e9d5a36023dbf7eecf9a1",
+          "bytes": 620547
+        }
+      },
+      "storage": {
+        "frames": 15,
+        "first": {
+          "file": "frame-0001.png",
+          "sha256": "647eb744cc726abe0b11d86c21e5b07d1ec61b5ba9bbf05209672b88b67683e8",
+          "bytes": 640404
+        },
+        "middle": {
+          "file": "frame-0008.png",
+          "sha256": "a95cbfa3a8beddbba58c7f76f4c01e61dba954210c5a07d4fb9e81964d2439e0",
+          "bytes": 638516
+        },
+        "last": {
+          "file": "frame-0015.png",
+          "sha256": "f7e965f29f50933bf348db2796170c065509eeb5ab92437029cad7a571d1706f",
+          "bytes": 634902
+        }
+      }
+    },
+    "depth_cpu": {
+      "model": "depth-anything-v2-small-onnx",
+      "model_sha256": "fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d",
+      "image_sha256": "ba6a3b843a2549fcba03348cdfc67d37b5e456629ae7434ece0ab6a1e0070f78",
+      "depth_sha256": "8139d10f64f520d167c61b7ca52b61d19ca786f3a4d33bf49867948472765703",
+      "path": "depth.png",
+      "kind": "relative_depth_not_metric",
+      "source_original_sha256": "dcee99607ea4ba9af8562a14c97b69b8f3ce2d1a773815d05f6dc1b2a56830cb",
+      "license_receipt": {
+        "commercial_use_reviewed": true,
+        "license": "CC-BY-SA-4.0",
+        "source": "https://commons.wikimedia.org/wiki/Category:Qait_Bey_Fort_at_Rashid",
+        "attribution": "Alexguide",
+        "sha256": "ba6a3b843a2549fcba03348cdfc67d37b5e456629ae7434ece0ab6a1e0070f78"
+      },
+      "mesh_input_sha256": "447a04a2d9d6722f6285a24dbc9d12d2e0cdac19093cc2bc2b0c3211cbb4b2bf"
+    },
+    "three_js_software": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "three": "187",
+      "depthVertices": 9216,
+      "frames": 41,
+      "width": 540,
+      "height": 960,
+      "photos": {
+        "frames": 41,
+        "first": {
+          "file": "frame-0000.jpg",
+          "sha256": "c3c0ed58d58a1aee1a2c0cca7c86abb4d07b5e670445e3652dab486228156dd0",
+          "bytes": 120911
+        },
+        "middle": {
+          "file": "frame-0020.jpg",
+          "sha256": "f69bf0f65808e5b0de447684bae2bc2e17bf7f7e3d5e6f8089e281e0706fadd0",
+          "bytes": 122123
+        },
+        "last": {
+          "file": "frame-0040.jpg",
+          "sha256": "f911af4ed63165e8be81d34ff56163eebb7eb1f40466a2046cd3db9afcbac4ba",
+          "bytes": 122634
+        }
+      }
+    }
+  },
+  "editorial_feedback_asset_bindings": "data/viewer_editorial_lessons.json",
+  "asset_manifest": "data/daily_15n2_assets.json",
+  "full_reels": {
+    "tarih": {
+      "preview_sha256": "6fb9a9c16cea605a225cfc33c149db321cf6088792d373f34c5d8fde89d0f497",
+      "master_sha256": "d36f9e52a49f5335911334eafb09b035a7b4fd552cacca463328a872a37a54a4",
+      "original_sha256": "e6adf191dd38a1986ece6a8a8ba72200900af63bee3a8d569d32b0f791f73adf",
+      "previous_20_second_preview_sha256": "c48b1048bed0ced47e2d94ad803f186e2e0211005ca2d0535b5620fef7dced61",
+      "original_aac_packets": 3030,
+      "opening": {
+        "method": "offline_editorial_candidate_rank",
+        "candidates": [
+          {
+            "family": "question",
+            "line": "Bu taşta kaç dil var?",
+            "first_image": "Reşit Taşı yazıtının gerçek yüzeyi",
+            "payoff_line": 6,
+            "promise": "Üç yazı ile kullanılan dillerin sayısını ayır",
+            "early_answer": false,
+            "estimated_read_seconds": 1.72,
+            "rank_signals": {
+              "screen_read_speed": 1,
+              "open_question": 1,
+              "thematic_specificity": 1,
+              "audience_payoff_line": 1
+            },
+            "rank_index": 4,
+            "blockers": [],
+            "payoff_text": "Burada üç ayrı dil yok. Mısır dili iki farklı yazıyla, Yunanca ise kendi yazısıyla yer alıyor."
+          },
+          {
+            "family": "contrast",
+            "line": "Üç yazı neden aynı taşta?",
+            "first_image": "Müze fotoğrafında yatay yazı bantları",
+            "payoff_line": 7,
+            "promise": "Kararname kopyalarının çözüme neden yardımcı olduğunu açıkla",
+            "early_answer": false,
+            "estimated_read_seconds": 1.72,
+            "rank_signals": {
+              "screen_read_speed": 1,
+              "open_question": 1,
+              "thematic_specificity": 0,
+              "audience_payoff_line": 1
+            },
+            "rank_index": 3,
+            "blockers": [],
+            "payoff_text": "Araştırmacılar tekrar eden adları ve ifadeleri yan yana koyabildi. Bu karşılaştırma, işaretlerin işlevini anlamaya yardım etti."
+          },
+          {
+            "family": "mystery",
+            "line": "Kırık taş nasıl okundu?",
+            "first_image": "Kırık üst sınır ve korunmuş satırlar",
+            "payoff_line": 7,
+            "promise": "Karşılaştırılan yazıların ve tekrarlanan adların işlevini göster",
+            "early_answer": false,
+            "estimated_read_seconds": 1.38,
+            "rank_signals": {
+              "screen_read_speed": 1,
+              "open_question": 1,
+              "thematic_specificity": 0,
+              "audience_payoff_line": 1
+            },
+            "rank_index": 3,
+            "blockers": [],
+            "payoff_text": "Araştırmacılar tekrar eden adları ve ifadeleri yan yana koyabildi. Bu karşılaştırma, işaretlerin işlevini anlamaya yardım etti."
+          }
+        ],
+        "selected": {
+          "family": "question",
+          "line": "Bu taşta kaç dil var?",
+          "first_image": "Reşit Taşı yazıtının gerçek yüzeyi",
+          "payoff_line": 6,
+          "promise": "Üç yazı ile kullanılan dillerin sayısını ayır",
+          "early_answer": false,
+          "estimated_read_seconds": 1.72,
+          "rank_signals": {
+            "screen_read_speed": 1,
+            "open_question": 1,
+            "thematic_specificity": 1,
+            "audience_payoff_line": 1
+          },
+          "rank_index": 4,
+          "blockers": [],
+          "payoff_text": "Burada üç ayrı dil yok. Mısır dili iki farklı yazıyla, Yunanca ise kendi yazısıyla yer alıyor."
+        },
+        "status": "selected_for_review",
+        "opening_delivery": "screen_title_keep_recording",
+        "source_alignment_review_required": true,
+        "actual_instagram_metrics": false,
+        "learned_guidance": [
+          {
+            "brand": "tarih",
+            "source_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+            "source_asset_sha256": "c48b1048bed0ced47e2d94ad803f186e2e0211005ca2d0535b5620fef7dced61",
+            "focus": "hook",
+            "finding": "15N.1 açılışı nesneyi belirledi. Kullanıcı merak ve tutma potansiyelini yetersiz buldu.",
+            "apply": "Nesneyi hemen göster ve ikinci bilgiyi kanıt gelene kadar açık bırak. Sonunda ilk sorunun yanıtını görünür kıl."
+          },
+          {
+            "brand": "tarih",
+            "source_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+            "source_asset_sha256": "c48b1048bed0ced47e2d94ad803f186e2e0211005ca2d0535b5620fef7dced61",
+            "focus": "visual",
+            "finding": "15J.2 ve 15N.1 incelemelerinde nesne detayı kanıtı taşıdı. Uzun şemalar bağlamı zayıflattı.",
+            "apply": "Ayrıntıdan mekâna ve yeniden fiziksel kanıta kes. Yazı ve canlandırma arasında açık kaynak etiketi kullan."
+          }
+        ],
+        "human_approval_required": true,
+        "media_review_targets": {
+          "visual_aesthetics": 8.0,
+          "curiosity": 9.0,
+          "retention_potential": 8.0,
+          "storytelling": 8.0
+        }
+      },
+      "retained_picture_frames_lossless": 938,
+      "shots": [
+        {
+          "first": 0,
+          "last": 83,
+          "method": "photo",
+          "source": "side",
+          "composite_sha256": "5ded0c95205bac25969d4047a815eff5ae7ea6b5dce4f59ec9f6a9db72dd18da",
+          "raw_sha256": "7f06c57480305158a4ec49a54c5687bd7e9fbc4299764d29f37af3791251648a"
+        },
+        {
+          "first": 83,
+          "last": 190,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 190,
+          "last": 262,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 262,
+          "last": 342,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 342,
+          "last": 457,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 457,
+          "last": 600,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 600,
+          "last": 642,
+          "method": "keep",
+          "source": "baseline"
+        },
+        {
+          "first": 642,
+          "last": 777,
+          "method": "keep",
+          "source": "baseline"
+        },
+        {
+          "first": 777,
+          "last": 877,
+          "method": "photo",
+          "source": "front",
+          "composite_sha256": "c56796363f047a5df13545c32e49bb156760a5be691dfcbcfb38d42b8aa77122",
+          "raw_sha256": "3967044ac77e7e92bd9aa6050f12233fbafeeffef3b8683dda0c9645a0a307b0"
+        },
+        {
+          "first": 877,
+          "last": 1082,
+          "method": "photo",
+          "source": "side",
+          "composite_sha256": "ea5708ed1733656b5a017d8147b917c3e62c6e4506dd2fd2877638389ac8f2cc",
+          "raw_sha256": "2fdbaf9f9a6d49010219c486028998c70d1c8b4be3636809adf84ddb1d772fca"
+        },
+        {
+          "first": 1082,
+          "last": 1326,
+          "method": "keep",
+          "source": "baseline"
+        },
+        {
+          "first": 1326,
+          "last": 1479,
+          "method": "mesh",
+          "source": "fort",
+          "composite_sha256": "f7cbbe701ebd4fdf3c1a38180e32c20bb7f6cb740f99ebaac87f28aa32ee0a88",
+          "raw_sha256": "8aad0c05fd3cdd71970e36f0e7dd7994b23d6a2e345c558785238c9bd83bdd45"
+        },
+        {
+          "first": 1479,
+          "last": 1595,
+          "method": "photo",
+          "source": "canopus",
+          "composite_sha256": "fece5c8f45c73dd007d06c2d9a5da1da36f10f94769aa9dfd2c6c8ccadd89082",
+          "raw_sha256": "9b7b3d68cb730bc2e2d2831a9f832669487516e9004d6c0dc965f9532e89bd52"
+        },
+        {
+          "first": 1595,
+          "last": 1715,
+          "method": "photo",
+          "source": "champollion",
+          "composite_sha256": "7aa0c4d967f6cba61c1963dcc6d63138a3678649c4ec4ab50d5d396ce2f509e5",
+          "raw_sha256": "c5f1114c42a178bbf9f378a077733c0e7f3782b40a4011c7fdf5b8c9aef8715a"
+        },
+        {
+          "first": 1715,
+          "last": 1814,
+          "method": "photo",
+          "source": "front",
+          "composite_sha256": "5eb8c55cd1aac6c1d24129ed69499b4658cbcdfcef245ffb271d924118e92de3",
+          "raw_sha256": "7ff56f8c15d505c3bcc42051dc563d769fc94dabc22f8b0255c6b316eb51a3d0"
+        },
+        {
+          "first": 1814,
+          "last": 1939,
+          "method": "photo",
+          "source": "gallery",
+          "composite_sha256": "ca0eb0c41ec6ec928eec8cf98b0c26a75b93da0a475c9824f4ec16d85ac990b6",
+          "raw_sha256": "61d8172fd36a7f8c6d608abdb33b16048d8bf8a24cd31a909438e5fe378090a6"
+        }
+      ],
+      "technical": {
+        "frame_health": {
+          "black_frames": [
+            {
+              "collector": "ffmpeg-blackdetect",
+              "values": {
+                "unexpected_black_frames": 0
+              }
+            }
+          ],
+          "frozen_frames": [
+            {
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              }
+            }
+          ]
+        },
+        "repeated_visual_candidates": [],
+        "min_hash_distance": 13,
+        "scenes_sampled": 16,
+        "scene_motion": [
+          0.0564,
+          0.1266,
+          0.0696,
+          0.0264,
+          0.0365,
+          0.0894,
+          0.0141,
+          0.0396,
+          0.1694,
+          0.0469,
+          0.1678,
+          0.0728,
+          0.0556,
+          0.0756,
+          0.1152,
+          0.0893
+        ],
+        "frames": 1939,
+        "seconds": 64.6333,
+        "resolution": [
+          1080,
+          1920
+        ],
+        "fps": 30,
+        "technical_passed": true
+      },
+      "human_approval_required": true,
+      "final_refined_shots": [
+        16
+      ],
+      "codec_scope_verified": true,
+      "file": {
+        "file": "15N2_Resit_Tasi_Charon.mp4",
+        "sha256": "6fb9a9c16cea605a225cfc33c149db321cf6088792d373f34c5d8fde89d0f497",
+        "bytes": 51084490
+      },
+      "phone": {
+        "asset_sha256": "6fb9a9c16cea605a225cfc33c149db321cf6088792d373f34c5d8fde89d0f497",
+        "input_sha256": "e6adf191dd38a1986ece6a8a8ba72200900af63bee3a8d569d32b0f791f73adf",
+        "picture_frames_preserved_lossless": 938,
+        "caps": [
+          {
+            "frame": 36,
+            "caption": "Bu taş üç yazıyla konuşur.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.69,
+              "glyph_bounds_phone_px": [
+                72,
+                281
+              ]
+            },
+            "old_below_caption_luma": 21.36,
+            "new_below_caption_luma": 75.18
+          },
+          {
+            "frame": 113,
+            "caption": "Reşit Taşı, Mısır’da milattan",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.74,
+              "glyph_bounds_phone_px": [
+                64,
+                292
+              ]
+            },
+            "old_below_caption_luma": 13.65,
+            "new_below_caption_luma": 13.66
+          },
+          {
+            "frame": 166,
+            "caption": "önce yüz doksan altıda yazılmış",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.79,
+              "glyph_bounds_phone_px": [
+                48,
+                308
+              ]
+            },
+            "old_below_caption_luma": 14.86,
+            "new_below_caption_luma": 14.85
+          },
+          {
+            "frame": 217,
+            "caption": "bir rahipler kararnamesi taşıyor.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.56,
+              "glyph_bounds_phone_px": [
+                45,
+                308
+              ]
+            },
+            "old_below_caption_luma": 14.32,
+            "new_below_caption_luma": 14.36
+          },
+          {
+            "frame": 302,
+            "caption": "Üstte hiyeroglifler görülür. Bugün bu",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.15,
+              "glyph_bounds_phone_px": [
+                40,
+                315
+              ]
+            },
+            "old_below_caption_luma": 20.49,
+            "new_below_caption_luma": 20.49
+          },
+          {
+            "frame": 367,
+            "caption": "bölümün bir kısmı eksik, çünkü",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.2,
+              "glyph_bounds_phone_px": [
+                50,
+                305
+              ]
+            },
+            "old_below_caption_luma": 20.68,
+            "new_below_caption_luma": 20.82
+          },
+          {
+            "frame": 419,
+            "caption": "taş bütünüyle korunmamış.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.53,
+              "glyph_bounds_phone_px": [
+                65,
+                285
+              ]
+            },
+            "old_below_caption_luma": 20.58,
+            "new_below_caption_luma": 20.74
+          },
+          {
+            "frame": 499,
+            "caption": "Ortadaki işaretler demotik yazıdır. Bu",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.46,
+              "glyph_bounds_phone_px": [
+                69,
+                287
+              ]
+            },
+            "old_below_caption_luma": 38.32,
+            "new_below_caption_luma": 38.36
+          },
+          {
+            "frame": 566,
+            "caption": "da eski Mısır dilini yazmanın",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.71,
+              "glyph_bounds_phone_px": [
+                61,
+                294
+              ]
+            },
+            "old_below_caption_luma": 38.46,
+            "new_below_caption_luma": 38.68
+          },
+          {
+            "frame": 603,
+            "caption": "başka bir yoludur.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.0,
+              "glyph_bounds_phone_px": [
+                105,
+                248
+              ]
+            },
+            "old_below_caption_luma": 38.08,
+            "new_below_caption_luma": 38.18
+          },
+          {
+            "frame": 680,
+            "caption": "Alttaki satırlar ise Yunanca. Aynı",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.15,
+              "glyph_bounds_phone_px": [
+                43,
+                311
+              ]
+            },
+            "old_below_caption_luma": 22.44,
+            "new_below_caption_luma": 22.47
+          },
+          {
+            "frame": 752,
+            "caption": "kararın tanınan bir dille yazılması",
+            "old_glyph_bright_core_match": 0.9999,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.22,
+              "glyph_bounds_phone_px": [
+                40,
+                315
+              ]
+            },
+            "old_below_caption_luma": 22.43,
+            "new_below_caption_luma": 22.43
+          },
+          {
+            "frame": 815,
+            "caption": "karşılaştırma için bir başlangıç noktası",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 20.82,
+              "glyph_bounds_phone_px": [
+                52,
+                304
+              ]
+            },
+            "old_below_caption_luma": 22.23,
+            "new_below_caption_luma": 0.0
+          },
+          {
+            "frame": 849,
+            "caption": "sundu.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 18.93,
+              "glyph_bounds_phone_px": [
+                151,
+                199
+              ]
+            },
+            "old_below_caption_luma": 22.29,
+            "new_below_caption_luma": 0.0
+          },
+          {
+            "frame": 905,
+            "caption": "Burada üç ayrı dil yok.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.45,
+              "glyph_bounds_phone_px": [
+                87,
+                264
+              ]
+            },
+            "old_below_caption_luma": 12.94,
+            "new_below_caption_luma": 81.83
+          },
+          {
+            "frame": 965,
+            "caption": "Mısır dili iki farklı yazıyla,",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.64,
+              "glyph_bounds_phone_px": [
+                73,
+                282
+              ]
+            },
+            "old_below_caption_luma": 12.81,
+            "new_below_caption_luma": 82.25
+          },
+          {
+            "frame": 1023,
+            "caption": "Yunanca ise kendi yazısıyla yer",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.64,
+              "glyph_bounds_phone_px": [
+                50,
+                306
+              ]
+            },
+            "old_below_caption_luma": 12.7,
+            "new_below_caption_luma": 83.03
+          },
+          {
+            "frame": 1058,
+            "caption": "alıyor.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 14.16,
+              "glyph_bounds_phone_px": [
+                154,
+                199
+              ]
+            },
+            "old_below_caption_luma": 12.65,
+            "new_below_caption_luma": 83.44
+          },
+          {
+            "frame": 1110,
+            "caption": "Araştırmacılar tekrar eden adları ve",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.46,
+              "glyph_bounds_phone_px": [
+                42,
+                312
+              ]
+            },
+            "old_below_caption_luma": 32.83,
+            "new_below_caption_luma": 33.11
+          },
+          {
+            "frame": 1173,
+            "caption": "ifadeleri yan yana koyabildi. Bu",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.6,
+              "glyph_bounds_phone_px": [
+                49,
+                307
+              ]
+            },
+            "old_below_caption_luma": 32.73,
+            "new_below_caption_luma": 32.79
+          },
+          {
+            "frame": 1246,
+            "caption": "karşılaştırma, işaretlerin işlevini anlamaya",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.46,
+              "glyph_bounds_phone_px": [
+                45,
+                311
+              ]
+            },
+            "old_below_caption_luma": 32.57,
+            "new_below_caption_luma": 32.8
+          },
+          {
+            "frame": 1294,
+            "caption": "yardım etti.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 14.1,
+              "glyph_bounds_phone_px": [
+                130,
+                219
+              ]
+            },
+            "old_below_caption_luma": 33.09,
+            "new_below_caption_luma": 33.38
+          },
+          {
+            "frame": 1350,
+            "caption": "Taş, bin yedi yüz doksan dokuzda",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.01,
+              "glyph_bounds_phone_px": [
+                40,
+                314
+              ]
+            },
+            "old_below_caption_luma": 11.9,
+            "new_below_caption_luma": 77.17
+          },
+          {
+            "frame": 1400,
+            "caption": "Mısır’ın Reşit kentinde bir kalenin",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.01,
+              "glyph_bounds_phone_px": [
+                39,
+                317
+              ]
+            },
+            "old_below_caption_luma": 11.93,
+            "new_below_caption_luma": 78.42
+          },
+          {
+            "frame": 1446,
+            "caption": "çevresinde bulundu.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 14.0,
+              "glyph_bounds_phone_px": [
+                94,
+                255
+              ]
+            },
+            "old_below_caption_luma": 12.03,
+            "new_below_caption_luma": 80.12
+          },
+          {
+            "frame": 1502,
+            "caption": "Yine de bütün işaretler bir",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 9.85,
+              "glyph_bounds_phone_px": [
+                69,
+                287
+              ]
+            },
+            "old_below_caption_luma": 12.19,
+            "new_below_caption_luma": 142.89
+          },
+          {
+            "frame": 1566,
+            "caption": "anda çözülmedi. Metin başka yazıtlarla",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 10.11,
+              "glyph_bounds_phone_px": [
+                58,
+                297
+              ]
+            },
+            "old_below_caption_luma": 12.16,
+            "new_below_caption_luma": 146.85
+          },
+          {
+            "frame": 1642,
+            "caption": "birlikte değerlendirildi ve çözüm yıllar",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 19.77,
+              "glyph_bounds_phone_px": [
+                45,
+                311
+              ]
+            },
+            "old_below_caption_luma": 12.09,
+            "new_below_caption_luma": 14.39
+          },
+          {
+            "frame": 1697,
+            "caption": "içinde ilerledi.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 19.6,
+              "glyph_bounds_phone_px": [
+                120,
+                230
+              ]
+            },
+            "old_below_caption_luma": 12.01,
+            "new_below_caption_luma": 12.34
+          },
+          {
+            "frame": 1756,
+            "caption": "Bakarken üç bölümü ayırmayı dene.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 20.65,
+              "glyph_bounds_phone_px": [
+                57,
+                298
+              ]
+            },
+            "old_below_caption_luma": 13.75,
+            "new_below_caption_luma": 64.2
+          },
+          {
+            "frame": 1821,
+            "caption": "Müzenin nesne kaydı ve sergi",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 18.27,
+              "glyph_bounds_phone_px": [
+                57,
+                298
+              ]
+            },
+            "old_below_caption_luma": 14.85,
+            "new_below_caption_luma": 35.77
+          },
+          {
+            "frame": 1880,
+            "caption": "rehberi, taşın hangi yazıları taşıdığını",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 18.27,
+              "glyph_bounds_phone_px": [
+                65,
+                291
+              ]
+            },
+            "old_below_caption_luma": 14.4,
+            "new_below_caption_luma": 35.36
+          },
+          {
+            "frame": 1923,
+            "caption": "açıklıyor.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.3,
+              "glyph_bounds_phone_px": [
+                142,
+                211
+              ]
+            },
+            "old_below_caption_luma": 13.52,
+            "new_below_caption_luma": 36.56
+          }
+        ],
+        "caption_detection": {
+          "samples": 33,
+          "detected": 33,
+          "min_contrast_ratio": 9.85,
+          "safe_area_violations": 0,
+          "min_glyph_bright_core_match": 0.9999
+        },
+        "subtitle_prior_verified": {
+          "captions": 33,
+          "matched_onsets": 33,
+          "maximum_offset_ms": 20.0
+        },
+        "audio": {
+          "integrated_lufs": -16.9,
+          "true_peak_dbtp": -1.79
+        },
+        "old_audio": {
+          "integrated_lufs": -16.9,
+          "true_peak_dbtp": -1.79
+        },
+        "technical": {
+          "frame_health": {
+            "black_frames": [
+              {
+                "collector": "ffmpeg-blackdetect",
+                "values": {
+                  "unexpected_black_frames": 0
+                }
+              }
+            ],
+            "frozen_frames": [
+              {
+                "collector": "ffmpeg-freezedetect",
+                "values": {
+                  "unexpected_frozen_frames": 0
+                }
+              }
+            ]
+          },
+          "repeated_visual_candidates": [],
+          "min_hash_distance": 13,
+          "scenes_sampled": 16,
+          "scene_motion": [
+            0.0564,
+            0.1266,
+            0.0696,
+            0.0264,
+            0.0365,
+            0.0894,
+            0.0141,
+            0.0396,
+            0.1694,
+            0.0469,
+            0.1678,
+            0.0728,
+            0.0556,
+            0.0756,
+            0.1152,
+            0.0893
+          ],
+          "frames": 1939,
+          "seconds": 64.6333,
+          "resolution": [
+            1080,
+            1920
+          ],
+          "fps": 30,
+          "technical_passed": true
+        }
+      },
+      "mandatory_technical_checks": {
+        "1080x1920_30fps_and_60_to_75_seconds": true,
+        "source_bound_first_3_seconds": true,
+        "zero_black_and_freeze": true,
+        "visual_repeat_threshold_6": true,
+        "fixed_script_narration_and_aac": true,
+        "loudness_and_true_peak": true,
+        "subtitle_coverage_safe_area_contrast": true,
+        "retained_audio_and_caption_sync": true,
+        "planned_picture_ranges_verified": true
+      },
+      "sentence_visual_support": [
+        "Müzedeki gerçek Reşit Taşı ve ilk soru.",
+        "Ptolemaios ortamı ve temsili figürlerin ardından gerçek Edfu örneği.",
+        "Yazıt ve taşın fiziksel olarak kırık üst sınırı.",
+        "Gerçek demotik bölümün arşiv yakın planı.",
+        "Yunanca satırlar ve aynı kararın gerçek taş üzerindeki dokusu.",
+        "Üç yazı, iki dil açılımı ve fiziksel taş görüntüsü.",
+        "Tekrarlanan yazı izlerinin arşiv yakın planı.",
+        "Reşit Kalesi gerçek güncel fotoğrafı ve 1799 yer/zaman bilgisi.",
+        "Kanopos başka çok yazılı örnek, Champollion çözüm tarihinin bağlamı.",
+        "Gerçek üç yazı alanı, gözlem sorusu ve EA24 müze kaydı."
+      ],
+      "viewer_retention": {
+        "status": "below_targets",
+        "asset_sha256": "6fb9a9c16cea605a225cfc33c149db321cf6088792d373f34c5d8fde89d0f497",
+        "method": "editorial_viewing_estimate",
+        "metrics": {
+          "visual_aesthetics": {
+            "score": 8.0,
+            "reason": "Gerçek yazıt, döneme ait mimari örnek ve portre birlikte çalışıyor. Tapınak figürleri önceki korunmuş temsilde stilize."
+          },
+          "curiosity": {
+            "score": 8.5,
+            "reason": "Dil sayısı sorusunu gerçek taşla açıyor. Yanıt 29. saniyede geliyor ve bekleme uzun."
+          },
+          "retention_potential": {
+            "score": 8.1,
+            "reason": "Kırık kenar, yazı ayrımı ve Reşit kalesi ilgiyi yeniliyor. Bazı yazıt planlarında hareket sınırlı."
+          },
+          "storytelling": {
+            "score": 8.4,
+            "reason": "Nesne, üç yazı, iki dil, keşif ve karşılaştırma birbirine bağlanıyor. Son üç bant sorusu açılışa dönüyor."
+          },
+          "first_three_seconds": {
+            "score": 8.7,
+            "reason": "Taşın gerçek kırık yüzeyi ve kısa soru aynı karede. Ses ilk ipucunu veriyor."
+          },
+          "narration_visual_fit": {
+            "score": 8.7,
+            "reason": "Yazı bölgeleri ve kararname görsel kanıta, tarihî olaylar kaynak etiketine bağlandı."
+          },
+          "emotional_effect": {
+            "score": 7.8,
+            "reason": "Kırık kenar ve korunmuş izler keşif duygusu verir. Kurgu sakin kalır."
+          },
+          "originality_and_accuracy": {
+            "score": 8.8,
+            "reason": "Gerçek fotoğraflar ve dönem kaynakları kullanıldı. Canlandırmalar temsil olarak etiketlendi."
+          },
+          "share_or_save_value": {
+            "score": 8.2,
+            "reason": "Üç bölümü ayırmayı öneren kapanış ve EA24 kaydı seyirciye tekrar bakma nedeni verir."
+          },
+          "payoff_satisfaction": {
+            "score": 8.6,
+            "reason": "Üç yazının iki dili taşıdığı ortaya kondu ve nesne üzerinden kapanış yapıldı."
+          }
+        },
+        "targets": {
+          "visual_aesthetics": 8.0,
+          "curiosity": 9.0,
+          "retention_potential": 8.0,
+          "storytelling": 8.0
+        },
+        "below_targets": [
+          "curiosity"
+        ],
+        "technical_passed": true,
+        "human_approval_required": true,
+        "actual_instagram_metrics": false
+      },
+      "rea": {
+        "version_commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "analysis_wall_seconds": 26.303,
+        "observed_shot_count": 15,
+        "local_gpu_or_llm_calls": 0,
+        "observed_cut_frames": [
+          83,
+          190,
+          262,
+          342,
+          457,
+          642,
+          777,
+          877,
+          1082,
+          1326,
+          1479,
+          1595,
+          1715,
+          1814
+        ],
+        "authored_cut_candidates": [
+          {
+            "frame": 83,
+            "nearest_rea_frame": 83
+          },
+          {
+            "frame": 190,
+            "nearest_rea_frame": 190
+          },
+          {
+            "frame": 262,
+            "nearest_rea_frame": 262
+          },
+          {
+            "frame": 342,
+            "nearest_rea_frame": 342
+          },
+          {
+            "frame": 457,
+            "nearest_rea_frame": 457
+          },
+          {
+            "frame": 642,
+            "nearest_rea_frame": 642
+          },
+          {
+            "frame": 777,
+            "nearest_rea_frame": 777
+          },
+          {
+            "frame": 877,
+            "nearest_rea_frame": 877
+          },
+          {
+            "frame": 1082,
+            "nearest_rea_frame": 1082
+          },
+          {
+            "frame": 1326,
+            "nearest_rea_frame": 1326
+          },
+          {
+            "frame": 1479,
+            "nearest_rea_frame": 1479
+          },
+          {
+            "frame": 1595,
+            "nearest_rea_frame": 1595
+          },
+          {
+            "frame": 1715,
+            "nearest_rea_frame": 1715
+          },
+          {
+            "frame": 1814,
+            "nearest_rea_frame": 1814
+          }
+        ],
+        "authored_median_plan_seconds": 3.85
+      }
+    },
+    "bakim": {
+      "preview_sha256": "990276b6f69de51ccbde6c02ee298610d2d605a646ab9de600acf1e1582185bf",
+      "master_sha256": "6e1b8087d8da54bb1989acfc484286dc65a5b3b613a36d64542b9e037dfb593b",
+      "original_sha256": "b462e5db30f6f7d7cb194839189b055637e8dba87d8941597362d58190c00400",
+      "previous_20_second_preview_sha256": "0d73f1a3c44d299511773b749acfadff77e2241af3012dff4c8f68d70bbd1822",
+      "original_aac_packets": 3260,
+      "opening": {
+        "method": "offline_editorial_candidate_rank",
+        "candidates": [
+          {
+            "family": "question",
+            "line": "SPF’yi gördün. Yanındaki ibare?",
+            "first_image": "Ürün ambalajı ve ellerin fiziksel yakın planı",
+            "payoff_line": 4,
+            "promise": "Geniş spektrum ibaresini ve UVA ile UVB kapsamını göster",
+            "early_answer": false,
+            "estimated_read_seconds": 1.72,
+            "rank_signals": {
+              "screen_read_speed": 1,
+              "open_question": 1,
+              "thematic_specificity": 1,
+              "audience_payoff_line": 1
+            },
+            "rank_index": 4,
+            "blockers": [],
+            "payoff_text": "Geniş spektrum ibaresine ayrıca bak. ABD etiketinde bu ifade, hem UVA hem UVB ışınlarına karşı korumayı anlatır."
+          },
+          {
+            "family": "contrast",
+            "line": "Etiketler benziyor. Fark nerede?",
+            "first_image": "Gerçek güneş koruyucu tüpü",
+            "payoff_line": 10,
+            "promise": "Sayı, kapsam ve kullanım talimatını birlikte kontrol et",
+            "early_answer": false,
+            "estimated_read_seconds": 1.38,
+            "rank_signals": {
+              "screen_read_speed": 1,
+              "open_question": 1,
+              "thematic_specificity": 0,
+              "audience_payoff_line": 1
+            },
+            "rank_index": 3,
+            "blockers": [],
+            "payoff_text": "Kısaca sayı, geniş spektrum ve kullanım talimatı. Satın aldığın ürünün kendi etiketindeki bilgileri birlikte kontrol et."
+          },
+          {
+            "family": "mystery",
+            "line": "Kırk dakika neyin süresi?",
+            "first_image": "Hareketli su yüzeyi ve nötr ürün",
+            "payoff_line": 6,
+            "promise": "40/80 dakikanın suya dayanıklılık testiyle ilişkisini açıkla",
+            "early_answer": false,
+            "estimated_read_seconds": 1.38,
+            "rank_signals": {
+              "screen_read_speed": 1,
+              "open_question": 1,
+              "thematic_specificity": 0,
+              "audience_payoff_line": 1
+            },
+            "rank_index": 3,
+            "blockers": [],
+            "payoff_text": "Bu ifade varsa etikette kırk ya da seksen dakika görürsün. Bunlar yüzme ve terlemeye ilişkin test süreleridir."
+          }
+        ],
+        "selected": {
+          "family": "question",
+          "line": "SPF’yi gördün. Yanındaki ibare?",
+          "first_image": "Ürün ambalajı ve ellerin fiziksel yakın planı",
+          "payoff_line": 4,
+          "promise": "Geniş spektrum ibaresini ve UVA ile UVB kapsamını göster",
+          "early_answer": false,
+          "estimated_read_seconds": 1.72,
+          "rank_signals": {
+            "screen_read_speed": 1,
+            "open_question": 1,
+            "thematic_specificity": 1,
+            "audience_payoff_line": 1
+          },
+          "rank_index": 4,
+          "blockers": [],
+          "payoff_text": "Geniş spektrum ibaresine ayrıca bak. ABD etiketinde bu ifade, hem UVA hem UVB ışınlarına karşı korumayı anlatır."
+        },
+        "status": "selected_for_review",
+        "opening_delivery": "screen_title_keep_recording",
+        "source_alignment_review_required": true,
+        "actual_instagram_metrics": false,
+        "learned_guidance": [
+          {
+            "brand": "bakim",
+            "source_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+            "source_asset_sha256": "0d73f1a3c44d299511773b749acfadff77e2241af3012dff4c8f68d70bbd1822",
+            "focus": "hook",
+            "finding": "15N.1 açılışı SPF uyarısını verdi. Kullanıcı merak ve tutma potansiyelini yetersiz buldu.",
+            "apply": "Ürünü veya uygulamayı ilk karede göster. Açılışta kontrol edilecek ikinci bilgiye işaret et ve yanıtı ilgili yakın plana bağla."
+          },
+          {
+            "brand": "bakim",
+            "source_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+            "source_asset_sha256": "0d73f1a3c44d299511773b749acfadff77e2241af3012dff4c8f68d70bbd1822",
+            "focus": "ending",
+            "finding": "15J.2 ürün, doku ve uygulama arasında anlamlı geçişler gösterdi. Son görsel bir uygulama kararı vermeli.",
+            "apply": "Son karelerde kısa ve kaynağa uygun bir kontrol sırası ver. Marka etkisi ve kesin sonuç iddiası ekleme."
+          }
+        ],
+        "human_approval_required": true,
+        "media_review_targets": {
+          "visual_aesthetics": 8.0,
+          "curiosity": 9.0,
+          "retention_potential": 8.0,
+          "storytelling": 8.0
+        }
+      },
+      "retained_picture_frames_lossless": 520,
+      "shots": [
+        {
+          "first": 0,
+          "last": 80,
+          "method": "stock",
+          "source": "pool",
+          "composite_sha256": "224e957b5549e648c81f4bb885e14232aece2cc84cbf8e0a03bd5615d86f3b2a",
+          "raw_sha256": "3e17d4c6368068759f3d05c090c58304ec89ac5cfd68e6de135ad9ef9681451d"
+        },
+        {
+          "first": 80,
+          "last": 210,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 210,
+          "last": 274,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 274,
+          "last": 488,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 488,
+          "last": 600,
+          "method": "keep",
+          "source": "preview"
+        },
+        {
+          "first": 600,
+          "last": 772,
+          "method": "stock",
+          "source": "holding",
+          "composite_sha256": "9defb82fa3d7cd93edc7ed88c1f4cb607fb1585ac03b58c88054ac7af861dcb9",
+          "raw_sha256": "44b14d9736e673d859dd1dc23f26d324f5cadc8876114d06ebbeb9860406f0ac"
+        },
+        {
+          "first": 772,
+          "last": 884,
+          "method": "stock",
+          "source": "splash",
+          "composite_sha256": "bcbcfe4787eaee4cf854e4ad2cf06d9cd8671785107c4760a2ea688f25961de7",
+          "raw_sha256": "06eae7c8643c91b7f9dfe34d3e2078e68355504fa104b19dc0cbbe3a22b85a7d"
+        },
+        {
+          "first": 884,
+          "last": 950,
+          "method": "stock",
+          "source": "swim",
+          "composite_sha256": "a491fe06c5ba133de8ed49be4fdc367a1a981182f46f373046a5648493c660e1",
+          "raw_sha256": "206794fa256db440697178cc6f6c2884d852940d7ea137e48ed097840444e81c"
+        },
+        {
+          "first": 950,
+          "last": 1018,
+          "method": "blender",
+          "source": "label40",
+          "composite_sha256": "e331f71185c8af227548a8eb25aaebde71e73887b52b94b5fe59b5b11cfa0405",
+          "raw_sha256": "2a85745ba7531f6a44f09f96733d2f26096575ddff300c5ce56cdf6286240628"
+        },
+        {
+          "first": 1018,
+          "last": 1094,
+          "method": "blender",
+          "source": "label80",
+          "composite_sha256": "af35c3ed742a454d8bf5972ef7f169ad5fdbc30124284c53a258d72894861f07",
+          "raw_sha256": "e606269ffb37d44cd5d5360bdcb898d86abdac51a90b5ef5e200c0519e6dd7b9"
+        },
+        {
+          "first": 1094,
+          "last": 1181,
+          "method": "stock",
+          "source": "swim",
+          "composite_sha256": "68806b06af399d1dadb0c7d635ef2821d2ca06fffe669976450d090e2d277a17",
+          "raw_sha256": "1580a823db17577f7e0831a5d4947b8dab57410c06f7f672c7766b0837bf7ea9"
+        },
+        {
+          "first": 1181,
+          "last": 1294,
+          "method": "stock",
+          "source": "holding",
+          "composite_sha256": "a579f7b13d46ecc48fd9a78a1a98710c9cf35b6136b4e9bd048a92c1536f6f51",
+          "raw_sha256": "80b52b3b04b6e70c892bd9c41a1a9e39b68d1caade16a6c7e643df6e537df83a"
+        },
+        {
+          "first": 1294,
+          "last": 1435,
+          "method": "stock",
+          "source": "reapply",
+          "composite_sha256": "2759319ce47c5dae92c3f44391aef0f2aa00e1d26013081f333e918fd237875b",
+          "raw_sha256": "b110b68e44c522cbf18db88c68f3590e25ec136eec0f413824490c2df8da4c08"
+        },
+        {
+          "first": 1435,
+          "last": 1514,
+          "method": "stock",
+          "source": "shade",
+          "composite_sha256": "55d29aad4011f96d94c1c4fa1dce9f82b333bf6761e9ba63eb66fb5c05fd733e",
+          "raw_sha256": "537a6019274f2800168d1b88707a20f6146ffc3ac5b1f7439e571001735e337c"
+        },
+        {
+          "first": 1514,
+          "last": 1642,
+          "method": "stock",
+          "source": "hat",
+          "composite_sha256": "bcf6163dbdaa9e2f070cbb9c012ef5db6e35af64d2bc4009335f5bec70cc031c",
+          "raw_sha256": "210976ef6f52b01cc9b7f86833f8a40a6db42ed610f58f0f41e81a239f51d085"
+        },
+        {
+          "first": 1642,
+          "last": 1744,
+          "method": "blender",
+          "source": "storage",
+          "composite_sha256": "5898a40eb59f2014db89585f5ca684db6c421ece0bde2a745e89ea087dbf60b5",
+          "raw_sha256": "e498f9d654434d5105b71ec780613e78e4bfc50e1320a9314700bd07b2b6f936"
+        },
+        {
+          "first": 1744,
+          "last": 1854,
+          "method": "stock",
+          "source": "pool",
+          "composite_sha256": "e1c3da5ff2031d8f7d5ac77209f843222546c1e9e5bc54b9a402eed31550c557",
+          "raw_sha256": "40c29b233b716afcfa47cd602aee94c7c2bccd47835462bb8e2664c1c91efc89"
+        },
+        {
+          "first": 1854,
+          "last": 1962,
+          "method": "stock",
+          "source": "shoulder",
+          "composite_sha256": "fb279e9c13d36106cf5966fd72816359ce9ebc132d6c000505f8cbb76a5c8557",
+          "raw_sha256": "ca06cbac755829927fd588ab3aa1220cc2db26632a9b39878515911a75b35c33"
+        },
+        {
+          "first": 1962,
+          "last": 2086,
+          "method": "stock",
+          "source": "stock_texture",
+          "composite_sha256": "cac82f8441db832f438540757d25cb189730e4a3745328bf94032dd98059d742",
+          "raw_sha256": "f42859a09ec90cc105f32e002bc675367fb05267f61493adf9a5a5a2de282695"
+        }
+      ],
+      "technical": {
+        "frame_health": {
+          "black_frames": [
+            {
+              "collector": "ffmpeg-blackdetect",
+              "values": {
+                "unexpected_black_frames": 0
+              }
+            }
+          ],
+          "frozen_frames": [
+            {
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              }
+            }
+          ]
+        },
+        "repeated_visual_candidates": [],
+        "min_hash_distance": 8,
+        "scenes_sampled": 19,
+        "scene_motion": [
+          0.2195,
+          0.0462,
+          0.1886,
+          0.1041,
+          0.0276,
+          0.1062,
+          0.1009,
+          0.1991,
+          0.0211,
+          0.0307,
+          0.1962,
+          0.1891,
+          0.0533,
+          0.3623,
+          0.0707,
+          0.0269,
+          0.1734,
+          0.1236,
+          0.0509
+        ],
+        "frames": 2086,
+        "seconds": 69.5333,
+        "resolution": [
+          1080,
+          1920
+        ],
+        "fps": 30,
+        "technical_passed": true
+      },
+      "human_approval_required": true,
+      "final_refined_shots": [
+        6,
+        10,
+        12,
+        16
+      ],
+      "codec_scope_verified": true,
+      "file": {
+        "file": "15N2_Gunes_Koruyucu_Sulafat.mp4",
+        "sha256": "990276b6f69de51ccbde6c02ee298610d2d605a646ab9de600acf1e1582185bf",
+        "bytes": 64197712
+      },
+      "phone": {
+        "asset_sha256": "990276b6f69de51ccbde6c02ee298610d2d605a646ab9de600acf1e1582185bf",
+        "input_sha256": "b462e5db30f6f7d7cb194839189b055637e8dba87d8941597362d58190c00400",
+        "picture_frames_preserved_lossless": 520,
+        "caps": [
+          {
+            "frame": 32,
+            "caption": "SPF sana süre vermez.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.22,
+              "glyph_bounds_phone_px": [
+                85,
+                265
+              ]
+            },
+            "old_below_caption_luma": 40.18,
+            "new_below_caption_luma": 44.06
+          },
+          {
+            "frame": 102,
+            "caption": "ABD tipi bir güneş koruyucu",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 18.05,
+              "glyph_bounds_phone_px": [
+                62,
+                292
+              ]
+            },
+            "old_below_caption_luma": 13.99,
+            "new_below_caption_luma": 14.01
+          },
+          {
+            "frame": 158,
+            "caption": "etiketinde bu sayı, ürünün güneş",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.79,
+              "glyph_bounds_phone_px": [
+                42,
+                313
+              ]
+            },
+            "old_below_caption_luma": 15.41,
+            "new_below_caption_luma": 15.45
+          },
+          {
+            "frame": 227,
+            "caption": "yanığına karşı koruma düzeyini gösterir.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.55,
+              "glyph_bounds_phone_px": [
+                50,
+                305
+              ]
+            },
+            "old_below_caption_luma": 14.9,
+            "new_below_caption_luma": 14.92
+          },
+          {
+            "frame": 298,
+            "caption": "Günün saati ve maruz kaldığın",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.67,
+              "glyph_bounds_phone_px": [
+                53,
+                302
+              ]
+            },
+            "old_below_caption_luma": 14.52,
+            "new_below_caption_luma": 14.53
+          },
+          {
+            "frame": 356,
+            "caption": "ışık değişebilir. Bu yüzden sayıyı,",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.05,
+              "glyph_bounds_phone_px": [
+                42,
+                313
+              ]
+            },
+            "old_below_caption_luma": 14.56,
+            "new_below_caption_luma": 14.55
+          },
+          {
+            "frame": 424,
+            "caption": "güneşte kalabileceğin saatler olarak okuma.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.21,
+              "glyph_bounds_phone_px": [
+                56,
+                300
+              ]
+            },
+            "old_below_caption_luma": 14.64,
+            "new_below_caption_luma": 14.64
+          },
+          {
+            "frame": 531,
+            "caption": "Geniş spektrum ibaresine ayrıca bak.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.47,
+              "glyph_bounds_phone_px": [
+                45,
+                310
+              ]
+            },
+            "old_below_caption_luma": 14.42,
+            "new_below_caption_luma": 14.41
+          },
+          {
+            "frame": 608,
+            "caption": "ABD etiketinde bu ifade, hem",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 12.24,
+              "glyph_bounds_phone_px": [
+                57,
+                298
+              ]
+            },
+            "old_below_caption_luma": 15.6,
+            "new_below_caption_luma": 185.31
+          },
+          {
+            "frame": 676,
+            "caption": "UVA hem UVB ışınlarına karşı",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 11.79,
+              "glyph_bounds_phone_px": [
+                59,
+                297
+              ]
+            },
+            "old_below_caption_luma": 15.49,
+            "new_below_caption_luma": 194.13
+          },
+          {
+            "frame": 726,
+            "caption": "korumayı anlatır.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 10.78,
+              "glyph_bounds_phone_px": [
+                109,
+                244
+              ]
+            },
+            "old_below_caption_luma": 14.74,
+            "new_below_caption_luma": 191.95
+          },
+          {
+            "frame": 802,
+            "caption": "Suya dayanıklı ifadesi ise ürünün",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 14.24,
+              "glyph_bounds_phone_px": [
+                43,
+                313
+              ]
+            },
+            "old_below_caption_luma": 15.55,
+            "new_below_caption_luma": 65.72
+          },
+          {
+            "frame": 861,
+            "caption": "suyla karşılaşınca ne kadar süre",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 14.55,
+              "glyph_bounds_phone_px": [
+                46,
+                310
+              ]
+            },
+            "old_below_caption_luma": 15.66,
+            "new_below_caption_luma": 54.88
+          },
+          {
+            "frame": 912,
+            "caption": "test edildiğiyle ilgilidir.",
+            "old_glyph_bright_core_match": 0.9999,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.02,
+              "glyph_bounds_phone_px": [
+                167,
+                269
+              ]
+            },
+            "old_below_caption_luma": 15.8,
+            "new_below_caption_luma": 26.09
+          },
+          {
+            "frame": 977,
+            "caption": "Bu ifade varsa etikette kırk",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 7.99,
+              "glyph_bounds_phone_px": [
+                66,
+                290
+              ]
+            },
+            "old_below_caption_luma": 16.81,
+            "new_below_caption_luma": 145.29
+          },
+          {
+            "frame": 1037,
+            "caption": "ya da seksen dakika görürsün.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 7.9,
+              "glyph_bounds_phone_px": [
+                52,
+                297
+              ]
+            },
+            "old_below_caption_luma": 18.18,
+            "new_below_caption_luma": 136.79
+          },
+          {
+            "frame": 1096,
+            "caption": "Bunlar yüzme ve terlemeye ilişkin",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.0,
+              "glyph_bounds_phone_px": [
+                39,
+                317
+              ]
+            },
+            "old_below_caption_luma": 18.23,
+            "new_below_caption_luma": 32.27
+          },
+          {
+            "frame": 1138,
+            "caption": "test süreleridir.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 13.77,
+              "glyph_bounds_phone_px": [
+                114,
+                238
+              ]
+            },
+            "old_below_caption_luma": 17.47,
+            "new_below_caption_luma": 42.52
+          },
+          {
+            "frame": 1210,
+            "caption": "Gün içinde yenileme zamanını ürünün",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 12.13,
+              "glyph_bounds_phone_px": [
+                55,
+                300
+              ]
+            },
+            "old_below_caption_luma": 14.91,
+            "new_below_caption_luma": 194.15
+          },
+          {
+            "frame": 1282,
+            "caption": "kullanım talimatından kontrol et. Yüzdükten",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 12.13,
+              "glyph_bounds_phone_px": [
+                52,
+                308
+              ]
+            },
+            "old_below_caption_luma": 14.96,
+            "new_below_caption_luma": 200.03
+          },
+          {
+            "frame": 1355,
+            "caption": "veya terledikten sonra tekrar sürmek",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 13.87,
+              "glyph_bounds_phone_px": [
+                86,
+                299
+              ]
+            },
+            "old_below_caption_luma": 15.11,
+            "new_below_caption_luma": 89.81
+          },
+          {
+            "frame": 1396,
+            "caption": "gerekebilir.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 12.86,
+              "glyph_bounds_phone_px": [
+                132,
+                220
+              ]
+            },
+            "old_below_caption_luma": 15.16,
+            "new_below_caption_luma": 61.05
+          },
+          {
+            "frame": 1469,
+            "caption": "Güneş koruyucu tek önlem değildir.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 12.76,
+              "glyph_bounds_phone_px": [
+                81,
+                287
+              ]
+            },
+            "old_below_caption_luma": 13.2,
+            "new_below_caption_luma": 103.83
+          },
+          {
+            "frame": 1532,
+            "caption": "Gölge, şapka ve örtücü giysiler",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 8.11,
+              "glyph_bounds_phone_px": [
+                98,
+                306
+              ]
+            },
+            "old_below_caption_luma": 13.25,
+            "new_below_caption_luma": 166.37
+          },
+          {
+            "frame": 1592,
+            "caption": "de güneşten korunma planına girer.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 7.76,
+              "glyph_bounds_phone_px": [
+                81,
+                300
+              ]
+            },
+            "old_below_caption_luma": 13.27,
+            "new_below_caption_luma": 168.47
+          },
+          {
+            "frame": 1670,
+            "caption": "Ürünün saklama uyarısını da oku.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 8.58,
+              "glyph_bounds_phone_px": [
+                41,
+                309
+              ]
+            },
+            "old_below_caption_luma": 15.72,
+            "new_below_caption_luma": 137.21
+          },
+          {
+            "frame": 1734,
+            "caption": "Ambalajı aşırı sıcakta ve doğrudan",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 8.32,
+              "glyph_bounds_phone_px": [
+                77,
+                278
+              ]
+            },
+            "old_below_caption_luma": 15.73,
+            "new_below_caption_luma": 138.29
+          },
+          {
+            "frame": 1800,
+            "caption": "güneş altında bırakmamak önemlidir.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 9.59,
+              "glyph_bounds_phone_px": [
+                69,
+                287
+              ]
+            },
+            "old_below_caption_luma": 15.76,
+            "new_below_caption_luma": 97.39
+          },
+          {
+            "frame": 1886,
+            "caption": "Kısaca sayı, geniş spektrum ve",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 11.05,
+              "glyph_bounds_phone_px": [
+                63,
+                304
+              ]
+            },
+            "old_below_caption_luma": 14.07,
+            "new_below_caption_luma": 72.35
+          },
+          {
+            "frame": 1958,
+            "caption": "kullanım talimatı. Satın aldığın ürünün",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 13.11,
+              "glyph_bounds_phone_px": [
+                61,
+                304
+              ]
+            },
+            "old_below_caption_luma": 15.46,
+            "new_below_caption_luma": 66.16
+          },
+          {
+            "frame": 2035,
+            "caption": "kendi etiketindeki bilgileri birlikte kontrol",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 8.76,
+              "glyph_bounds_phone_px": [
+                38,
+                318
+              ]
+            },
+            "old_below_caption_luma": 14.78,
+            "new_below_caption_luma": 113.17
+          },
+          {
+            "frame": 2074,
+            "caption": "et.",
+            "old_glyph_bright_core_match": 1.0,
+            "phone": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 8.28,
+              "glyph_bounds_phone_px": [
+                136,
+                215
+              ]
+            },
+            "old_below_caption_luma": 13.97,
+            "new_below_caption_luma": 119.0
+          }
+        ],
+        "caption_detection": {
+          "samples": 32,
+          "detected": 32,
+          "min_contrast_ratio": 7.76,
+          "safe_area_violations": 0,
+          "min_glyph_bright_core_match": 0.9999
+        },
+        "subtitle_prior_verified": {
+          "captions": 32,
+          "matched_onsets": 32,
+          "maximum_offset_ms": 80.0
+        },
+        "audio": {
+          "integrated_lufs": -16.58,
+          "true_peak_dbtp": -1.53
+        },
+        "old_audio": {
+          "integrated_lufs": -16.58,
+          "true_peak_dbtp": -1.53
+        },
+        "technical": {
+          "frame_health": {
+            "black_frames": [
+              {
+                "collector": "ffmpeg-blackdetect",
+                "values": {
+                  "unexpected_black_frames": 0
+                }
+              }
+            ],
+            "frozen_frames": [
+              {
+                "collector": "ffmpeg-freezedetect",
+                "values": {
+                  "unexpected_frozen_frames": 0
+                }
+              }
+            ]
+          },
+          "repeated_visual_candidates": [],
+          "min_hash_distance": 8,
+          "scenes_sampled": 19,
+          "scene_motion": [
+            0.2195,
+            0.0462,
+            0.1886,
+            0.1041,
+            0.0276,
+            0.1062,
+            0.1009,
+            0.1991,
+            0.0211,
+            0.0307,
+            0.1962,
+            0.1891,
+            0.0533,
+            0.3623,
+            0.0707,
+            0.0269,
+            0.1734,
+            0.1236,
+            0.0509
+          ],
+          "frames": 2086,
+          "seconds": 69.5333,
+          "resolution": [
+            1080,
+            1920
+          ],
+          "fps": 30,
+          "technical_passed": true
+        }
+      },
+      "mandatory_technical_checks": {
+        "1080x1920_30fps_and_60_to_75_seconds": true,
+        "source_bound_first_3_seconds": true,
+        "zero_black_and_freeze": true,
+        "visual_repeat_threshold_6": true,
+        "fixed_script_narration_and_aac": true,
+        "loudness_and_true_peak": true,
+        "subtitle_coverage_safe_area_contrast": true,
+        "retained_audio_and_caption_sync": true,
+        "planned_picture_ranges_verified": true
+      },
+      "sentence_visual_support": [
+        "Gerçek cilt uygulaması, ürün ve kısa soru.",
+        "Ürün dokusu ve el makrosu üzerinden SPF anlamı.",
+        "Gün ışığında cilt uygulaması. Ekrana maruz kalma süresi iddiası eklenmedi.",
+        "Temsili Broad Spectrum ambalajı, ardından UVA ve UVB yazısı.",
+        "Hareketli yüzey ve suya temas.",
+        "Farklı açı ve ayrı temsili ambalajlarda 40 ve 80. Sonra yüzen el.",
+        "Ürünü elde tutma ve gerçek yeniden uygulama.",
+        "Gölgeye geçen sahil sahnesi ve elde şapka ile örtücü giysi uyarısı.",
+        "Saklama yazısını gösteren temsili ambalaj ve gölgede gerçek ürün.",
+        "Üç etiket alanı ve kişinin kendi ambalajını kontrol etmesi."
+      ],
+      "viewer_retention": {
+        "status": "below_targets",
+        "asset_sha256": "990276b6f69de51ccbde6c02ee298610d2d605a646ab9de600acf1e1582185bf",
+        "method": "editorial_viewing_estimate",
+        "metrics": {
+          "visual_aesthetics": {
+            "score": 8.2,
+            "reason": "Gerçek cilt, su ve uygulama planları ile fiziksel ambalaj görselleri çeşitleniyor. Açık hava sert ışık içeriyor."
+          },
+          "curiosity": {
+            "score": 8.0,
+            "reason": "SPF yanındaki ibareye soru açılıyor. Özgün ses ilk uyarıyı hemen verdiğinden merak alanı daha dar."
+          },
+          "retention_potential": {
+            "score": 8.1,
+            "reason": "Su geçişi, farklı 40/80 ambalaj açıları ve gerçek uygulama sahneleri görsel ritim sağlıyor."
+          },
+          "storytelling": {
+            "score": 8.2,
+            "reason": "SPF, geniş spektrum, su testi ve talimatlar tekrar kullanılabilir kontrol sırasına ulaşıyor."
+          },
+          "first_three_seconds": {
+            "score": 8.4,
+            "reason": "Yakın gerçek uygulamayla açılıyor ve ürün etiketinde bakılacak ikinci ayrıntıyı soruyor."
+          },
+          "narration_visual_fit": {
+            "score": 8.5,
+            "reason": "UVA/UVB sözleri örnek etikete ve 40/80 sözleri fiziksel ayrı ambalajlara bağlandı."
+          },
+          "emotional_effect": {
+            "score": 7.5,
+            "reason": "Cilt ve su yakın planları dokusal ilgi sağlar. Duygusal hareket sınırlı."
+          },
+          "originality_and_accuracy": {
+            "score": 8.7,
+            "reason": "FDA kaynakları, etiket örnekleri ve lisanslı stok ayrı açıklandı. Klinik sonuç veya marka iddiası eklenmedi."
+          },
+          "share_or_save_value": {
+            "score": 8.7,
+            "reason": "Ürünün sayısı, kapsamı ve talimatı için kısa kontrol listesi tekrar başvuru değeri sağlar."
+          },
+          "payoff_satisfaction": {
+            "score": 8.4,
+            "reason": "Geniş spektrum anlamı açıldı ve kendi etiketini kontrol etme aşamasına bağlandı."
+          }
+        },
+        "targets": {
+          "visual_aesthetics": 8.0,
+          "curiosity": 9.0,
+          "retention_potential": 8.0,
+          "storytelling": 8.0
+        },
+        "below_targets": [
+          "curiosity"
+        ],
+        "technical_passed": true,
+        "human_approval_required": true,
+        "actual_instagram_metrics": false
+      },
+      "rea": {
+        "version_commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "analysis_wall_seconds": 29.992,
+        "observed_shot_count": 20,
+        "local_gpu_or_llm_calls": 0,
+        "observed_cut_frames": [
+          80,
+          210,
+          264,
+          274,
+          488,
+          600,
+          772,
+          884,
+          950,
+          1018,
+          1094,
+          1181,
+          1294,
+          1435,
+          1514,
+          1642,
+          1744,
+          1854,
+          1962
+        ],
+        "authored_cut_candidates": [
+          {
+            "frame": 80,
+            "nearest_rea_frame": 80
+          },
+          {
+            "frame": 210,
+            "nearest_rea_frame": 210
+          },
+          {
+            "frame": 274,
+            "nearest_rea_frame": 274
+          },
+          {
+            "frame": 488,
+            "nearest_rea_frame": 488
+          },
+          {
+            "frame": 772,
+            "nearest_rea_frame": 772
+          },
+          {
+            "frame": 884,
+            "nearest_rea_frame": 884
+          },
+          {
+            "frame": 950,
+            "nearest_rea_frame": 950
+          },
+          {
+            "frame": 1018,
+            "nearest_rea_frame": 1018
+          },
+          {
+            "frame": 1094,
+            "nearest_rea_frame": 1094
+          },
+          {
+            "frame": 1181,
+            "nearest_rea_frame": 1181
+          },
+          {
+            "frame": 1294,
+            "nearest_rea_frame": 1294
+          },
+          {
+            "frame": 1435,
+            "nearest_rea_frame": 1435
+          },
+          {
+            "frame": 1514,
+            "nearest_rea_frame": 1514
+          },
+          {
+            "frame": 1642,
+            "nearest_rea_frame": 1642
+          },
+          {
+            "frame": 1744,
+            "nearest_rea_frame": 1744
+          },
+          {
+            "frame": 1854,
+            "nearest_rea_frame": 1854
+          },
+          {
+            "frame": 1962,
+            "nearest_rea_frame": 1962
+          }
+        ],
+        "authored_median_plan_seconds": 3.67
+      }
+    }
+  }
+}
