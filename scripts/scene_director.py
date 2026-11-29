@@ -369,6 +369,20 @@ def cinematic_route(scene, shot, brand, *, available, topic=None, use_depth=Fals
             "review_skills": scene.get("review_skills", [])}
 
 
+
+def plan_ai_video_insert(plan, scene_id, *, request, runtime):
+    """Return a lab-only supplement to an existing scene, without editing its route."""
+    from scripts.tool_router import ai_video_trial_binding
+
+    matches = [scene for scene in plan["scenes"] if scene["id"] == scene_id]
+    if len(matches) != 1:
+        raise ValueError("Expected one matching scene for the AI video trial")
+    scene, = matches
+    decision = ai_video_trial_binding(request, runtime, brand=plan["brand"], scene_kind=scene["kind"],
+                                    duration_frames=scene["end_frame"]-scene["start_frame"], fps=plan["fps"])
+    return {**decision, "scene_id": scene_id, "scene_plan_sha256": _digest(plan)}
+
+
 def _load_topic(brand, topic_id, custom):
     if custom is not None:
         return _read(custom)

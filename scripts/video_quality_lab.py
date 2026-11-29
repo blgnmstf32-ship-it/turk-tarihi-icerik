@@ -6,6 +6,7 @@ from collections import Counter
 import json
 import re
 import subprocess
+from fractions import Fraction
 from hashlib import file_digest
 from pathlib import Path
 from statistics import median
@@ -406,40 +407,77 @@ def _detected_intervals(log, name, duration, fps):
     return spans
 
 
-def collect_ffmpeg(path, plan, *, workprint=False):
-    """Optional local measurement of an existing MP4. No render or output media."""
-    from scripts import scene_director as director
+_MP4_POLICY = ["-protocol_whitelist", "file", "-f", "mov", "-enable_drefs", "0"]
 
-    _scene_index(plan, workprint=workprint)
-    media = Path(path).resolve(strict=True)
-    if media.suffix.casefold() != ".mp4" or not media.is_file() or media.stat().st_size > 1_000_000_000:
-        raise ValueError("Expected an existing local MP4 of up to 1 GB")
-    # Force the MOV/MP4 demuxer, prohibit network protocols and external MP4 media references.
-    policy = ["-protocol_whitelist", "file", "-f", "mov", "-enable_drefs", "0"]
-    probe = subprocess.run(["ffprobe", "-v", "error", *policy, "-i", str(media), "-select_streams", "v:0",
+
+def _probe_picture(media):
+    probe = subprocess.run(["ffprobe", "-v", "error", *_MP4_POLICY, "-i", str(media), "-select_streams", "v:0",
                             "-show_entries", "stream=width,height,avg_frame_rate,nb_frames", "-of", "json"],
                            capture_output=True, text=True, check=True, timeout=30)
     stream, = json.loads(probe.stdout)["streams"]
-    if ([stream["width"], stream["height"]] != plan["resolution"]
-            or stream["avg_frame_rate"] != f"{plan['fps']}/1"
-            or int(stream["nb_frames"]) != plan["duration_frames"]):
-        raise ValueError("MP4 dimensions or frame timebase differ from the scene plan")
+    return stream
+
+
+def _frame_health(media, frames, fps):
     filters = "blackdetect=d=0.25:pix_th=0.10,freezedetect=n=-60dB:d=1"
-    measured = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-xerror", "-v", "info", *policy,
+    measured = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-xerror", "-v", "info", *_MP4_POLICY,
                                "-threads", "2", "-i", str(media), "-map", "0:v:0", "-an", "-sn", "-dn",
                                "-filter_threads", "1", "-vf", filters, "-f", "null", "-"],
                               capture_output=True, text=True, check=True, timeout=120)
     observations = {}
     for check, event, metric in (("black_frames", "black", "unexpected_black_frames"),
                                  ("frozen_frames", "freeze", "unexpected_frozen_frames")):
-        spans = _detected_intervals(measured.stderr, event, plan["duration_frames"], plan["fps"])
-        # Detector hits are candidates until an editor resolves intentional fades/holds.
+        spans = _detected_intervals(measured.stderr, event, frames, fps)
+        # Detector hits stay candidates until an editor resolves fades and holds.
         observations[check] = [
             {"collector": RULES[check][0], "frames": span, "candidate": True} for span in spans
         ] or [{"collector": RULES[check][0], "values": {metric: 0}}]
+    return observations
+
+
+def _local_mp4(path, limit):
+    media = Path(path).resolve(strict=True)
+    if media.suffix.casefold() != ".mp4" or not media.is_file() or media.stat().st_size > limit:
+        raise ValueError("Expected a bounded, existing local MP4")
+    return media
+
+
+def collect_ffmpeg(path, plan, *, workprint=False):
+    """Optional local measurement of an existing MP4. No render or output media."""
+    from scripts import scene_director as director
+
+    _scene_index(plan, workprint=workprint)
+    media = _local_mp4(path, 1_000_000_000)
+    stream = _probe_picture(media)
+    if ([stream["width"], stream["height"]] != plan["resolution"]
+            or stream["avg_frame_rate"] != f"{plan['fps']}/1"
+            or int(stream["nb_frames"]) != plan["duration_frames"]):
+        raise ValueError("MP4 dimensions or frame timebase differ from the scene plan")
+    observations = _frame_health(media, plan["duration_frames"], plan["fps"])
     with media.open("rb") as handle:
         asset_id = file_digest(handle, "sha256").hexdigest()
     return {"plan_sha256": director._digest(plan), "asset_sha256": asset_id, "observations": observations}
+
+
+def collect_short_clip(path, *, expected_sha256):
+    """Read-only picture checks at the generated clip's native frame rate."""
+    media = _local_mp4(path, 100_000_000)
+    with media.open("rb") as handle:
+        asset_id = file_digest(handle, "sha256").hexdigest()
+    if asset_id != expected_sha256:
+        raise ValueError("AI video preview does not match the reviewed asset")
+    stream = _probe_picture(media)
+    frames = int(stream["nb_frames"])
+    fps = Fraction(stream["avg_frame_rate"])
+    width, height = stream["width"], stream["height"]
+    if not (0 < width <= 1920 and 0 < height <= 1920
+            and 8 <= fps <= 60 and 3 * fps <= frames <= 5 * fps):
+        raise ValueError("AI video preview is outside the bounded 3–5 second lab profile")
+    return {"scope": "picture_only", "asset_sha256": asset_id, "resolution": [width, height],
+            "fps": [fps.numerator, fps.denominator], "duration_frames": frames,
+            "duration_seconds": round(float(frames / fps), 4),
+            "observations": _frame_health(media, frames, fps),
+            "human_approval_required": True, "publication_ready": False}
 
 
 def review_workprint(path, previous, plan, cues, dry, bed, output):

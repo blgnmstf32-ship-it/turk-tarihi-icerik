@@ -237,3 +237,16 @@ def cinematic_binding(identifier, brand):
         return None
     return {**_engine(identifier, brand, registry_view()["entries"],
                       optional_contract=identifier == "motion:depth-small"), "entrypoint": entrypoint}
+
+
+def ai_video_trial_binding(request, runtime, *, brand, scene_kind, duration_frames, fps):
+    """Resolve an AI insert request outside daily render dispatch."""
+    from scripts.ai_video_router import plan_trial
+
+    return plan_trial(request, runtime, brand=brand, scene_kind=scene_kind,
+                      duration_frames=duration_frames, fps=fps)
+
+
+def review_ai_video_preview(path, *, expected_sha256):
+    """Inspect the supplied trial output locally without contacting its producer."""
+    return video_quality_lab.collect_short_clip(path, expected_sha256=expected_sha256)
