@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -20,7 +21,8 @@ SIZE = (1080, 1920)
 ASSETS = ROOT / "data/daily_15n_media.json"
 CATALOG = ROOT / "data/daily_15n.json"
 INSCRIPTIONS = {"upper": (.64, .37), "middle": (.50, .31), "lower": (.50, .80), "reading": (.39, .46)}
-HISTORY_ART = ("tablet", "coin", "manuscript", "map", "coin", "tablet", "map", "manuscript", "coin", "tablet")
+HISTORY_ART = ("tablet", "tablet", "tablet", "tablet", "trade", "tablet", "gate", "wall", "seal", "tablet")
+REPAIR_STORIES = {f"15n-tarih-{index:02}" for index in (2, 3, 4, 5, 7, 8, 9)}
 BEAUTY_ART = ("sun", "flask", "calendar", "layers", "drop", "calendar", "dialog", "sun", "shelf", "flask")
 BEAUTY_SHOTS = ("macro", "motion", "motion", "science", "macro", "motion", "motion", "science", "macro", "motion")
 
@@ -57,13 +59,14 @@ def profile(brand):
             "assets": [name_for(i) for i in range(1, len(lines) + 1)], "presentation": presentation}
 
 
-def render_stories(out):
+def render_stories(out, baseline=None):
     catalog = catalogue()
     profiles = director._read(beauty_studio.PROFILES)
     out.mkdir(parents=True, exist_ok=True)
     meter = Measurements(out / "PERFORMANCE.json")
     counts = Counter()
     receipts = []
+    previous = {row["id"]: row for row in director._read(baseline / "STORIES.json")["stories"]} if baseline else {}
     for row in catalog["stories"]:
         brand = row["brand"]
         folder = out / brand
@@ -73,13 +76,24 @@ def render_stories(out):
                       "era": "Reşit Taşı"}
         else:
             detail = {"motif": BEAUTY_ART[counts[brand]]}
-        result = meter.measure(row["id"], batch.story_file, folder / (row["id"] + ".png"),
-                               {**row, **detail}, catalog["sources"][row["source"]], profiles)
-        receipts.append({**row, **result, "file": f"{brand}/{result['file']}"})
+        filename = row["id"] + ".png"
+        if baseline and row["id"] not in REPAIR_STORIES:
+            record = previous[row["id"]]
+            original = baseline / brand / filename
+            if (record["file"] != f"{brand}/{filename}" or batch.digest(original) != record["sha256"]
+                    or any(record[field] != row[field] for field in ("brand", "title", "text"))):
+                raise ValueError("The approved story or receipt changed")
+            copyfile(original, folder / filename)
+            receipts.append({**record, "production": "preserved"})
+        else:
+            result = meter.measure(row["id"], batch.story_file, folder / filename,
+                                   {**row, **detail}, catalog["sources"][row["source"]], profiles)
+            receipts.append({**row, **result, "file": f"{brand}/{filename}", "production": "rendered"})
         counts[brand] += 1
     if counts != batch.STORY_TARGET or len({row["sha256"] for row in receipts}) != 20:
         raise ValueError("Story target or distinct image gate failed")
-    batch.write(out / "STORIES.json", {"completed": dict(counts), "stories": receipts, "published": False})
+    batch.write(out / "STORIES.json", {"completed": dict(counts), "stories": receipts, "published": False,
+                                      "retained_unchanged": sum(row["production"] == "preserved" for row in receipts)})
 
 
 def font(size, *, bold=False):
@@ -261,11 +275,11 @@ def main():
     parser.add_argument("step", choices=["stories", "assets", "editorial", "reel"])
     parser.add_argument("--brand", choices=batch.BRANDS)
     parser.add_argument("--out", type=Path, required=True)
-    for arg in ("assets", "originals", "voices", "browser", "model", "resume-inspection"):
+    for arg in ("assets", "originals", "voices", "browser", "model", "resume-inspection", "resume-stories"):
         parser.add_argument("--" + arg, type=Path)
     args = parser.parse_args()
     if args.step == "stories":
-        render_stories(args.out)
+        render_stories(args.out, args.resume_stories)
         return 0
     if not args.brand:
         parser.error("--brand is required")

@@ -15,6 +15,7 @@ permissions:
   actions: read
 
 env:
+  REPAIR_STORIES: ${{ contains(github.event.head_commit.message, '[15n-stories-only]') }}
   VOICE_RUN_ID: ${{ inputs.voice_run_id || '46208737478' }}
 
 jobs:
@@ -30,8 +31,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt psutil==7.2.2
+      - name: Restore the exact previous story set for bounded visual repair
+        if: env.REPAIR_STORIES == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46224279483
+          github-token: ${{ github.token }}
+          name: 15n-stories
+          path: output/15n-story-baseline
       - name: Produce and validate 20 silent PNGs
-        run: python -m scripts.daily_15n_render stories --out output/15n-stories
+        run: |
+          args=()
+          if [ "$REPAIR_STORIES" = true ]; then args=(--resume-stories output/15n-story-baseline); fi
+          python -m scripts.daily_15n_render stories --out output/15n-stories "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: 15n-stories
@@ -40,7 +52,7 @@ jobs:
           retention-days: 30
 
   reels:
-    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic'
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic' && !contains(github.event.head_commit.message, '[15n-stories-only]')
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     strategy:
