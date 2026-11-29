@@ -20,6 +20,7 @@ MEDIA_FIXTURES = {
     "test_gemini_tts.GeminiNarrationTests.test_one_take_uses_fixed_model_voice_and_separate_style": "audio",
     "test_gemini_tts.GeminiNarrationTests.test_unsafe_duration_and_quota_error_do_not_retry_or_leak_key": "audio",
     "test_gemini_tts.GeminiNarrationTests.test_same_verified_live_take_is_reused_without_second_paid_or_free_call": "audio",
+    "test_instagram_brand.InstagramBrandTests.test_production_story_palettes_and_cover_output": "image",
     "test_pipeline.PipelineTests.test_manual_gate_and_outputs": "image",
     "test_pipeline.PipelineTests.test_silent_preview_gracefully_skips_without_ffmpeg": "image",
     "test_pipeline.PipelineTests.test_silent_slides_never_marked_publish_ready": "image+video",
