@@ -4,7 +4,7 @@
   "provider_run": 46208737478,
   "first_render_run": 46224279483,
   "stories_repair_run": 46224614393,
-  "quality_run": 46225076049,
+  "quality_run": 46226264557,
   "paid_usd": 0,
   "runner_gpu_seconds": 0,
   "reels": {
@@ -14,7 +14,7 @@
         "topic": "rosetta-yazi-izleri-15n",
         "voice": "Charon",
         "seconds": 64.633333,
-        "video_sha256": "48ec716d7cff95d411c441e6bb8fb0be232f13c5c94479389bc9708024b0e329",
+        "video_sha256": "6f441ded6338520123058a11d627dc7f9b6bd692cdda1cf687ba63601fce0100",
         "passed": false,
         "editorial_score": 100,
         "renderers_executed": [
@@ -24,33 +24,25 @@
         "api_calls_in_render": 0,
         "instagram_published": false,
         "human_approval_required": true,
-        "repair_status": "original_retained",
-        "initial_video_sha256": "48ec716d7cff95d411c441e6bb8fb0be232f13c5c94479389bc9708024b0e329",
+        "repair_status": "art_repaired_technical_review_required",
+        "initial_video_sha256": "36cd7a35d08c494c84c954cf9c7edf57d1082f0ce435537fef0f37db41132320",
         "initial_render_reused": true
       },
       "technical_status": "fail",
       "issues": [
         {
-          "check": "subtitle_sync",
+          "check": "visual_repeat",
           "frames": [
-            262,
-            457
+            172,
+            173
           ],
           "transition_id": null
         },
         {
-          "check": "frozen_frames",
+          "check": "visual_repeat",
           "frames": [
-            84,
-            116
-          ],
-          "transition_id": null
-        },
-        {
-          "check": "frozen_frames",
-          "frames": [
-            1715,
-            1751
+            1827,
+            1828
           ],
           "transition_id": null
         }
@@ -58,17 +50,17 @@
       "checks": {
         "opening": "pass",
         "narration": "pass",
-        "visual_repeat": "pass",
-        "subtitle_sync": "fail",
+        "visual_repeat": "fail",
+        "subtitle_sync": "pass",
         "mobile_readability": "pass",
         "black_frames": "pass",
-        "frozen_frames": "fail",
+        "frozen_frames": "pass",
         "audio_balance": "pass",
         "transitions": "pass"
       },
       "actual": {
         "subtitle_max_ms": 79.9999999999983,
-        "subtitle_measured": 32,
+        "subtitle_measured": 33,
         "mobile_measured": 33,
         "caption_count": 33,
         "cut_details": [
@@ -130,13 +122,16 @@
         "unplanned_cuts": []
       },
       "repair": {
-        "status": "original_retained",
+        "status": "art_repaired_technical_review_required",
         "touched": [
           "s02",
           "s10"
         ],
         "identical_frames": 1536,
-        "picture_motion_changes": {},
+        "picture_motion_changes": {
+          "s02": "drift",
+          "s10": "drift"
+        },
         "replacement_spans": [
           [
             83,
@@ -147,6 +142,7 @@
             1939
           ]
         ],
+        "replacement_frames_verified": true,
         "aac_identical": true,
         "rechecked_transitions": [
           "s01--s02",
@@ -161,14 +157,26 @@
       "performance": {
         "runner": {
           "logical_cpus": 4,
-          "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
-          "physical_ram_mib": 15983,
-          "github_run_id": "46225076049",
+          "cpu_model": "AMD EPYC 7763 64-Core Processor",
+          "physical_ram_mib": 15984,
+          "github_run_id": "46226264557",
           "initial_render_runner": {
             "logical_cpus": 4,
-            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
             "physical_ram_mib": 15984,
-            "github_run_id": "46224279483"
+            "github_run_id": "46225708316",
+            "initial_render_runner": {
+              "logical_cpus": 4,
+              "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+              "physical_ram_mib": 15983,
+              "github_run_id": "46225076049",
+              "initial_render_runner": {
+                "logical_cpus": 4,
+                "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+                "physical_ram_mib": 15984,
+                "github_run_id": "46224279483"
+              }
+            }
           }
         },
         "stages": {
@@ -202,17 +210,17 @@
           },
           "reuse_normalize_voice": {
             "status": "completed",
-            "wall_seconds": 1.018,
-            "cpu_seconds": 1.0,
-            "mean_core_equivalents": 0.982,
-            "peak_tree_rss_mib": 1728.2
+            "wall_seconds": 1.116,
+            "cpu_seconds": 1.144,
+            "mean_core_equivalents": 1.025,
+            "peak_tree_rss_mib": 1003.0
           },
           "bounded_scene_repair": {
             "status": "completed",
-            "wall_seconds": 218.592,
-            "cpu_seconds": 615.128,
-            "mean_core_equivalents": 2.814,
-            "peak_tree_rss_mib": 4878.3
+            "wall_seconds": 308.87,
+            "cpu_seconds": 870.363,
+            "mean_core_equivalents": 2.818,
+            "peak_tree_rss_mib": 7140.0
           }
         },
         "rss": "peak sampled parent and descendant RSS summed every 0.20 s"
@@ -261,7 +269,19 @@
         "media:remotion"
       ],
       "frames": 1939,
-      "mp4_bytes": 18394456,
+      "mp4_bytes": 348789460,
+      "phone_copy": {
+        "original_sha256": "6f441ded6338520123058a11d627dc7f9b6bd692cdda1cf687ba63601fce0100",
+        "phone_sha256": "1a436ae9acd048ab1059da31ed02fd20f26ba4050446e6b7d71976bb5711d9b8",
+        "frames": 1939,
+        "frame_rate": "30/1",
+        "width": 1080,
+        "height": 1920,
+        "codec": "h264",
+        "profile": "High",
+        "audio_unchanged": true,
+        "phone_bytes": 14439083
+      },
       "esthetics": "Açılış nesneyi hemen gösteriyor. Yazıt yakın planları ve üç yazının karşılaştırması konuyu taşıyor. Kalenin bulunması ve başka yazıtlarla karşılaştırma sahnelerinde şemalar soyut kalıyor.",
       "source_reuse": {
         "method": "source_hashes_from_supplied_production_receipts",
@@ -307,12 +327,16 @@
         "human_approval_required": true
       },
       "narration_visual": null,
-      "picture_plane_change_median": 0.02315,
+      "planned_scene_engines": [
+        "media:hyperframes",
+        "media:remotion"
+      ],
+      "picture_plane_change_median": 0.053099999999999994,
       "disk": [
-        "7252501\toutput/15n-input/assets",
+        "7252504\toutput/15n-input/assets",
         "6454660\toutput/15n-input/voices",
         "1530571735\toutput/15n-input/whisper",
-        "18831879\toutput/15n-reel"
+        "349210891\toutput/15n-reel"
       ]
     },
     "bakim": {
@@ -321,7 +345,7 @@
         "topic": "spf-etiket-makro-15n",
         "voice": "Sulafat",
         "seconds": 69.533333,
-        "video_sha256": "509967bac339f88336fdd4b59395d4cb08df49ab5dc038dcf992a519d395b937",
+        "video_sha256": "2aa8f88e3ef7bbad040f973dcafd60da26be93cff6a49b11c03d6b647de3c216",
         "passed": false,
         "editorial_score": 100,
         "renderers_executed": [
@@ -332,11 +356,27 @@
         "instagram_published": false,
         "human_approval_required": true,
         "repair_status": "art_repaired_technical_review_required",
-        "initial_video_sha256": "f5a36bbd478a0de81f8cbe71157cdee03b4cfa9de7003fd86fb727eaecf60e6b",
+        "initial_video_sha256": "d0d1c4cfb21c225e5bd764b85bf80e41c336f81b56fe88ec148e5ecec109b52b",
         "initial_render_reused": true
       },
       "technical_status": "fail",
       "issues": [
+        {
+          "check": "visual_repeat",
+          "frames": [
+            177,
+            178
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "visual_repeat",
+          "frames": [
+            1970,
+            1971
+          ],
+          "transition_id": null
+        },
         {
           "check": "visual_repeat",
           "frames": [
@@ -354,50 +394,50 @@
           "transition_id": null
         },
         {
-          "check": "subtitle_sync",
+          "check": "visual_repeat",
           "frames": [
-            772,
-            950
+            630,
+            631
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "visual_repeat",
+          "frames": [
+            1970,
+            1971
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "visual_repeat",
+          "frames": [
+            1065,
+            1066
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "visual_repeat",
+          "frames": [
+            1970,
+            1971
           ],
           "transition_id": null
         },
         {
           "check": "frozen_frames",
           "frames": [
-            81,
-            124
+            275,
+            312
           ],
           "transition_id": null
         },
         {
           "check": "frozen_frames",
           "frames": [
-            124,
-            160
-          ],
-          "transition_id": null
-        },
-        {
-          "check": "frozen_frames",
-          "frames": [
-            489,
-            522
-          ],
-          "transition_id": null
-        },
-        {
-          "check": "frozen_frames",
-          "frames": [
-            951,
-            989
-          ],
-          "transition_id": null
-        },
-        {
-          "check": "frozen_frames",
-          "frames": [
-            1855,
-            1910
+            1643,
+            1683
           ],
           "transition_id": null
         }
@@ -406,8 +446,8 @@
         "opening": "pass",
         "narration": "pass",
         "visual_repeat": "fail",
-        "subtitle_sync": "fail",
-        "mobile_readability": "partial",
+        "subtitle_sync": "pass",
+        "mobile_readability": "pass",
         "black_frames": "pass",
         "frozen_frames": "fail",
         "audio_balance": "pass",
@@ -415,8 +455,8 @@
       },
       "actual": {
         "subtitle_max_ms": 79.9999999999983,
-        "subtitle_measured": 31,
-        "mobile_measured": 31,
+        "subtitle_measured": 32,
+        "mobile_measured": 32,
         "caption_count": 32,
         "cut_details": [
           {
@@ -493,7 +533,11 @@
           "s03": "wide",
           "s05": "track",
           "s07": "track",
-          "s09": "wide"
+          "s09": "wide",
+          "s02": "drift",
+          "s04": "drift",
+          "s06": "drift",
+          "s10": "drift"
         },
         "replacement_spans": [
           [
@@ -529,6 +573,7 @@
             2086
           ]
         ],
+        "replacement_frames_verified": true,
         "aac_identical": true,
         "rechecked_transitions": [
           "s01--s02",
@@ -551,12 +596,24 @@
           "logical_cpus": 4,
           "cpu_model": "Intel(R) Xeon(R) 6975P-C",
           "physical_ram_mib": 15702,
-          "github_run_id": "46225076049",
+          "github_run_id": "46226264557",
           "initial_render_runner": {
             "logical_cpus": 4,
             "cpu_model": "Intel(R) Xeon(R) 6975P-C",
             "physical_ram_mib": 15702,
-            "github_run_id": "46224279483"
+            "github_run_id": "46225708316",
+            "initial_render_runner": {
+              "logical_cpus": 4,
+              "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+              "physical_ram_mib": 15702,
+              "github_run_id": "46225076049",
+              "initial_render_runner": {
+                "logical_cpus": 4,
+                "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+                "physical_ram_mib": 15702,
+                "github_run_id": "46224279483"
+              }
+            }
           }
         },
         "stages": {
@@ -590,17 +647,17 @@
           },
           "reuse_normalize_voice": {
             "status": "completed",
-            "wall_seconds": 0.867,
-            "cpu_seconds": 0.851,
-            "mean_core_equivalents": 0.982,
-            "peak_tree_rss_mib": 1731.6
+            "wall_seconds": 0.871,
+            "cpu_seconds": 0.874,
+            "mean_core_equivalents": 1.004,
+            "peak_tree_rss_mib": 1727.5
           },
           "bounded_scene_repair": {
             "status": "completed",
-            "wall_seconds": 197.471,
-            "cpu_seconds": 354.38,
-            "mean_core_equivalents": 1.795,
-            "peak_tree_rss_mib": 4851.8
+            "wall_seconds": 274.807,
+            "cpu_seconds": 573.178,
+            "mean_core_equivalents": 2.086,
+            "peak_tree_rss_mib": 8719.6
           }
         },
         "rss": "peak sampled parent and descendant RSS summed every 0.20 s"
@@ -649,7 +706,19 @@
         "media:remotion"
       ],
       "frames": 2086,
-      "mp4_bytes": 90864765,
+      "mp4_bytes": 145813288,
+      "phone_copy": {
+        "original_sha256": "2aa8f88e3ef7bbad040f973dcafd60da26be93cff6a49b11c03d6b647de3c216",
+        "phone_sha256": "68f6f6d12bda92ff563e782d6967a94718fdec67c381abcd8cd771d5fd0e42e9",
+        "frames": 2086,
+        "frame_rate": "30/1",
+        "width": 1080,
+        "height": 1920,
+        "codec": "h264",
+        "profile": "High",
+        "audio_unchanged": true,
+        "phone_bytes": 9939975
+      },
       "esthetics": "Makro ürün açılışı ile veri şemalarının dilleri farklı. UVA/UVB ve 40/80 dakika ayrımları görünür. Ürün görüntüsü ağırlıkla açılışta kalıyor. Saat ve ambalaj şemalarının ağırlığı, reklam estetiğinin sınırı.",
       "source_reuse": {
         "method": "source_hashes_from_supplied_production_receipts",
@@ -658,27 +727,31 @@
         "human_approval_required": true
       },
       "narration_visual": null,
-      "picture_plane_change_median": 0.024050000000000002,
+      "planned_scene_engines": [
+        "media:remotion",
+        "media:three-js"
+      ],
+      "picture_plane_change_median": 0.03375,
       "disk": [
-        "750173\toutput/15n-input/assets",
+        "753868\toutput/15n-input/assets",
         "6454660\toutput/15n-input/voices",
         "1530571735\toutput/15n-input/whisper",
-        "91308949\toutput/15n-reel"
+        "146248377\toutput/15n-reel"
       ]
     }
   },
   "graph": {
     "repository": "blgnmstf32-ship-it/turk-tarihi-icerik",
-    "source_sha": "a1afd3aa817c4faaf35e5ec0b1a3da8c5b36d092",
+    "source_sha": "d379459a06ba2f68d9baa2e92666cd39c394f01c",
     "graphify_version": "0.9.121",
     "code_only": true,
     "api_requests": 0,
-    "files": 145,
-    "nodes": 1588,
-    "edges": 5129,
-    "graph_bytes": 1853472,
-    "graph_sha256": "3805c97e291cf227f6eeea77875f2789a1db0b73a2b7d612d873cc1abf0b22be",
-    "extract_seconds": 4.411
+    "files": 146,
+    "nodes": 1601,
+    "edges": 5177,
+    "graph_bytes": 1869995,
+    "graph_sha256": "e693a38c76bed137a1197d69688e557cc7ccf85049857f1fcf736ce7d7318703",
+    "extract_seconds": 4.44
   },
   "provider": {
     "gemini": {
@@ -859,17 +932,33 @@
     "46225708316": [
       {
         "name": "reels (tarih)",
-        "conclusion": null,
+        "conclusion": "failure",
         "run_at": "2026-11-29T04:38:46Z",
-        "finished_at": null,
-        "wall_seconds": null
+        "finished_at": "2026-11-29T04:44:47Z",
+        "wall_seconds": 361.0
       },
       {
         "name": "reels (bakim)",
-        "conclusion": null,
+        "conclusion": "failure",
         "run_at": "2026-11-29T04:38:45Z",
-        "finished_at": null,
-        "wall_seconds": null
+        "finished_at": "2026-11-29T04:43:29Z",
+        "wall_seconds": 284.0
+      }
+    ],
+    "46226264557": [
+      {
+        "name": "reels (tarih)",
+        "conclusion": "failure",
+        "run_at": "2026-11-29T04:46:37Z",
+        "finished_at": "2026-11-29T04:53:10Z",
+        "wall_seconds": 393.0
+      },
+      {
+        "name": "reels (bakim)",
+        "conclusion": "failure",
+        "run_at": "2026-11-29T04:46:36Z",
+        "finished_at": "2026-11-29T04:52:47Z",
+        "wall_seconds": 371.0
       }
     ]
   }
