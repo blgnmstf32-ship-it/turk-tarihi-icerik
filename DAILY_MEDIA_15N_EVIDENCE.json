@@ -961,5 +961,672 @@
         "wall_seconds": 371.0
       }
     ]
+  },
+  "scoped_visual_repair": {
+    "base_commit": "8839f9ea59aac1fc77e2c74c1feeb9e5e01c8a6f",
+    "execution": "local_cpu",
+    "human_approval_required": true,
+    "instagram_published": false,
+    "stage_16a_started": false,
+    "production_api_calls": 0,
+    "paid_usd": 0,
+    "gpu_seconds": 0,
+    "python_tests_passed": 269,
+    "story_archive": {
+      "png_files_verified_against_prior_receipts": 20,
+      "archive_sha256": "8fd54e3c5cfa8394960cb13ac1a2988fcbe386f2e48c6eeae4a36498f94f4e8a"
+    },
+    "graphify_baseline": {
+      "repository": "blgnmstf32-ship-it/turk-tarihi-icerik",
+      "source_sha": "8839f9ea59aac1fc77e2c74c1feeb9e5e01c8a6f",
+      "graphify_version": "0.9.121",
+      "code_only": true,
+      "api_requests": 0,
+      "files": 146,
+      "nodes": 1601,
+      "edges": 5177,
+      "graph_bytes": 1869995,
+      "graph_sha256": "e693a38c76bed137a1197d69688e557cc7ccf85049857f1fcf736ce7d7318703",
+      "extract_seconds": 4.347
+    },
+    "reels": {
+      "tarih": {
+        "review_file": "15N_Resit_Tasi_Charon.mp4",
+        "master": {
+          "sha256": "a2ef051aab595ad90cfb4c86f926319c0cea24237cd7ed0d6c97447dd52f50c7",
+          "technical_status": "pass",
+          "check_statuses": {
+            "opening": "pass",
+            "narration": "pass",
+            "visual_repeat": "pass",
+            "subtitle_sync": "pass",
+            "mobile_readability": "pass",
+            "black_frames": "pass",
+            "frozen_frames": "pass",
+            "audio_balance": "pass",
+            "transitions": "pass"
+          },
+          "issues": [],
+          "closest_visual_pairs": [
+            {
+              "frames": [
+                979,
+                1402
+              ],
+              "distance": 12
+            },
+            {
+              "frames": [
+                1402,
+                1597
+              ],
+              "distance": 15
+            },
+            {
+              "frames": [
+                41,
+                172
+              ],
+              "distance": 16
+            },
+            {
+              "frames": [
+                172,
+                759
+              ],
+              "distance": 16
+            },
+            {
+              "frames": [
+                759,
+                1597
+              ],
+              "distance": 18
+            }
+          ],
+          "compared_visual_pairs": 44,
+          "freeze_observations": [
+            {
+              "frames": null,
+              "transition_id": null,
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              },
+              "outside_thresholds": []
+            }
+          ],
+          "caption_count": 33,
+          "measured_caption_onsets": 33,
+          "max_caption_offset_ms": 20.0,
+          "mobile_caption_coverage": 33,
+          "planned_cuts": [
+            {
+              "id": "s01--s02",
+              "planned_frame": 83,
+              "observed_frame": 83,
+              "error_frames": 0
+            },
+            {
+              "id": "s02--s03",
+              "planned_frame": 262,
+              "observed_frame": 262,
+              "error_frames": 0
+            },
+            {
+              "id": "s03--s04",
+              "planned_frame": 457,
+              "observed_frame": 457,
+              "error_frames": 0
+            },
+            {
+              "id": "s04--s05",
+              "planned_frame": 642,
+              "observed_frame": 642,
+              "error_frames": 0
+            },
+            {
+              "id": "s05--s06",
+              "planned_frame": 877,
+              "observed_frame": 877,
+              "error_frames": 0
+            },
+            {
+              "id": "s06--s07",
+              "planned_frame": 1082,
+              "observed_frame": 1082,
+              "error_frames": 0
+            },
+            {
+              "id": "s07--s08",
+              "planned_frame": 1326,
+              "observed_frame": 1326,
+              "error_frames": 0
+            },
+            {
+              "id": "s08--s09",
+              "planned_frame": 1479,
+              "observed_frame": 1479,
+              "error_frames": 0
+            },
+            {
+              "id": "s09--s10",
+              "planned_frame": 1715,
+              "observed_frame": 1715,
+              "error_frames": 0
+            }
+          ],
+          "unplanned_cuts": []
+        },
+        "review_copy": {
+          "sha256": "e6adf191dd38a1986ece6a8a8ba72200900af63bee3a8d569d32b0f791f73adf",
+          "technical_status": "pass",
+          "check_statuses": {
+            "opening": "pass",
+            "narration": "pass",
+            "visual_repeat": "pass",
+            "subtitle_sync": "pass",
+            "mobile_readability": "pass",
+            "black_frames": "pass",
+            "frozen_frames": "pass",
+            "audio_balance": "pass",
+            "transitions": "pass"
+          },
+          "issues": [],
+          "closest_visual_pairs": [
+            {
+              "frames": [
+                979,
+                1402
+              ],
+              "distance": 14
+            },
+            {
+              "frames": [
+                172,
+                759
+              ],
+              "distance": 15
+            },
+            {
+              "frames": [
+                1402,
+                1597
+              ],
+              "distance": 15
+            },
+            {
+              "frames": [
+                41,
+                172
+              ],
+              "distance": 18
+            },
+            {
+              "frames": [
+                759,
+                1597
+              ],
+              "distance": 19
+            }
+          ],
+          "compared_visual_pairs": 44,
+          "freeze_observations": [
+            {
+              "frames": null,
+              "transition_id": null,
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              },
+              "outside_thresholds": []
+            }
+          ],
+          "caption_count": 33,
+          "measured_caption_onsets": 33,
+          "max_caption_offset_ms": 20.0,
+          "mobile_caption_coverage": 33,
+          "planned_cuts": [
+            {
+              "id": "s01--s02",
+              "planned_frame": 83,
+              "observed_frame": 83,
+              "error_frames": 0
+            },
+            {
+              "id": "s02--s03",
+              "planned_frame": 262,
+              "observed_frame": 262,
+              "error_frames": 0
+            },
+            {
+              "id": "s03--s04",
+              "planned_frame": 457,
+              "observed_frame": 457,
+              "error_frames": 0
+            },
+            {
+              "id": "s04--s05",
+              "planned_frame": 642,
+              "observed_frame": 642,
+              "error_frames": 0
+            },
+            {
+              "id": "s05--s06",
+              "planned_frame": 877,
+              "observed_frame": 877,
+              "error_frames": 0
+            },
+            {
+              "id": "s06--s07",
+              "planned_frame": 1082,
+              "observed_frame": 1082,
+              "error_frames": 0
+            },
+            {
+              "id": "s07--s08",
+              "planned_frame": 1326,
+              "observed_frame": 1326,
+              "error_frames": 0
+            },
+            {
+              "id": "s08--s09",
+              "planned_frame": 1479,
+              "observed_frame": 1479,
+              "error_frames": 0
+            },
+            {
+              "id": "s09--s10",
+              "planned_frame": 1715,
+              "observed_frame": 1715,
+              "error_frames": 0
+            }
+          ],
+          "unplanned_cuts": []
+        },
+        "media": {
+          "master": {
+            "seconds": 64.633333,
+            "video_frames": 1939,
+            "audio_codec": "aac",
+            "sha256": "a2ef051aab595ad90cfb4c86f926319c0cea24237cd7ed0d6c97447dd52f50c7",
+            "bytes": 373354087
+          },
+          "review_copy": {
+            "seconds": 64.633333,
+            "video_frames": 1939,
+            "audio_codec": "aac",
+            "sha256": "e6adf191dd38a1986ece6a8a8ba72200900af63bee3a8d569d32b0f791f73adf",
+            "bytes": 20351659
+          },
+          "voice_sha256": "960a68e12cb6ff71832f082e5b837e8da6df7e539f8921ba4ff7310c88059b51",
+          "original_review_copy_sha256": "1a436ae9acd048ab1059da31ed02fd20f26ba4050446e6b7d71976bb5711d9b8"
+        },
+        "splice": {
+          "input_sha256": "6f441ded6338520123058a11d627dc7f9b6bd692cdda1cf687ba63601fce0100",
+          "output_sha256": "a2ef051aab595ad90cfb4c86f926319c0cea24237cd7ed0d6c97447dd52f50c7",
+          "patches": {
+            "s10": {
+              "frames": [
+                1715,
+                1939
+              ],
+              "replacement_frames_verified": 224,
+              "art_sha256": "6903a77336157d917eb8405cbb48918ff4aae8e76ea56bcd986b5256ab10a480",
+              "description": "EA24 müze kayıt düzeni ve mevcut lisanslı taş fotoğrafı"
+            }
+          },
+          "untouched_frames_verified": 1715,
+          "aac_stream_hash": "SHA256=de66b929eb0932887c10468a31decd86c8b02d7617cab30efb6c74bd8c023789",
+          "caption_band_and_credits_identical_all_frames": true
+        },
+        "audio_packets": {
+          "aac_packet_count": 3030,
+          "aac_packet_payload_and_timing_sha256": "5508250ca83e4f02bd1ad346e59a4882c48b30793214534302cb58d1a83ab92b"
+        },
+        "baseline_failed_observations": {
+          "visual_repeat": 2
+        },
+        "baseline_nearest_visual_distance": 4,
+        "preservation_proof_applies_to": "lossless_master_decoded_frames_and_aac_stream",
+        "review_copy_encoding": "H.264 High 1080×1920 30 fps with the exact copied AAC stream",
+        "archive_photo": {
+          "source": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone,_196_BC.jpg",
+          "author": "Ken Eckert",
+          "license": "CC BY-SA 4.0",
+          "transformation": "crop in the closing catalogue illustration",
+          "sha256": "1873904f3415b897417bb7729077cc6f9352ea3ff5d79ad73ec5e8230304769a"
+        }
+      },
+      "bakim": {
+        "review_file": "15N_Gunes_Koruyucu_Etiketi_Sulafat.mp4",
+        "master": {
+          "sha256": "de5125d11b9254a0c44b4a088e6235d7df067cd345ad479c5ff4204196589e6c",
+          "technical_status": "pass",
+          "check_statuses": {
+            "opening": "pass",
+            "narration": "pass",
+            "visual_repeat": "pass",
+            "subtitle_sync": "pass",
+            "mobile_readability": "pass",
+            "black_frames": "pass",
+            "frozen_frames": "pass",
+            "audio_balance": "pass",
+            "transitions": "pass"
+          },
+          "issues": [],
+          "closest_visual_pairs": [
+            {
+              "frames": [
+                177,
+                630
+              ],
+              "distance": 7
+            },
+            {
+              "frames": [
+                630,
+                1970
+              ],
+              "distance": 10
+            },
+            {
+              "frames": [
+                177,
+                1970
+              ],
+              "distance": 11
+            },
+            {
+              "frames": [
+                1538,
+                1748
+              ],
+              "distance": 11
+            },
+            {
+              "frames": [
+                630,
+                1065
+              ],
+              "distance": 12
+            }
+          ],
+          "compared_visual_pairs": 45,
+          "freeze_observations": [
+            {
+              "frames": null,
+              "transition_id": null,
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              },
+              "outside_thresholds": []
+            }
+          ],
+          "caption_count": 32,
+          "measured_caption_onsets": 32,
+          "max_caption_offset_ms": 80.0,
+          "mobile_caption_coverage": 32,
+          "planned_cuts": [
+            {
+              "id": "s01--s02",
+              "planned_frame": 80,
+              "observed_frame": 80,
+              "error_frames": 0
+            },
+            {
+              "id": "s02--s03",
+              "planned_frame": 274,
+              "observed_frame": 274,
+              "error_frames": 0
+            },
+            {
+              "id": "s03--s04",
+              "planned_frame": 488,
+              "observed_frame": 488,
+              "error_frames": 0
+            },
+            {
+              "id": "s04--s05",
+              "planned_frame": 772,
+              "observed_frame": 772,
+              "error_frames": 0
+            },
+            {
+              "id": "s05--s06",
+              "planned_frame": 950,
+              "observed_frame": 950,
+              "error_frames": 0
+            },
+            {
+              "id": "s06--s07",
+              "planned_frame": 1181,
+              "observed_frame": 1181,
+              "error_frames": 0
+            },
+            {
+              "id": "s07--s08",
+              "planned_frame": 1435,
+              "observed_frame": 1435,
+              "error_frames": 0
+            },
+            {
+              "id": "s08--s09",
+              "planned_frame": 1642,
+              "observed_frame": 1642,
+              "error_frames": 0
+            },
+            {
+              "id": "s09--s10",
+              "planned_frame": 1854,
+              "observed_frame": 1854,
+              "error_frames": 0
+            }
+          ],
+          "unplanned_cuts": []
+        },
+        "review_copy": {
+          "sha256": "b462e5db30f6f7d7cb194839189b055637e8dba87d8941597362d58190c00400",
+          "technical_status": "pass",
+          "check_statuses": {
+            "opening": "pass",
+            "narration": "pass",
+            "visual_repeat": "pass",
+            "subtitle_sync": "pass",
+            "mobile_readability": "pass",
+            "black_frames": "pass",
+            "frozen_frames": "pass",
+            "audio_balance": "pass",
+            "transitions": "pass"
+          },
+          "issues": [],
+          "closest_visual_pairs": [
+            {
+              "frames": [
+                177,
+                630
+              ],
+              "distance": 7
+            },
+            {
+              "frames": [
+                630,
+                1970
+              ],
+              "distance": 8
+            },
+            {
+              "frames": [
+                177,
+                1970
+              ],
+              "distance": 11
+            },
+            {
+              "frames": [
+                1538,
+                1748
+              ],
+              "distance": 11
+            },
+            {
+              "frames": [
+                630,
+                1065
+              ],
+              "distance": 12
+            }
+          ],
+          "compared_visual_pairs": 45,
+          "freeze_observations": [
+            {
+              "frames": null,
+              "transition_id": null,
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              },
+              "outside_thresholds": []
+            }
+          ],
+          "caption_count": 32,
+          "measured_caption_onsets": 32,
+          "max_caption_offset_ms": 80.0,
+          "mobile_caption_coverage": 32,
+          "planned_cuts": [
+            {
+              "id": "s01--s02",
+              "planned_frame": 80,
+              "observed_frame": 80,
+              "error_frames": 0
+            },
+            {
+              "id": "s02--s03",
+              "planned_frame": 274,
+              "observed_frame": 274,
+              "error_frames": 0
+            },
+            {
+              "id": "s03--s04",
+              "planned_frame": 488,
+              "observed_frame": 488,
+              "error_frames": 0
+            },
+            {
+              "id": "s04--s05",
+              "planned_frame": 772,
+              "observed_frame": 772,
+              "error_frames": 0
+            },
+            {
+              "id": "s05--s06",
+              "planned_frame": 950,
+              "observed_frame": 950,
+              "error_frames": 0
+            },
+            {
+              "id": "s06--s07",
+              "planned_frame": 1181,
+              "observed_frame": 1181,
+              "error_frames": 0
+            },
+            {
+              "id": "s07--s08",
+              "planned_frame": 1435,
+              "observed_frame": 1435,
+              "error_frames": 0
+            },
+            {
+              "id": "s08--s09",
+              "planned_frame": 1642,
+              "observed_frame": 1642,
+              "error_frames": 0
+            },
+            {
+              "id": "s09--s10",
+              "planned_frame": 1854,
+              "observed_frame": 1854,
+              "error_frames": 0
+            }
+          ],
+          "unplanned_cuts": []
+        },
+        "media": {
+          "master": {
+            "seconds": 69.533333,
+            "video_frames": 2086,
+            "audio_codec": "aac",
+            "sha256": "de5125d11b9254a0c44b4a088e6235d7df067cd345ad479c5ff4204196589e6c",
+            "bytes": 141549638
+          },
+          "review_copy": {
+            "seconds": 69.533333,
+            "video_frames": 2086,
+            "audio_codec": "aac",
+            "sha256": "b462e5db30f6f7d7cb194839189b055637e8dba87d8941597362d58190c00400",
+            "bytes": 12806924
+          },
+          "voice_sha256": "597d0f89068f449fd1e8623877623e46b9246391c6bcbf51c2736ec839238f6a",
+          "original_review_copy_sha256": "68f6f6d12bda92ff563e782d6967a94718fdec67c381abcd8cd771d5fd0e42e9"
+        },
+        "splice": {
+          "input_sha256": "2aa8f88e3ef7bbad040f973dcafd60da26be93cff6a49b11c03d6b647de3c216",
+          "output_sha256": "de5125d11b9254a0c44b4a088e6235d7df067cd345ad479c5ff4204196589e6c",
+          "patches": {
+            "s03": {
+              "frames": [
+                274,
+                488
+              ],
+              "replacement_frames_verified": 214,
+              "art_sha256": "304c44b9dbcc19a191b0d4a12a302311a7b3d38419ccdf235db351c9b86b5c41",
+              "description": "Saat ve SPF yan yana, sürekli kamera hareketi"
+            },
+            "s06": {
+              "frames": [
+                950,
+                1181
+              ],
+              "replacement_frames_verified": 231,
+              "art_sha256": "437f95b3566bce51a2cfdf62f9cd1eb01c7c87ac66d8e328f9c2143af23d9242",
+              "description": "40 ve 80 dakika için iki yatay test çubuğu"
+            },
+            "s09": {
+              "frames": [
+                1642,
+                1854
+              ],
+              "replacement_frames_verified": 212,
+              "art_sha256": "b371ebba2655b60431bb2409ed745e9133707889f15f15aae73a168a5dd248b6",
+              "description": "Ambalaj ve güneş uyarısı, sürekli kamera hareketi"
+            },
+            "s10": {
+              "frames": [
+                1854,
+                2086
+              ],
+              "replacement_frames_verified": 232,
+              "art_sha256": "7b3ef54cdfc45abd2687e98b35e9fffc00b238e1f6c054a56a62370d88c0a7d1",
+              "description": "Üç etiket alanını gösteren kontrol listesi"
+            }
+          },
+          "untouched_frames_verified": 1197,
+          "aac_stream_hash": "SHA256=bc5f09683ec9d05c733457ace95d13838975225e9d880fa1b485b8f859817c2d",
+          "caption_band_and_credits_identical_all_frames": true
+        },
+        "audio_packets": {
+          "aac_packet_count": 3260,
+          "aac_packet_payload_and_timing_sha256": "cf7c3007f159f5daa3d91a92f60d03dd8641384967a9ee412fe081bcae85fb7e"
+        },
+        "baseline_failed_observations": {
+          "visual_repeat": 8,
+          "frozen_frames": 2
+        },
+        "baseline_nearest_visual_distance": 4,
+        "preservation_proof_applies_to": "lossless_master_decoded_frames_and_aac_stream",
+        "review_copy_encoding": "H.264 High 1080×1920 30 fps with the exact copied AAC stream"
+      }
+    }
   }
 }

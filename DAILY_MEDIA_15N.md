@@ -1,8 +1,25 @@
 # 15N · Bağımsız üretim, kalite ve maliyet
 
-29 Kasım 2026. İki sesli MP4 ve 20 sessiz hikâye gerçekten üretildi. Teknik Reels geçişi **0/2**. Hikâye format ve bütünlük geçişi **20/20**. Estetik değerlendirme ve paylaşım için insan onayı bekleniyor. Gözlem bir üretim paketini kapsıyor. Dosya sayısı ve kalite onayı ayrı raporlanır.
+29 Kasım 2026. 15N son teknik kontrolünde **2/2 Reels** ve mevcut arşivde **20/20 hikâye** doğrulandı. İlk üretimde iki Reels görsel denetimden geçememişti. Estetik değerlendirme ve paylaşım için insan onayı bekleniyor.
 
-## Üretim ölçümleri
+## Son kontrol · Sınırlı görsel onarım
+
+`8839f9e` tabanındaki kayıpsız dosyalarda yalnız beş sahnenin görüntü alanı düzenlendi. İki kayıpsız ana dosya ve iki telefon inceleme kopyası mevcut teknik kalite kapısını geçti. İnsan görsel ve ses onayı bekleniyor.
+
+| Reels | Düzenlenen sahneler | En düşük görsel mesafe¹ | Donma aralığı | Kayıpsız ana dosyada birebir kalan kare | Altyazı eşleşmesi ve en büyük fark | Planlı kesme |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Reşit Taşı | s10 | 4 → 14 | 0 → 0 | 1715 | 33/33 · 20 ms | 9/9 |
+| Güneş koruyucu etiketi | s03, s06, s09, s10 | 4 → 7 | 2 → 0 | 1197 | 32/32 · 80 ms | 9/9 |
+
+¹ Hamming mesafesi 6 ve üzeri geçiş eşiğidir. Önceki kayıpsız ana dosya ve yeni telefon kopyası aynı sahne örnekleme yöntemiyle ölçüldü. İki yeni kayıpsız ana dosyadaki eşikler ve örnekler [ölçüm kanıtında](DAILY_MEDIA_15N_EVIDENCE.json) kayıtlıdır.
+
+AAC sesi iki videoda aynı paketlerle kopyalandı. Altyazı ve üst bilgi şeritleri kayıpsız ana dosyaların bütün karelerinde piksel düzeyinde korundu. 1080×1920 ve 30 FPS inceleme kopyaları H.264 High olarak kodlandı ve aynı kalite kapısında denetlendi. Hikâye arşivindeki 20 PNG önceki düzeltilmiş arşivle bayt düzeyinde eşleşti.
+
+Reşit Taşı kapanışında daha önce doğrulanmış Ken Eckert fotoğrafı kullanıldı. Düzenleme, arşiv nesne kaydını üç yazı türüyle birlikte gösterir. Güzellikte saat, 40/80 dakika testi, saklama uyarısı ve etiket kontrolü ayrı görsellerle gösterildi. Kaynak fotoğraf ve lisans bilgisi dosyaya işlendi. [Fotoğraf ve lisansı](https://commons.wikimedia.org/wiki/File:Rosetta_Stone,_196_BC.jpg)
+
+Düzeltme yerel CPU'da FFmpeg ile yapıldı. Çıkarım isteği, yeni ses sentezi ve doğrudan sağlayıcı maliyeti sıfır. 269 Python testi geçti. Durum kullanıcı onayı bekliyor. 16A beklemede.
+
+## İlk üretim ölçümleri
 
 | Ölçüm | Reşit Taşı | Güneş koruyucu etiketi |
 | --- | ---: | ---: |
