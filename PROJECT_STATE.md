@@ -512,3 +512,11 @@ Pocket TTS Turkish, Ahenk Cep ve Okur ile beş gerçek CPU okuması üretildi. S
 Hugging Face'in herkese açık Wan2.2 I2V-A14B Lightning demosunda iki gerçek 3,3125 sn örnek üretildi. Efes ve kozmetik kliplerinin doğal kare hızı, siyah/donmuş kare sinyalleri ve REA hareket çıktıları yerelde ölçüldü. LTX metinden video denemesi 120 sn isteğe karşı 56 sn kota nedeniyle çıktı oluşturmadı. [Motorlar, lisans ve GPU erişim raporu](AI_VIDEO_15M.md) · [Ölçüm ve kaynak makbuzları](AI_VIDEO_15M_EVIDENCE.json)
 
 AI Video Router, Scene Director ve Tool Router'a ücretli çağrı içermeyen isteğe bağlı laboratuvar kararı ve yerel kalite incelemesi ekler. Girdi hash'i, dönüştürme izni ve ücret/kota doğrulaması ayrı kapılardır. Yeni günlük üretim rotası, tam Reels, ücretli hizmet veya otomatik yayın açılmadı. Mevcut motorlar, 40 uzman, 175 Registry girdisi, Charon ve Sulafat korundu.
+
+## 15N · Bağımsız medya üretimi ve maliyet denemesi
+
+29 Kasım 2026. Açık lisanslı Reşit Taşı fotoğrafları ve özgün şemalarla 64,63 saniyelik Charon Reels'i, FDA etiket bilgisiyle 69,53 saniyelik Sulafat Reels'i ve 20 sessiz hikâye GitHub Actions üzerinde gerçek olarak üretildi. Hikâyelerin 13'ü bayt düzeyinde korundu, 7 tarih illüstrasyonu yerinde düzeltildi. [Maliyet ve kalite raporu](DAILY_MEDIA_15N.md) · [Makine okunur kanıt](DAILY_MEDIA_15N_EVIDENCE.json)
+
+Ücretsiz Gemini projesinden iki gerçek TTS yanıtı alındı. 3.929 token, 0 ücretli çağrı, 0 GPU süresi. Cloudflare ücretsiz planı ve OpenRouter'ın sorgu anındaki 50 ücretsiz isteği üstveriyle doğrulandı. Sesler hash ile tekrar kullanıldı. CPU renderı ve teknik tarama anahtarsız ağ sınırında çalıştı. 40 uzman ve 175 Registry kaydı korundu.
+
+İki MP4 insan incelemesi için kapalı tutuluyor. Ölçülen sürümlerde güzellik videosunun bütün dokuz kesmesi düzeltildi. 46225708316 numaralı iş açık altyazı ve donma bulgularını yalnız ilgili sahnelerde işliyor. Teknik ve estetik sonuçlar ayrı tutulur. Main birleşimi, takvim ve otomatik paylaşım kapalıdır.

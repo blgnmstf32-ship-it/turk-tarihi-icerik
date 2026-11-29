@@ -265,3 +265,10 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 - [15M model ve erişim karşılaştırması](AI_VIDEO_15M.md) · [Gerçek video, kaynak ve ölçüm makbuzları](AI_VIDEO_15M_EVIDENCE.json). Anonim Wan2.2 ZeroGPU iki kısa I2V klibi döndürdü. LTX T2V kota reddi ayrı kayıtlıdır.
 - `scene_director.plan_ai_video_insert` ve `tool_router.review_ai_video_preview` açıkça seçilen tek kısa sahneye ait laboratuvar girişleridir. Günlük sahne motoru ve Registry değişmedi. Demo ve üçüncü taraf ağırlık lisansını tekrar kontrol etmeden ticari yayın kararı verme.
 - Efes'i canlandırma olarak etiketle ve CC BY-SA atfını koru. Kozmetik örneği yalnız ürün görselleştirmesidir. Ücretli GPU, yeni anlatıcı, Piper, tam Reels ve otomatik yayın tetiklenmedi.
+
+## 15N · Bağımsız günlük üretim
+
+- [Rapor](DAILY_MEDIA_15N.md) · [Kanıt](DAILY_MEDIA_15N_EVIDENCE.json). İş paketi 2 gerçek sesli Reels ve 20 sessiz PNG. Sonuçları `STATUS.json`, `SCENE_REPAIR.json`, `VIDEO_QUALITY_LAB.json` ve `PERFORMANCE.json` üzerinden doğrula. Kullanıcı görsel ve ses onayı beklenir.
+- Ücretsiz ve hash doğrulamalı Charon ile Sulafat sesleri [46208737478](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46208737478) içindedir. Bu iki senaryo için tekrar çağrı yapma. [Düzeltilmiş 20 hikâye](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46224614393) 13 birebir korunmuş PNG ve 7 yerinde düzeltme içerir.
+- [İlk sahne onarım sonucu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46225076049) önceden kaydedilmiş MP4'leri esas alır. [Son sınırlı onarım](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46225708316) yalnız açık sahneleri ve altyazıyı ele alır. Devirde önce iş sonucuna ve dosya özetlerine bak.
+- `daily_15n.yml` erişim ve ses üretimini üstlenir. `render_15n.yml` önceki özgün kaydı Actions çalışma kimliğinden doğrular, CPU ile render ve ölçüm yapar. Başarılı sahnelerde yeni render açma. 15N denemesinde Codex, Work veya OpenAI API üretim bağımlılığı, Piper, ücretli GPU, main birleştirmesi ya da sosyal medya yayını yoktur.

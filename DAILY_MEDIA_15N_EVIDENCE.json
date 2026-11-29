@@ -1,0 +1,876 @@
+{
+  "as_of_local_date": "2026-11-29",
+  "source_branch": "stage-15i-cinematic",
+  "provider_run": 46208737478,
+  "first_render_run": 46224279483,
+  "stories_repair_run": 46224614393,
+  "quality_run": 46225076049,
+  "paid_usd": 0,
+  "runner_gpu_seconds": 0,
+  "reels": {
+    "tarih": {
+      "title": "Reşit Taşı: Bir kararname nasıl okundu?",
+      "outcome": {
+        "topic": "rosetta-yazi-izleri-15n",
+        "voice": "Charon",
+        "seconds": 64.633333,
+        "video_sha256": "48ec716d7cff95d411c441e6bb8fb0be232f13c5c94479389bc9708024b0e329",
+        "passed": false,
+        "editorial_score": 100,
+        "renderers_executed": [
+          "Remotion",
+          "FFmpeg"
+        ],
+        "api_calls_in_render": 0,
+        "instagram_published": false,
+        "human_approval_required": true,
+        "repair_status": "original_retained",
+        "initial_video_sha256": "48ec716d7cff95d411c441e6bb8fb0be232f13c5c94479389bc9708024b0e329",
+        "initial_render_reused": true
+      },
+      "technical_status": "fail",
+      "issues": [
+        {
+          "check": "subtitle_sync",
+          "frames": [
+            262,
+            457
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "frozen_frames",
+          "frames": [
+            84,
+            116
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "frozen_frames",
+          "frames": [
+            1715,
+            1751
+          ],
+          "transition_id": null
+        }
+      ],
+      "checks": {
+        "opening": "pass",
+        "narration": "pass",
+        "visual_repeat": "pass",
+        "subtitle_sync": "fail",
+        "mobile_readability": "pass",
+        "black_frames": "pass",
+        "frozen_frames": "fail",
+        "audio_balance": "pass",
+        "transitions": "pass"
+      },
+      "actual": {
+        "subtitle_max_ms": 79.9999999999983,
+        "subtitle_measured": 32,
+        "mobile_measured": 33,
+        "caption_count": 33,
+        "cut_details": [
+          {
+            "id": "s01--s02",
+            "planned_frame": 83,
+            "observed_frame": 83,
+            "error_frames": 0
+          },
+          {
+            "id": "s02--s03",
+            "planned_frame": 262,
+            "observed_frame": 262,
+            "error_frames": 0
+          },
+          {
+            "id": "s03--s04",
+            "planned_frame": 457,
+            "observed_frame": 457,
+            "error_frames": 0
+          },
+          {
+            "id": "s04--s05",
+            "planned_frame": 642,
+            "observed_frame": 642,
+            "error_frames": 0
+          },
+          {
+            "id": "s05--s06",
+            "planned_frame": 877,
+            "observed_frame": 877,
+            "error_frames": 0
+          },
+          {
+            "id": "s06--s07",
+            "planned_frame": 1082,
+            "observed_frame": 1082,
+            "error_frames": 0
+          },
+          {
+            "id": "s07--s08",
+            "planned_frame": 1326,
+            "observed_frame": 1326,
+            "error_frames": 0
+          },
+          {
+            "id": "s08--s09",
+            "planned_frame": 1479,
+            "observed_frame": 1479,
+            "error_frames": 0
+          },
+          {
+            "id": "s09--s10",
+            "planned_frame": 1715,
+            "observed_frame": 1715,
+            "error_frames": 0
+          }
+        ],
+        "unplanned_cuts": []
+      },
+      "repair": {
+        "status": "original_retained",
+        "touched": [
+          "s02",
+          "s10"
+        ],
+        "identical_frames": 1536,
+        "picture_motion_changes": {},
+        "replacement_spans": [
+          [
+            83,
+            262
+          ],
+          [
+            1715,
+            1939
+          ]
+        ],
+        "aac_identical": true,
+        "rechecked_transitions": [
+          "s01--s02",
+          "s02--s03",
+          "s09--s10"
+        ],
+        "renderers_executed": [
+          "FFmpeg",
+          "Remotion"
+        ]
+      },
+      "performance": {
+        "runner": {
+          "logical_cpus": 4,
+          "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "physical_ram_mib": 15983,
+          "github_run_id": "46225076049",
+          "initial_render_runner": {
+            "logical_cpus": 4,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "physical_ram_mib": 15984,
+            "github_run_id": "46224279483"
+          }
+        },
+        "stages": {
+          "align_from_recording": {
+            "status": "completed",
+            "wall_seconds": 43.888,
+            "cpu_seconds": 105.92,
+            "mean_core_equivalents": 2.413,
+            "peak_tree_rss_mib": 1816.9
+          },
+          "remotion": {
+            "status": "completed",
+            "wall_seconds": 118.695,
+            "cpu_seconds": 174.057,
+            "mean_core_equivalents": 1.466,
+            "peak_tree_rss_mib": 3976.8
+          },
+          "ffmpeg_mix": {
+            "status": "completed",
+            "wall_seconds": 2.668,
+            "cpu_seconds": 2.675,
+            "mean_core_equivalents": 1.003,
+            "peak_tree_rss_mib": 1405.1
+          },
+          "actual_video_qa": {
+            "status": "completed",
+            "wall_seconds": 70.475,
+            "cpu_seconds": 165.571,
+            "mean_core_equivalents": 2.349,
+            "peak_tree_rss_mib": 2622.8
+          },
+          "reuse_normalize_voice": {
+            "status": "completed",
+            "wall_seconds": 1.018,
+            "cpu_seconds": 1.0,
+            "mean_core_equivalents": 0.982,
+            "peak_tree_rss_mib": 1728.2
+          },
+          "bounded_scene_repair": {
+            "status": "completed",
+            "wall_seconds": 218.592,
+            "cpu_seconds": 615.128,
+            "mean_core_equivalents": 2.814,
+            "peak_tree_rss_mib": 4878.3
+          }
+        },
+        "rss": "peak sampled parent and descendant RSS summed every 0.20 s"
+      },
+      "initial_performance": {
+        "runner": {
+          "logical_cpus": 4,
+          "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+          "physical_ram_mib": 15984,
+          "github_run_id": "46224279483"
+        },
+        "stages": {
+          "align_from_recording": {
+            "status": "completed",
+            "wall_seconds": 43.888,
+            "cpu_seconds": 105.92,
+            "mean_core_equivalents": 2.413,
+            "peak_tree_rss_mib": 1816.9
+          },
+          "remotion": {
+            "status": "completed",
+            "wall_seconds": 118.695,
+            "cpu_seconds": 174.057,
+            "mean_core_equivalents": 1.466,
+            "peak_tree_rss_mib": 3976.8
+          },
+          "ffmpeg_mix": {
+            "status": "completed",
+            "wall_seconds": 2.668,
+            "cpu_seconds": 2.675,
+            "mean_core_equivalents": 1.003,
+            "peak_tree_rss_mib": 1405.1
+          },
+          "actual_video_qa": {
+            "status": "failed",
+            "wall_seconds": 56.805,
+            "cpu_seconds": 134.3,
+            "mean_core_equivalents": 2.364,
+            "peak_tree_rss_mib": 1747.7
+          }
+        },
+        "rss": "peak sampled parent and descendant RSS summed every 0.20 s"
+      },
+      "actually_used": [
+        "media:gsap",
+        "media:remotion"
+      ],
+      "frames": 1939,
+      "mp4_bytes": 18394456,
+      "esthetics": "Açılış nesneyi hemen gösteriyor. Yazıt yakın planları ve üç yazının karşılaştırması konuyu taşıyor. Kalenin bulunması ve başka yazıtlarla karşılaştırma sahnelerinde şemalar soyut kalıyor.",
+      "source_reuse": {
+        "method": "source_hashes_from_supplied_production_receipts",
+        "unknown_frames": 0,
+        "repeated_sources": [
+          {
+            "source_sha256": "1873904f3415b897417bb7729077cc6f9352ea3ff5d79ad73ec5e8230304769a",
+            "shot_count": 3,
+            "spans": [
+              [
+                0,
+                83
+              ],
+              [
+                457,
+                642
+              ],
+              [
+                1082,
+                1326
+              ]
+            ],
+            "total_frames": 512,
+            "longest_contiguous_frames": 244
+          },
+          {
+            "source_sha256": "3ec757ef8d870f64b23addc6b756f1cb5d9fbc8b732f17514f82a12d155ebd1b",
+            "shot_count": 2,
+            "spans": [
+              [
+                262,
+                457
+              ],
+              [
+                642,
+                877
+              ]
+            ],
+            "total_frames": 430,
+            "longest_contiguous_frames": 235
+          }
+        ],
+        "human_approval_required": true
+      },
+      "narration_visual": null,
+      "picture_plane_change_median": 0.02315,
+      "disk": [
+        "7252501\toutput/15n-input/assets",
+        "6454660\toutput/15n-input/voices",
+        "1530571735\toutput/15n-input/whisper",
+        "18831879\toutput/15n-reel"
+      ]
+    },
+    "bakim": {
+      "title": "Güneş koruyucuda sayı, kapsam ve talimat",
+      "outcome": {
+        "topic": "spf-etiket-makro-15n",
+        "voice": "Sulafat",
+        "seconds": 69.533333,
+        "video_sha256": "509967bac339f88336fdd4b59395d4cb08df49ab5dc038dcf992a519d395b937",
+        "passed": false,
+        "editorial_score": 100,
+        "renderers_executed": [
+          "Remotion",
+          "FFmpeg"
+        ],
+        "api_calls_in_render": 0,
+        "instagram_published": false,
+        "human_approval_required": true,
+        "repair_status": "art_repaired_technical_review_required",
+        "initial_video_sha256": "f5a36bbd478a0de81f8cbe71157cdee03b4cfa9de7003fd86fb727eaecf60e6b",
+        "initial_render_reused": true
+      },
+      "technical_status": "fail",
+      "issues": [
+        {
+          "check": "visual_repeat",
+          "frames": [
+            630,
+            631
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "visual_repeat",
+          "frames": [
+            1065,
+            1066
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "subtitle_sync",
+          "frames": [
+            772,
+            950
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "frozen_frames",
+          "frames": [
+            81,
+            124
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "frozen_frames",
+          "frames": [
+            124,
+            160
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "frozen_frames",
+          "frames": [
+            489,
+            522
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "frozen_frames",
+          "frames": [
+            951,
+            989
+          ],
+          "transition_id": null
+        },
+        {
+          "check": "frozen_frames",
+          "frames": [
+            1855,
+            1910
+          ],
+          "transition_id": null
+        }
+      ],
+      "checks": {
+        "opening": "pass",
+        "narration": "pass",
+        "visual_repeat": "fail",
+        "subtitle_sync": "fail",
+        "mobile_readability": "partial",
+        "black_frames": "pass",
+        "frozen_frames": "fail",
+        "audio_balance": "pass",
+        "transitions": "pass"
+      },
+      "actual": {
+        "subtitle_max_ms": 79.9999999999983,
+        "subtitle_measured": 31,
+        "mobile_measured": 31,
+        "caption_count": 32,
+        "cut_details": [
+          {
+            "id": "s01--s02",
+            "planned_frame": 80,
+            "observed_frame": 80,
+            "error_frames": 0
+          },
+          {
+            "id": "s02--s03",
+            "planned_frame": 274,
+            "observed_frame": 274,
+            "error_frames": 0
+          },
+          {
+            "id": "s03--s04",
+            "planned_frame": 488,
+            "observed_frame": 488,
+            "error_frames": 0
+          },
+          {
+            "id": "s04--s05",
+            "planned_frame": 772,
+            "observed_frame": 772,
+            "error_frames": 0
+          },
+          {
+            "id": "s05--s06",
+            "planned_frame": 950,
+            "observed_frame": 950,
+            "error_frames": 0
+          },
+          {
+            "id": "s06--s07",
+            "planned_frame": 1181,
+            "observed_frame": 1181,
+            "error_frames": 0
+          },
+          {
+            "id": "s07--s08",
+            "planned_frame": 1435,
+            "observed_frame": 1435,
+            "error_frames": 0
+          },
+          {
+            "id": "s08--s09",
+            "planned_frame": 1642,
+            "observed_frame": 1642,
+            "error_frames": 0
+          },
+          {
+            "id": "s09--s10",
+            "planned_frame": 1854,
+            "observed_frame": 1854,
+            "error_frames": 0
+          }
+        ],
+        "unplanned_cuts": []
+      },
+      "repair": {
+        "status": "art_repaired_technical_review_required",
+        "touched": [
+          "s02",
+          "s03",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s09",
+          "s10"
+        ],
+        "identical_frames": 287,
+        "picture_motion_changes": {
+          "s03": "wide",
+          "s05": "track",
+          "s07": "track",
+          "s09": "wide"
+        },
+        "replacement_spans": [
+          [
+            80,
+            274
+          ],
+          [
+            274,
+            488
+          ],
+          [
+            488,
+            772
+          ],
+          [
+            772,
+            950
+          ],
+          [
+            950,
+            1181
+          ],
+          [
+            1181,
+            1435
+          ],
+          [
+            1642,
+            1854
+          ],
+          [
+            1854,
+            2086
+          ]
+        ],
+        "aac_identical": true,
+        "rechecked_transitions": [
+          "s01--s02",
+          "s02--s03",
+          "s03--s04",
+          "s04--s05",
+          "s05--s06",
+          "s06--s07",
+          "s07--s08",
+          "s08--s09",
+          "s09--s10"
+        ],
+        "renderers_executed": [
+          "FFmpeg",
+          "Remotion"
+        ]
+      },
+      "performance": {
+        "runner": {
+          "logical_cpus": 4,
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "physical_ram_mib": 15702,
+          "github_run_id": "46225076049",
+          "initial_render_runner": {
+            "logical_cpus": 4,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "physical_ram_mib": 15702,
+            "github_run_id": "46224279483"
+          }
+        },
+        "stages": {
+          "align_from_recording": {
+            "status": "completed",
+            "wall_seconds": 36.04,
+            "cpu_seconds": 85.462,
+            "mean_core_equivalents": 2.371,
+            "peak_tree_rss_mib": 2491.2
+          },
+          "remotion": {
+            "status": "completed",
+            "wall_seconds": 113.603,
+            "cpu_seconds": 133.082,
+            "mean_core_equivalents": 1.171,
+            "peak_tree_rss_mib": 4861.3
+          },
+          "ffmpeg_mix": {
+            "status": "completed",
+            "wall_seconds": 2.513,
+            "cpu_seconds": 2.469,
+            "mean_core_equivalents": 0.983,
+            "peak_tree_rss_mib": 2488.4
+          },
+          "actual_video_qa": {
+            "status": "completed",
+            "wall_seconds": 51.981,
+            "cpu_seconds": 122.401,
+            "mean_core_equivalents": 2.355,
+            "peak_tree_rss_mib": 2501.7
+          },
+          "reuse_normalize_voice": {
+            "status": "completed",
+            "wall_seconds": 0.867,
+            "cpu_seconds": 0.851,
+            "mean_core_equivalents": 0.982,
+            "peak_tree_rss_mib": 1731.6
+          },
+          "bounded_scene_repair": {
+            "status": "completed",
+            "wall_seconds": 197.471,
+            "cpu_seconds": 354.38,
+            "mean_core_equivalents": 1.795,
+            "peak_tree_rss_mib": 4851.8
+          }
+        },
+        "rss": "peak sampled parent and descendant RSS summed every 0.20 s"
+      },
+      "initial_performance": {
+        "runner": {
+          "logical_cpus": 4,
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "physical_ram_mib": 15702,
+          "github_run_id": "46224279483"
+        },
+        "stages": {
+          "align_from_recording": {
+            "status": "completed",
+            "wall_seconds": 36.04,
+            "cpu_seconds": 85.462,
+            "mean_core_equivalents": 2.371,
+            "peak_tree_rss_mib": 2491.2
+          },
+          "remotion": {
+            "status": "completed",
+            "wall_seconds": 113.603,
+            "cpu_seconds": 133.082,
+            "mean_core_equivalents": 1.171,
+            "peak_tree_rss_mib": 4861.3
+          },
+          "ffmpeg_mix": {
+            "status": "completed",
+            "wall_seconds": 2.513,
+            "cpu_seconds": 2.469,
+            "mean_core_equivalents": 0.983,
+            "peak_tree_rss_mib": 2488.4
+          },
+          "actual_video_qa": {
+            "status": "failed",
+            "wall_seconds": 45.352,
+            "cpu_seconds": 106.049,
+            "mean_core_equivalents": 2.338,
+            "peak_tree_rss_mib": 2642.5
+          }
+        },
+        "rss": "peak sampled parent and descendant RSS summed every 0.20 s"
+      },
+      "actually_used": [
+        "media:gsap",
+        "media:remotion"
+      ],
+      "frames": 2086,
+      "mp4_bytes": 90864765,
+      "esthetics": "Makro ürün açılışı ile veri şemalarının dilleri farklı. UVA/UVB ve 40/80 dakika ayrımları görünür. Ürün görüntüsü ağırlıkla açılışta kalıyor. Saat ve ambalaj şemalarının ağırlığı, reklam estetiğinin sınırı.",
+      "source_reuse": {
+        "method": "source_hashes_from_supplied_production_receipts",
+        "unknown_frames": 0,
+        "repeated_sources": [],
+        "human_approval_required": true
+      },
+      "narration_visual": null,
+      "picture_plane_change_median": 0.024050000000000002,
+      "disk": [
+        "750173\toutput/15n-input/assets",
+        "6454660\toutput/15n-input/voices",
+        "1530571735\toutput/15n-input/whisper",
+        "91308949\toutput/15n-reel"
+      ]
+    }
+  },
+  "graph": {
+    "repository": "blgnmstf32-ship-it/turk-tarihi-icerik",
+    "source_sha": "a1afd3aa817c4faaf35e5ec0b1a3da8c5b36d092",
+    "graphify_version": "0.9.121",
+    "code_only": true,
+    "api_requests": 0,
+    "files": 145,
+    "nodes": 1588,
+    "edges": 5129,
+    "graph_bytes": 1853472,
+    "graph_sha256": "3805c97e291cf227f6eeea77875f2789a1db0b73a2b7d612d873cc1abf0b22be",
+    "extract_seconds": 4.411
+  },
+  "provider": {
+    "gemini": {
+      "model": "gemini-3.8-flash-tts",
+      "owner_approved_key_matched": true,
+      "http_status": 200,
+      "metadata_requests": 1,
+      "project_remaining": null
+    },
+    "cloudflare": {
+      "configured": true,
+      "free_plan_confirmed": true,
+      "http_status": 200,
+      "metadata_requests": 1,
+      "project_remaining_neurons": null,
+      "inference_calls": 0
+    },
+    "openrouter": {
+      "configured": true,
+      "http_status": 200,
+      "free_daily_remaining": 50,
+      "metadata_requests": 1,
+      "inference_calls": 0
+    },
+    "paid_api_calls": 0,
+    "inference_calls_in_probe": 0
+  },
+  "tts": {
+    "free_project_confirmation": "owner_verified_and_runner_matched",
+    "model": "gemini-3.8-flash-tts",
+    "local_limits": [
+      1,
+      12000,
+      8
+    ],
+    "takes": [
+      {
+        "id": "rosetta-yazi-izleri-15n",
+        "brand": "tarih",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Charon",
+        "script_sha256": "6981407555712d3be8076f62ff4fdf741a32a4b1fe4c1ccbb469e35b07d5fbf6",
+        "requested_seconds": 68,
+        "api_calls": 1,
+        "http_status": 200,
+        "usage": {
+          "total_input_tokens": 290,
+          "total_output_tokens": 1616,
+          "total_tokens": 1906
+        },
+        "status": "recorded",
+        "audio_file": "rosetta-yazi-izleri-15n.wav",
+        "audio_sha256": "960a68e12cb6ff71832f082e5b837e8da6df7e539f8921ba4ff7310c88059b51",
+        "seconds": 64.61,
+        "wall_seconds": 15.444
+      },
+      {
+        "id": "spf-etiket-makro-15n",
+        "brand": "bakim",
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Sulafat",
+        "script_sha256": "c55a0d706be0f430b9e43ea6986e05ccd13bc6310373ac7d9c05c2fd104c4d7d",
+        "requested_seconds": 68,
+        "api_calls": 1,
+        "http_status": 200,
+        "usage": {
+          "total_input_tokens": 285,
+          "total_output_tokens": 1738,
+          "total_tokens": 2023
+        },
+        "status": "recorded",
+        "audio_file": "spf-etiket-makro-15n.wav",
+        "audio_sha256": "597d0f89068f449fd1e8623877623e46b9246391c6bcbf51c2736ec839238f6a",
+        "seconds": 69.51,
+        "wall_seconds": 17.78
+      }
+    ]
+  },
+  "stories": {
+    "counts": {
+      "tarih": 10,
+      "bakim": 10
+    },
+    "preserved": 13,
+    "bytes": 1162323,
+    "measured_initial": {
+      "wall_seconds": 2.143,
+      "cpu_seconds": 2.181,
+      "peak_rss_mib": 71.7
+    },
+    "measured_repair": {
+      "wall_seconds": 1.014,
+      "cpu_seconds": 0.815,
+      "peak_rss_mib": 69.7
+    }
+  },
+  "job_times": {
+    "46208737478": [
+      {
+        "name": "provider-access",
+        "conclusion": "success",
+        "run_at": "2026-11-29T00:55:42Z",
+        "finished_at": "2026-11-29T00:55:55Z",
+        "wall_seconds": 13.0
+      },
+      {
+        "name": "narration",
+        "conclusion": "success",
+        "run_at": "2026-11-29T00:55:57Z",
+        "finished_at": "2026-11-29T00:57:29Z",
+        "wall_seconds": 92.0
+      }
+    ],
+    "46224279483": [
+      {
+        "name": "reels (tarih)",
+        "conclusion": "failure",
+        "run_at": "2026-11-29T04:19:21Z",
+        "finished_at": "2026-11-29T04:24:13Z",
+        "wall_seconds": 292.0
+      },
+      {
+        "name": "stories",
+        "conclusion": "success",
+        "run_at": "2026-11-29T04:19:22Z",
+        "finished_at": "2026-11-29T04:19:44Z",
+        "wall_seconds": 22.0
+      },
+      {
+        "name": "reels (bakim)",
+        "conclusion": "failure",
+        "run_at": "2026-11-29T04:19:22Z",
+        "finished_at": "2026-11-29T04:24:06Z",
+        "wall_seconds": 284.0
+      }
+    ],
+    "46224614393": [
+      {
+        "name": "stories",
+        "conclusion": "success",
+        "run_at": "2026-11-29T04:23:54Z",
+        "finished_at": "2026-11-29T04:24:20Z",
+        "wall_seconds": 26.0
+      }
+    ],
+    "46224788618": [
+      {
+        "name": "reels (tarih)",
+        "conclusion": "failure",
+        "run_at": "2026-11-29T04:26:18Z",
+        "finished_at": "2026-11-29T04:28:43Z",
+        "wall_seconds": 145.0
+      },
+      {
+        "name": "reels (bakim)",
+        "conclusion": "failure",
+        "run_at": "2026-11-29T04:26:19Z",
+        "finished_at": "2026-11-29T04:31:30Z",
+        "wall_seconds": 311.0
+      }
+    ],
+    "46225076049": [
+      {
+        "name": "reels (tarih)",
+        "conclusion": "failure",
+        "run_at": "2026-11-29T04:30:16Z",
+        "finished_at": "2026-11-29T04:36:32Z",
+        "wall_seconds": 376.0
+      },
+      {
+        "name": "reels (bakim)",
+        "conclusion": "failure",
+        "run_at": "2026-11-29T04:30:16Z",
+        "finished_at": "2026-11-29T04:35:56Z",
+        "wall_seconds": 340.0
+      }
+    ],
+    "46225708316": [
+      {
+        "name": "reels (tarih)",
+        "conclusion": null,
+        "run_at": "2026-11-29T04:38:46Z",
+        "finished_at": null,
+        "wall_seconds": null
+      },
+      {
+        "name": "reels (bakim)",
+        "conclusion": null,
+        "run_at": "2026-11-29T04:38:45Z",
+        "finished_at": null,
+        "wall_seconds": null
+      }
+    ]
+  }
+}

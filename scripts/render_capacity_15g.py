@@ -206,19 +206,53 @@ def locate_cue_onset(video, cue, model):
     return None
 
 
-def evidence(video, plan, captions, voice, state, model, speech=None):
+def source_anchor_in_mix(reference_pcm, final_pcm, start):
+    """Measure where a separately recognized, verified source cue survives in the MP4 mix."""
+    from scipy.signal import correlate
+
+    rate = 16000
+    origin = round(start * rate)
+    left, right = max(0, origin - 1200), min(len(reference_pcm), origin + 11200)
+    source = reference_pcm[left:right]
+    low = max(0, left - 8000)
+    comparison = final_pcm[low:min(len(final_pcm), right + 8000)]
+    if len(source) < 6400 or len(comparison) < len(source) or np.linalg.norm(source) < .9:
+        return None
+    # Normalize every comparison window so that the music-bed level and gain do not set the result.
+    scores = correlate(comparison, source, mode='valid', method='fft')
+    sums = np.r_[0, np.cumsum(comparison**2)]
+    powers = sums[len(source):] - sums[:-len(source)]
+    relative = scores / np.maximum(1e-9, np.linalg.norm(source) * np.sqrt(np.maximum(0, powers)))
+    best = int(relative.argmax())
+    confidence = float(relative[best])
+    if confidence < .94:
+        return None
+    return start + (low + best - left) / rate, round(confidence, 4)
+
+
+def evidence(video, plan, captions, voice, state, model, speech=None, source_cues=None):
     speech=transcribe(video,model,plan['topic']['id'],hint=plan.get('asr_hint')) if speech is None else speech
     raw=metrics(video,captions,model,timeline=True,transcript=speech)
     starts=matches(tokens(' '.join(cue['text'] for cue in captions)),speech)
     index=0
     offsets=[]
     targeted=[]
+    source_onsets = {cue['text']: cue['start'] for cue in (source_cues or [])}
+    waveforms = None
     for cue,item in zip(captions,raw['cue_matches']):
         onset=starts[index][0] if index in starts else None
         if onset is None and plan.get('asr_hint'):
             onset=locate_cue_onset(video,cue,model)
             if onset is not None:
-                targeted.append(round(cue['start'] * FPS))
+                targeted.append({'frame':round(cue['start'] * FPS),'method':'local_final_mix_asr'})
+        if onset is None and cue['text'] in source_onsets:
+            if waveforms is None:
+                waveforms = measure._pcm(voice), measure._pcm(video)
+            correlated = source_anchor_in_mix(*waveforms, source_onsets[cue['text']])
+            if correlated:
+                onset, confidence = correlated
+                targeted.append({'frame':round(cue['start']*FPS),'method':'source_asr_and_final_mix_correlation',
+                                 'coefficient':confidence})
         offset=None if onset is None else abs(onset-cue['start'])*1000
         if offset is not None:
             offsets.append(offset)
@@ -301,7 +335,7 @@ def combine_short_mobile_cues(cues, samples, shots):
     return spans
 
 
-def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log, *, legacy=False, picture=None):
+def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log, *, legacy=False, picture=None, source_cues=None):
     picture = picture or {}
     cues=props['captions']
     measured=result['actual']
@@ -348,7 +382,7 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
     preserved=[i for i in range(len(old)) if not any(a<=i<b for a,b,_ in clips)]
     if len(old)!=len(new) or any(old[i]!=new[i] for i in preserved) or repair.audio_hash(video)!=repair.audio_hash(trial):
         raise ValueError('Repair changed audio or frames outside the defect scope')
-    after,_=evidence(trial,plan,new_cues,voice,state,model,speech)
+    after,_=evidence(trial,plan,new_cues,voice,state,model,speech,source_cues=source_cues)
     accepted=passes(after)
     # Retain an explicit picture repair for inspection even if other checks still fail.
     # The published success flag remains exclusively tied to all quality gates.
@@ -394,6 +428,7 @@ def run(opts, *, profile=None):
             batch.write(out/'ALIGNMENT_DIAGNOSTIC.json', speech)
             raise
 
+    source_cues = (profile or {}).get('alignment', {}).get('cues')
     baseline = opts.resume_inspection
     recheck = getattr(opts, 'recheck_media', None)
     if recheck and (baseline or not profile):
@@ -549,13 +584,13 @@ def run(opts, *, profile=None):
                     raise ValueError('The prior quality report does not match this media')
                 speech=None
             else:
-                qa,speech=meter.measure('actual_video_qa',evidence,final,plan,cues,dry,state,model)
+                qa,speech=meter.measure('actual_video_qa',evidence,final,plan,cues,dry,state,model,source_cues=source_cues)
         repair_report={'status':'unnecessary'}
         if picture or not passes(qa):
             try:
                 stage = 'resumed_bounded_scene_repair' if baseline else 'bounded_scene_repair'
                 qa,cues,repair_report=meter.measure(stage,recover,final,plan,props,prior,qa,speech,state,dry,
-                                                   model,assets,opts.browser.resolve(),work,log,legacy=bool(baseline),picture=picture)
+                                                   model,assets,opts.browser.resolve(),work,log,legacy=bool(baseline),picture=picture,source_cues=source_cues)
             except (ValueError,RuntimeError,subprocess.SubprocessError) as error:
                 repair_report={'status':'original_retained','reason':str(error)}
     create_timed(cues,out/'TR.srt')
