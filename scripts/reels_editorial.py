@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from scripts import viewer_retention
+
 ROOT = Path(__file__).resolve().parents[1]
 THRESHOLD = 85
 MAX_REVISIONS = 2
@@ -17,7 +19,8 @@ WEIGHTS = {
 EDITOR_RULE = (
     "Doğruluk, bilimsel güvenilirlik ve telif önceliklidir. Puan dahili kurgu kalitesidir. "
     "Beş açılış ve üç senaryo arasındaki seçimi, ilk üç saniye ile kapanışta karşılanan vaat üzerinden değerlendir. "
-    "İstatistik, etiket hacmi, kaynak veya onay uydurma."
+    "İstatistik, etiket hacmi, kaynak veya onay uydurma. "
+    "İlk üç saniye, cevap gecikmesi, anlamlı kanıt sırası ve kapanış karşılığı için ayrı gerekçe ver."
 )
 RISK_CHECKS = ("source_claims", "scientific_accuracy", "rights", "misleading_promise")
 
@@ -29,7 +32,7 @@ def playbook():
 
 def specialist_guidance(role, brand, topic=None, *, visual_reference=None):
     from scripts.skill_registry import editorial_method
-    from scripts.skill_router import reference_guidance, select_knowledge, specialist_context
+    from scripts.skill_router import reference_guidance, select_knowledge, specialist_context, viewer_guidance
 
     guide = playbook()
     focus = role.get("reels_review", {})
@@ -39,6 +42,7 @@ def specialist_guidance(role, brand, topic=None, *, visual_reference=None):
         "brand_strategy": guide["brands"][brand]["topic_strategy"],
     }
     context = specialist_context(role, brand, topic)
+    guidance["viewer_review"] = viewer_guidance(context)
     notes = select_knowledge(context)
     if notes:
         guidance["skill_notes"] = [note["guidance"] for note in notes]
@@ -209,6 +213,7 @@ def review(topic, brand, narration, *, fixed_recording=False, visual_reference=N
     if len(core) < 2:
         blockers.append("evidence_body_missing")
     hooks = _hooks(topic, brand, lines)
+    viewer = viewer_retention.plan(topic, brand, lines, sources=links, fixed_recording=fixed_recording)
     plan = media_direction(topic, brand)
     if visual_reference is not None:
         from scripts.reference_learning import summarize
@@ -245,7 +250,7 @@ def review(topic, brand, narration, *, fixed_recording=False, visual_reference=N
         "score_scope": "script_and_production_plan_only", "media_checked": False,
         "hooks": hooks, "scenarios": profile["scenarios"], "rounds": rounds,
         "finalists": list(finalists.values()), "best": leading,
-        "media_direction": plan, "follow_promise": profile["follow_promise"],
+        "media_direction": plan, "follow_promise": profile["follow_promise"], "viewer_retention": viewer,
     }
 
 

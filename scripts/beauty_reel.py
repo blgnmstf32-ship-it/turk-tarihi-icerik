@@ -247,6 +247,7 @@ def assemble(assets, out, *, browser=None, vmaf_reference=None, vmaf_aligned=Fal
     review_topic = {**topic, "hook": topic["script"][0], "category": "kuru_cilt",
                     "visual_mode": "layer_diagram", "instagram_keywords": ["nemlendirici", "kuru cilt", "cilt bariyeri"]}
     review = write_review(out, review_topic, "bakim", topic["script"], fixed_recording=True)
+    screen_opening = review["viewer_retention"]["selected"]
     title_effect = (select_opening_effect("bakim", review_topic) if cache is None else routed_effect)
     animation = plan_for("bakim", review_topic)
     audio, picture, voice, art, duration, cues = inputs(assets)
@@ -269,6 +270,8 @@ def assemble(assets, out, *, browser=None, vmaf_reference=None, vmaf_aligned=Fal
         motion_result = {"status": "base_selected"}
         for i, (_, kind, eyebrow, title, note) in enumerate(SHOTS):
             effect = title_effect if kind == ("skin" if cache is None else "hook") else None
+            if i == 0 and screen_opening and cache is None:
+                title = screen_opening["line"]
             clip, result = reviewed_shot(work, i, cuts[i+1]-cuts[i], kind, picture, eyebrow, title, note,
                                          title_effect=effect)
             clips.append(clip)
@@ -308,6 +311,9 @@ def assemble(assets, out, *, browser=None, vmaf_reference=None, vmaf_aligned=Fal
         "voice_sha256": APPROVED_AUDIO, "image_model": art["model"], "image_sha256": APPROVED_IMAGE,
         "new_provider_requests": 0, "new_api_cost_usd": 0,
         "reels_editorial_review": "REELS_EDITORIAL_REVIEW.json", "editorial_index": review["best"]["total"],
+        "viewer_retention": {"opening": screen_opening if cache is None else None,
+                             "media_status": "awaiting_asset_bound_editorial_review",
+                             "actual_instagram_metrics": False},
         "motion_tools": motion_result, "editorial_animation": animation,
         "vmaf": optional_vmaf(vmaf_reference, video, aligned=vmaf_aligned),
         "captions": len(cues), "alignment": "faster-whisper-small, hash-bound Turkish cues",

@@ -534,6 +534,9 @@ def run(opts, *, profile=None):
             'label':(item['label'] if profile else
                      'STOK · TEMSİLÎ UYGULAMA' if video else 'ARŞİV GÖRÜNTÜSÜ' if item else 'TEMSİLÎ ŞEMA'),
             'credit':item['attribution'] if item else 'Özgün çizim · Kaynaklar ekte'})
+    screen_opening = verdict["viewer_retention"]["selected"]
+    if screen_opening and not (baseline or recheck):
+        shots[0]["title"] = screen_opening["line"]
     props={'brand':topic['brand'],'frames':cuts[-1],'shots':shots,'captions':cues}
     if profile or (opts.presentation and not baseline):
         presentation = profile['presentation'] if profile else director._read(opts.presentation)
@@ -651,7 +654,10 @@ def run(opts, *, profile=None):
                 renderers.append(name)
     outcome={'topic':key,'voice':take['voice'],'seconds':media['seconds'],'video_sha256':media['sha256'],'passed':checked,
              'editorial_score':verdict['best']['total'],'renderers_executed':renderers,'api_calls_in_render':0,
-             'instagram_published':False,'human_approval_required':True,'repair_status':repair_report['status']}
+             'instagram_published':False, 'human_approval_required':True,'repair_status':repair_report['status'],
+             'viewer_retention': {'opening': screen_opening if not (baseline or recheck) else None,
+                                  'media_status': 'awaiting_asset_bound_editorial_review',
+                                  'actual_instagram_metrics': False}}
     if source_video:
         outcome['initial_video_sha256'] = status['video_sha256']
     if recheck:

@@ -11,7 +11,7 @@ from hashlib import file_digest
 from pathlib import Path
 from statistics import median
 
-from scripts import reels_editorial
+from scripts import reels_editorial, viewer_retention
 from scripts.editorial_state import EditorialState
 from scripts.performance_learning import reels_benchmarks
 
@@ -373,6 +373,8 @@ def evaluate(plan, *, evidence=None, topic=None, performance=(), state=None, pre
         edit.update(status=rating["status"], score=rating["best"]["total"], blockers=rating["blockers"],
                     hook_score=rating["best"]["scores"]["hook"], hook_candidates=len(rating["hooks"]),
                     scenario_candidates=len(rating["scenarios"]))
+    viewer = viewer_retention.assess(result.get("asset_sha256"), (evidence or {}).get("viewer_review"),
+                                      technical_passed=result["technical"]["status"] == "pass")
     source_accuracy = result.pop("source_accuracy")
     failures = result["scene_recheck"]["failures"]
     if previous_id and state is None:
@@ -380,6 +382,7 @@ def evaluate(plan, *, evidence=None, topic=None, performance=(), state=None, pre
     recheck = director.preflight(plan, state, previous_id=previous_id, failures=failures) if previous_id and failures else None
     return {**result, "schema_version": 1,
             "editorial": {**edit, "score_is_viral_probability": False, "source_accuracy": source_accuracy},
+            "viewer_retention": viewer,
             "instagram_performance": reels_benchmarks(performance, brand),
             "scene_recheck": {**result["scene_recheck"],
                               "status": "offline_rechecked" if recheck else "awaiting_prior_preflight" if failures else "no_targets",

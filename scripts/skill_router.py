@@ -110,6 +110,20 @@ class RouteContext:
         return registry_view(self.brand, self.role_id)["entries"]
 
 
+def viewer_guidance(context):
+    from scripts.viewer_retention import GUIDANCE
+
+    focus = {
+        "hook": "hook", "story": "story", "spoken-edit": "story", "visuals": "visual",
+        "shot-review": "visual", "craft-review": "visual", "document-evidence": "review",
+        "edit": "ending", "media-review": "review", "video-quality": "review",
+        "measurement": "review", "repurpose": "ending", "reference-review": "visual",
+    }.get(context.task, "review")
+    return {"focus": focus, "guidance": GUIDANCE[focus],
+            "existing_skills": [note["id"] for note in select_knowledge(context)],
+            "never_claim_audience_performance": True}
+
+
 def specialist_context(role, brand, topic=None):
     topic = topic or {}
     category = topic.get("category", "")

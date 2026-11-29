@@ -163,6 +163,7 @@ def production(topic,out,model_cache=None,skip_narration=False,recordings_dir=No
         review_script[0] = original_hook
     review = write_review(out, topic, "tarih", review_script, fixed_recording=approved_voice is not None)
     selected = review["best"]
+    screen_opening = review["viewer_retention"]["selected"]
     apply_review = not (skip_narration or approved_voice is not None)
     if apply_review:
         # Preserve the full source-bound body and its performance directions.
@@ -292,7 +293,7 @@ def production(topic,out,model_cache=None,skip_narration=False,recordings_dir=No
     _, three_d_result, motion_result = render_motion_or_base(
         render_reel, scenes, voice_path, out/'subtitles.srt', rendered, plan=three_d_plan,
         parallax_dir=parallax_dir, edit={'title':topic['title'], 'topic':topic['id'],
-                                         'hook':segments[0]['caption'], 'effect':opening_effect,
+                                         'hook':(screen_opening or {}).get('line',segments[0]['caption']), 'effect':opening_effect,
                                          'animation':animation_edit})
     manifest['motion_tools'] = {**motion_result, 'atlas_preflight':atlas_status}
     if animation_edit:
@@ -314,6 +315,8 @@ def production(topic,out,model_cache=None,skip_narration=False,recordings_dir=No
                    else 'Temsilî çizimleri tarih bağlamı ve etiketleri açısından incele; fotoğraf diye sunma')
     manifest.update({'status':'technical_draft_complete_review_required','video_generated':True,'voice_generated':True,
       'video_file':final.name,'seconds':round(duration,2),'technical_review':technical,'ready_for_instagram':False,
+       'viewer_retention':{'opening':screen_opening,'media_status':'awaiting_asset_bound_editorial_review',
+                          'actual_instagram_metrics':False},
       'visual_scene_count':len(list(scenes.glob('*.jpg'))),'subtitle_alignment':'local_asr_compact_cues',
       'renderer':'Remotion scenes and animated captions; FFmpeg narration/music mux and H.264/AAC encoding',
       'fps':30,'resolution':'1080x1920','narration_style':'Turkish documentary Charon',

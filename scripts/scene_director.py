@@ -167,6 +167,10 @@ def build_plan(brand, topic, *, duration_frames=2100, overrides=None, end_frames
     if not isinstance(overrides, dict) or set(overrides) - {str(i) for i in range(1, len(lines) + 1)}:
         raise ValueError("Scene overrides must use existing one-based narration line IDs")
     sources = _topic_sources(topic)
+    from scripts import viewer_retention
+
+    viewer = viewer_retention.plan(topic, brand, lines, sources=sources)
+    selected_hook = viewer["selected"]
     source_ids = {row["number"] for row in sources}
     entries = registry_view()["entries"]
     brand_role = ROLES[brand]
@@ -222,6 +226,8 @@ def build_plan(brand, topic, *, duration_frames=2100, overrides=None, end_frames
                        "tools": (["media:opening-presets"] if i == 1 else []) + [target],
                        "quality": ["source_review", "asset_rights_review", "voice_alignment", "phone_safe_area",
                                    "shot_edge_review", "human_review"]}
+        scene["viewer_review"] = viewer_retention.scene_prompts(i, len(lines), selected_hook,
+            payoff=bool(selected_hook and selected_hook["payoff_line"] == i))
         if craft or foley:
             scene["craft_review"] = {"visual_notes": [note["id"] for note in craft],
                                      "foley_notes": [note["id"] for note in foley]}
@@ -241,7 +247,7 @@ def build_plan(brand, topic, *, duration_frames=2100, overrides=None, end_frames
             "resolution": [1080, 1920], "timing": "supplied_frame_boundaries" if end_frames else "estimated_from_script", "sources": sources,
             "quality_policy": {"minimum_scenes_for_release": 10, "opening_max_frames": 90,
                                "human_approval_required": True},
-            "scenes": scenes, "transitions": cuts, "paid_api_allowed": False, "instagram_auto_publish": False}
+            "scenes": scenes, "transitions": cuts, "viewer_retention": viewer, "paid_api_allowed": False, "instagram_auto_publish": False}
 
 
 def _local_preflight(plan, scene, state):
