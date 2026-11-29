@@ -1,0 +1,23 @@
+{
+  "front": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Rosetta_Stone%2C_196_BC.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone,_196_BC.jpg",
+    "sha256": "1873904f3415b897417bb7729077cc6f9352ea3ff5d79ad73ec5e8230304769a",
+    "attribution": "Ken Eckert · CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "side": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Rosetta_Stone_at_the_British_Museum.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone_at_the_British_Museum.jpg",
+    "sha256": "3ec757ef8d870f64b23addc6b756f1cb5d9fbc8b732f17514f82a12d155ebd1b",
+    "attribution": "BabelStone · CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "tube": {
+    "url": "https://images.pexels.com/photos/12035707/pexels-photo-12035707.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "source": "https://www.pexels.com/photo/12035707/",
+    "sha256": "c408e84aa2a13cb6dc88398dd94107b774fe2986f4013f010d65fb8be4fb09ed",
+    "attribution": "Birgith Roosipuu · Pexels",
+    "license": "https://www.pexels.com/license/"
+  }
+}

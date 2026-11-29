@@ -63,9 +63,9 @@ def tokens(text):
             for word in ASR_SPELLINGS.get(token, token).split()]
 
 
-def transcribe(path, model, key):
+def transcribe(path, model, key, *, hint=None):
     segments, _ = model.transcribe(str(path), language='tr', vad_filter=False, beam_size=5,
-                                   word_timestamps=True, initial_prompt=HINTS[key])
+                                   word_timestamps=True, initial_prompt=hint or HINTS[key])
     heard = list(segments)
     return {'language':'tr', 'segments':[{'text':s.text,'start':s.start,'end':s.end} for s in heard],
             'words':[{'text':w.word,'start':w.start,'end':w.end} for s in heard for w in s.words]}
@@ -189,7 +189,7 @@ def render(props, assets, browser, output, log, span=None, *, legacy=False):
 
 
 def evidence(video, plan, captions, voice, state, model, speech=None):
-    speech=transcribe(video,model,plan['topic']['id']) if speech is None else speech
+    speech=transcribe(video,model,plan['topic']['id'],hint=plan.get('asr_hint')) if speech is None else speech
     raw=metrics(video,captions,model,timeline=True,transcript=speech)
     starts=matches(tokens(' '.join(cue['text'] for cue in captions)),speech)
     index=0
@@ -322,15 +322,14 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
         'renderers_executed': sorted(renderers | {'FFmpeg'}), 'before':result,'after':after}
 
 
-def run(opts):
+def run(opts, *, profile=None):
     from faster_whisper import WhisperModel
 
     out=opts.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
     assets=opts.assets.resolve()
     key=opts.topic
-    catalog=batch.load()
-    topic=next(row for row in catalog['reels'] if row['id']==key)
+    topic=profile['topic'] if profile else next(row for row in batch.load()['reels'] if row['id']==key)
     lines=[beat['text'] for beat in topic['beats']]
     receipt=director._read(opts.voices/'TTS_REPORT.json')
     if receipt['free_project_confirmation']!='owner_verified_and_runner_matched':
@@ -347,7 +346,7 @@ def run(opts):
     meter=Measurements(out/'PERFORMANCE.json')
     model=WhisperModel(str(opts.model.resolve()),device='cpu',compute_type='int8',cpu_threads=3,local_files_only=True)
     def align_recording():
-        speech = transcribe(voice, model, key)
+        speech = transcribe(voice, model, key, hint=topic.get('hint'))
         try:
             return align(lines, speech, duration)
         except ValueError:
@@ -373,16 +372,25 @@ def run(opts):
         meter.host['initial_render_runner'] = old_meter['runner']
     else:
         cues,cuts=meter.measure('align_from_recording',align_recording)
-    plan=adopted_plan(key,lines,cuts)
+    if profile:
+        plan = director.build_plan(topic['brand'], topic, duration_frames=cuts[-1], end_frames=cuts,
+                                   overrides=profile['overrides'], visual_reference=profile['reference'])
+        plan['asr_hint'] = topic['hint']
+        for scene in plan['scenes']:
+            scene['captions']['timing'] = 'measured_recording'
+    else:
+        plan=adopted_plan(key,lines,cuts)
     if baseline and (plan != old_plan or cuts[-1] != math.ceil(duration*FPS)):
         raise ValueError('The prior video plan and approved scene frames do not match')
-    verdict=review({**topic,'sources':plan['sources'],'evidence_boundary':topic['boundary']},topic['brand'],lines,fixed_recording=True)
+    verdict=review({**topic,'sources':plan['sources'],'evidence_boundary':topic['boundary']},topic['brand'],lines,fixed_recording=True,
+                   visual_reference=profile['reference'] if profile else None)
     if verdict['status']!='passes_edit_index' or verdict['best']['total']<85:
         raise ValueError('The editorial score gate failed')
     licenses=director._read(assets/'ATTRIBUTION.json')
     shots=[]
-    for i,(scene,beat,proof) in enumerate(zip(plan['scenes'],topic['beats'],PROOF[key])):
-        name=VISUALS[key].get(i)
+    captions_proof = [beat['visual_proof'] for beat in topic['beats']] if profile else PROOF[key]
+    for i,(scene,beat,proof) in enumerate(zip(plan['scenes'],topic['beats'],captions_proof)):
+        name=profile['assets'][i] if profile else VISUALS[key].get(i)
         item=licenses.get(name)
         if name and (not item or batch.digest(assets/name)!=item['delivered_sha256']):
             raise ValueError('Local media has diverged from its reviewed receipt')
@@ -391,11 +399,12 @@ def run(opts):
         rate=min(1,max(.05,(float(item['probe']['format']['duration'])-.16)*FPS/duration_frames)) if video else 1
         shots.append({'id':scene['id'],'start':scene['start_frame'],'end':scene['end_frame'],'title':beat['heading'],
             'proof':proof.split('|'),'image':name if not video else None,'footage':name if video else None,'layout':i,'rate':rate,
-            'label':'STOK · TEMSİLÎ UYGULAMA' if video else 'ARŞİV GÖRÜNTÜSÜ' if item else 'TEMSİLÎ ŞEMA',
+            'label':(item['label'] if profile else
+                     'STOK · TEMSİLÎ UYGULAMA' if video else 'ARŞİV GÖRÜNTÜSÜ' if item else 'TEMSİLÎ ŞEMA'),
             'credit':item['attribution'] if item else 'Özgün çizim · Kaynaklar ekte'})
     props={'brand':topic['brand'],'frames':cuts[-1],'shots':shots,'captions':cues}
-    if opts.presentation and not baseline:
-        presentation = director._read(opts.presentation)
+    if profile or (opts.presentation and not baseline):
+        presentation = profile['presentation'] if profile else director._read(opts.presentation)
         if not isinstance(presentation, dict) or presentation.keys() - {'look', 'safeArea', 'language'}:
             raise ValueError('Presentation may only provide look, safeArea and language')
         props.update(presentation)
