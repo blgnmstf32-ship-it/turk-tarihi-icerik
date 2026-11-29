@@ -1,0 +1,1192 @@
+{
+  "date_tr": "2026-11-29",
+  "source_branch": "stage-15i-cinematic",
+  "source_commit": "c4620fb624c9212e9a510d67056431d2e754f72f",
+  "graphify": {
+    "repository": "blgnmstf32-ship-it/turk-tarihi-icerik",
+    "source_sha": "c4620fb624c9212e9a510d67056431d2e754f72f",
+    "graphify_version": "0.9.121",
+    "code_only": true,
+    "api_requests": 0,
+    "files": 146,
+    "nodes": 1601,
+    "edges": 5177,
+    "graph_bytes": 1869995,
+    "graph_sha256": "e693a38c76bed137a1197d69688e557cc7ccf85049857f1fcf736ce7d7318703",
+    "extract_seconds": 4.195
+  },
+  "work_scope": "two first-20-second review excerpts",
+  "new_tts_requests": 0,
+  "ai_provider_inference_calls": 0,
+  "paid_api_calls": 0,
+  "gpu_compute_requests": 0,
+  "paid_service_cost_usd": 0,
+  "piper_used": false,
+  "instagram_published": false,
+  "stage_16a_started": false,
+  "full_reels_rendered": false,
+  "previous_15n_user_aesthetic_scores": {
+    "tarih": 5.5,
+    "bakim": 4.5
+  },
+  "python_regression_tests_passed": 269,
+  "routing_replay": {
+    "tarih": {
+      "asset_types": {
+        "JPEG": 10
+      },
+      "replayed_editor_choices": {
+        "media:remotion": 10
+      },
+      "15n_recorded_actual": [
+        "media:gsap",
+        "media:remotion"
+      ],
+      "specialist_count": 20,
+      "registry_count": 175,
+      "llm_calls": 0,
+      "wan2_2_route": {
+        "status": "blocked",
+        "reasons": [
+          "existing_visual_or_no_generation_need",
+          "unreviewed_runtime"
+        ],
+        "model": "wan22-i2v-a14b-lightning",
+        "mode": "i2v",
+        "brand": "tarih",
+        "label": "Yapay zekâ ile temsili canlandırma",
+        "weights_license": "Apache-2.0 upstream",
+        "input_sha256": "f232294cb2eb066e33c502d2db0e99adaa67f672168de9cad462d40c8416140c",
+        "review_required": true,
+        "automatic_generation": false,
+        "production_approved": false
+      }
+    },
+    "bakim": {
+      "asset_types": {
+        "JPEG": 10
+      },
+      "replayed_editor_choices": {
+        "media:remotion": 10
+      },
+      "15n_recorded_actual": [
+        "media:gsap",
+        "media:remotion"
+      ],
+      "specialist_count": 20,
+      "registry_count": 175,
+      "llm_calls": 0,
+      "wan2_2_route": {
+        "status": "blocked",
+        "reasons": [
+          "existing_visual_or_no_generation_need",
+          "image_transformation_unapproved",
+          "unreviewed_runtime"
+        ],
+        "model": "wan22-i2v-a14b-lightning",
+        "mode": "i2v",
+        "brand": "bakim",
+        "label": "Yapay zekâ ile ürün görselleştirmesi",
+        "weights_license": "Apache-2.0 upstream",
+        "input_sha256": "8b9972375b0de872511ae8d803719ce8fd771c6a3f746453a92fc3c57f8996ea",
+        "review_required": true,
+        "automatic_generation": false,
+        "production_approved": false
+      }
+    }
+  },
+  "registry_practices": {
+    "cinecode:motivated-light": {
+      "application": "Tapınak ve ambalaj planında yanal ana ışık ve yumuşak dolgu.",
+      "expert_ids": [
+        "bakim:11",
+        "bakim:12",
+        "bakim:13",
+        "bakim:14",
+        "bakim:18",
+        "bakim:20",
+        "tarih:11",
+        "tarih:12",
+        "tarih:13",
+        "tarih:16",
+        "tarih:17"
+      ]
+    },
+    "cinecode:camera-cut-continuity": {
+      "application": "Temsil, mimari kaynak ve yazıta yakın plan sırasının cümleye bağlı kesilmesi.",
+      "expert_ids": [
+        "bakim:11",
+        "bakim:13",
+        "bakim:14",
+        "bakim:15",
+        "bakim:20",
+        "tarih:11",
+        "tarih:13",
+        "tarih:15",
+        "tarih:16"
+      ]
+    },
+    "openmontage-15f:evidence-insert": {
+      "application": "Tarih anlatısında gerçek kırık kenar ve yazı görüntüsü, güzellikte fiziksel etiket.",
+      "expert_ids": [
+        "bakim:10",
+        "bakim:11",
+        "bakim:14",
+        "bakim:15",
+        "bakim:18",
+        "bakim:20",
+        "bakim:5",
+        "tarih:11",
+        "tarih:13",
+        "tarih:15",
+        "tarih:16",
+        "tarih:18",
+        "tarih:2",
+        "tarih:4",
+        "tarih:6",
+        "tarih:7",
+        "tarih:9"
+      ]
+    },
+    "openmontage-15f:surface-exposure": {
+      "application": "Ürün dokusu ve cilt planında kaynak ışığı ve yüzey ayrımı korunarak yakın plan.",
+      "expert_ids": [
+        "bakim:12",
+        "bakim:13",
+        "bakim:14",
+        "bakim:15",
+        "bakim:18",
+        "bakim:20",
+        "bakim:4",
+        "bakim:5",
+        "tarih:11",
+        "tarih:12",
+        "tarih:13",
+        "tarih:15",
+        "tarih:16",
+        "tarih:17"
+      ]
+    },
+    "video-shotcraft:product-detail-hold": {
+      "application": "Geniş spektrum metninin yeterli süre ambalaj üzerinde kalması.",
+      "expert_ids": [
+        "bakim:12",
+        "bakim:13",
+        "bakim:14",
+        "bakim:15",
+        "bakim:18"
+      ]
+    },
+    "blender-skills:material-light-check": {
+      "application": "Taş, keten ve plastik için ayrı yüzey ve ışık; ortadaki kareler gözle karşılaştırıldı.",
+      "expert_ids": [
+        "bakim:12",
+        "bakim:13",
+        "bakim:14",
+        "bakim:20",
+        "tarih:13"
+      ]
+    },
+    "openmontage:media-synchronization": {
+      "application": "Ses paketlerinin zaman damgaları ve altyazı şeridiyle aynı kare aralıkları.",
+      "expert_ids": [
+        "bakim:10",
+        "bakim:11",
+        "bakim:14",
+        "bakim:15",
+        "bakim:16",
+        "bakim:17",
+        "bakim:20",
+        "tarih:11",
+        "tarih:13",
+        "tarih:14",
+        "tarih:15",
+        "tarih:16",
+        "tarih:8"
+      ]
+    },
+    "anthropic:mobile-preview-check": {
+      "application": "360 piksel genişlikte örnek alınmış altyazı denetimi.",
+      "expert_ids": [
+        "bakim:11",
+        "bakim:18",
+        "bakim:20",
+        "tarih:12",
+        "tarih:16"
+      ]
+    },
+    "openmontage:render-provenance": {
+      "application": "Her eklenen katman ve son MP4 için SHA-256 makbuzu.",
+      "expert_ids": [
+        "bakim:13",
+        "bakim:14",
+        "bakim:15",
+        "bakim:20",
+        "tarih:11",
+        "tarih:13",
+        "tarih:15",
+        "tarih:16",
+        "tarih:20"
+      ]
+    }
+  },
+  "tool_artifacts": {
+    "blender_temple": {
+      "version": "4.3.2",
+      "device": "CPU",
+      "engine": "Cycles",
+      "native_fps": 6,
+      "blend": {
+        "file": "temple.blend",
+        "sha256": "7de39429b2aa5c1072cede519a0b1a31a699dd57cf392dd69a65a0d8a59dec46",
+        "bytes": 12616996
+      },
+      "rendered_pngs": {
+        "count": 20,
+        "first": {
+          "file": "frame-0001.png",
+          "sha256": "df3cb5666c305f422ed140b966b1d43641634adfaddfeec1ca051a47c38552f7",
+          "bytes": 997166
+        },
+        "middle": {
+          "file": "frame-0011.png",
+          "sha256": "ea4f180c4a2d613e01dd96ed5cd248a86a0824f53c64c0cd63ad642da13bc9ad",
+          "bytes": 1003962
+        },
+        "last": {
+          "file": "frame-0020.png",
+          "sha256": "38239f27ceba7a85ee7105195bb2fb30e16fdb3ab8bd93b79e52356f6c449c4f",
+          "bytes": 1013746
+        }
+      },
+      "sum_logged_frame_wall_seconds": 116.43,
+      "preview_interpolation": "FFmpeg 30 FPS; native frames stay at 6 fps"
+    },
+    "blender_product": {
+      "version": "4.3.2",
+      "device": "CPU",
+      "engine": "Cycles",
+      "native_fps": 6,
+      "blend": {
+        "file": "product.blend",
+        "sha256": "a731aa24538e85b51ce295a948c0fd6fcddd46bde7e3ec72964c4973a579b36d",
+        "bytes": 926896
+      },
+      "rendered_pngs": {
+        "count": 24,
+        "first": {
+          "file": "frame-0001.png",
+          "sha256": "525badcce22a28acf13fa7a737923fb4bb815db1e595f2d1d592a165205c8670",
+          "bytes": 798641
+        },
+        "middle": {
+          "file": "frame-0013.png",
+          "sha256": "94684c2a471e1d6d9af5f038d1967ce16a930d072b7d2f3f570a389d2a36c76a",
+          "bytes": 794571
+        },
+        "last": {
+          "file": "frame-0024.png",
+          "sha256": "49ae28a9eba7ae5a30433b03921e894497c475853c0267a5dfb354b2b13da015",
+          "bytes": 789943
+        }
+      },
+      "sum_logged_frame_wall_seconds": 157.05,
+      "preview_interpolation": "FFmpeg 30 FPS; native frames stay at 6 fps"
+    },
+    "depth_anything_v2_small": {
+      "model": "depth-anything-v2-small-onnx",
+      "model_sha256": "fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d",
+      "image_sha256": "4093d011c5d4e119e6246ade9937ef37386575b8540e109545512390f8fa9d42",
+      "depth_sha256": "3ad2162edd65f9ca12b89ab1dca2e3bbcd3d4823a9efa9f1dccd0626ae3c32e7",
+      "path": "depth.png",
+      "kind": "relative_depth_not_metric",
+      "original_asset_sha256": "f232294cb2eb066e33c502d2db0e99adaa67f672168de9cad462d40c8416140c",
+      "asset": {
+        "commercial_use_reviewed": true,
+        "license": "CC-BY-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Edfu,_Columns,_Egypt.jpg",
+        "attribution": "Vyacheslav Argenberg",
+        "sha256": "4093d011c5d4e119e6246ade9937ef37386575b8540e109545512390f8fa9d42"
+      },
+      "mesh_input_sha256": "efaf0a7df755b9f3b77dc1e2cde838e9069c5cd1f1a574f2521cfea8d9d917e2",
+      "image_file": {
+        "file": "depth.png",
+        "sha256": "3ad2162edd65f9ca12b89ab1dca2e3bbcd3d4823a9efa9f1dccd0626ae3c32e7",
+        "bytes": 183934
+      },
+      "device": "CPUExecutionProvider"
+    },
+    "three_js": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "three": "187",
+      "depthVertices": 9216,
+      "frames": 37,
+      "width": 540,
+      "height": 960,
+      "rendered_jpegs": {
+        "count": 37,
+        "first": {
+          "file": "frame-0000.jpg",
+          "sha256": "930c67b5851874a6533d6438579e6e16a3758c7bf4567804910cfdb1dfc703ed",
+          "bytes": 151938
+        },
+        "middle": {
+          "file": "frame-0018.jpg",
+          "sha256": "6f885efb3168cc2a835b8575ec4e312d1a87082f2f01e71f6e6aefd5e2b57e6f",
+          "bytes": 150800
+        },
+        "last": {
+          "file": "frame-0036.jpg",
+          "sha256": "9b27389719e6712c0b30b610ecbc5bd02e104e1e8c61e2319853ed1c300a3a45",
+          "bytes": 148649
+        }
+      }
+    },
+    "hyperframes": {
+      "version": "0.9.90",
+      "mode": "software Chromium CPU, local GSAP timeline",
+      "artifact": {
+        "file": "hyper.mp4",
+        "sha256": "98a96c8439cb5b656674591fc233769a9f16b94a656e191f3e131e6559e21a58",
+        "bytes": 3954165
+      },
+      "video_stream": {
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "30/1",
+        "duration": "4.333333",
+        "nb_frames": "130"
+      }
+    },
+    "ffmpeg": {
+      "role": "stock reframing, clip insertion, stream-copy AAC and MP4 packaging",
+      "output_verified_in": "previews"
+    }
+  },
+  "asset_manifest": "data/daily_15n1_assets.json",
+  "aesthetic_review_is_editor_assessment": true,
+  "previews": {
+    "tarih": {
+      "master_sha256": "cfdd32e806988f4d4be3a2e776dcfcd055b29dcca70c7959e4515d1a144bd8b4",
+      "preview_sha256": "c48b1048bed0ced47e2d94ad803f186e2e0211005ca2d0535b5620fef7dced61",
+      "original_sha256": "e6adf191dd38a1986ece6a8a8ba72200900af63bee3a8d569d32b0f791f73adf",
+      "unchanged_picture_frames_in_master": 306,
+      "identical_caption_band_frames_in_master": 600,
+      "original_aac_packets": 939,
+      "original_aac_packet_sequence_sha256": "12cdb45118b35ed0bc195b18447d0b6fe469c6f33f19f42b100aa6641287ff08",
+      "inserts": [
+        {
+          "scene": "temple",
+          "frames": [
+            83,
+            190
+          ],
+          "prepared_visual_sha256": "a6fa6b586eb721b9e490462e1d36a87cdc3b0d05f6c4e7cb59d40449aa105203",
+          "composite_sha256": "b9c3e44aadebd13a2a32fb489ee590feaba977beb2fdcf95a394dd4869d90d6d",
+          "engines": [
+            "media:blender"
+          ],
+          "existing_bindings": [
+            {
+              "id": "media:blender",
+              "daily_binding_status": "no_history_expert_binding",
+              "preview_entrypoint": "scripts/preview_15n1/blender_scene.py:temple"
+            }
+          ]
+        },
+        {
+          "scene": "edfu",
+          "frames": [
+            190,
+            262
+          ],
+          "prepared_visual_sha256": "8e5e576eebee4c50058d3677a7e3e54042fac3a784efc48814c455a84e25175f",
+          "composite_sha256": "bfe7ff90a8ed6ffb729cc5b5186d18f7225ee32792d8a532758ca9a4b909136a",
+          "engines": [
+            "motion:depth-small",
+            "media:three-js"
+          ],
+          "existing_bindings": [
+            {
+              "id": "motion:depth-small",
+              "hardware": "CPU, ONNX Runtime ve özeti sabitlenmiş yerel Small ağırlığı",
+              "license": "Apache-2.0",
+              "registry_evidence": "adapter_contract_only",
+              "review_role_id": 13,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:depth_layers"
+            },
+            {
+              "id": "media:three-js",
+              "hardware": "Chromium WebGL; CPU render doğrulandı",
+              "license": "MIT",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 11,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:three_clip"
+            }
+          ]
+        },
+        {
+          "scene": "edge",
+          "frames": [
+            342,
+            457
+          ],
+          "prepared_visual_sha256": "559dfcac719a3261c361c2de6fc5f9e60578f7cf4bccc87356d1a43029e2ffc4",
+          "composite_sha256": "ba1bf02a5d006e4f2e11d45d44c905a5819b7c453a585bd2bf4ce556914e0c8f",
+          "engines": [
+            "media:ffmpeg"
+          ],
+          "existing_bindings": [
+            {
+              "id": "media:ffmpeg",
+              "hardware": "CPU, FFmpeg ve ffprobe",
+              "license": "Derlemeye göre LGPL/GPL",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 14,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_visuals.py:reframe_stock"
+            }
+          ]
+        }
+      ],
+      "technical": {
+        "frames": 600,
+        "seconds": 20.0,
+        "file_seconds": 20.0,
+        "resolution": [
+          1080,
+          1920
+        ],
+        "fps": 30,
+        "frame_detectors": {
+          "black_frames": [
+            {
+              "collector": "ffmpeg-blackdetect",
+              "values": {
+                "unexpected_black_frames": 0
+              }
+            }
+          ],
+          "frozen_frames": [
+            {
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              }
+            }
+          ]
+        },
+        "visual_min_hamming": 21,
+        "scene_motion_fraction": [
+          0.11276,
+          0.12653,
+          0.06058,
+          0.02518,
+          0.03446,
+          0.08322
+        ],
+        "scene_count": 6,
+        "human_approval_required": true
+      },
+      "media_file": {
+        "file": "15N1_Resit_Tasi_20sn.mp4",
+        "sha256": "c48b1048bed0ced47e2d94ad803f186e2e0211005ca2d0535b5620fef7dced61",
+        "bytes": 21968117
+      },
+      "phone": {
+        "sampled_burned_cues": 10,
+        "captions_detected": 10,
+        "caption_samples": [
+          {
+            "frame": 36,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.79,
+              "glyph_bounds_phone_px": [
+                72,
+                281
+              ]
+            }
+          },
+          {
+            "frame": 113,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.9,
+              "glyph_bounds_phone_px": [
+                64,
+                292
+              ]
+            }
+          },
+          {
+            "frame": 166,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.94,
+              "glyph_bounds_phone_px": [
+                48,
+                308
+              ]
+            }
+          },
+          {
+            "frame": 217,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.71,
+              "glyph_bounds_phone_px": [
+                45,
+                308
+              ]
+            }
+          },
+          {
+            "frame": 302,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.27,
+              "glyph_bounds_phone_px": [
+                40,
+                315
+              ]
+            }
+          },
+          {
+            "frame": 367,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.27,
+              "glyph_bounds_phone_px": [
+                50,
+                305
+              ]
+            }
+          },
+          {
+            "frame": 419,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.39,
+              "glyph_bounds_phone_px": [
+                65,
+                285
+              ]
+            }
+          },
+          {
+            "frame": 499,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.6,
+              "glyph_bounds_phone_px": [
+                69,
+                287
+              ]
+            }
+          },
+          {
+            "frame": 566,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.14,
+              "glyph_bounds_phone_px": [
+                61,
+                294
+              ]
+            }
+          },
+          {
+            "frame": 596,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.44,
+              "glyph_bounds_phone_px": [
+                105,
+                248
+              ]
+            }
+          }
+        ],
+        "integrated_lufs": -16.54,
+        "true_peak_dbtp": -1.88
+      },
+      "rea_video": {
+        "commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "network_disabled": true,
+        "observed_shot_pairs": [
+          {
+            "index": 1,
+            "start": 0.0,
+            "end": 2.767,
+            "duration": 2.767,
+            "start_frame": 0,
+            "end_frame": 83,
+            "transition_in": "start",
+            "boundary_score": 0.0,
+            "beats": []
+          },
+          {
+            "index": 2,
+            "start": 2.767,
+            "end": 6.333,
+            "duration": 3.567,
+            "start_frame": 83,
+            "end_frame": 190,
+            "transition_in": "cut",
+            "boundary_score": 0.584,
+            "beats": [
+              4.767
+            ]
+          },
+          {
+            "index": 3,
+            "start": 6.333,
+            "end": 8.733,
+            "duration": 2.4,
+            "start_frame": 190,
+            "end_frame": 262,
+            "transition_in": "cut",
+            "boundary_score": 0.642,
+            "beats": [
+              8.167
+            ]
+          },
+          {
+            "index": 4,
+            "start": 8.733,
+            "end": 11.4,
+            "duration": 2.667,
+            "start_frame": 262,
+            "end_frame": 342,
+            "transition_in": "cut",
+            "boundary_score": 0.809,
+            "beats": []
+          },
+          {
+            "index": 5,
+            "start": 11.4,
+            "end": 15.233,
+            "duration": 3.833,
+            "start_frame": 342,
+            "end_frame": 457,
+            "transition_in": "cut",
+            "boundary_score": 0.53,
+            "beats": []
+          },
+          {
+            "index": 6,
+            "start": 15.233,
+            "end": 20.0,
+            "duration": 4.767,
+            "start_frame": 457,
+            "end_frame": 600,
+            "transition_in": "cut",
+            "boundary_score": 0.789,
+            "beats": [
+              18.067
+            ]
+          }
+        ],
+        "wall_seconds": 10.631,
+        "motion_samples": [
+          {
+            "camera_traj": "push_in",
+            "zoom_per_s": 0.04876473632569933,
+            "pan_px_per_s": 24.243956181598808,
+            "pair_mad_median": 8.736792106807513,
+            "moving_pair_ratio": 1.0,
+            "start_end_mad": 32.105628967285156,
+            "dup_ratio": 0.0,
+            "sign_flip_rate": 0.0
+          },
+          {
+            "camera_traj": "push_in",
+            "zoom_per_s": 0.0018076628762053737,
+            "pan_px_per_s": 0.7392904240940517,
+            "pair_mad_median": 2.01085436228482,
+            "moving_pair_ratio": 0.8921568627450981,
+            "start_end_mad": 29.375347137451172,
+            "dup_ratio": 0.058823529411764705,
+            "sign_flip_rate": 0.07692307692307693
+          },
+          {
+            "camera_traj": "push_in",
+            "zoom_per_s": 0.012263150654958643,
+            "pan_px_per_s": 6.32291141715922,
+            "pair_mad_median": 0.9593847809076682,
+            "moving_pair_ratio": 1.0,
+            "start_end_mad": 18.62461280822754,
+            "dup_ratio": 0.0,
+            "sign_flip_rate": 0.15384615384615385
+          },
+          {
+            "camera_traj": "static",
+            "zoom_per_s": 0.0009195500822256619,
+            "pan_px_per_s": 1.3540613093547436,
+            "pair_mad_median": 0.438385172143975,
+            "moving_pair_ratio": 0.04,
+            "start_end_mad": 5.727337837219238,
+            "dup_ratio": 0.13333333333333333,
+            "sign_flip_rate": 0.0
+          },
+          {
+            "camera_traj": "static",
+            "zoom_per_s": 0.003151278726511997,
+            "pan_px_per_s": 0.531969683033072,
+            "pair_mad_median": 1.1046960582942096,
+            "moving_pair_ratio": 1.0,
+            "start_end_mad": 8.959836959838867,
+            "dup_ratio": 0.0,
+            "sign_flip_rate": 0.38461538461538464
+          },
+          {
+            "camera_traj": "static",
+            "zoom_per_s": 0.003713232054263216,
+            "pan_px_per_s": 1.7744091633327441,
+            "pair_mad_median": 0.43201046557120504,
+            "moving_pair_ratio": 0.021739130434782608,
+            "start_end_mad": 20.581132888793945,
+            "dup_ratio": 0.09420289855072464,
+            "sign_flip_rate": 0.07692307692307693
+          }
+        ],
+        "authored_shot_median_seconds": 3.167
+      },
+      "aesthetic": {
+        "score_10": 7.0,
+        "strength": "Özgün taş, temsili tapınak ve gerçek mimari arasında ölçek değişiyor.",
+        "remaining": "Blender insanları stilize. Kalıntı fotoğrafında yansıma ve müze arka planı görülür."
+      }
+    },
+    "bakim": {
+      "master_sha256": "8ff130bf8c36e45432f3b90032491b23b8404d827098d8afd451264439ad5ebd",
+      "preview_sha256": "0d73f1a3c44d299511773b749acfadff77e2241af3012dff4c8f68d70bbd1822",
+      "original_sha256": "b462e5db30f6f7d7cb194839189b055637e8dba87d8941597362d58190c00400",
+      "unchanged_picture_frames_in_master": 80,
+      "identical_caption_band_frames_in_master": 600,
+      "original_aac_packets": 939,
+      "original_aac_packet_sequence_sha256": "7dc00a8815b868c3bb0d4255ede3756ebab10773741a5db9285d1922b659b64a",
+      "inserts": [
+        {
+          "scene": "macro",
+          "frames": [
+            80,
+            210
+          ],
+          "prepared_visual_sha256": "98a96c8439cb5b656674591fc233769a9f16b94a656e191f3e131e6559e21a58",
+          "composite_sha256": "0789e51b35ee69e55d740cae1f826a18d78c5b595ad45bccf06306375731d021",
+          "engines": [
+            "media:hyperframes",
+            "media:gsap"
+          ],
+          "existing_bindings": [
+            {
+              "id": "media:hyperframes",
+              "hardware": "CPU, sabit HyperFrames 0.9.90, Node ve Chromium",
+              "license": "Apache-2.0",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:hyperframes_clip"
+            },
+            {
+              "id": "media:gsap",
+              "hardware": "CPU, mevcut HTML veya Three.js zaman çizelgesi",
+              "license": "GSAP Standard License",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 13,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "remotion/daily15g_index.tsx:Scene"
+            }
+          ]
+        },
+        {
+          "scene": "arm",
+          "frames": [
+            210,
+            274
+          ],
+          "prepared_visual_sha256": "35a327a26870958a17fc49df35880feb1a13d3674be551f79346b266b32b087f",
+          "composite_sha256": "eec59785e993bc04a262d4b093d2c16d9a62a58865c27a5ce1214bb0bde6dd82",
+          "engines": [
+            "media:ffmpeg"
+          ],
+          "existing_bindings": [
+            {
+              "id": "media:ffmpeg",
+              "hardware": "CPU, FFmpeg ve ffprobe",
+              "license": "Derlemeye göre LGPL/GPL",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_visuals.py:reframe_stock"
+            }
+          ]
+        },
+        {
+          "scene": "application",
+          "frames": [
+            274,
+            488
+          ],
+          "prepared_visual_sha256": "d1199743a7c1f9b1eeb2574b2179a9284beebaa7bb4e0bc2a73ecca26466f8e5",
+          "composite_sha256": "a1392565f9071144f237d6da011a56e5ff4b6e2f3028962276f244f01f4601d1",
+          "engines": [
+            "media:ffmpeg"
+          ],
+          "existing_bindings": [
+            {
+              "id": "media:ffmpeg",
+              "hardware": "CPU, FFmpeg ve ffprobe",
+              "license": "Derlemeye göre LGPL/GPL",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 15,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_visuals.py:reframe_stock"
+            }
+          ]
+        },
+        {
+          "scene": "label",
+          "frames": [
+            488,
+            600
+          ],
+          "prepared_visual_sha256": "dd41c385947a955d78a97261e5c0fb3cadd0b7a1bbb47d13b3eb6abae42f7e40",
+          "composite_sha256": "ef992d76c7e607ba2426ff93048f02b34df145fc21307d8dc4748f7eb78c9974",
+          "engines": [
+            "media:blender"
+          ],
+          "existing_bindings": [
+            {
+              "id": "media:blender",
+              "hardware": "CPU ve Blender CLI",
+              "license": "GPL-2.0-or-later; 3B varlıklar ayrı",
+              "registry_evidence": "historical_pass",
+              "review_role_id": 13,
+              "estimated_api_cost_usd": 0,
+              "entrypoint": "scripts/cinematic_engines.py:blender_clip"
+            }
+          ]
+        }
+      ],
+      "technical": {
+        "frames": 600,
+        "seconds": 20.0,
+        "file_seconds": 20.0,
+        "resolution": [
+          1080,
+          1920
+        ],
+        "fps": 30,
+        "frame_detectors": {
+          "black_frames": [
+            {
+              "collector": "ffmpeg-blackdetect",
+              "values": {
+                "unexpected_black_frames": 0
+              }
+            }
+          ],
+          "frozen_frames": [
+            {
+              "collector": "ffmpeg-freezedetect",
+              "values": {
+                "unexpected_frozen_frames": 0
+              }
+            }
+          ]
+        },
+        "visual_min_hamming": 22,
+        "scene_motion_fraction": [
+          0.02501,
+          0.03896,
+          0.12062,
+          0.09734,
+          0.02418
+        ],
+        "scene_count": 5,
+        "human_approval_required": true
+      },
+      "media_file": {
+        "file": "15N1_Gunes_Koruyucu_20sn.mp4",
+        "sha256": "0d73f1a3c44d299511773b749acfadff77e2241af3012dff4c8f68d70bbd1822",
+        "bytes": 11019010
+      },
+      "phone": {
+        "sampled_burned_cues": 9,
+        "captions_detected": 9,
+        "caption_samples": [
+          {
+            "frame": 32,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 15.49,
+              "glyph_bounds_phone_px": [
+                85,
+                265
+              ]
+            }
+          },
+          {
+            "frame": 102,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 18.21,
+              "glyph_bounds_phone_px": [
+                63,
+                292
+              ]
+            }
+          },
+          {
+            "frame": 158,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.94,
+              "glyph_bounds_phone_px": [
+                42,
+                313
+              ]
+            }
+          },
+          {
+            "frame": 227,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.63,
+              "glyph_bounds_phone_px": [
+                49,
+                305
+              ]
+            }
+          },
+          {
+            "frame": 298,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.83,
+              "glyph_bounds_phone_px": [
+                53,
+                302
+              ]
+            }
+          },
+          {
+            "frame": 356,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 16.98,
+              "glyph_bounds_phone_px": [
+                42,
+                313
+              ]
+            }
+          },
+          {
+            "frame": 424,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.32,
+              "glyph_bounds_phone_px": [
+                56,
+                300
+              ]
+            }
+          },
+          {
+            "frame": 531,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.74,
+              "glyph_bounds_phone_px": [
+                45,
+                310
+              ]
+            }
+          },
+          {
+            "frame": 587,
+            "visible_in_360px_probe": true,
+            "pixel_check": {
+              "safe_area_violations": 0,
+              "min_contrast_ratio": 17.79,
+              "glyph_bounds_phone_px": [
+                57,
+                298
+              ]
+            }
+          }
+        ],
+        "integrated_lufs": -16.06,
+        "true_peak_dbtp": -1.93
+      },
+      "rea_video": {
+        "commit": "70a0d5ea314329a617d493ab5b4c9eddcdd1365c",
+        "network_disabled": true,
+        "observed_shot_pairs": [
+          {
+            "index": 1,
+            "start": 0.0,
+            "end": 2.667,
+            "duration": 2.667,
+            "start_frame": 0,
+            "end_frame": 80,
+            "transition_in": "start",
+            "boundary_score": 0.0,
+            "beats": []
+          },
+          {
+            "index": 2,
+            "start": 2.667,
+            "end": 7.0,
+            "duration": 4.333,
+            "start_frame": 80,
+            "end_frame": 210,
+            "transition_in": "cut",
+            "boundary_score": 0.888,
+            "beats": [
+              5.867
+            ]
+          },
+          {
+            "index": 3,
+            "start": 7.0,
+            "end": 8.8,
+            "duration": 1.8,
+            "start_frame": 210,
+            "end_frame": 264,
+            "transition_in": "cut",
+            "boundary_score": 0.566,
+            "beats": []
+          },
+          {
+            "index": 4,
+            "start": 8.8,
+            "end": 9.133,
+            "duration": 0.333,
+            "start_frame": 264,
+            "end_frame": 274,
+            "transition_in": "cut",
+            "boundary_score": 0.328,
+            "beats": []
+          },
+          {
+            "index": 5,
+            "start": 9.133,
+            "end": 16.267,
+            "duration": 7.133,
+            "start_frame": 274,
+            "end_frame": 488,
+            "transition_in": "cut",
+            "boundary_score": 0.862,
+            "beats": [
+              10.733
+            ]
+          },
+          {
+            "index": 6,
+            "start": 16.267,
+            "end": 20.0,
+            "duration": 3.733,
+            "start_frame": 488,
+            "end_frame": 600,
+            "transition_in": "cut",
+            "boundary_score": 0.85,
+            "beats": []
+          }
+        ],
+        "wall_seconds": 9.519,
+        "motion_samples": [
+          {
+            "camera_traj": "static",
+            "zoom_per_s": 0.0003404229499559541,
+            "pan_px_per_s": 0.2050920092046419,
+            "pair_mad_median": 0.44037314162754304,
+            "moving_pair_ratio": 0.08,
+            "start_end_mad": 7.319740295410156,
+            "dup_ratio": 0.06666666666666667,
+            "sign_flip_rate": 0.0
+          },
+          {
+            "camera_traj": "static",
+            "zoom_per_s": 0.00018925966240868064,
+            "pan_px_per_s": 0.377273548676276,
+            "pair_mad_median": 0.43898425273865416,
+            "moving_pair_ratio": 0.312,
+            "start_end_mad": 15.106592178344727,
+            "dup_ratio": 0.128,
+            "sign_flip_rate": 0.3076923076923077
+          },
+          {
+            "camera_traj": "static",
+            "zoom_per_s": -2.3205210419874334e-06,
+            "pan_px_per_s": 0.004162439906487713,
+            "pair_mad_median": 16.34329274256651,
+            "moving_pair_ratio": 0.5714285714285714,
+            "start_end_mad": 24.01708221435547,
+            "dup_ratio": 0.42857142857142855,
+            "sign_flip_rate": 0.46153846153846156
+          },
+          {
+            "camera_traj": "static",
+            "zoom_per_s": 0.00013920875187256598,
+            "pan_px_per_s": 0.038073236120666876,
+            "pair_mad_median": 0.1800004890453834,
+            "moving_pair_ratio": 0.3333333333333333,
+            "start_end_mad": 26.362207412719727,
+            "dup_ratio": 0.4444444444444444,
+            "sign_flip_rate": 0.5
+          },
+          {
+            "camera_traj": "pull_out",
+            "zoom_per_s": 2.7149510832824575e-05,
+            "pan_px_per_s": 0.10086407896115852,
+            "pair_mad_median": 2.6132922535211267,
+            "moving_pair_ratio": 0.8086124401913876,
+            "start_end_mad": 19.347991943359375,
+            "dup_ratio": 0.18181818181818182,
+            "sign_flip_rate": 0.38461538461538464
+          },
+          {
+            "camera_traj": "static",
+            "zoom_per_s": -0.0008449058844262058,
+            "pan_px_per_s": 2.7990528822430063,
+            "pair_mad_median": 0.15916471048513303,
+            "moving_pair_ratio": 0.009345794392523364,
+            "start_end_mad": 7.635707855224609,
+            "dup_ratio": 0.4392523364485981,
+            "sign_flip_rate": 0.07692307692307693
+          }
+        ],
+        "authored_shot_median_seconds": 3.733
+      },
+      "aesthetic": {
+        "score_10": 7.5,
+        "strength": "Gerçek ürün dokusu, cilde temas ve gün ışığı birbirini izliyor. Etiket fiziksel nesne üzerinde okunuyor.",
+        "remaining": "Dijital ambalaj basit; plajdaki parlak yansımalar ürün planından daha kontrastlı."
+      }
+    }
+  }
+}

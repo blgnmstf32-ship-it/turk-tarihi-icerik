@@ -274,3 +274,10 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 - `daily_15n.yml` erişim ve ses üretimini üstlenir. `render_15n.yml` önceki özgün kaydı Actions çalışma kimliğinden doğrular, CPU ile render ve ölçüm yapar. Başarılı sahnelerde yeni render açma. 15N denemesinde Codex, Work veya OpenAI API üretim bağımlılığı, Piper, ücretli GPU, main birleştirmesi ya da sosyal medya yayını yoktur.
 
 - Son kontrol beş sahneyle sınırlıydı. Kayıpsız ana dosyalar ve iki telefon kopyası görsel tekrar, donmuş kare ve diğer teknik denetimlerden geçti. Son dosya özetleri ve sahne aralıkları [ölçüm kanıtındaki](DAILY_MEDIA_15N_EVIDENCE.json) `scoped_visual_repair` alanında. İki Reels kullanıcı onayını bekliyor. 16A beklemede.
+
+
+## 15N.1 · Sinematik önizlemeler
+
+29 Kasım 2026. `c4620fb` tabanından Reşit Taşı ve Güneş Koruyucu Etiketi için ayrı 20 saniyelik inceleme kopyaları üretildi. İkisi de 1080×1920, 30 FPS ve 600 kare. Mevcut Charon ve Sulafat ses paketleri, ilk 20 saniyedeki altyazılar ve seçilen önceki çekimler doğrulandı. 15N tam Reels ve hikâye dosyaları korundu. 15N.1 dosyaları görsel ve ses onayı bekliyor. 16A beklemede. [Önizleme raporu](CINEMATIC_15N1.md) · [Makine okunur kanıt](CINEMATIC_15N1_EVIDENCE.json)
+
+- Girdi sürümlerini ve iki yeni önizleme SHA-256 değerini `CINEMATIC_15N1_EVIDENCE.json` üzerinden doğrula. Tam video kararı için kullanıcı onayı bekle. 15N.1 ayrı bir önizleme yolu olarak kuruldu. Günlük medya ve Instagram iş akışları kapalı durumlarını koruyor.

@@ -522,3 +522,8 @@ AI Video Router, Scene Director ve Tool Router'a ücretli çağrı içermeyen is
 Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla eşleşti. Kapsam dışındaki kareler ve AAC sesi birebir korundu. Her iki videonun 9/9 kesmesi doğrulandı. Altyazılar tarih 33/33, güzellik 32/32 ölçüldü ve en büyük sapma iki videoda 80 ms. Tarihte görsel benzerlik, güzellikte görsel benzerlik ve iki donma adayı nedeniyle iki MP4 teknik kalite kapısını geçemedi. İnceleme kopyaları estetik onay bekliyor. Main dalına birleştirme, üretim takvimi ve otomatik paylaşım yapılmadı.
 
 **15N son kontrolü.** Tarihte bir, güzellikte dört sahnenin görüntü alanı düzeltildi. Kayıpsız ana dosyalar ve telefon inceleme kopyaları teknik denetimden geçti. İki anlatım kaydı ve 20 hikâye korundu. Kullanıcı onayı bekleniyor ve 16A beklemede. [Son ölçümler](DAILY_MEDIA_15N.md#son-kontrol--sınırlı-görsel-onarım) · [Dosya kanıtı](DAILY_MEDIA_15N_EVIDENCE.json)
+
+
+## 15N.1 · Sinematik önizlemeler
+
+29 Kasım 2026. `c4620fb` tabanından Reşit Taşı ve Güneş Koruyucu Etiketi için ayrı 20 saniyelik inceleme kopyaları üretildi. İkisi de 1080×1920, 30 FPS ve 600 kare. Mevcut Charon ve Sulafat ses paketleri, ilk 20 saniyedeki altyazılar ve seçilen önceki çekimler doğrulandı. 15N tam Reels ve hikâye dosyaları korundu. 15N.1 dosyaları görsel ve ses onayı bekliyor. 16A beklemede. [Önizleme raporu](CINEMATIC_15N1.md) · [Makine okunur kanıt](CINEMATIC_15N1_EVIDENCE.json)

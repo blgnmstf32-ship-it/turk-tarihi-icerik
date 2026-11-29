@@ -1,0 +1,63 @@
+{
+  "historical_context": {
+    "decree": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf",
+    "ea24": "https://sharinghistory.museumwnf.org/database_item.php?id=object%3BAWE%3Buk%3B107%3Ben&sh=1",
+    "edfu": "https://egymonuments.gov.eg/en/monuments/temple-of-edfu/"
+  },
+  "beauty_context": {
+    "spf": "https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/sun-protection-factor-spf",
+    "broad_spectrum": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sun-and-your-medicine"
+  },
+  "assets": {
+    "edfu-columns.jpg": {
+      "brand": "tarih",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Edfu,_Columns,_Egypt.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Temple_of_Edfu%2C_Columns%2C_Egypt.jpg",
+      "sha256": "f232294cb2eb066e33c502d2db0e99adaa67f672168de9cad462d40c8416140c",
+      "use": "Kırpım ve fotoğrafa dayalı bağıl parallax. Mimari örnek olarak etiketli."
+    },
+    "rosetta-side.jpg": {
+      "brand": "tarih",
+      "author": "BabelStone",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone_at_the_British_Museum.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/6/68/Rosetta_Stone_at_the_British_Museum.jpg",
+      "sha256": "3ec757ef8d870f64b23addc6b756f1cb5d9fbc8b732f17514f82a12d155ebd1b",
+      "use": "Müze eseri, üst kırık kenarın kırpımı ve kamera yaklaşması. Türev fotoğraf katmanında aynı lisans."
+    },
+    "cream-macro.mp4": {
+      "brand": "bakim",
+      "author": "Alena Darmel",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/video/woman-squeezing-a-beauty-product-on-her-finger-8995579/",
+      "download": "https://videos.pexels.com/video-files/8995579/8995579-hd_1080_1920_25fps.mp4",
+      "sha256": "8b9972375b0de872511ae8d803719ce8fd771c6a3f746453a92fc3c57f8996ea",
+      "use": "Gerçek ürün dokusu için stok plan. Görünen ürünün SPF değeri doğrulanmış sayılmaz."
+    },
+    "arm.mp4": {
+      "brand": "bakim",
+      "author": "Armin Rimoldi",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/video/person-applying-sunscreen-5264406/",
+      "download": "https://videos.pexels.com/video-files/5264406/5264406-hd_1920_1080_25fps.mp4",
+      "sha256": "92082b027646aadbf926a9a770b38a7a63e1212fa5e81ba82357a7200038de15",
+      "use": "El ve cilt dokusu. Kırpım ve 0,72× hız; özgün stok sesi kullanılmaz."
+    },
+    "application.mp4": {
+      "brand": "bakim",
+      "author": "Anna Tarazevich",
+      "license": "Pexels",
+      "license_url": "https://www.pexels.com/license/",
+      "source": "https://www.pexels.com/video/a-woman-applying-sunscreen-on-her-face-7467138/",
+      "download": "https://videos.pexels.com/video-files/7467138/7467138-hd_1080_1920_25fps.mp4",
+      "sha256": "c9872b7166dff12f85d5a1e3af269f785e91cbfad4fe52299dc99aff483a3b9e",
+      "use": "Güneş altında gerçek uygulama ve cilt makrosu. Özgün stok sesi kullanılmaz."
+    }
+  }
+}
