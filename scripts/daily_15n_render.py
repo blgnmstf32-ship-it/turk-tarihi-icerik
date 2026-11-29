@@ -25,8 +25,10 @@ HISTORY_ART = ("tablet", "tablet", "tablet", "tablet", "trade", "tablet", "gate"
 REPAIR_STORIES = {f"15n-tarih-{index:02}" for index in (2, 3, 4, 5, 7, 8, 9)}
 BEAUTY_ART = ("sun", "flask", "calendar", "layers", "drop", "calendar", "dialog", "sun", "shelf", "flask")
 BEAUTY_REPAIR = {"s03": "wide", "s05": "track", "s07": "track", "s09": "wide"}
-FOLLOW_UP_REPAIR = {"tarih": dict.fromkeys(("s02", "s10"), "drift"),
-                    "bakim": dict.fromkeys(("s02", "s04", "s06", "s10"), "drift")}
+FOLLOW_UP_REPAIR = {
+    "tarih": dict.fromkeys(("s02", "s10"), "drift"),
+    "bakim": {**BEAUTY_REPAIR, **dict.fromkeys(("s02", "s04", "s06", "s10"), "drift")},
+}
 BEAUTY_SHOTS = ("macro", "motion", "motion", "science", "macro", "motion", "motion", "science", "macro", "motion")
 
 

@@ -335,6 +335,38 @@ def combine_short_mobile_cues(cues, samples, shots):
     return spans
 
 
+def compose_scenes(original, clips, output, total_frames):
+    """Concatenate lossless frame ranges without depending on overlay timestamps."""
+    inputs = ['-i', str(original)]
+    filters = []
+    concat = []
+
+    def append(stream, left, right):
+        name = f'part{len(concat)}'
+        filters.append(f'[{stream}:v]trim=start_frame={left}:end_frame={right},setpts=N/(30*TB)[{name}]')
+        concat.append(f'[{name}]')
+
+    cursor = 0
+    for index, (start, end, clip) in enumerate(clips, 1):
+        if not cursor <= start < end <= total_frames or checked_frame_video(clip)['video_frames'] != end-start:
+            raise ValueError('Replacement does not match its exact authorized frames')
+        if cursor < start:
+            append(0, cursor, start)
+        inputs.extend(['-i', str(clip)])
+        append(index, 0, end-start)
+        cursor = end
+    if cursor < total_frames:
+        append(0, cursor, total_frames)
+    filters.append(''.join(concat) + f'concat=n={len(concat)}:v=1:a=0[video]')
+    subprocess.run(
+        ['ffmpeg','-nostdin','-v','error','-max_alloc','400000000',*inputs,'-filter_complex_threads','1',
+         '-filter_complex',';'.join(filters),'-map','[video]','-map','0:a:0','-c:a','copy',
+         '-c:v','libx264','-qp','0','-threads','4','-pix_fmt','yuv420p',
+         '-r','30','-fps_mode','cfr','-movflags','+faststart',str(output)],
+        check=True, timeout=350,
+    )
+
+
 def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log, *, legacy=False, picture=None, source_cues=None):
     picture = picture or {}
     cues=props['captions']
@@ -377,8 +409,13 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
             renderers.add('Remotion')
         clips.append((start,end,clip))
     trial=work/'candidate.mp4'
-    repair.compose(video,clips,(0,1920),trial)
+    if legacy:
+        repair.compose(video,clips,(0,1920),trial)
+    else:
+        compose_scenes(video,clips,trial,plan['duration_frames'])
     old,new=repair.frame_hashes(video),repair.frame_hashes(trial)
+    if not legacy and any(new[a:b] != repair.frame_hashes(clip) for a,b,clip in clips):
+        raise ValueError('Replacement frames did not appear at their exact destination')
     preserved=[i for i in range(len(old)) if not any(a<=i<b for a,b,_ in clips)]
     if len(old)!=len(new) or any(old[i]!=new[i] for i in preserved) or repair.audio_hash(video)!=repair.audio_hash(trial):
         raise ValueError('Repair changed audio or frames outside the defect scope')
@@ -393,6 +430,7 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
     return after if retained else result,new_cues if retained else cues,{
         'status':status,'touched':list(changes),'identical_frames':len(preserved),
         'picture_motion_changes':picture,'replacement_spans':[[left,right] for left,right,_ in clips],
+        'replacement_frames_verified':not legacy,
         'aac_identical':True,'rechecked_transitions':check['evaluated_transition_ids'],
         'renderers_executed': sorted(renderers | {'FFmpeg'}), 'before':result,'after':after}
 
