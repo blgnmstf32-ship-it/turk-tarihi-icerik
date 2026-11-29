@@ -1,0 +1,40 @@
+name: 15N independent media capacity
+on:
+  workflow_dispatch:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/daily_15n.yml
+      - data/daily_15n.json
+permissions:
+  contents: read
+concurrency:
+  group: stage-15n-independent-production
+  cancel-in-progress: false
+
+jobs:
+  provider-access:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Read free access metadata
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python -m scripts.daily_15n_access --out output/15n-access/PROVIDER_ACCESS.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 15n-provider-access
+          path: output/15n-access/PROVIDER_ACCESS.json
+          if-no-files-found: error
