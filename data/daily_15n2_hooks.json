@@ -1,0 +1,18 @@
+{
+  "tarih": {
+    "subject": "dil",
+    "viewer_hooks": [
+      {"family":"question","line":"Bu taşta kaç dil var?","first_image":"Reşit Taşı yazıtının gerçek yüzeyi","payoff_line":6,"promise":"Üç yazı ile kullanılan dillerin sayısını ayır","early_answer":false},
+      {"family":"contrast","line":"Üç yazı neden aynı taşta?","first_image":"Müze fotoğrafında yatay yazı bantları","payoff_line":7,"promise":"Kararname kopyalarının çözüme neden yardımcı olduğunu açıkla","early_answer":false},
+      {"family":"mystery","line":"Kırık taş nasıl okundu?","first_image":"Kırık üst sınır ve korunmuş satırlar","payoff_line":7,"promise":"Karşılaştırılan yazıların ve tekrarlanan adların işlevini göster","early_answer":false}
+    ]
+  },
+  "bakim": {
+    "subject": "SPF",
+    "viewer_hooks": [
+      {"family":"question","line":"SPF’yi gördün. Yanındaki ibare?","first_image":"Ürün ambalajı ve ellerin fiziksel yakın planı","payoff_line":4,"promise":"Geniş spektrum ibaresini ve UVA ile UVB kapsamını göster","early_answer":false},
+      {"family":"contrast","line":"Etiketler benziyor. Fark nerede?","first_image":"Gerçek güneş koruyucu tüpü","payoff_line":10,"promise":"Sayı, kapsam ve kullanım talimatını birlikte kontrol et","early_answer":false},
+      {"family":"mystery","line":"Kırk dakika neyin süresi?","first_image":"Hareketli su yüzeyi ve nötr ürün","payoff_line":6,"promise":"40/80 dakikanın suya dayanıklılık testiyle ilişkisini açıkla","early_answer":false}
+    ]
+  }
+}

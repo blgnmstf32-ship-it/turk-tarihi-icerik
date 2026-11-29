@@ -1,7 +1,10 @@
 """Source-bound opening selection and a separate, hash-bound viewing assessment."""
 from __future__ import annotations
 
+from functools import lru_cache
+import json
 import math
+from pathlib import Path
 import re
 
 TARGETS = {"visual_aesthetics": 8.0, "curiosity": 9.0, "retention_potential": 8.0, "storytelling": 8.0}
@@ -17,6 +20,25 @@ GUIDANCE = {
 FAMILIES = {"question", "contrast", "mystery", "expectation"}
 BAIT = re.compile(r"\b(şok|sansasyon|kesinlikle|mucize|kimse bilmiyor|saklanan gerçek|garanti)\b", re.I)
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+
+
+@lru_cache(maxsize=1)
+def _read_lessons():
+    path = Path(__file__).resolve().parents[1] / "data" / "viewer_editorial_lessons.json"
+    evidence = json.loads(path.read_text(encoding="utf-8"))
+    if evidence["schema_version"] != 1 or evidence["actual_instagram_metrics"] is not False:
+        raise ValueError("Viewer lessons must be separate from audience performance")
+    rows = evidence["history"]
+    for row in rows:
+        if (not SHA256.fullmatch(row["source_asset_sha256"]) or row["focus"] not in GUIDANCE
+                or row["brand"] not in {"tarih", "bakim"} or not row["apply"].strip()):
+            raise ValueError("Invalid durable viewer lesson")
+    return rows
+
+
+def learned_guidance(brand, focus=None):
+    return [dict(row) for row in _read_lessons() if row["brand"] == brand
+            and (focus is None or focus == row["focus"])]
 
 
 def words(value):
@@ -93,7 +115,8 @@ def plan(topic, brand, narration, *, sources, fixed_recording=False):
     return {"method": "offline_editorial_candidate_rank", "candidates": results, "selected": selected,
             "status": "selected_for_review" if selected else "needs_opening_revision",
             "opening_delivery": "screen_title_keep_recording" if fixed_recording else "screen_or_existing_narration_workflow",
-            "source_alignment_review_required": True, "actual_instagram_metrics": False,
+             "source_alignment_review_required": True, "actual_instagram_metrics": False,
+            "learned_guidance": learned_guidance(brand),
             "human_approval_required": True, "media_review_targets": TARGETS.copy()}
 
 

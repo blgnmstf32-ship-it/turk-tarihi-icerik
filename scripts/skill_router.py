@@ -111,7 +111,7 @@ class RouteContext:
 
 
 def viewer_guidance(context):
-    from scripts.viewer_retention import GUIDANCE
+    from scripts.viewer_retention import GUIDANCE, learned_guidance
 
     focus = {
         "hook": "hook", "story": "story", "spoken-edit": "story", "visuals": "visual",
@@ -120,6 +120,7 @@ def viewer_guidance(context):
         "measurement": "review", "repurpose": "ending", "reference-review": "visual",
     }.get(context.task, "review")
     return {"focus": focus, "guidance": GUIDANCE[focus],
+            "learned_guidance": learned_guidance(context.brand, focus),
             "existing_skills": [note["id"] for note in select_knowledge(context)],
             "never_claim_audience_performance": True}
 

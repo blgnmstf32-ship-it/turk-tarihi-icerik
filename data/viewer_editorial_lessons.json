@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "review_type": "editorial_feedback",
+  "actual_instagram_metrics": false,
+  "history": [
+    {
+      "brand": "tarih",
+      "source_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+      "source_asset_sha256": "c48b1048bed0ced47e2d94ad803f186e2e0211005ca2d0535b5620fef7dced61",
+      "focus": "hook",
+      "finding": "15N.1 açılışı nesneyi belirledi. Kullanıcı merak ve tutma potansiyelini yetersiz buldu.",
+      "apply": "Nesneyi hemen göster ve ikinci bilgiyi kanıt gelene kadar açık bırak. Sonunda ilk sorunun yanıtını görünür kıl."
+    },
+    {
+      "brand": "tarih",
+      "source_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+      "source_asset_sha256": "c48b1048bed0ced47e2d94ad803f186e2e0211005ca2d0535b5620fef7dced61",
+      "focus": "visual",
+      "finding": "15J.2 ve 15N.1 incelemelerinde nesne detayı kanıtı taşıdı. Uzun şemalar bağlamı zayıflattı.",
+      "apply": "Ayrıntıdan mekâna ve yeniden fiziksel kanıta kes. Yazı ve canlandırma arasında açık kaynak etiketi kullan."
+    },
+    {
+      "brand": "bakim",
+      "source_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+      "source_asset_sha256": "0d73f1a3c44d299511773b749acfadff77e2241af3012dff4c8f68d70bbd1822",
+      "focus": "hook",
+      "finding": "15N.1 açılışı SPF uyarısını verdi. Kullanıcı merak ve tutma potansiyelini yetersiz buldu.",
+      "apply": "Ürünü veya uygulamayı ilk karede göster. Açılışta kontrol edilecek ikinci bilgiye işaret et ve yanıtı ilgili yakın plana bağla."
+    },
+    {
+      "brand": "bakim",
+      "source_commit": "db60821e0fbc2c6c270a66afad175879ff16074d",
+      "source_asset_sha256": "0d73f1a3c44d299511773b749acfadff77e2241af3012dff4c8f68d70bbd1822",
+      "focus": "ending",
+      "finding": "15J.2 ürün, doku ve uygulama arasında anlamlı geçişler gösterdi. Son görsel bir uygulama kararı vermeli.",
+      "apply": "Son karelerde kısa ve kaynağa uygun bir kontrol sırası ver. Marka etkisi ve kesin sonuç iddiası ekleme."
+    }
+  ]
+}

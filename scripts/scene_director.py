@@ -228,6 +228,9 @@ def build_plan(brand, topic, *, duration_frames=2100, overrides=None, end_frames
                                    "shot_edge_review", "human_review"]}
         scene["viewer_review"] = viewer_retention.scene_prompts(i, len(lines), selected_hook,
             payoff=bool(selected_hook and selected_hook["payoff_line"] == i))
+        focus = {"opening": "hook", "ending": "ending", "evidence": "visual", "payoff": "ending"}
+        scene["viewer_review"]["learned_guidance"] = viewer_retention.learned_guidance(
+            brand, focus[scene["viewer_review"]["phase"]])
         if craft or foley:
             scene["craft_review"] = {"visual_notes": [note["id"] for note in craft],
                                      "foley_notes": [note["id"] for note in foley]}
