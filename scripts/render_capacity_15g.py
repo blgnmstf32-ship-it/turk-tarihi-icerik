@@ -354,6 +354,9 @@ def run(opts, *, profile=None):
             raise
 
     baseline = opts.resume_inspection
+    recheck = getattr(opts, 'recheck_media', None)
+    if recheck and (baseline or not profile):
+        raise ValueError('Media reuse after analysis interruption requires the authored profile')
     source_video = None
     if baseline:
         status = director._read(baseline/'STATUS.json')
@@ -376,8 +379,9 @@ def run(opts, *, profile=None):
         plan = director.build_plan(topic['brand'], topic, duration_frames=cuts[-1], end_frames=cuts,
                                    overrides=profile['overrides'], visual_reference=profile['reference'])
         plan['asr_hint'] = topic['hint']
-        for scene in plan['scenes']:
+        for index, scene in enumerate(plan['scenes']):
             scene['captions']['timing'] = 'measured_recording'
+            scene['approved_visual'] = {'archive_index': index, 'shot': index}
     else:
         plan=adopted_plan(key,lines,cuts)
     if baseline and (plan != old_plan or cuts[-1] != math.ceil(duration*FPS)):
@@ -409,6 +413,20 @@ def run(opts, *, profile=None):
             raise ValueError('Presentation may only provide look, safeArea and language')
         props.update(presentation)
         plan = {**plan, 'presentation': presentation}
+    if recheck:
+        completed = director._read(recheck/'SCENE_PLAN.json')
+        for index, scene in enumerate(completed['scenes']):
+            scene.setdefault('approved_visual', {'archive_index': index, 'shot': index})
+        if (completed != plan or director._read(recheck/'TTS_TAKE.json') != take
+                or director._read(recheck/'ATTRIBUTION.json') != licenses):
+            raise ValueError('Preserved media, scene boundaries, voice or attribution diverged')
+        observed = checked_frame_video(recheck/'INSPECTION_REQUIRED.mp4', length=duration)
+        if observed['video_frames'] != cuts[-1] or observed['audio_codec'] != 'aac':
+            raise ValueError('Preserved input has a different timebase or mix')
+        previous = director._read(recheck/'PERFORMANCE.json')
+        meter.host['initial_render_runner'] = previous['runner']
+        meter.stages = {**previous['stages'], **meter.stages}
+        meter.save()
     state=EditorialState(out/'.state.sqlite3')
     prior=director.preflight(plan,state)
     for name,value in [('SCENE_PLAN',plan),('SCENE_PREFLIGHT',prior),('EDITORIAL_REVIEW',verdict),('ATTRIBUTION',licenses),
@@ -451,16 +469,21 @@ def run(opts, *, profile=None):
             execution = {'scenes': routed, 'artifact_root': scene_root.name, 'api_calls': 0,
                          'scope': 'scene_preparation'}
             batch.write(out/'CINEMATIC_EXECUTION.json', execution)
-            meter.measure('remotion',render,props,assets,opts.browser.resolve(),visual,log)
-            # Keep the exact visual stream described by the receipt even if the final mix is repaired.
-            initial = scene_root / ('initial-' + batch.digest(visual) + '.mp4')
-            visual.replace(initial)
-            visual = initial
-            cinematic_visuals.record_composition(
-                routed, props['shots'], visual, wall_seconds=meter.stages['remotion']['wall_seconds'], root=scene_root,
-            )
-            batch.write(out/'CINEMATIC_EXECUTION.json', {**execution, 'scope': 'initial_visual_render'})
-            meter.measure('ffmpeg_mix',mix)
+            if recheck:
+                copyfile(recheck/'INSPECTION_REQUIRED.mp4',final)
+                copyfile(recheck/'CINEMATIC_EXECUTION.json',out/'CINEMATIC_EXECUTION.json')
+                meter.measure('reuse_normalize_voice',normalize)
+            else:
+                meter.measure('remotion',render,props,assets,opts.browser.resolve(),visual,log)
+                # Keep the exact visual stream described by the receipt even if the final mix is repaired.
+                initial = scene_root / ('initial-' + batch.digest(visual) + '.mp4')
+                visual.replace(initial)
+                visual = initial
+                cinematic_visuals.record_composition(
+                    routed, props['shots'], visual, wall_seconds=meter.stages['remotion']['wall_seconds'], root=scene_root,
+                )
+                batch.write(out/'CINEMATIC_EXECUTION.json', {**execution, 'scope': 'initial_visual_render'})
+                meter.measure('ffmpeg_mix',mix)
             qa,speech=meter.measure('actual_video_qa',evidence,final,plan,cues,dry,state,model)
         repair_report={'status':'unnecessary'}
         if not passes(qa):
@@ -493,6 +516,9 @@ def run(opts, *, profile=None):
              'instagram_published':False,'human_approval_required':True,'repair_status':repair_report['status']}
     if source_video:
         outcome['initial_video_sha256'] = status['video_sha256']
+    if recheck:
+        outcome['initial_video_sha256'] = observed['sha256']
+        outcome['initial_render_reused'] = True
     batch.write(out/'STATUS.json',outcome)
     print(json.dumps(outcome,ensure_ascii=False), flush=True)
     actual = qa['actual']

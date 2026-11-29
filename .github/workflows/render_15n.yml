@@ -15,12 +15,13 @@ permissions:
   actions: read
 
 env:
+  RECHECK_MEDIA: ${{ contains(github.event.head_commit.message, '[15n-quality-resume]') }}
   REPAIR_STORIES: ${{ contains(github.event.head_commit.message, '[15n-stories-only]') }}
   VOICE_RUN_ID: ${{ inputs.voice_run_id || '46208737478' }}
 
 jobs:
   stories:
-    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic'
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic' && !contains(github.event.head_commit.message, '[15n-quality-resume]')
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:
@@ -76,6 +77,14 @@ jobs:
           github-token: ${{ github.token }}
           name: 15n-approved-voices
           path: output/15n-input/voices
+      - name: Restore the previous exact MP4 after an analysis interruption
+        if: env.RECHECK_MEDIA == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46224279483
+          github-token: ${{ github.token }}
+          name: 15n-${{ matrix.brand }}-reel
+          path: output/15n-preserved
       - name: Prepare existing CPU tools
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
@@ -103,6 +112,8 @@ jobs:
         run: |
           browser=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -n 1)
           test -x "$browser"
+          flags=()
+          if [ "$RECHECK_MEDIA" = true ]; then flags=(--recheck-media output/15n-preserved/15n-reel); fi
           sudo unshare --net -- bash -euc '
             ip link set lo up
             test -z "$(ip route show default)"
@@ -110,8 +121,8 @@ jobs:
               HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 GITHUB_RUN_ID="$3" \
               "$4" -m scripts.daily_15n_render reel --brand "$5" --browser "$6" \
               --model output/15n-input/whisper --assets output/15n-input/assets \
-              --voices output/15n-input/voices --out output/15n-reel
-          ' _ "$(id -un)" "$PATH" "$GITHUB_RUN_ID" "$(command -v python)" "$BRAND" "$browser"
+              --voices output/15n-input/voices --out output/15n-reel "${@:7}"
+          ' _ "$(id -un)" "$PATH" "$GITHUB_RUN_ID" "$(command -v python)" "$BRAND" "$browser" "${flags[@]}"
       - name: Record on-runner storage use
         if: always()
         run: |

@@ -275,7 +275,7 @@ def main():
     parser.add_argument("step", choices=["stories", "assets", "editorial", "reel"])
     parser.add_argument("--brand", choices=batch.BRANDS)
     parser.add_argument("--out", type=Path, required=True)
-    for arg in ("assets", "originals", "voices", "browser", "model", "resume-inspection", "resume-stories"):
+    for arg in ("assets", "originals", "voices", "browser", "model", "resume-inspection", "resume-stories", "recheck-media"):
         parser.add_argument("--" + arg, type=Path)
     args = parser.parse_args()
     if args.step == "stories":
