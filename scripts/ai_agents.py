@@ -14,6 +14,7 @@ from scripts.editorial_llm import (
 from scripts.editorial_state import EditorialState
 from scripts.motion_toolkit import role_guidance
 from scripts.animation_styles import plan_for, style_guidance
+from scripts.instagram_brand import identity, specialist_task
 from scripts.reels_editorial import EDITOR_RULE, playbook, specialist_guidance
 from scripts.skill_registry import review_options
 from scripts.skill_router import specialist_context
@@ -163,6 +164,9 @@ def run_agents(topic, agents, output, requester=None, settings=None, *, editoria
             "İhtiyaç yoksa boş dizi ver.",
             {"topic": context, "weekly_decision": decision, "specialists": list(candidates.values()),
              "reels_strategy": playbook()["brands"][brand],
+             "brand_identity": identity(brand),
+             "brand_assignments": {role_id: task for role_id in candidates
+                                   if (task := specialist_task(brand, role_id))},
              "motion_advice": {**role_guidance(brand), "animation": animation,
                                "animation_policy": style_guidance(brand)} if media_review else {}},
             lambda content: _dispatch(content, candidates, limit), namespace=namespace)

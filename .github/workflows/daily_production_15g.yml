@@ -57,6 +57,7 @@ jobs:
     env:
       REEL_ARTIFACT_FILES: |
         output/15g-reel/*.mp4
+        output/15g-reel/*.jpg
         output/15g-reel/*.json
         output/15g-reel/*.srt
         output/15g-reel/*.otio

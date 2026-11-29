@@ -71,12 +71,12 @@ def validate(catalogue):
             raise ValueError("Unsupported guarantee in a content claim")
 
 
-def story_file(path, row, source, profiles):
+def story_file(path, row, source, profiles, *, branded=True):
     title, url, _ = source
     if row["brand"] == "tarih":
-        daily_editorial.render_story(path, {**row, "fact": row["text"], "source": title, "url": url})
+        daily_editorial.render_story(path, {**row, "fact": row["text"], "source": title, "url": url}, branded=branded)
     else:
-        beauty_studio.draw_story(path, profiles["bakim"], {**row, "source": title, "url": url})
+        beauty_studio.draw_story(path, profiles["bakim"], {**row, "source": title, "url": url}, branded=branded)
     with Image.open(path) as image:
         if image.format != "PNG" or image.size != (1080, 1920) or image.n_frames != 1:
             raise ValueError("Silent story failed the image format gate")

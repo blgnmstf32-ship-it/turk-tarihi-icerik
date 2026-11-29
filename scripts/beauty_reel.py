@@ -16,7 +16,8 @@ import wave
 
 from PIL import Image
 
-from scripts.beauty_reel_design import SIZE, beauty_score, cover, overlay, still
+from scripts.beauty_reel_design import SIZE, beauty_score, cover as pilot_cover, overlay, still
+from scripts.instagram_brand_design import cover
 from scripts.create_reel import ffprobe, media_duration
 from scripts.subtitles import create_timed
 from scripts.reels_editorial import write_review
@@ -300,7 +301,10 @@ def assemble(assets, out, *, browser=None, vmaf_reference=None, vmaf_aligned=Fal
             or (v["width"], v["height"]) != SIZE or v["avg_frame_rate"] != "30/1"
             or abs(total-duration) > .12):
         raise ValueError("Reels, MP4 biçim veya senkronizasyon kontrolünden geçmedi.")
-    cover(picture, out / COVER)
+    if cache is None:
+        cover(out / COVER, "bakim", review["best"]["cover_title"], image=picture, credit="Temsilî görsel")
+    else:
+        pilot_cover(picture, out / COVER)
     create_timed(cues, out / "KURU_CILT_BAKIMI.srt")
     for name, file in (("aciklama", "ACIKLAMA.txt"), ("ilk_yorum", "SABIT_YORUM.txt")):
         shutil.copyfile(DATA / f"beauty_reel_{name}.txt", out / file)

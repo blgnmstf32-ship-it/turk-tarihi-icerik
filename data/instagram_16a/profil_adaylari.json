@@ -1,0 +1,21 @@
+{
+  "tarih": {
+    "handles": ["tarihinbilinmeyengercekleri", "tarihinbilinmeyenleri", "bilinmeyentarih.tr", "tarihinbelgeliizleri", "tgbelgesel"],
+    "designs": ["Arşiv Kapısı", "Arşiv Monogramı"]
+  },
+  "bakim": {
+    "names": [
+      {"name": "Doku Defteri", "handles": ["dokudefteri", "doku.defteri", "dokudefteri.tr"], "angle": "Doku ve uygulamayı gözlemleyerek anlatan editoryal günlük."},
+      {"name": "Bakımın İzi", "handles": ["bakiminizi", "bakimin.izi", "bakiminizi.tr"], "angle": "Bir bakım adımının nasıl yapıldığını takip eden pratik seri."},
+      {"name": "Etiket Arası", "handles": ["etiketarasi", "etiket.arasi", "etiketarasi.tr"], "angle": "Ambalajın küçük yazısını ve ürün seçimini anlaşılır kılan rehber."},
+      {"name": "İnce Doku", "handles": ["incedoku", "ince.doku", "incedoku.tr"], "angle": "Yumuşak ışık, gerçek yüzeyler ve ürün makrolarıyla görsel bir yayın."},
+      {"name": "Ten Notası", "handles": ["tennotasi", "ten.notasi", "tennotasi.tr"], "angle": "Cilt bakımı ve kozmetiğin gözlenebilir ayrıntılarına odaklanan yayın."},
+      {"name": "Bakım Kadrajı", "handles": ["bakimkadraji", "bakim.kadraji", "bakimkadraji.tr"], "angle": "Yakın plan uygulama ve adım adım gösterim öne çıkar."},
+      {"name": "Rutin Cepte", "handles": ["rutincepte", "rutin.cepte", "rutincepte.tr"], "angle": "Kaydedilebilir küçük kontrol listeleri ve günlük kullanım adımları."},
+      {"name": "Ten Merceği", "handles": ["tenmercegi", "ten.mercegi", "tenmercegi.tr"], "angle": "Cilt görünümü, ışık ve ürün bitişine yakından bakan editoryal kimlik."},
+      {"name": "Kozmetik Pusulası", "handles": ["kozmetikpusulasi", "kozmetik.pusulasi", "kozmetikpusulasi.tr"], "angle": "Ürün kategorileri, etiket ve kullanım adımları için yön bulma rehberi."},
+      {"name": "Bir Damla Merak", "handles": ["birdamlamerak", "bir.damla.merak", "birdamlamerak.tr"], "angle": "Her bölümde bir kozmetik sorusunun görsel yanıtını arayan seri."}
+    ],
+    "designs": ["Doku Merceği", "Bakım Akışı"]
+  }
+}

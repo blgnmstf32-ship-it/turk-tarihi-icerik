@@ -13,12 +13,15 @@ import random
 import re
 from statistics import median
 import subprocess
+from tempfile import TemporaryDirectory
 import unicodedata
 from zoneinfo import ZoneInfo
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
 
 from scripts.graphics import draw_text, font
+from scripts.instagram_brand import identity
+from scripts.instagram_brand_design import cover, fit_lines
 from scripts.instagram_insights import fetch_read_only_insights
 from scripts.run import ROOT, load_json
 
@@ -274,7 +277,7 @@ def artwork(draw, motif, shade, light, rng):
             draw.line((300, 713, 771, 762), fill=light, width=9)
 
 
-def render_story(path, story):
+def render_story(path, story, *, branded=True):
     rng = random.Random(story["id"])
     background, shade, accent = rng.choice([
         ((15, 32, 38), (52, 80, 82), (119, 219, 202)),
@@ -283,6 +286,10 @@ def render_story(path, story):
         ((17, 26, 49), (52, 73, 127), (171, 195, 252)),
         ((32, 35, 24), (77, 85, 52), (210, 223, 145)),
     ])
+    spec = identity("tarih")
+    if branded:
+        colors = spec["colors"]
+        background, shade, accent = map(ImageColor.getrgb, (colors["base"], colors["surface"], colors["accent"]))
     image = Image.new("RGB", (1080, 1920), background)
     draw = ImageDraw.Draw(image)
     for y in range(1920):
@@ -293,7 +300,14 @@ def render_story(path, story):
     artwork(draw, story["motif"], shade, accent, rng)
     draw.text((104, 934), "TEMSİLÎ İLLÜSTRASYON", font=font(22), fill=accent)
     draw_text(draw, f"{story['place']}  ·  {story['era']}", (104, 991), 872, 31, accent, max_lines=2)
-    y = draw_text(draw, story["title"], (104, 1066), 872, 71, "#ffffff", max_lines=2, leading=1.10)
+    if branded:
+        lines, heading, size = fit_lines(draw, story["title"], spec, 872, 71, limit=2)
+        y = 1066
+        for line in lines:
+            draw.text((104, y), line, font=heading, fill=spec["colors"]["paper"])
+            y += round(size * 1.12)
+    else:
+        y = draw_text(draw, story["title"], (104, 1066), 872, 71, "#ffffff", max_lines=2, leading=1.10)
     y = draw_text(draw, story["fact"], (104, y + 36), 872, 41, "#ece9e1", bold=False, max_lines=6)
     if y > 1550:
         raise ValueError(f"Hikâye metni güvenli alana sığmadı: {story['id']}")
@@ -386,7 +400,7 @@ def prepare(out, ledger, date_start, demo=False, observations=None):
         "date": date_start.isoformat(), "timezone": ISTANBUL.key, "demo": demo,
         "coordinator": board["coordinator"], "editorial_status": board["status"],
         "insights_status": insights_status,
-        "scheduled_reel": slots["reel"], "reel_id": topic["id"],
+        "scheduled_reel": slots["reel"], "reel_id": topic["id"], "brand_identity": identity("tarih"),
         "stories": selected, "instagram_auto_publish": False, "human_approval_required": True})
     return topic["id"]
 
@@ -421,9 +435,14 @@ def verify_package(out, ledger, next_ledger):
             raise ValueError(f"Sessizlik veya kaynak kaydı doğrulanamadı {row['id']}")
     if len(image_hashes) != 10:
         raise ValueError("Hikâye görselleri tekrarlanıyor.")
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "0.60",
-                    "-i", str(out / REEL), "-frames:v", "1", "-q:v", "2",
-                    str(out / "REELS_KAPAK.jpg")], check=True)
+    cover_path = out / "REELS_KAPAK.jpg"
+    if not cover_path.exists():
+        topic = next(item for item in load_json(TOPIC_CATALOGUE) if item["id"] == plan["reel_id"])
+        with TemporaryDirectory(prefix="daily-cover-") as temp:
+            frame = Path(temp) / "frame.jpg"
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", "0.60", "-i", str(out / REEL),
+                            "-frames:v", "1", "-q:v", "2", str(frame)], check=True)
+            cover(cover_path, "tarih", topic["title"], image=frame)
     with Image.open(out / "REELS_KAPAK.jpg") as cover:
         if cover.size != (1080, 1920):
             raise ValueError("Reels kapağı dikey formatta değil.")

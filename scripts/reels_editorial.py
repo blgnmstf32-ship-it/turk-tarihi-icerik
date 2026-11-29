@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 from functools import lru_cache
+
 import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
 from scripts import viewer_retention
+from scripts.instagram_brand import identity, specialist_task
 
 ROOT = Path(__file__).resolve().parents[1]
 THRESHOLD = 85
@@ -41,6 +43,8 @@ def specialist_guidance(role, brand, topic=None, *, visual_reference=None):
         "method": editorial_method(focus.get("technique")),
         "brand_strategy": guide["brands"][brand]["topic_strategy"],
     }
+    if task := specialist_task(brand, role.get("id")):
+        guidance["brand_assignment"] = task
     context = specialist_context(role, brand, topic)
     guidance["viewer_review"] = viewer_guidance(context)
     notes = select_knowledge(context)
@@ -251,6 +255,7 @@ def review(topic, brand, narration, *, fixed_recording=False, visual_reference=N
         "hooks": hooks, "scenarios": profile["scenarios"], "rounds": rounds,
         "finalists": list(finalists.values()), "best": leading,
         "media_direction": plan, "follow_promise": profile["follow_promise"], "viewer_retention": viewer,
+        "brand_identity": identity(brand),
     }
 
 

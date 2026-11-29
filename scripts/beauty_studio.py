@@ -9,6 +9,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from scripts.daily_editorial import tomorrow, write_json
+from scripts.instagram_brand import identity
+from scripts.instagram_brand_design import fit_lines
 from scripts.graphics import draw_text, font
 from scripts.run import ROOT, load_json
 from scripts.ai_agents import run_agents
@@ -18,16 +20,20 @@ PROFILES = ROOT / "config/brand_profiles.json"
 DATA = ROOT / "data/beauty_sources.json"
 
 
-def draw_story(path, profile, item):
+def draw_story(path, profile, item, *, branded=True):
     theme = profile["theme"]
-    image = Image.new("RGB", (1080, 1920), theme["base"])
+    spec = identity(BRAND)
+    colors = spec["colors"]
+    image = Image.new("RGB", (1080, 1920), colors["paper"] if branded else theme["base"])
     draw = ImageDraw.Draw(image)
     serif = Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf")
     heading = ImageFont.truetype(str(serif), 32) if serif.is_file() else font(32)
-    draw.rounded_rectangle((61, 232, 1019, 1689), 45, outline="#805969", width=3)
-    draw.text((100, 286), profile["name"].upper(), font=heading, fill=theme["accent"])
-    accent = theme["accent"]
-    dark, light = "#553953", "#edbfdb"
+    rule = colors["surface"] if branded else "#805969"
+    label = spec["display_mark"] if branded else profile["name"]
+    draw.rounded_rectangle((61, 232, 1019, 1689), 45, outline=rule, width=3)
+    draw.text((100, 286), label.upper(), font=heading, fill=rule if branded else theme["accent"])
+    accent = colors["accent"] if branded else theme["accent"]
+    dark, light = (colors["base"], colors["paper"]) if branded else ("#553953", "#edbfdb")
     draw.ellipse((246, 402, 834, 990), fill=dark, outline=light, width=2)
     draw.ellipse((269, 425, 811, 967), outline="#856283", width=2)
     motif = item["motif"]
@@ -65,13 +71,21 @@ def draw_story(path, profile, item):
         for x in (430, 472, 514):
             draw.ellipse((x-64, 563, x+277, 835), outline=accent, width=4)
         draw.line((628, 778, 724, 894), fill=light, width=12)
-    draw.text((100, 1010), "TEMSİLÎ İLLÜSTRASYON", font=font(22), fill=accent)
-    y = draw_text(draw, item["title"], (100, 1087), 880, 63, "#fff4f3", max_lines=2, leading=1.11)
-    y = draw_text(draw, item["text"], (100, y+27), 880, 42, "#f7e2ef", bold=False, max_lines=6)
+    copy_color = colors["ink"] if branded else "#f7e2ef"
+    draw.text((100, 1010), "TEMSİLÎ İLLÜSTRASYON", font=font(22), fill=rule if branded else accent)
+    if branded:
+        lines, heading, size = fit_lines(draw, item["title"], spec, 880, 63, limit=2)
+        y = 1087
+        for line in lines:
+            draw.text((100, y), line, font=heading, fill=copy_color)
+            y += round(size * 1.11)
+    else:
+        y = draw_text(draw, item["title"], (100, 1087), 880, 63, "#fff4f3", max_lines=2, leading=1.11)
+    y = draw_text(draw, item["text"], (100, y+27), 880, 42, copy_color, bold=False, max_lines=6)
     if y > 1515:
         raise ValueError("Bakım hikâyesinin yazısı güvenli alanı aştı.")
-    draw.line((100, 1558, 980, 1558), fill="#805969", width=3)
-    draw.text((100, 1592), item["source"], font=font(25, False), fill=accent)
+    draw.line((100, 1558, 980, 1558), fill=rule, width=3)
+    draw.text((100, 1592), item["source"], font=font(25, False), fill=rule if branded else accent)
     image.save(path, optimize=True)
 
 
@@ -119,7 +133,7 @@ def build_preview(out, day, *, use_llm=False):
                      "sources": [{"title": item["source"], "url": item["url"]}]},
                      load_json(ROOT / "config/beauty_agents.json"), target, brand=BRAND, media_review=True)
     status = {"brand": BRAND, "date": day.isoformat(), "timezone": profile["timezone"], "stories": rows,
-              "preview_voice": profile["preview_voice"], "approved_voice": profile["approved_voice"],
+              "brand_identity": identity(BRAND), "preview_voice": profile["preview_voice"], "approved_voice": profile["approved_voice"],
               "real_reels_produced": 0, "paid_images_produced": 0,
               "llm_review": role_result, "instagram_auto_publish": False, "human_approval_required": True}
     write_json(target / "BAKIM_ONIZLEME.json", status)

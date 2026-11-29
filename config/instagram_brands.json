@@ -1,0 +1,67 @@
+{
+  "version": "16A.1",
+  "platforms": {
+    "instagram": {"draft_adapter": true, "cover": [1080, 1920], "story": [1080, 1920], "avatar": [1080, 1080], "cover_text_box": [104, 500, 970, 1430]},
+    "facebook": {"draft_adapter": false},
+    "tiktok": {"draft_adapter": false},
+    "youtube": {"draft_adapter": false}
+  },
+  "brands": {
+    "tarih": {
+      "voice": "Charon",
+      "name": "Tarihin Bilinmeyen Gerçekleri",
+      "design_approved": false,
+      "story_style": "archive",
+      "colors": {"base": "#14242B", "surface": "#2C444B", "accent": "#E8C68C", "paper": "#F4EBDC", "ink": "#14242B"},
+      "fonts": {"title": "DejaVuSerif.ttf", "body": "DejaVuSans.ttf"},
+      "languages": {"tr": {
+        "preview_mark": "TARİHİN BİLİNMEYEN GERÇEKLERİ",
+        "profile_name": "Tarihin Bilinmeyen Gerçekleri",
+        "search_terms": ["Türk tarihi", "Anadolu tarihi", "dünya tarihi", "arkeoloji", "tarihî belgeler"],
+        "bio": "Türk ve dünya tarihi | Arkeoloji, belgeler, haritalar\nBir eşya, bir iz, bir hikâye.\nKaynaklar her gönderide.",
+        "promise": "Her Reels'te bir tarihî nesne, kayıt veya ayrıntı üzerinden kaynaklı bir hikâye.",
+        "cover_label": "ARŞİVDEN BİR İZ",
+        "highlights": ["Başla", "Eserler", "Haritalar", "Kaynaklar"]
+      }},
+      "role_tasks": {
+        "1": "Türk, Anadolu ve dünya tarihi dengesini izle. Her başlık için gösterilebilir bir kanıt seç.",
+        "6": "İlk üç saniyede nesneyi ve soruyu göster. Cevabı kanıtın göründüğü ana sakla.",
+        "9": "Aranan nesne veya yer adını ilk satıra yaz. Kaynağı ve canlandırma bilgisini belirt.",
+        "10": "Konuya özgü arama sözcüklerini seç. Konu dışı popüler etiketleri ele.",
+        "12": "Arşiv kapağında tek nesne ve kısa soru kullan. Dikey ve kare kırpımda metni denetle.",
+        "13": "Arşiv ve temsili canlandırmayı görünür biçimde ayırt et. Harita ayrıntısına zaman tanı.",
+        "19": "Günlük bir Reels ve on hikâye hedefini insan onaylı planla. Yayın kapısını kapalı tut.",
+        "20": "Arşiv açılışlarını aynı yayın yaşı ve kategoriyle kıyasla. Gerçek gözlemi ayrı kaydet."
+      }
+    },
+    "bakim": {
+      "voice": "Sulafat",
+      "name": null,
+      "design_approved": false,
+      "story_style": "studio",
+      "colors": {"base": "#392C3D", "surface": "#694D62", "accent": "#F6C7BF", "paper": "#F8EDE7", "ink": "#392C3D"},
+      "fonts": {"title": "DejaVuSans-Bold.ttf", "body": "DejaVuSans.ttf"},
+      "languages": {"tr": {
+        "preview_mark": "BAKIM REHBERİ",
+        "profile_name": "Cilt Bakımı ve Kozmetik",
+        "search_terms": ["cilt bakımı", "kozmetik etiketleri", "bakım rutini", "ürün kullanımı"],
+        "bio": "Cilt bakımı ve kozmetik etiketleri\nÜrünü, dokuyu ve kullanım adımını yakın planda gör.\nKaynaklı, sade bakım rehberi.",
+        "promise": "Her Reels'te bir etiketi, dokuyu veya bakım adımını yakın planda anlaşılır kıl.",
+        "cover_label": "BAKIMI YAKINDAN GÖR",
+        "highlights": ["Başla", "Rutin", "Etiket", "Kaynaklar"]
+      }},
+      "role_tasks": {
+        "1": "Hedef kitleye günlük bir somut fayda seç. Kozmetik iddiasını ve insan onay kapısını kontrol et.",
+        "2": "Rutin, etiket, doku ve uygulama konularını dengele. Markayı salon tanıtımına çevirme.",
+        "8": "Profilde ve açıklamada cilt bakımı veya kozmetik terimlerini doğal biçimde kullan.",
+        "9": "Kozmetik içeriğinin konuya özgü etiketlerini seç. Sağlık sonucu ima eden etiketleri ele.",
+        "10": "İlk üç saniyede bir ürün detayını veya gerçek uygulamayı göster. Soruya görsel cevap ver.",
+        "11": "On sessiz hikâyede yakın plan, kontrol sorusu ve kaynak kartını çeşitlendir.",
+        "12": "Gerçek doku ve uygulanabilir adım göster. Cilt filtresi ve yanıltıcı önce/sonra kullanma.",
+        "14": "Kozmetik görselinde yumuşak ışık ve doğal doku kullan. Onaysız marka adı ekleme.",
+        "18": "Kapakta tek odak ve kısa fayda sorusu kullan. Profil kırpımında okunurluğu doğrula.",
+        "19": "Gerçek kaydetme, paylaşma ve takip verisini editoryal beklentiden ayrı izle."
+      }
+    }
+  }
+}

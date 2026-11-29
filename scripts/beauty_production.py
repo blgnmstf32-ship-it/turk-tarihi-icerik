@@ -17,6 +17,7 @@ import wave
 from scripts import scene_director as director
 from scripts.editorial_state import EditorialState
 from scripts.motion_toolkit import https_source, sha256_file, verified_local
+from scripts.instagram_brand_design import cover
 from scripts.reels_editorial import review, specialist_guidance
 from scripts.subtitles import create_timed
 
@@ -369,6 +370,10 @@ def prepare(topic, out, *, bundle=None, export_otio=False, render_browser=None):
             preset = report["scenes"]["s01"]["local_preflight"].get("opening_preset") or {}
             render.update(render_local(plan, audio, cues, photos, out, browser=render_browser,
                                        opening_effect=preset.get("effect")))
+            photo = next(iter(photos.values()), None)
+            cover(out / "REELS_KAPAK.jpg", BRAND, editorial["best"]["cover_title"], image=photo,
+                  credit="Görsel izinleri · Sahne planı" if photo else None)
+            render["cover_file"] = "REELS_KAPAK.jpg"
         except (ValueError, OSError, subprocess.SubprocessError, KeyError, RuntimeError) as exc:
             render.update(status="failed", failure=type(exc).__name__)
             director._write(render_path, json.dumps(render, indent=2) + "\n")

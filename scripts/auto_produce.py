@@ -24,6 +24,7 @@ from scripts.motion_toolkit import select_opening_effect
 from scripts.animation_styles import commons_collage_photo, plan_for, render_collage
 from scripts.motion_quality import optional_vmaf
 from scripts.editorial_board import run_board
+from scripts.instagram_brand_design import cover
 from scripts.reels_editorial import write_review
 
 
@@ -304,6 +305,9 @@ def production(topic,out,model_cache=None,skip_narration=False,recordings_dir=No
     final=out/'REVIEW_REQUIRED_REEL.mp4'
     subprocess.run(audio_mix_command(rendered,voice_path,out/'original_soundtrack.wav',final),check=True,capture_output=True,text=True)
     technical=check(final,voice_path,out/'subtitles.srt',scenes)
+    asset = licensed_visuals[0] if licensed_visuals else None
+    cover(out / 'REELS_KAPAK.jpg', 'tarih', selected['cover_title'], image=scenes / '01_scene.jpg',
+          credit=asset['attribution'] if asset else 'Temsilî illüstrasyon')
     optional_audits={'vmaf':optional_vmaf(vmaf_reference, final, aligned=vmaf_aligned)}
     if settings.get('speech_audit_enabled',False):
         from scripts.speech_audit import compare_subtitles
@@ -314,7 +318,8 @@ def production(topic,out,model_cache=None,skip_narration=False,recordings_dir=No
     visual_review=('Lisanslı tarihî görselin anlatıdaki dönem/olayla eşleşmesini ve her atfı doğrula' if len(licensed_visuals)>=10
                    else 'Temsilî çizimleri tarih bağlamı ve etiketleri açısından incele; fotoğraf diye sunma')
     manifest.update({'status':'technical_draft_complete_review_required','video_generated':True,'voice_generated':True,
-      'video_file':final.name,'seconds':round(duration,2),'technical_review':technical,'ready_for_instagram':False,
+      'video_file':final.name,'cover_file':'REELS_KAPAK.jpg','seconds':round(duration,2),
+      'technical_review':technical,'ready_for_instagram':False,
        'viewer_retention':{'opening':screen_opening,'media_status':'awaiting_asset_bound_editorial_review',
                           'actual_instagram_metrics':False},
       'visual_scene_count':len(list(scenes.glob('*.jpg'))),'subtitle_alignment':'local_asr_compact_cues',

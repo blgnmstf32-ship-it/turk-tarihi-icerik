@@ -22,6 +22,7 @@ from scripts.approved_pilot_replay import _timeline
 from scripts.auto_produce import audio_mix_command
 from scripts.editorial_state import EditorialState
 from scripts.final_media_qa import Measurements, checked_frame_video, metrics
+from scripts.instagram_brand_design import cover
 from scripts.reels_editorial import review
 from scripts.subtitles import create_timed
 
@@ -651,6 +652,10 @@ def run(opts, *, profile=None):
     media=checked_frame_video(final,length=duration)
     checked=passes(qa) and media['audio_codec']=='aac' and media['video_frames']==cuts[-1]
     if checked:
+        if not (profile or baseline or recheck):
+            image = next((assets / shot['image'] for shot in shots if shot['image']), None)
+            cover(out / 'REELS_KAPAK.jpg', topic['brand'], verdict['best']['cover_title'], image=image,
+                  credit='Görsel hakları · ATTRIBUTION.json' if image else None)
         final.rename(out/'REVIEW_REQUIRED_REEL.mp4')
     renderers = ['Remotion', 'FFmpeg'] if routed else ['FFmpeg']
     if baseline and 'Remotion' in repair_report.get('renderers_executed', ()):

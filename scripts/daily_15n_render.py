@@ -92,7 +92,7 @@ def render_stories(out, baseline=None):
             receipts.append({**record, "production": "preserved"})
         else:
             result = meter.measure(row["id"], batch.story_file, folder / filename,
-                                   {**row, **detail}, catalog["sources"][row["source"]], profiles)
+                                   {**row, **detail}, catalog["sources"][row["source"]], profiles, branded=False)
             receipts.append({**row, **result, "file": f"{brand}/{filename}", "production": "rendered"})
         counts[brand] += 1
     if counts != batch.STORY_TARGET or len({row["sha256"] for row in receipts}) != 20:
