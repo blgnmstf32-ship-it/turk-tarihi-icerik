@@ -24,6 +24,7 @@ INSCRIPTIONS = {"upper": (.64, .37), "middle": (.50, .31), "lower": (.50, .80), 
 HISTORY_ART = ("tablet", "tablet", "tablet", "tablet", "trade", "tablet", "gate", "wall", "seal", "tablet")
 REPAIR_STORIES = {f"15n-tarih-{index:02}" for index in (2, 3, 4, 5, 7, 8, 9)}
 BEAUTY_ART = ("sun", "flask", "calendar", "layers", "drop", "calendar", "dialog", "sun", "shelf", "flask")
+BEAUTY_REPAIR = {"s03": "wide", "s05": "track", "s07": "track", "s09": "wide"}
 BEAUTY_SHOTS = ("macro", "motion", "motion", "science", "macro", "motion", "motion", "science", "macro", "motion")
 
 
@@ -129,10 +130,15 @@ def still(source, beat, index):
     return ImageOps.fit(image, SIZE, Image.Resampling.LANCZOS, centering=center)
 
 
-def graphic(art, label, brand, index):
+def graphic(art, label, brand, index, *, repaired=False):
     history = brand == "tarih"
     ink = (35, 27, 22) if history else (50, 23, 43)
     lit = [(116, 79, 50), (106, 59, 73), (72, 73, 93), (77, 101, 105)][index % 4]
+    if repaired:
+        lit, ink = {"clock": ((83, 119, 139), (20, 47, 67)),
+                    "water": ((83, 116, 132), (23, 52, 63)),
+                    "renew": ((141, 93, 73), (66, 35, 31)),
+                    "store": ((89, 109, 91), (27, 58, 49))}[art]
     canvas = tint(lit, ink)
     draw = ImageDraw.Draw(canvas)
     gold = "#e5bd87" if history else "#f2ccbd"
@@ -194,7 +200,7 @@ def graphic(art, label, brand, index):
     return canvas
 
 
-def render_assets(brand, out, originals=None):
+def render_assets(brand, out, originals=None, *, repair_art=False):
     out.mkdir(parents=True, exist_ok=True)
     meter = Measurements(out / "ASSET_PERFORMANCE.json")
     approved = director._read(ASSETS)
@@ -209,7 +215,8 @@ def render_assets(brand, out, originals=None):
 
         def prepare():
             if not source:
-                return graphic(beat["art"], beat["visual_proof"], brand, index)
+                return graphic(beat["art"], beat["visual_proof"], brand, index,
+                               repaired=repair_art and f"s{index:02}" in BEAUTY_REPAIR)
             original = original_dir / (source + ".jpg")
             if not original.exists():
                 subprocess.run(
@@ -277,20 +284,32 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     for arg in ("assets", "originals", "voices", "browser", "model", "resume-inspection", "resume-stories", "recheck-media"):
         parser.add_argument("--" + arg, type=Path)
+    parser.add_argument("--repair-art", action="store_true")
     args = parser.parse_args()
+    if args.repair_art and args.brand != "bakim":
+        parser.error("The reviewed art changes apply only to these four beauty shots")
     if args.step == "stories":
         render_stories(args.out, args.resume_stories)
         return 0
     if not args.brand:
         parser.error("--brand is required")
     if args.step == "assets":
-        render_assets(args.brand, args.out, args.originals)
+        render_assets(args.brand, args.out, args.originals, repair_art=args.repair_art)
     elif args.step == "editorial":
         prepare_editorial(args.brand, args.out)
     else:
         if not all((args.assets, args.voices, args.browser, args.model)):
             parser.error("Reels require a verified voice artifact, prepared scenes and offline runtime")
         selected = prepare_editorial(args.brand, args.out)
+        if args.recheck_media:
+            alignment = director._read(ROOT / "data/daily_15n_alignment.json")
+            if batch.digest(args.model / "model.bin") != alignment["model_sha256"]:
+                raise ValueError("Resume alignment requires the same pinned speech model")
+            selected["alignment"] = alignment["takes"][args.brand]
+        if args.repair_art:
+            if not args.recheck_media:
+                parser.error("A scoped art repair must use a measured prior MP4")
+            selected["repair_motion"] = BEAUTY_REPAIR
         args.topic = selected["topic"]["id"]
         args.depth_model = args.presentation = None
         return 0 if reel.run(args, profile=selected) else 1

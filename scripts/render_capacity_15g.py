@@ -269,7 +269,8 @@ def combine_short_mobile_cues(cues, samples, shots):
     return spans
 
 
-def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log, *, legacy=False):
+def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log, *, legacy=False, picture=None):
+    picture = picture or {}
     cues=props['captions']
     measured=result['actual']
     indices=[i for i,cue in enumerate(measured['cue_matches']) if cue['offset_ms'] is not None and cue['offset_ms']>350]
@@ -279,7 +280,7 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
     changes={}
     for s in props['shots']:
         intersects=lambda spans:any(s['start']<end and start<s['end'] for start,end in spans)
-        if intersects(timing_spans) or intersects(freezes):
+        if intersects(timing_spans) or intersects(freezes) or s['id'] in picture:
             changes[s['id']]=(intersects(timing_spans),intersects(freezes))
     if not changes:
         return result,cues,{'status':'no_supported_local_repair','before':result}
@@ -301,8 +302,11 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
                 animate_legacy_inspection(rendered if redraw else video, clip, 0 if redraw else start,
                                           end-start if redraw else end)
         else:
-            shots = [{**shot, 'motion': 'track' if shot.get('motion') != 'track' else 'reveal'}
-                     if move and shot['id'] == s['id'] else shot for shot in props['shots']]
+            motion = picture.get(s['id'])
+            if motion is None and move:
+                motion = 'track' if s.get('motion') != 'track' else 'reveal'
+            shots = [{**shot, 'motion': motion} if motion and shot['id'] == s['id'] else shot
+                     for shot in props['shots']]
             render({**props, 'shots': shots, 'captions': new_cues}, assets, browser, clip, log, (start, end))
             renderers.add('Remotion')
         clips.append((start,end,clip))
@@ -314,10 +318,15 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
         raise ValueError('Repair changed audio or frames outside the defect scope')
     after,_=evidence(trial,plan,new_cues,voice,state,model,speech)
     accepted=passes(after)
-    if accepted:
+    # Retain an explicit picture repair for inspection even if other checks still fail.
+    # The published success flag remains exclusively tied to all quality gates.
+    retained = accepted or bool(picture)
+    if retained:
         trial.replace(video)
-    return after if accepted else result,new_cues if accepted else cues,{
-        'status':'accepted' if accepted else 'original_retained','touched':list(changes),'identical_frames':len(preserved),
+    status = 'accepted' if accepted else 'art_repaired_technical_review_required' if retained else 'original_retained'
+    return after if retained else result,new_cues if retained else cues,{
+        'status':status,'touched':list(changes),'identical_frames':len(preserved),
+        'picture_motion_changes':picture,'replacement_spans':[[left,right] for left,right,_ in clips],
         'aac_identical':True,'rechecked_transitions':check['evaluated_transition_ids'],
         'renderers_executed': sorted(renderers | {'FFmpeg'}), 'before':result,'after':after}
 
@@ -373,6 +382,19 @@ def run(opts, *, profile=None):
         old_meter = director._read(baseline/'PERFORMANCE.json')
         meter.stages.update(old_meter['stages'])
         meter.host['initial_render_runner'] = old_meter['runner']
+    elif recheck and (recheck/'CAPTION_ALIGNMENT.json').is_file():
+        cues=director._read(recheck/'CAPTION_ALIGNMENT.json')
+        cuts=[scene['end_frame'] for scene in director._read(recheck/'SCENE_PLAN.json')['scenes']]
+        if ' '.join(' '.join(c['text'].split()) for c in cues) != ' '.join(' '.join(lines).split()):
+            raise ValueError('Prior captions diverge from the approved recording script')
+    elif recheck and profile.get('alignment'):
+        alignment = profile['alignment']
+        if (alignment['audio_sha256'] != take['audio_sha256'] or alignment['script_sha256'] != take['script_sha256']
+                or any(abs(delta) > 6 for delta in alignment['asr_vs_rendered_cuts_frames'])):
+            raise ValueError('Measured fallback alignment does not match the preserved voice and cut timebase')
+        cues, cuts = alignment['cues'], alignment['rendered_scene_end_frames']
+        if ' '.join(' '.join(c['text'].split()) for c in cues) != ' '.join(' '.join(lines).split()):
+            raise ValueError('Fallback captions diverge from the verified script')
     else:
         cues,cuts=meter.measure('align_from_recording',align_recording)
     if profile:
@@ -391,6 +413,7 @@ def run(opts, *, profile=None):
     if verdict['status']!='passes_edit_index' or verdict['best']['total']<85:
         raise ValueError('The editorial score gate failed')
     licenses=director._read(assets/'ATTRIBUTION.json')
+    picture = (profile or {}).get('repair_motion', {})
     shots=[]
     captions_proof = [beat['visual_proof'] for beat in topic['beats']] if profile else PROOF[key]
     for i,(scene,beat,proof) in enumerate(zip(plan['scenes'],topic['beats'],captions_proof)):
@@ -417,8 +440,11 @@ def run(opts, *, profile=None):
         completed = director._read(recheck/'SCENE_PLAN.json')
         for index, scene in enumerate(completed['scenes']):
             scene.setdefault('approved_visual', {'archive_index': index, 'shot': index})
+        prior_licenses = director._read(recheck/'ATTRIBUTION.json')
+        changed = {name for name,item in licenses.items() if prior_licenses.get(name) != item}
+        may_change = {f'scene-{key[1:]}.jpg' for key in picture}
         if (completed != plan or director._read(recheck/'TTS_TAKE.json') != take
-                or director._read(recheck/'ATTRIBUTION.json') != licenses):
+                or prior_licenses.keys() != licenses.keys() or not changed.issubset(may_change)):
             raise ValueError('Preserved media, scene boundaries, voice or attribution diverged')
         observed = checked_frame_video(recheck/'INSPECTION_REQUIRED.mp4', length=duration)
         if observed['video_frames'] != cuts[-1] or observed['audio_codec'] != 'aac':
@@ -484,13 +510,19 @@ def run(opts, *, profile=None):
                 )
                 batch.write(out/'CINEMATIC_EXECUTION.json', {**execution, 'scope': 'initial_visual_render'})
                 meter.measure('ffmpeg_mix',mix)
-            qa,speech=meter.measure('actual_video_qa',evidence,final,plan,cues,dry,state,model)
+            if recheck and (recheck/'VIDEO_QUALITY_LAB.json').is_file():
+                qa=director._read(recheck/'VIDEO_QUALITY_LAB.json')
+                if qa['asset_sha256'] != observed['sha256']:
+                    raise ValueError('The prior quality report does not match this media')
+                speech=None
+            else:
+                qa,speech=meter.measure('actual_video_qa',evidence,final,plan,cues,dry,state,model)
         repair_report={'status':'unnecessary'}
-        if not passes(qa):
+        if picture or not passes(qa):
             try:
                 stage = 'resumed_bounded_scene_repair' if baseline else 'bounded_scene_repair'
                 qa,cues,repair_report=meter.measure(stage,recover,final,plan,props,prior,qa,speech,state,dry,
-                                                   model,assets,opts.browser.resolve(),work,log,legacy=bool(baseline))
+                                                   model,assets,opts.browser.resolve(),work,log,legacy=bool(baseline),picture=picture)
             except (ValueError,RuntimeError,subprocess.SubprocessError) as error:
                 repair_report={'status':'original_retained','reason':str(error)}
     create_timed(cues,out/'TR.srt')

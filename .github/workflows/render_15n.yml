@@ -15,13 +15,13 @@ permissions:
   actions: read
 
 env:
-  RECHECK_MEDIA: ${{ contains(github.event.head_commit.message, '[15n-quality-resume]') }}
+  RECHECK_MEDIA: ${{ contains(github.event.head_commit.message, '[15n-finalize]') }}
   REPAIR_STORIES: ${{ contains(github.event.head_commit.message, '[15n-stories-only]') }}
   VOICE_RUN_ID: ${{ inputs.voice_run_id || '46208737478' }}
 
 jobs:
   stories:
-    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic' && !contains(github.event.head_commit.message, '[15n-quality-resume]')
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic' && !contains(github.event.head_commit.message, '[15n-finalize]')
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:
@@ -97,7 +97,9 @@ jobs:
         env:
           BRAND: ${{ matrix.brand }}
         run: |
-          python -m scripts.daily_15n_render assets --brand "$BRAND" --out output/15n-input/assets
+          args=()
+          if [ "$RECHECK_MEDIA" = true ] && [ "$BRAND" = bakim ]; then args=(--repair-art); fi
+          python -m scripts.daily_15n_render assets --brand "$BRAND" --out output/15n-input/assets "${args[@]}"
           model=output/15n-input/whisper
           mkdir -p "$model"
           base=https://huggingface.co/Systran/faster-whisper-medium/resolve/08e178d48790749d25932bbc082711ddcfdfbc4f
@@ -113,7 +115,10 @@ jobs:
           browser=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -n 1)
           test -x "$browser"
           flags=()
-          if [ "$RECHECK_MEDIA" = true ]; then flags=(--recheck-media output/15n-preserved/15n-reel); fi
+          if [ "$RECHECK_MEDIA" = true ]; then
+            flags=(--recheck-media output/15n-preserved/15n-reel)
+          fi
+          if [ "$RECHECK_MEDIA" = true ] && [ "$BRAND" = bakim ]; then flags+=(--repair-art); fi
           sudo unshare --net -- bash -euc '
             ip link set lo up
             test -z "$(ip route show default)"
