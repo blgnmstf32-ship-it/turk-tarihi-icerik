@@ -63,8 +63,11 @@ class ApprovedBatchTests(unittest.TestCase):
         self.assertFalse(result["target_handle_active"])
         self.assertEqual(result["available_api_posts"], 96)
         self.assertTrue(all(call.args[0] == "GET" for call in self.session.request.call_args_list))
-        self.responses(self.linked(handle="tarihinbilinmeyengercekleri"), self.quota())
+        self.responses(self.linked(handle="tarihinbilinmeyen_gercekleri"), self.quota())
         self.assertTrue(self.client.verify()["target_handle_active"])
+        self.responses(self.linked(handle="tarihinbilinmeyengercekleri"))
+        with self.assertRaisesRegex(PermissionError, "unexpected Instagram account or handle"):
+            self.client.verify()
         self.responses(self.linked(account_id="221"))
         with self.assertRaises(PermissionError):
             self.client.verify()

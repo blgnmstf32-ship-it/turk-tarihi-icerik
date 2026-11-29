@@ -1,6 +1,6 @@
 # Proje durumu
 
-29 Kasım 2026. Etkin çalışma dalı `stage-15i-cinematic`. 15N.2'nin teknik kabulü `5a59a7b` medya tabanına dayanır. 16A kimlik entegrasyonu ve takvimleri `bac2051` ile kaydedildi. Logo ve güzellik adı kullanıcı tarafından onaylandı. Meta hesap bağlantısı ve canlı doğrulama bekliyor. [16A durumuna git](#16a--instagram-marka-kimlikleri). Eski pilot sonuçları aşağıda kendi commit'leriyle kayıtlıdır.
+30 Kasım 2026. Etkin çalışma dalı `stage-15i-cinematic`. 15N.2'nin teknik kabulü `5a59a7b` medya tabanına dayanır. 16A kimlik entegrasyonu ve takvimleri `bac2051` ile kaydedildi. Logo ve güzellik adı kullanıcı tarafından onaylandı. Tarih için Facebook Sayfası bağlantısı görüldü. Yeni Instagram kullanıcı adıyla canlı Meta API doğrulaması bekliyor. [16B durumu](#16b--instagram-hesap-bağlantısı-ve-yayın-altyapısı). Eski pilot sonuçları aşağıda kendi commit'leriyle kayıtlıdır.
 
 ## Korunan altyapı
 
@@ -548,12 +548,12 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 
 ## 16B · Instagram hesap bağlantısı ve yayın altyapısı
 
-29 Kasım 2026. Tarih için Arşiv Kapısı, güzellik için Bakım Akışı ve Bir Damla Merak adı onaylandı. Mevcut iki hesaba ait hedef kullanıcı adları ve profil içeriği marka yapılandırmasına işlendi. Hesap yazımı ve müsaitlik doğrulaması Instagram'ın düzenleme ekranını bekliyor. [Kurulum ve yayın adımları](INSTAGRAM_16B.md)
+30 Kasım 2026. Tarih için Arşiv Kapısı, güzellik için Bakım Akışı ve Bir Damla Merak adı onaylandı. Tarih için **Tarihin Bilinmeyen Gerçekleri** Facebook Sayfası oluşturuldu ve kullanıcının açtığı yeni Instagram hesabıyla bağlantı, Facebook'un Bağlı Hesaplar ekranında görüldü. Kullanıcı, tarih profilini tamamladığını ve kullanıcı adını `@tarihinbilinmeyen_gercekleri` yaptığını bildirdi. [Kurulum ve yayın adımları](INSTAGRAM_16B.md)
 
-- Yeni hesap açılmadı. Mevcut takipçi, gönderi ve medya dosyalarına dokunulmadı. 16B profil paketinde seçilen iki profil fotoğrafı, logolar ve kopyalanabilir profil metinleri bulunur.
+- Tarihin yeni kullanıcı adı marka yapılandırmasına işlendi. Yeni adın bağlı Instagram kimliğiyle Meta API üzerinden eşleşmesi bekliyor. Güzellik hesabının eşlemesi ayrıca açık.
 - Reels ve JPEG/MP4 hikâyeler için marka bazlı hesap kontrolü ve insan onaylı paket işleme eklendi. Salt okunur verify, yayınlanmamış prepare ve ayrıca izin verilen publish aşamaları ayrıdır. Yeniden denemede aynı Meta kapsayıcısı ve yayın durumu kullanılır.
 - GitHub'da marka ortamları, Meta uygulaması izinleri ve dosya sunucusu doğrulaması bekliyor. Her iki Meta bağlantısı verify ile görülmeden canlı çalışır kabul etme. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
 
 ### 16B · Facebook Sayfası gerektirmeyen yol
 
-Kullanıcı her iki mevcut Instagram hesabını telefonunda açabildiğini doğruladı. Unified Login, mevcut hesapları Meta işletme portföyü üzerinden kurulum yoluna ekler. Salt okunur doğrulama doğru portföy, atanmış hesap ID'si, kullanıcı adı ve yayın kotasını kontrol eder. Facebook Sayfası bağlantısı mevcut varsayılan olarak korunur. İki yetkilendirme ve canlı doğrulama portföy bağlantısını bekler. Gerçek yayın kapalı. [Kurulum](INSTAGRAM_16B.md#facebook-sayfası-olmadan-bağlantı)
+Unified Login, profesyonel hesapları Meta işletme portföyü üzerinden bağlayan diğer seçenektir. Salt okunur doğrulama doğru portföyü, atanmış hesap kimliğini, kullanıcı adını ve yayın kotasını kontrol eder. Tarih için eldeki Facebook Sayfası bağlantısı varsayılan doğrulama yoludur. Gerçek yayın kapalı. [Kurulum](INSTAGRAM_16B.md#facebook-sayfası-olmadan-bağlantı)

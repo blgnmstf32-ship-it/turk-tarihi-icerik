@@ -302,10 +302,10 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 
 ## 16B · Instagram hesap bağlantısı ve yayın altyapısı
 
-29 Kasım 2026. Tarih için Arşiv Kapısı, güzellik için Bakım Akışı ve Bir Damla Merak adı onaylandı. Mevcut iki hesaba ait hedef kullanıcı adları ve profil içeriği marka yapılandırmasına işlendi. Hesap yazımı ve müsaitlik doğrulaması Instagram'ın düzenleme ekranını bekliyor. [Kurulum ve yayın adımları](INSTAGRAM_16B.md)
+30 Kasım 2026. Tarih için Arşiv Kapısı, güzellik için Bakım Akışı ve Bir Damla Merak adı onaylandı. Tarihin yeni Facebook Sayfasına bağlı Instagram hesabı, yeniden adlandırmadan önce Facebook'un Bağlı Hesaplar ekranında görüldü. Kullanıcının bildirdiği güncel tarih kullanıcı adı `@tarihinbilinmeyen_gercekleri`. [Kurulum ve yayın adımları](INSTAGRAM_16B.md)
 
-- Yeni hesap açılmadı. Mevcut takipçi, gönderi ve medya dosyalarına dokunulmadı. 16B profil paketinde seçilen iki profil fotoğrafı, logolar ve kopyalanabilir profil metinleri bulunur.
+- Tarih hesabını önce Facebook Sayfası yoluyla doğrula. GitHub `instagram-tarih` ortamında `IG_AUTH_MODE=facebook_page`, `IG_EXPECTED_USERNAME=tarihinbilinmeyen_gercekleri` ve bu Sayfaya ait güncel `IG_PAGE_ID`, `IG_USER_ID`, `IG_ACCESS_TOKEN` değerleri gerekir. Meta kimliklerini yetkilendirilmiş Sayfa yanıtından al. İlk koşu `verify` ve marka `tarih` olmalı.
 - Reels ve JPEG/MP4 hikâyeler için marka bazlı hesap kontrolü ve insan onaylı paket işleme eklendi. Salt okunur verify, yayınlanmamış prepare ve ayrıca izin verilen publish aşamaları ayrıdır. Yeniden denemede aynı Meta kapsayıcısı ve yayın durumu kullanılır.
 - GitHub'da marka ortamları, Meta uygulaması izinleri ve dosya sunucusu doğrulaması bekliyor. Her iki Meta bağlantısı verify ile görülmeden canlı çalışır kabul etme. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
 
-**Unified Login devri.** Geliştirici uygulamasında işletme portföyü sahibi bağlantısı gerekiyor. Mevcut iki Instagram profesyonel hesabı için ayrı atamayı ve tokenı Meta'da doğrula. GitHub marka ortamlarında IG_AUTH_MODE=unified ve IG_BUSINESS_ID girildikten sonra iki verify koşusu salt okunur denenir. [Kurulum](INSTAGRAM_16B.md#facebook-sayfası-olmadan-bağlantı)
+**Unified Login devri.** Bu yol seçilen marka için işletme portföyü sahibi bağlantısı, Instagram hesabı ataması ve ayrı token gerektirir. GitHub marka ortamında `IG_AUTH_MODE=unified` ve `IG_BUSINESS_ID` tanımlanır. Güzellik hesabının canlı doğrulaması açık. [Kurulum](INSTAGRAM_16B.md#facebook-sayfası-olmadan-bağlantı)

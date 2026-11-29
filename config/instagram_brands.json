@@ -12,7 +12,7 @@
       "name": "Tarihin Bilinmeyen Gerçekleri",
       "design_approved": true,
       "selected_design": {"label": "Arşiv Kapısı", "mark": "arch", "reverse": false},
-      "target_username": "tarihinbilinmeyengercekleri",
+      "target_username": "tarihinbilinmeyen_gercekleri",
       "story_style": "archive",
       "colors": {"base": "#14242B", "surface": "#2C444B", "accent": "#E8C68C", "paper": "#F4EBDC", "ink": "#14242B"},
       "fonts": {"title": "DejaVuSerif.ttf", "body": "DejaVuSans.ttf"},

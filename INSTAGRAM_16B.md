@@ -1,15 +1,17 @@
 # 16B · Mevcut Instagram hesapları
 
-29 Kasım 2026. Marka eşlemesi sahibi tarafından onaylandı. Bu aşama profillerdeki mevcut gönderilere ve takipçilere dokunmaz.
+30 Kasım 2026. Marka eşlemesi hesap sahibi tarafından onaylandı. Tarih için yeni Facebook Sayfası ve Instagram hesabı kullanılıyor. Facebook'un Bağlı Hesaplar ekranı, Instagram hesabı yeniden adlandırılmadan önce bağlantıyı gösterdi. Hesap sahibi tarih profilini düzenlediğini ve aşağıdaki kullanıcı adını uyguladığını bildirdi.
 
 | Marka | Onaylı işaret | Hedef kullanıcı adı |
 | --- | --- | --- |
-| Tarihin Bilinmeyen Gerçekleri | Arşiv Kapısı | @tarihinbilinmeyengercekleri |
+| Tarihin Bilinmeyen Gerçekleri | Arşiv Kapısı | @tarihinbilinmeyen_gercekleri |
 | Bir Damla Merak | Bakım Akışı | @birdamlamerak |
 
-Profil fotoğrafları, profil adı ve biyografi 16B profil paketindedir. Instagram’da mevcut hesabı aç, **Profili düzenle** ekranında kullanıcı adını kopyala ve hedef adı aynı alanda kontrol et. Güzellik hesabı için bildirilen yazım Türkçe bir karakter içeriyor. Hesap eşlemesinde Instagram’ın gösterdiği değeri kullan. Uygulamanın verdiği müsaitlik sonucuna göre yalnız onaylı hedef adı kaydet. Profil adı, biyografi ve profil fotoğrafını aynı hesapta düzenle. [Meta · IGUser alanları](https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/)
+Profil fotoğrafları, profil adı ve biyografi 16B profil paketindedir. Güzellik hesabı için **Profili düzenle** ekranından mevcut kullanıcı adını al. Bildirilen yazım Türkçe bir karakter içeriyor. Hesap eşlemesinde Instagram’ın gösterdiği değeri kullan. Uygulamanın verdiği müsaitlik sonucuna göre yalnız onaylı hedef adı kaydet. Profil adı, biyografi ve profil fotoğrafını aynı hesapta düzenle. [Meta · IGUser alanları](https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/)
 
 ## Meta ve GitHub bağlantısı
+
+Tarih için Facebook Sayfası yolu hazırdır. `instagram-tarih` ortamında `IG_AUTH_MODE=facebook_page` ve `IG_EXPECTED_USERNAME=tarihinbilinmeyen_gercekleri` kullan. Tarihe ait Sayfa ve bağlı Instagram kimliklerini, yetkilendirilen Sayfa hesabının Meta yanıtından al. Yeni hesaba ait token ve kimlikler korumalı ortama girildiğinde önce yalnız `verify` çalıştır. Yeni kullanıcı adıyla canlı API doğrulaması bekliyor.
 
 1. Her mevcut Instagram hesabını Meta tarafında kendi Facebook Sayfasıyla eşleştir. Hikâyeler için profesyonel **İşletme** hesabı gerekir. Reels için uygun profesyonel hesap yeterlidir. Entegrasyon mevcut Meta Graph rotasını, Instagram API with Facebook Login ile kullanır. [Meta · Facebook Login](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api)
 2. Meta uygulamasında uygun erişim seviyesini doğrula. Yayın için instagram_basic, instagram_content_publish ve pages_read_engagement kapsamlarını ver. Kullanıcının Sayfalarını listelemek için pages_show_list gerekir. Gerekli olduğunda Meta uygulamanın erişim ve Sayfa yayınlama yetkilendirmesi adımlarını gösterir. [Meta · yayın izinleri](https://developers.facebook.com/documentation/instagram-platform/content-publishing) · [Meta · Sayfa tokenı ve hesap kimliği](https://www.postman.com/meta/instagram/http-request/23987686-78137ba3-2f22-4f9d-a67d-b594e7c1df01)
@@ -25,7 +27,7 @@ Profil fotoğrafları, profil adı ve biyografi 16B profil paketindedir. Instagr
 
 İçerik takvimi bu iş akışını tetiklemez. Onaylı paketin işlenmesi otomatiktir. Mevcut medya yeniden render edilmez ve Instagram Insights ayrı kalır. [İş akışı](.github/workflows/instagram_publish_manual.yml) · [Python istemcisi](scripts/instagram_publish.py)
 
-Açık arama hesapların yazımını ve hedef adların müsaitliğini doğrulamadı. Canlı Meta yetkilendirmesi, korumalı hesap ortamları ve iki bağlantı denetimi hesap sahibinin erişimini bekliyor. Gerçek yayın onay bekliyor.
+Canlı Meta yetkilendirmesi, korumalı hesap ortamları ve bağlantı denetimleri hesap sahibinin erişimini bekliyor. Gerçek yayın onay bekliyor.
 
 ## Facebook Sayfası olmadan bağlantı
 
