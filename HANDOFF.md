@@ -4,7 +4,7 @@ Bu teslim, iki markanın doğrulanmış medya tabanını ve yeniden kullanım ko
 
 ## Başlangıç noktası
 
-1. GitHub'daki güncel `main` dalını ve son commit'i kontrol et. `26c3b20`, medya kanıtının commit'idir. Daha yeni belge veya birleşim commit'i varsa güncel `main` üzerinden devam et.
+1. 16A devri için `stage-15i-cinematic` dalındaki son doğrulanmış commit'i kontrol et. `5a59a7b`, 15N.2 teknik tabanıdır. 16A kimlik, tasarım ve takvim kodu `bac2051` ile eklendi. Kullanıcı kararını [16A devrinden](#16a--marka-kimliği-devri) takip et.
 2. Bu oturumdaki medya kanıtı [Actions 45828936221](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/45828936221). Başarılı kontrolü belgelerden dolayı yeniden başlatma. Normal Push/PR kalite akışı medya dışı Python testlerini, JS ve tip kontrolünü kapsar. Tam medya iş akışı `media-final-qa` dalında kendi YAML dosyası değiştiğinde veya manuel tetiklendiğinde çalışır. [Kalite akışı](.github/workflows/tests.yml) · [Medya akışı](.github/workflows/media_final_qa.yml)
 3. `config/settings.json` içinde otomatik paylaşım kapalı ve insan onayı zorunludur. Kullanıcı yeni aşamayı açana kadar ücretli servis, yeni medya, yeni araç kurulumu ve günlük seri üretim bekler.
 
@@ -285,6 +285,16 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 
 ## 15N.2 · Tam sinematik inceleme kopyaları
 
-29 Kasım 2026. İki tam Reels 64,63 ve 69,53 saniye olarak ayrı incelemeye sunuldu. Charon ve Sulafat AAC zaman damgaları ile önceki başarılı sahneler doğrulandı. 20 hikâye, 40 uzman ve 175 Registry kaydı korundu. Genel Yayın Yönetmeni üçer açılış arasından seçim yaptı. Markaya bağlı öğrenme kayıtları, Scene Director, Skill Router ve Video Kalite Laboratuvarı gelecek üretimlerde aynı değerlendirmeyi alır. Merak hedefi kullanıcı onayı için ayrıca açık. 16A beklemede. [Kalite ve karşılaştırma](CINEMATIC_15N2.md) · [Kanıt](CINEMATIC_15N2_EVIDENCE.json)
+29 Kasım 2026. İki tam Reels 64,63 ve 69,53 saniye olarak ayrı incelemeye sunuldu. Charon ve Sulafat AAC zaman damgaları ile önceki başarılı sahneler doğrulandı. 20 hikâye, 40 uzman ve 175 Registry kaydı korundu. Genel Yayın Yönetmeni üçer açılış arasından seçim yaptı. Markaya bağlı öğrenme kayıtları, Scene Director, Skill Router ve Video Kalite Laboratuvarı gelecek üretimlerde aynı değerlendirmeyi alır. Merak hedefi ileri yayında gerçek gözleme açık. Kullanıcı 15N.2'nin teknik doğrulamasını kabul etti ve 16A'yı başlattı. [Kalite ve karşılaştırma](CINEMATIC_15N2.md) · [Kanıt](CINEMATIC_15N2_EVIDENCE.json)
 
-- 15N.2 dosya özetlerini kanıtla eşleştir ve kullanıcı onayını bekle. Günlük yayın rotasını açmadan önce ayrı yetki gerekir. Acil ilerleme için 15N veya 15N.1 seslerini yeniden üretme.
+- 15N.2 dosyaları gerekirse kanıttaki özetlerle eşleştirilir. Eski ses ve görsel dosyaları yeniden üretme. Günlük yayın rotasını açmadan önce ayrı yetki gerekir. Acil ilerleme için 15N veya 15N.1 seslerini yeniden üretme.
+
+
+
+## 16A · Marka kimliği devri
+
+- Onayda seçilecekler tarih görsel yönü, güzellik görsel yönü ve güzellik adı. Tarih marka adı sabit. Kullanıcı adları aday durumunda. Kullanıcı kararı yoksa güzellik `name` alanını boş ve `design_approved` alanlarını kapalı tut. [Adaylar](data/instagram_16a/profil_adaylari.json) · [Kimlik sözleşmesi](config/instagram_brands.json)
+- İnceleme dosyaları `16A_Marka_Kimlikleri.pdf` ile `16A_Tasarimlar_ve_30_Gun_Takvim.zip`. Pakette iki takvim CSV'si, 24 tasarım dosyası ve görsel hak kayıtları var. [Editoryal kurallar](INSTAGRAM_16A.md)
+- `python -m scripts.instagram_content_calendar --out çıktı` iki 30 günlük brif takvimini üretir. Kaynak adayının ilgili pasajını, lisansı ve görsel bağlamı onaylamadan fikri yayın kataloğuna alma. Taslakları henüz bir yayın koşusuna bağlama.
+- Üretim ön kontrolünde `REELS_EDITORIAL_REVIEW.json` içindeki `brand_identity` ve uzman görevlerini incele. Tarih kapak çıkışı `REELS_KAPAK.jpg`, güzellik normal taslak çıkışlarında marka paleti ve taslak kapak geçerlidir. Kilitli 15N hikâye ve mevcut MP4 onarımları kendi sunum yolunda kalır. [Tarih üretimi](scripts/auto_produce.py) · [Güzellik üretimi](scripts/beauty_production.py)
+- `python -m unittest discover -s tests` son yerel denetimde 279/279 geçti. Her yeni oturumda tam dal başıyla Graphify code-only eşleşmesini doğrula ve uygulama hedeflerini Git Grep ile kontrol et. Ücretli API, yeni GPU/medya koşusu, Instagram hesap açılışı, otomatik paylaşım, main birleşimi ve 16B için bu 16A devri yetki vermez.

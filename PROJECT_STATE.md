@@ -1,6 +1,6 @@
 # Proje durumu
 
-26 Kasım 2026. Türkçe tarih ve güzellik Reels taslakları için son doğrulanmış medya tabanı `26c3b2055ab856f5018bc9b850118c1d929b95d0`. Devralırken güncel `main` dalını esas al. Bu commit, aşağıdaki medya kanıtlarının üretildiği sürümdür.
+29 Kasım 2026. Etkin çalışma dalı `stage-15i-cinematic`. 15N.2'nin teknik kabulü `5a59a7b` medya tabanına dayanır. 16A kimlik entegrasyonu ve takvimleri `bac2051` ile kaydedildi. Logo, profil ve güzellik adı kararı kullanıcı onayı bekliyor. [16A durumuna git](#16a--instagram-marka-kimlikleri). Eski pilot sonuçları aşağıda kendi commit'leriyle kayıtlıdır.
 
 ## Korunan altyapı
 
@@ -532,3 +532,15 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 ## 15N.2 · Tam sinematik inceleme kopyaları
 
 29 Kasım 2026. İki tam Reels 64,63 ve 69,53 saniye olarak ayrı incelemeye sunuldu. Charon ve Sulafat AAC zaman damgaları ile önceki başarılı sahneler doğrulandı. 20 hikâye, 40 uzman ve 175 Registry kaydı korundu. Genel Yayın Yönetmeni üçer açılış arasından seçim yaptı. Markaya bağlı öğrenme kayıtları, Scene Director, Skill Router ve Video Kalite Laboratuvarı gelecek üretimlerde aynı değerlendirmeyi alır. Merak hedefi kullanıcı onayı için ayrıca açık. 16A beklemede. [Kalite ve karşılaştırma](CINEMATIC_15N2.md) · [Kanıt](CINEMATIC_15N2_EVIDENCE.json)
+
+
+
+## 16A · Instagram marka kimlikleri
+
+29 Kasım 2026. 15N.2 iki Reels teknik olarak kullanıcı tarafından kabul edildi. Görsel kalite, merak ve tutma hipotezleri ileride gerçek yayın gözlemleriyle değerlendirilecek. [15N.2 medya ve kalite](CINEMATIC_15N2.md)
+
+- Tarihin Bilinmeyen Gerçekleri adı ve Charon korundu. Güzellik için 10 ad ve 30 kullanıcı adı adayı hazırlandı, aday seçilmedi. Sulafat korundu. Kapak ve hikâye görselleri kullanıcı onayına kadar geçici Bakım Rehberi etiketini kullanır. [Adaylar](data/instagram_16a/profil_adaylari.json)
+- İki marka için ayrı profil, tipografi, renk, iki logo, iki profil fotoğrafı, iki Reels kapağı, iki hikâye örneği ve dört öne çıkan kapağı hazır. Kaynak ve hak bilgileri görsel paketle birlikte sunuldu. [Kimlik ve strateji](INSTAGRAM_16A.md)
+- İlk 30 gün her marka için 30 Reels konusu, 300 sessiz hikâye brifi ve başlangıç ölçüm planı içeriyor. Belgeler konu önerisidir, otomatik üretim kataloğundan ayrıdır. [Takvim kaynakları](data/instagram_16a/)
+- Genel Yayın Yönetmeni ve 18 uzman görevi marka kurallarına bağlandı. Tarih ve güzellik normal taslak girişlerinde kapak ve hikâye kimliği yerel olarak uygulanır. 40 ana uzman ve 175 Registry kaydı korundu. Marka ve dil katmanları ayrı, yalnız Türkçe Instagram taslak adaptörü açık. [Marka sözleşmesi](config/instagram_brands.json) · [Testler](tests/test_instagram_brand.py)
+- Yerel kalite koşusunda 279 Python testi geçti. Gerçek tasarım JPG ve PNG dosyaları üretildi. Ücretli API, GPU, Piper veya yeni model çağrısı yok. Onaylı videolar ve mevcut 20 hikâye yeniden üretilmedi. Instagram hesabı ve otomatik yayın kapalı. Sıradaki karar iki görsel yön ve güzellik adı için insan onayıdır. 16B beklemede.
