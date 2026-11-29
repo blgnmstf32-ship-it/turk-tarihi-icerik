@@ -298,3 +298,12 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 - `python -m scripts.instagram_content_calendar --out çıktı` iki 30 günlük brif takvimini üretir. Kaynak adayının ilgili pasajını, lisansı ve görsel bağlamı onaylamadan fikri yayın kataloğuna alma. Taslakları henüz bir yayın koşusuna bağlama.
 - Üretim ön kontrolünde `REELS_EDITORIAL_REVIEW.json` içindeki `brand_identity` ve uzman görevlerini incele. Tarih kapak çıkışı `REELS_KAPAK.jpg`, güzellik normal taslak çıkışlarında marka paleti ve taslak kapak geçerlidir. Kilitli 15N hikâye ve mevcut MP4 onarımları kendi sunum yolunda kalır. [Tarih üretimi](scripts/auto_produce.py) · [Güzellik üretimi](scripts/beauty_production.py)
 - `python -m unittest discover -s tests` son yerel denetimde 279/279 geçti. `python -m scripts.quality_checks` 262 medyasız testi kapsar. Her yeni oturumda tam dal başıyla Graphify code-only eşleşmesini doğrula ve uygulama hedeflerini Git Grep ile kontrol et. Ücretli API, yeni GPU/medya koşusu, Instagram hesap açılışı, otomatik paylaşım, main birleşimi ve 16B için bu 16A devri yetki vermez.
+
+
+## 16B · Instagram hesap bağlantısı ve yayın altyapısı
+
+29 Kasım 2026. Tarih için Arşiv Kapısı, güzellik için Bakım Akışı ve Bir Damla Merak adı onaylandı. Mevcut iki hesaba ait hedef kullanıcı adları ve profil içeriği marka yapılandırmasına işlendi. Hesap yazımı ve müsaitlik doğrulaması Instagram'ın düzenleme ekranını bekliyor. [Kurulum ve yayın adımları](INSTAGRAM_16B.md)
+
+- Yeni hesap açılmadı. Mevcut takipçi, gönderi ve medya dosyalarına dokunulmadı. 16B profil paketinde seçilen iki profil fotoğrafı, logolar ve kopyalanabilir profil metinleri bulunur.
+- Reels ve JPEG/MP4 hikâyeler için marka bazlı hesap kontrolü ve insan onaylı paket işleme eklendi. Salt okunur verify, yayınlanmamış prepare ve ayrıca izin verilen publish aşamaları ayrıdır. Yeniden denemede aynı Meta kapsayıcısı ve yayın durumu kullanılır.
+- GitHub'da marka ortamları, Meta uygulaması izinleri ve dosya sunucusu doğrulaması bekliyor. Her iki Meta bağlantısı verify ile görülmeden canlı çalışır kabul etme. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)

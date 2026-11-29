@@ -17,12 +17,15 @@ class InstagramBrandTests(unittest.TestCase):
     def test_independent_brand_contract_keeps_voice_and_approval_locks(self):
         history, beauty = identity("tarih"), identity("bakim")
         self.assertEqual(history["name"], "Tarihin Bilinmeyen Gerçekleri")
-        self.assertIsNone(beauty["name"])
-        self.assertEqual(beauty["name_status"], "pending_user_choice")
+        self.assertEqual(beauty["name"], "Bir Damla Merak")
+        self.assertEqual(beauty["name_status"], "fixed")
+        self.assertEqual((history["selected_design"]["mark"], beauty["selected_design"]["mark"]), ("arch", "wave"))
+        self.assertEqual((history["target_username"], beauty["target_username"]),
+                         ("tarihinbilinmeyengercekleri", "birdamlamerak"))
         self.assertEqual((history["voice"], beauty["voice"]), ("Charon", "Sulafat"))
         self.assertNotEqual(history["colors"], beauty["colors"])
         for brand, profile in (("tarih", history), ("bakim", beauty)):
-            self.assertEqual(profile["design_status"], "preview")
+            self.assertEqual(profile["design_status"], "approved")
             self.assertTrue(profile["human_review_required"])
             self.assertFalse(profile["auto_publish"])
             self.assertLessEqual(len(profiles()["brands"][brand]["languages"]["tr"]["bio"]), 150)

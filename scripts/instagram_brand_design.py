@@ -166,7 +166,7 @@ def wordmark(path, brand, kind, *, reverse=False):
         names = ("Tarihin Bilinmeyen", "Gerçekleri")
         size = 79
     else:
-        names = ("Bakım Rehberi",)
+        names = (spec["display_mark"],)
         size = 86
     for index, name in enumerate(names):
         draw.text((447, 148 + index * 91), name, font=face(spec, size, "title"), fill=text_color, anchor="lt")

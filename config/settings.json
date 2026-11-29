@@ -11,7 +11,7 @@
   "media_generation": "60-75s documentary Reels; 10-12 licensed or labeled visuals; Remotion and Three.js, FFmpeg, Turkish Gemini Charon only; 1080x1920; approval required",
   "history_policy": "Kaynaklı olguyu, tarihî yorumu, araştırma hipotezini ve efsaneyi açıkça ayır.",
   "production_version": "0.9",
-  "publishing_policy": "Manual owner approval mandatory; IG credentials missing",
+  "publishing_policy": "Explicit owner approval for the exact account and media batch; Meta authorization required",
   "video_duration_seconds": {
     "min": 60,
     "max": 75

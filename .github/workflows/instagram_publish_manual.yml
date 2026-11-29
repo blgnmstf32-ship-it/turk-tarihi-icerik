@@ -1,37 +1,127 @@
-name: Instagram yayın (SADECE açık insan onayıyla)
+name: Instagram owner-approved Reels and Stories
 on:
   workflow_dispatch:
     inputs:
+      action:
+        description: 'verify · read-only, prepare · upload unpublished containers, publish · owner approval'
+        required: true
+        default: verify
+        type: choice
+        options: [verify, prepare, publish]
+      brand:
+        description: 'Instagram brand account'
+        required: true
+        type: choice
+        options: [tarih, bakim]
+      approval_digest:
+        description: 'SHA-256 of the owner-reviewed approval JSON'
+        required: false
+        type: string
+      prepare_run:
+        description: 'Successful prepare run ID (publish only)'
+        required: false
+        type: string
       confirmed:
-        description: 'Yayın için I_APPROVE_THIS_POST yazılmalı'
-        required: true
+        description: 'I_APPROVE_THIS_POST (publish only)'
+        required: false
         type: string
-      public_video_url:
-        description: 'Onaylı MP4 dosyasının herkese açık HTTPS adresi'
-        required: true
-        type: string
+
 permissions:
   contents: read
+
+concurrency:
+  group: instagram-owner-batch-${{ inputs.brand }}
+  cancel-in-progress: false
+
 jobs:
-  publish-only-by-owner:
-    if: ${{ inputs.confirmed == 'I_APPROVE_THIS_POST' }}
+  account-batch:
+    if: >-
+      github.ref == 'refs/heads/stage-15i-cinematic' &&
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      (inputs.action != 'publish' || inputs.confirmed == 'I_APPROVE_THIS_POST')
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    environment: instagram-production
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      actions: read
+    environment: instagram-${{ inputs.brand }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
-      - name: Post explicitly approved media only
+      - run: python -m pip install -r requirements.txt
+      - name: Verify the source of the preparation artifact
+        if: inputs.action == 'publish'
         env:
-          IG_ALLOW_PUBLISH: ${{ inputs.confirmed }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          VIDEO_URL: ${{ inputs.public_video_url }}
+          PREPARE_RUN: ${{ inputs.prepare_run }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python -m scripts.instagram_publish --execute \
-            --url "$VIDEO_URL" \
-            --caption-file approval/caption.txt \
-            --approval-file approval/approved.json
+          python - <<'PY'
+          import os
+          import re
+          import requests
+
+          run_id = os.environ["PREPARE_RUN"]
+          if not re.fullmatch(r"[1-9][0-9]{0,19}", run_id):
+              raise SystemExit("A successful preparation run ID is required.")
+          repo = os.environ["GITHUB_REPOSITORY"]
+          response = requests.get(f"https://api.github.com/repos/{repo}/actions/runs/{run_id}",
+                                  headers={"Authorization": f'Bearer {os.environ["GITHUB_TOKEN"]}'},
+                                  timeout=15, allow_redirects=False)
+          if response.status_code != 200:
+              raise SystemExit("Could not verify the preparation run.")
+          run = response.json()
+          if (run["event"] != "workflow_dispatch" or run["conclusion"] != "success"
+                  or run["head_sha"] != os.environ["GITHUB_SHA"]
+                  or run["head_branch"] != "stage-15i-cinematic"
+                  or run["head_repository"]["full_name"] != repo
+                  or run["actor"]["login"] != os.environ["GITHUB_REPOSITORY_OWNER"]
+                  or run["path"] != ".github/workflows/instagram_publish_manual.yml"):
+              raise SystemExit("The preparation run does not match this owner-approved workflow commit.")
+          PY
+      - uses: actions/download-artifact@v4
+        if: inputs.action == 'publish'
+        with:
+          name: instagram-containers-${{ inputs.brand }}-${{ inputs.approval_digest }}
+          path: output/instagram-prepared
+          run-id: ${{ inputs.prepare_run }}
+          github-token: ${{ github.token }}
+      - name: Verify account or process an approved batch
+        env:
+          IG_ACTION: ${{ inputs.action }}
+          IG_BRAND: ${{ inputs.brand }}
+          IG_ALLOW_PUBLISH: ${{ inputs.confirmed }}
+          APPROVAL_DIGEST: ${{ inputs.approval_digest }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+        run: |
+          if [ "$IG_ACTION" = prepare ] && [ "$GITHUB_RUN_ATTEMPT" != 1 ]; then
+            echo "Use the original preparation receipt. Check any partial run before creating new containers."
+            exit 1
+          fi
+          python -m scripts.instagram_publish "$IG_ACTION" --brand "$IG_BRAND" \
+            --approval-digest "$APPROVAL_DIGEST" --receipt output/instagram-prepared/prepare.json \
+            --out "output/instagram/$IG_ACTION.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always() && inputs.action == 'prepare'
+        with:
+          name: instagram-containers-${{ inputs.brand }}-${{ inputs.approval_digest }}
+          path: output/instagram/prepare.json
+          if-no-files-found: ignore
+          retention-days: 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always() && inputs.action == 'publish'
+        with:
+          name: instagram-publication-${{ inputs.brand }}-${{ github.run_attempt }}
+          path: output/instagram/publish.json
+          if-no-files-found: ignore
+          retention-days: 14

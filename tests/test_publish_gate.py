@@ -14,3 +14,125 @@ class PublishGateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'approval.json';p.write_text(json.dumps({'approved_by_owner':True,'content_reviewed':True}))
             self.assertEqual(publish('https://example.org/video.mp4','caption',p,False)['published'],False)
+
+
+class ApprovedBatchTests(unittest.TestCase):
+    def setUp(self):
+        from hashlib import sha256
+        from scripts import instagram_publish as api
+        from unittest.mock import Mock
+
+        self.api = api
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = Path(self.tmp.name)
+        self.session = Mock()
+        self.client = api.MetaClient("tarih", {
+            "IG_PAGE_ID": "110", "IG_USER_ID": "220", "IG_EXPECTED_USERNAME": "example.user",
+            "IG_ACCESS_TOKEN": "sandbox-test", "IG_ACCOUNT_TYPE": "BUSINESS",
+        }, session=self.session)
+        self.sha = sha256(b"story bytes").hexdigest()
+        self.item = {"kind": "story_image", "sha256": self.sha,
+                     "url": f"https://media.example.com/review/{self.sha}.jpg", "caption": ""}
+        self.approval = {"brand": "tarih", "ig_user_id": "220", "approved_by_owner": True, "content_reviewed": True,
+                         "expires_at": "2090-01-01T00:00:00Z", "items": [self.item]}
+        self.digest = self.save_approval()
+
+    def save_approval(self):
+        from hashlib import sha256
+
+        raw = json.dumps(self.approval).encode()
+        (self.folder / "approval.json").write_bytes(raw)
+        return sha256(raw).hexdigest()
+
+    def responses(self, *objects):
+        from unittest.mock import Mock
+
+        self.session.request.side_effect = [Mock(status_code=200, json=Mock(return_value=data)) for data in objects]
+
+    def linked(self, *, handle="example.user", account_id="220"):
+        return {"instagram_business_account": {"id": account_id, "username": handle}}
+
+    def quota(self, used=4):
+        return {"data": [{"quota_usage": used, "config": {"quota_total": 100}}]}
+
+    def test_account_verification_is_read_only_and_handle_bound(self):
+        self.responses(self.linked(), self.quota())
+        result = self.client.verify()
+        self.assertTrue(result["account_link_verified"])
+        self.assertFalse(result["target_handle_active"])
+        self.assertEqual(result["available_api_posts"], 96)
+        self.assertTrue(all(call.args[0] == "GET" for call in self.session.request.call_args_list))
+        self.responses(self.linked(handle="tarihinbilinmeyengercekleri"), self.quota())
+        self.assertTrue(self.client.verify()["target_handle_active"])
+        self.responses(self.linked(account_id="221"))
+        with self.assertRaises(PermissionError):
+            self.client.verify()
+
+    def test_approval_binds_digest_media_host_account_and_expiry(self):
+        path = self.folder / "approval.json"
+        self.assertEqual(self.api.load_approval(path, self.digest, "tarih", "media.example.com"), self.approval)
+        for digest, brand, host in (("0"*64, "tarih", "media.example.com"),
+                                    (self.digest, "tarih", "unrelated.example.com"),
+                                    (self.digest, "bakim", "media.example.com")):
+            with self.assertRaises((PermissionError, ValueError)):
+                self.api.load_approval(path, digest, brand, host)
+        self.approval["expires_at"] = "2020-01-01T00:00:00Z"
+        expired = self.save_approval()
+        with self.assertRaises(PermissionError):
+            self.api.load_approval(path, expired, "tarih", "media.example.com")
+
+    def test_story_prepare_and_publish_same_container_can_resume(self):
+        from unittest.mock import Mock
+
+        self.responses(self.linked(), self.quota(), {"id": "350"})
+        check = Mock()
+        receipt = self.api.prepare_batch(self.client, self.approval, self.digest, self.folder / "prepare.json", check=check)
+        self.assertFalse(receipt["published"])
+        check.assert_called_once_with(self.item)
+        create = self.session.request.call_args
+        self.assertTrue(create.args[1].endswith("/220/media"))
+        self.assertEqual(create.kwargs["data"], {"media_type": "STORIES", "image_url": self.item["url"]})
+        self.responses(self.linked(), self.quota(), {"status_code": "FINISHED"}, {"id": "480"})
+        out = self.folder / "posted.json"
+        result = self.api.publish_batch(self.client, self.approval, self.digest, receipt, out, self.api.APPROVE)
+        self.assertTrue(result["complete"])
+        self.assertEqual(self.session.request.call_args.kwargs["data"], {"creation_id": "350"})
+        self.assertEqual(json.loads(out.read_text())["results"][0]["media_id"], "480")
+        self.session.reset_mock()
+        self.responses(self.linked(), self.quota(100), {"status_code": "PUBLISHED"})
+        self.api.publish_batch(self.client, self.approval, self.digest, receipt, out, self.api.APPROVE)
+        self.assertTrue(all(call.args[0] == "GET" for call in self.session.request.call_args_list))
+        self.assertEqual(json.loads(out.read_text())["results"][0]["status"], "previously_published")
+
+    def test_unconfirmed_wrong_review_and_non_business_stories_stop_before_network(self):
+        self.client.account_type = "CREATOR"
+        receipt = {"brand": "tarih", "account": "220", "approval_sha256": self.digest, "published": False,
+                   "containers": [{"id": "350", "sha256": self.sha}]}
+        with self.assertRaises(PermissionError):
+            self.api.publish_batch(self.client, self.approval, self.digest, receipt, self.folder / "out.json", "")
+        with self.assertRaises(PermissionError):
+            self.api.publish_batch(self.client, self.approval, "0"*64, receipt, self.folder / "out.json", self.api.APPROVE)
+        with self.assertRaises(PermissionError):
+            self.api.prepare_batch(self.client, self.approval, self.digest, self.folder / "out.json")
+        self.session.request.assert_not_called()
+
+    def test_reel_and_story_video_parameters(self):
+        url = "https://media.example.com/reel.mp4"
+        for kind, expected in (("reel", {"media_type": "REELS", "video_url": url, "caption": "review"}),
+                               ("story_video", {"media_type": "STORIES", "video_url": url})):
+            self.responses({"id": "351"})
+            self.client.create({"kind": kind, "url": url, "caption": "review"})
+            self.assertEqual(self.session.request.call_args.kwargs["data"], expected)
+
+    def test_media_download_rejects_changed_bytes(self):
+        from unittest.mock import MagicMock, Mock
+
+        response = MagicMock(status_code=200, headers={"Content-Type": "image/jpeg"})
+        response.iter_content.return_value = [b"other bytes"]
+        requester = Mock(get=Mock(return_value=response))
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            self.api.check_media(self.item, requester=requester)
+        response.iter_content.return_value = [b"story bytes"]
+        self.api.check_media(self.item, requester=requester)
+        self.assertFalse(requester.get.call_args.kwargs["allow_redirects"])

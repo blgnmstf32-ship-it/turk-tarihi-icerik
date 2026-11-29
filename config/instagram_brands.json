@@ -1,5 +1,5 @@
 {
-  "version": "16A.1",
+  "version": "16B.1",
   "platforms": {
     "instagram": {"draft_adapter": true, "cover": [1080, 1920], "story": [1080, 1920], "avatar": [1080, 1080], "cover_text_box": [104, 500, 970, 1430]},
     "facebook": {"draft_adapter": false},
@@ -10,7 +10,9 @@
     "tarih": {
       "voice": "Charon",
       "name": "Tarihin Bilinmeyen Gerçekleri",
-      "design_approved": false,
+      "design_approved": true,
+      "selected_design": {"label": "Arşiv Kapısı", "mark": "arch", "reverse": false},
+      "target_username": "tarihinbilinmeyengercekleri",
       "story_style": "archive",
       "colors": {"base": "#14242B", "surface": "#2C444B", "accent": "#E8C68C", "paper": "#F4EBDC", "ink": "#14242B"},
       "fonts": {"title": "DejaVuSerif.ttf", "body": "DejaVuSans.ttf"},
@@ -36,16 +38,18 @@
     },
     "bakim": {
       "voice": "Sulafat",
-      "name": null,
-      "design_approved": false,
+      "name": "Bir Damla Merak",
+      "design_approved": true,
+      "selected_design": {"label": "Bakım Akışı", "mark": "wave", "reverse": true},
+      "target_username": "birdamlamerak",
       "story_style": "studio",
       "colors": {"base": "#392C3D", "surface": "#694D62", "accent": "#F6C7BF", "paper": "#F8EDE7", "ink": "#392C3D"},
       "fonts": {"title": "DejaVuSans-Bold.ttf", "body": "DejaVuSans.ttf"},
       "languages": {"tr": {
         "preview_mark": "BAKIM REHBERİ",
-        "profile_name": "Cilt Bakımı ve Kozmetik",
+        "profile_name": "Bir Damla Merak | Cilt Bakımı",
         "search_terms": ["cilt bakımı", "kozmetik etiketleri", "bakım rutini", "ürün kullanımı"],
-        "bio": "Cilt bakımı ve kozmetik etiketleri\nÜrünü, dokuyu ve kullanım adımını yakın planda gör.\nKaynaklı, sade bakım rehberi.",
+        "bio": "Cilt bakımı ve kozmetik etiketleri\nÜrün dokusu ve uygulama, yakın planda.\nKaynaklı, sade bakım.",
         "promise": "Her Reels'te bir etiketi, dokuyu veya bakım adımını yakın planda anlaşılır kıl.",
         "cover_label": "BAKIMI YAKINDAN GÖR",
         "highlights": ["Başla", "Rutin", "Etiket", "Kaynaklar"]

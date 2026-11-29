@@ -1,6 +1,6 @@
 # Proje durumu
 
-29 Kasım 2026. Etkin çalışma dalı `stage-15i-cinematic`. 15N.2'nin teknik kabulü `5a59a7b` medya tabanına dayanır. 16A kimlik entegrasyonu ve takvimleri `bac2051` ile kaydedildi. Logo, profil ve güzellik adı kararı kullanıcı onayı bekliyor. [16A durumuna git](#16a--instagram-marka-kimlikleri). Eski pilot sonuçları aşağıda kendi commit'leriyle kayıtlıdır.
+29 Kasım 2026. Etkin çalışma dalı `stage-15i-cinematic`. 15N.2'nin teknik kabulü `5a59a7b` medya tabanına dayanır. 16A kimlik entegrasyonu ve takvimleri `bac2051` ile kaydedildi. Logo ve güzellik adı kullanıcı tarafından onaylandı. Meta hesap bağlantısı ve canlı doğrulama bekliyor. [16A durumuna git](#16a--instagram-marka-kimlikleri). Eski pilot sonuçları aşağıda kendi commit'leriyle kayıtlıdır.
 
 ## Korunan altyapı
 
@@ -544,3 +544,12 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 - İlk 30 gün her marka için 30 Reels konusu, 300 sessiz hikâye brifi ve başlangıç ölçüm planı içeriyor. Belgeler konu önerisidir, otomatik üretim kataloğundan ayrıdır. [Takvim kaynakları](data/instagram_16a/)
 - Genel Yayın Yönetmeni ve 18 uzman görevi marka kurallarına bağlandı. Tarih ve güzellik normal taslak girişlerinde kapak ve hikâye kimliği yerel olarak uygulanır. 40 ana uzman ve 175 Registry kaydı korundu. Marka ve dil katmanları ayrı, yalnız Türkçe Instagram taslak adaptörü açık. [Marka sözleşmesi](config/instagram_brands.json) · [Testler](tests/test_instagram_brand.py)
 - Tam yerel koşuda 279 Python testi geçti. Ayrı medyasız paket 262 test çalıştırır ve 17 medya testini tam pakete bırakır. Gerçek tasarım JPG ve PNG dosyaları üretildi. Ücretli API, GPU, Piper veya yeni model çağrısı yok. Onaylı videolar ve mevcut 20 hikâye yeniden üretilmedi. Instagram hesabı ve otomatik yayın kapalı. Sıradaki karar iki görsel yön ve güzellik adı için insan onayıdır. 16B beklemede.
+
+
+## 16B · Instagram hesap bağlantısı ve yayın altyapısı
+
+29 Kasım 2026. Tarih için Arşiv Kapısı, güzellik için Bakım Akışı ve Bir Damla Merak adı onaylandı. Mevcut iki hesaba ait hedef kullanıcı adları ve profil içeriği marka yapılandırmasına işlendi. Hesap yazımı ve müsaitlik doğrulaması Instagram'ın düzenleme ekranını bekliyor. [Kurulum ve yayın adımları](INSTAGRAM_16B.md)
+
+- Yeni hesap açılmadı. Mevcut takipçi, gönderi ve medya dosyalarına dokunulmadı. 16B profil paketinde seçilen iki profil fotoğrafı, logolar ve kopyalanabilir profil metinleri bulunur.
+- Reels ve JPEG/MP4 hikâyeler için marka bazlı hesap kontrolü ve insan onaylı paket işleme eklendi. Salt okunur verify, yayınlanmamış prepare ve ayrıca izin verilen publish aşamaları ayrıdır. Yeniden denemede aynı Meta kapsayıcısı ve yayın durumu kullanılır.
+- GitHub'da marka ortamları, Meta uygulaması izinleri ve dosya sunucusu doğrulaması bekliyor. Her iki Meta bağlantısı verify ile görülmeden canlı çalışır kabul etme. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
