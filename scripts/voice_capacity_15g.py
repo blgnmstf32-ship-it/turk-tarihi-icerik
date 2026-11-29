@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from time import perf_counter, sleep
 from uuid import uuid4
@@ -23,13 +24,14 @@ TARGETS = {
 USAGE_FIELDS = ("total_input_tokens", "total_output_tokens", "total_tokens")
 
 
-def take(topic, budget, folder, *, retry=False):
+def take(topic, budget, folder, *, retry=False, target_seconds=None, tempo_wpm=None):
     identifier = topic["id"]
     brand = topic["brand"]
     voice = {"tarih": "Charon", "bakim": "Sulafat"}[brand]
     script = "\n".join(beat["text"] for beat in topic["beats"])
+    target = TARGETS[identifier] if target_seconds is None else target_seconds
     result = {"id": identifier, "brand": brand, "model": gemini_tts.MODEL, "voice": voice,
-              "script_sha256": sha256(script.encode()).hexdigest(), "requested_seconds": TARGETS[identifier],
+              "script_sha256": sha256(script.encode()).hexdigest(), "requested_seconds": target,
               "api_calls": 0, "http_status": None, "usage": {}}
     request_id = uuid4().hex
     reservation = len(script.encode()) + len(gemini_tts.STYLE.encode()) + 512
@@ -47,9 +49,11 @@ def take(topic, budget, folder, *, retry=False):
             raise RuntimeError("invalid_transport")
         style = json["input"][0]["content"][0]["annotations"][0]
         style["style"] += (
-            f" Yaklaşık {TARGETS[identifier]} saniyelik doğal bir okuma yap. 60–75 saniye içinde kal."
+            f" Yaklaşık {target} saniyelik doğal bir okuma yap. 60–75 saniye içinde kal."
             " İlk kısa cümle ile hemen başla. Sonuna sessizlik ekleme."
         )
+        if tempo_wpm is not None:
+            style["style"] += f" Dakikada yaklaşık {tempo_wpm} kelime hedefle. Cümle arasında doğal kısa duraklar bırak."
         if retry:
             tempo = {"lewis-satranc-tasim-takim": 110, "ife-heykel-mum-kalip": 101}[identifier]
             style["style"] += (
@@ -77,6 +81,8 @@ def take(topic, budget, folder, *, retry=False):
         status = result["http_status"]
         result.update(status="duration_out_of_range" if isinstance(exc, ValueError) else
                       "provider_quota" if status == 429 else "provider_error")
+        if isinstance(exc, ValueError) and (span := re.search(r"([0-9]+\.[0-9]) saniye", str(exc))):
+            result["rejected_seconds"] = float(span[1])
         budget.finish(request_id, "unknown")
     else:
         filename = identifier + ".wav"

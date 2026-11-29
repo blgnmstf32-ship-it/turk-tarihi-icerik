@@ -38,3 +38,48 @@ jobs:
           name: 15n-provider-access
           path: output/15n-access/PROVIDER_ACCESS.json
           if-no-files-found: error
+
+  narration:
+    needs: provider-access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Restore shared Gemini TTS budget
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/editorial-llm.sqlite3
+            .cache/gemini-quota.sqlite3
+            .cache/gemini-voice
+          key: editorial-llm-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            editorial-llm-v1-
+      - name: Synthesize the two authored scripts under the shared free quota
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
+        run: python -m scripts.daily_15n_voice --out output/15n-voices --quota .cache/gemini-quota.sqlite3
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.cache/gemini-quota.sqlite3') != ''
+        with:
+          path: |
+            .cache/editorial-llm.sqlite3
+            .cache/gemini-quota.sqlite3
+            .cache/gemini-voice
+          key: editorial-llm-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 15n-approved-voices
+          path: |
+            output/15n-voices/*.wav
+            output/15n-voices/TTS_REPORT.json
+          if-no-files-found: error
+          retention-days: 14

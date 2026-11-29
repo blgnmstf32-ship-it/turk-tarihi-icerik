@@ -1,0 +1,373 @@
+{
+  "sources": {
+    "rosetta": [
+      "British Museum · Hieroglyphs sergi rehberi",
+      "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf",
+      "EA24, MÖ 196, üç yazı, iki dil, Reşid keşfi ve çözümleme bağlamı."
+    ],
+    "fda-spf": [
+      "FDA · Güneş koruyucu etiketi",
+      "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+      "ABD etiketinde SPF, geniş spektrum, suya dayanıklılık ve yenileme."
+    ]
+  },
+  "reels": [
+    {
+      "id": "rosetta-yazi-izleri-15n",
+      "brand": "tarih",
+      "title": "Reşit Taşı: Bir kararname nasıl okundu?",
+      "category": "Arkeoloji",
+      "hint": "Reşit Taşı, hiyeroglif, demotik, Yunanca, British Museum, kararname.",
+      "boundary": "Müze nesnesi ve yazı düzeni doğrulanır. Yeniden çizilen şemalar görsel canlandırmadır, yazıtın birebir transkripsiyonu değildir.",
+      "beats": [
+        {
+          "heading": "Tek taş, üç yazı",
+          "text": "Bu taş üç yazıyla konuşur.",
+          "art": "stone",
+          "asset": "front",
+          "focus": [
+            50,
+            42
+          ],
+          "visual_proof": "Üç yazı",
+          "source": "rosetta"
+        },
+        {
+          "heading": "Kararname",
+          "text": "Reşit Taşı, Mısır’da milattan önce yüz doksan altıda yazılmış bir rahipler kararnamesi taşıyor.",
+          "art": "date",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "MÖ 196",
+          "source": "rosetta"
+        },
+        {
+          "heading": "Üst bölüm",
+          "text": "Üstte hiyeroglifler görülür. Bugün bu bölümün bir kısmı eksik, çünkü taş bütünüyle korunmamış.",
+          "art": "upper",
+          "asset": "side",
+          "focus": [
+            49,
+            19
+          ],
+          "visual_proof": "Hiyeroglif",
+          "source": "rosetta"
+        },
+        {
+          "heading": "Orta bölüm",
+          "text": "Ortadaki işaretler demotik yazıdır. Bu da eski Mısır dilini yazmanın başka bir yoludur.",
+          "art": "middle",
+          "asset": "front",
+          "focus": [
+            50,
+            53
+          ],
+          "visual_proof": "Demotik",
+          "source": "rosetta"
+        },
+        {
+          "heading": "Alt bölüm",
+          "text": "Alttaki satırlar ise Yunanca. Aynı kararın tanınan bir dille yazılması karşılaştırma için bir başlangıç noktası sundu.",
+          "art": "lower",
+          "asset": "side",
+          "focus": [
+            51,
+            70
+          ],
+          "visual_proof": "Yunanca",
+          "source": "rosetta"
+        },
+        {
+          "heading": "İki dil",
+          "text": "Burada üç ayrı dil yok. Mısır dili iki farklı yazıyla, Yunanca ise kendi yazısıyla yer alıyor.",
+          "art": "compare",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Üç yazı · iki dil",
+          "source": "rosetta"
+        },
+        {
+          "heading": "Aynı karar",
+          "text": "Araştırmacılar tekrar eden adları ve ifadeleri yan yana koyabildi. Bu karşılaştırma, işaretlerin işlevini anlamaya yardım etti.",
+          "art": "reading",
+          "asset": "front",
+          "focus": [
+            52,
+            60
+          ],
+          "visual_proof": "Karşılaştırma",
+          "source": "rosetta"
+        },
+        {
+          "heading": "Keşif",
+          "text": "Taş, bin yedi yüz doksan dokuzda Mısır’ın Reşit kentinde bir kalenin çevresinde bulundu.",
+          "art": "site",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Reşit · 1799",
+          "source": "rosetta"
+        },
+        {
+          "heading": "Bir anahtar",
+          "text": "Yine de bütün işaretler bir anda çözülmedi. Metin başka yazıtlarla birlikte değerlendirildi ve çözüm yıllar içinde ilerledi.",
+          "art": "timeline",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Diğer yazıtlar",
+          "source": "rosetta"
+        },
+        {
+          "heading": "Nesne kaydı",
+          "text": "Bakarken üç bölümü ayırmayı dene. Müzenin nesne kaydı ve sergi rehberi, taşın hangi yazıları taşıdığını açıklıyor.",
+          "art": "archive",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "British Museum · EA24",
+          "source": "rosetta"
+        }
+      ]
+    },
+    {
+      "id": "spf-etiket-makro-15n",
+      "brand": "bakim",
+      "title": "Güneş koruyucuda sayı, kapsam ve talimat",
+      "category": "Cilt bakımı",
+      "hint": "SPF, geniş spektrum, UVA, UVB, güneş koruyucu, FDA.",
+      "boundary": "ABD etiket örnekleri ve genel güneş güvenliği. Ürün tavsiyesi, tıbbi vaat veya yerel mevzuat iddiası yok.",
+      "beats": [
+        {
+          "heading": "SPF süre değildir",
+          "text": "SPF sana süre vermez.",
+          "art": "bottle",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "SPF ≠ süre",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "Güneş yanığı",
+          "text": "ABD tipi bir güneş koruyucu etiketinde bu sayı, ürünün güneş yanığına karşı koruma düzeyini gösterir.",
+          "art": "number",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "SPF",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "Gündüz değişir",
+          "text": "Günün saati ve maruz kaldığın ışık değişebilir. Bu yüzden sayıyı, güneşte kalabileceğin saatler olarak okuma.",
+          "art": "clock",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Saat değil",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "İki ışın türü",
+          "text": "Geniş spektrum ibaresine ayrıca bak. ABD etiketinde bu ifade, hem UVA hem UVB ışınlarına karşı korumayı anlatır.",
+          "art": "spectrum",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "UVA + UVB",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "Suya dayanıklılık",
+          "text": "Suya dayanıklı ifadesi ise ürünün suyla karşılaşınca ne kadar süre test edildiğiyle ilgilidir.",
+          "art": "water",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Suya dayanıklı",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "Süre kutusu",
+          "text": "Bu ifade varsa etikette kırk ya da seksen dakika görürsün. Bunlar yüzme ve terlemeye ilişkin test süreleridir.",
+          "art": "forty",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "40 / 80 dk",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "Yenileme",
+          "text": "Gün içinde yenileme zamanını ürünün kullanım talimatından kontrol et. Yüzdükten veya terledikten sonra tekrar sürmek gerekebilir.",
+          "art": "renew",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Yenileme talimatı",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "Ek koruma",
+          "text": "Güneş koruyucu tek önlem değildir. Gölge, şapka ve örtücü giysiler de güneşten korunma planına girer.",
+          "art": "shade",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Gölge + giysi",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "Ambalajı sakla",
+          "text": "Ürünün saklama uyarısını da oku. Ambalajı aşırı sıcakta ve doğrudan güneş altında bırakmamak önemlidir.",
+          "art": "store",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Saklama uyarısı",
+          "source": "fda-spf"
+        },
+        {
+          "heading": "Üç kontrol",
+          "text": "Kısaca sayı, geniş spektrum ve kullanım talimatı. Satın aldığın ürünün kendi etiketindeki bilgileri birlikte kontrol et.",
+          "art": "check",
+          "asset": null,
+          "focus": null,
+          "visual_proof": "Sayı · kapsam · talimat",
+          "source": "fda-spf"
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "15n-tarih-01",
+      "brand": "tarih",
+      "title": "Taşta üst boşluk",
+      "text": "Kırık üst kenar nedeniyle hiyeroglif bölümünün tamamı korunmadı.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-02",
+      "brand": "tarih",
+      "title": "Bir kararın üç yazısı",
+      "text": "Reşit Taşı, aynı rahipler kararnamesini üç yazıyla kayda geçirir.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-03",
+      "brand": "tarih",
+      "title": "Demotik satırların yeri",
+      "text": "Demotik yazı, Reşit Taşı’nın orta bölümünde yer alır.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-04",
+      "brand": "tarih",
+      "title": "Altta Yunanca yazı",
+      "text": "Taşın alt bölümündeki Yunanca metin, yazıların karşılaştırılmasına yardımcı oldu.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-05",
+      "brand": "tarih",
+      "title": "İki dilin izi",
+      "text": "Hiyeroglif ve demotik, taş üstündeki Mısır dili metninin iki ayrı yazımıdır.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-06",
+      "brand": "tarih",
+      "title": "Tarihi verilen karar",
+      "text": "Rahiplerin kararı milattan önce yüz doksan altıda kayda geçirildi.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-07",
+      "brand": "tarih",
+      "title": "Kırık taşın adı",
+      "text": "Mısır’daki Reşit kentinin Avrupa dillerindeki adı Rosette, taşa adını verdi.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-08",
+      "brand": "tarih",
+      "title": "Kaleye yakın keşif",
+      "text": "Taş bin yedi yüz doksan dokuzda Reşit’te bir kale çalışması sırasında bulundu.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-09",
+      "brand": "tarih",
+      "title": "Koleksiyon numarası",
+      "text": "Müze rehberinde Reşit Taşı, EA24 nesne numarasıyla geçer.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-tarih-10",
+      "brand": "tarih",
+      "title": "Bir kralın dönemi",
+      "text": "Taştaki rahipler kararnamesi Beşinci Ptolemaios’un dönemine aittir.",
+      "source": "rosetta"
+    },
+    {
+      "id": "15n-bakim-01",
+      "brand": "bakim",
+      "title": "SPF saati göstermez",
+      "text": "SPF sayısı, güneşte kalabileceğin saatleri söylemez.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-02",
+      "brand": "bakim",
+      "title": "Yanık testindeki sayı",
+      "text": "ABD etiketindeki SPF, güneş yanığına karşı koruma düzeyini ifade eder.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-03",
+      "brand": "bakim",
+      "title": "Kapsamı ayrıca oku",
+      "text": "Geniş spektrum etiketi, UVA ve UVB ışınlarına karşı korumayı birlikte ifade eder.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-04",
+      "brand": "bakim",
+      "title": "Suya dayanıklılık süresi",
+      "text": "ABD tipi suya dayanıklı etiketinde kırk veya seksen dakikalık test süresi belirtilir.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-05",
+      "brand": "bakim",
+      "title": "Yüzmeden sonraki adım",
+      "text": "Yüzdüysen yenileme için kendi ürününün kullanım talimatına bak.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-06",
+      "brand": "bakim",
+      "title": "Tek önlem yeterli değil",
+      "text": "Güneşten korunurken gölge ve örtücü giysi de kullanılır.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-07",
+      "brand": "bakim",
+      "title": "Şişeyi gölgeye al",
+      "text": "Güneş koruyucu ambalajını doğrudan güneş ve aşırı sıcaktan koru.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-08",
+      "brand": "bakim",
+      "title": "Yüzde sprey uyarısı",
+      "text": "FDA, güneş koruyucu spreyin doğrudan yüze püskürtülmemesini söyler.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-09",
+      "brand": "bakim",
+      "title": "Ürün biçimi talimatı değiştirir",
+      "text": "Krem, sprey ve stick aynı uygulama biçimine sahip değildir. Etiketi oku.",
+      "source": "fda-spf"
+    },
+    {
+      "id": "15n-bakim-10",
+      "brand": "bakim",
+      "title": "Yenileme satırını bul",
+      "text": "Suya dayanıklılık ibaresi olsun ya da olmasın, ABD güneş koruyucu etiketlerinde yenileme talimatı bulunur.",
+      "source": "fda-spf"
+    }
+  ]
+}
