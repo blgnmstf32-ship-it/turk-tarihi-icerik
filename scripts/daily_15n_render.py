@@ -25,6 +25,8 @@ HISTORY_ART = ("tablet", "tablet", "tablet", "tablet", "trade", "tablet", "gate"
 REPAIR_STORIES = {f"15n-tarih-{index:02}" for index in (2, 3, 4, 5, 7, 8, 9)}
 BEAUTY_ART = ("sun", "flask", "calendar", "layers", "drop", "calendar", "dialog", "sun", "shelf", "flask")
 BEAUTY_REPAIR = {"s03": "wide", "s05": "track", "s07": "track", "s09": "wide"}
+FOLLOW_UP_REPAIR = {"tarih": dict.fromkeys(("s02", "s10"), "drift"),
+                    "bakim": dict.fromkeys(("s02", "s04", "s06", "s10"), "drift")}
 BEAUTY_SHOTS = ("macro", "motion", "motion", "science", "macro", "motion", "motion", "science", "macro", "motion")
 
 
@@ -130,7 +132,7 @@ def still(source, beat, index):
     return ImageOps.fit(image, SIZE, Image.Resampling.LANCZOS, centering=center)
 
 
-def graphic(art, label, brand, index, *, repaired=False):
+def graphic(art, label, brand, index, *, repaired=False, follow_up=False):
     history = brand == "tarih"
     ink = (35, 27, 22) if history else (50, 23, 43)
     lit = [(116, 79, 50), (106, 59, 73), (72, 73, 93), (77, 101, 105)][index % 4]
@@ -139,6 +141,8 @@ def graphic(art, label, brand, index, *, repaired=False):
                     "water": ((83, 116, 132), (23, 52, 63)),
                     "renew": ((141, 93, 73), (66, 35, 31)),
                     "store": ((89, 109, 91), (27, 58, 49))}[art]
+    if follow_up:
+        lit, ink = (100, 129, 107), (30, 57, 45)
     canvas = tint(lit, ink)
     draw = ImageDraw.Draw(canvas)
     gold = "#e5bd87" if history else "#f2ccbd"
@@ -200,7 +204,7 @@ def graphic(art, label, brand, index, *, repaired=False):
     return canvas
 
 
-def render_assets(brand, out, originals=None, *, repair_art=False):
+def render_assets(brand, out, originals=None, *, repair_art=False, follow_up=False):
     out.mkdir(parents=True, exist_ok=True)
     meter = Measurements(out / "ASSET_PERFORMANCE.json")
     approved = director._read(ASSETS)
@@ -216,7 +220,8 @@ def render_assets(brand, out, originals=None, *, repair_art=False):
         def prepare():
             if not source:
                 return graphic(beat["art"], beat["visual_proof"], brand, index,
-                               repaired=repair_art and f"s{index:02}" in BEAUTY_REPAIR)
+                               repaired=(repair_art or follow_up and brand == "bakim") and f"s{index:02}" in BEAUTY_REPAIR,
+                               follow_up=follow_up and brand == "bakim" and beat["art"] == "forty")
             original = original_dir / (source + ".jpg")
             if not original.exists():
                 subprocess.run(
@@ -285,6 +290,7 @@ def main():
     for arg in ("assets", "originals", "voices", "browser", "model", "resume-inspection", "resume-stories", "recheck-media"):
         parser.add_argument("--" + arg, type=Path)
     parser.add_argument("--repair-art", action="store_true")
+    parser.add_argument("--follow-up", action="store_true")
     args = parser.parse_args()
     if args.repair_art and args.brand != "bakim":
         parser.error("The reviewed art changes apply only to these four beauty shots")
@@ -294,7 +300,7 @@ def main():
     if not args.brand:
         parser.error("--brand is required")
     if args.step == "assets":
-        render_assets(args.brand, args.out, args.originals, repair_art=args.repair_art)
+        render_assets(args.brand, args.out, args.originals, repair_art=args.repair_art, follow_up=args.follow_up)
     elif args.step == "editorial":
         prepare_editorial(args.brand, args.out)
     else:
@@ -310,6 +316,10 @@ def main():
             if not args.recheck_media:
                 parser.error("A scoped art repair must use a measured prior MP4")
             selected["repair_motion"] = BEAUTY_REPAIR
+        if args.follow_up:
+            if not args.recheck_media:
+                parser.error("A follow-up repair requires the previous measured MP4")
+            selected["repair_motion"] = FOLLOW_UP_REPAIR[args.brand]
         args.topic = selected["topic"]["id"]
         args.depth_model = args.presentation = None
         return 0 if reel.run(args, profile=selected) else 1

@@ -15,13 +15,14 @@ permissions:
   actions: read
 
 env:
+  FOLLOW_UP: ${{ contains(github.event.head_commit.message, '[15n-follow-up]') }}
   RECHECK_MEDIA: ${{ contains(github.event.head_commit.message, '[15n-finalize]') }}
   REPAIR_STORIES: ${{ contains(github.event.head_commit.message, '[15n-stories-only]') }}
   VOICE_RUN_ID: ${{ inputs.voice_run_id || '46208737478' }}
 
 jobs:
   stories:
-    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic' && !contains(github.event.head_commit.message, '[15n-finalize]')
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == 'blgnmstf32-ship-it' && github.ref == 'refs/heads/stage-15i-cinematic' && !contains(github.event.head_commit.message, '[15n-finalize]') && !contains(github.event.head_commit.message, '[15n-follow-up]')
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:
@@ -85,6 +86,14 @@ jobs:
           github-token: ${{ github.token }}
           name: 15n-${{ matrix.brand }}-reel
           path: output/15n-preserved
+      - name: Restore exact prior inspected reels for the final scoped repair
+        if: env.FOLLOW_UP == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46225076049
+          github-token: ${{ github.token }}
+          name: 15n-${{ matrix.brand }}-reel
+          path: output/15n-preserved
       - name: Prepare existing CPU tools
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
@@ -99,6 +108,7 @@ jobs:
         run: |
           args=()
           if [ "$RECHECK_MEDIA" = true ] && [ "$BRAND" = bakim ]; then args=(--repair-art); fi
+          if [ "$FOLLOW_UP" = true ]; then args=(--follow-up); fi
           python -m scripts.daily_15n_render assets --brand "$BRAND" --out output/15n-input/assets "${args[@]}"
           model=output/15n-input/whisper
           mkdir -p "$model"
@@ -115,10 +125,11 @@ jobs:
           browser=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -n 1)
           test -x "$browser"
           flags=()
-          if [ "$RECHECK_MEDIA" = true ]; then
+          if [ "$RECHECK_MEDIA" = true ] || [ "$FOLLOW_UP" = true ]; then
             flags=(--recheck-media output/15n-preserved/15n-reel)
           fi
           if [ "$RECHECK_MEDIA" = true ] && [ "$BRAND" = bakim ]; then flags+=(--repair-art); fi
+          if [ "$FOLLOW_UP" = true ]; then flags+=(--follow-up); fi
           sudo unshare --net -- bash -euc '
             ip link set lo up
             test -z "$(ip route show default)"

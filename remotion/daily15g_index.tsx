@@ -9,7 +9,7 @@ const shot = z.object({
   id: z.string(), start: z.number(), end: z.number(), title: z.string(), proof: z.array(z.string()),
   image: z.string().nullable(), footage: z.string().nullable(), label: z.string(), credit: z.string(),
   rate: z.number(), layout: z.number(),
-  motion: z.enum(['push', 'reveal', 'track', 'wide', 'macro', 'native']).default('push'),
+  motion: z.enum(['push', 'reveal', 'track', 'wide', 'macro', 'native', 'drift']).default('push'),
   focus: z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]).default([50, 50]),
   layers: z.array(z.object({name: z.string(), travel: z.number().min(0).max(12)})).max(2).optional(),
   openingEffect: z.literal('lines-reveal').optional(),
@@ -44,12 +44,13 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, t
   const frame = useCurrentFrame();
   const motion = s.motion ?? 'push';
   const focus = s.focus ?? [50, 50];
-  const t = ease(frame / Math.max(1, s.end - s.start - 1));
+  const fraction = frame / Math.max(1, s.end - s.start - 1);
+  const t = motion === 'drift' ? fraction : ease(fraction);
   const zoom = {
     push: 1.12 + t * .34, reveal: 1.26 - t * .17, track: 1.18 + t * .14,
-    wide: 1.03 + t * .04, macro: 2.22 + t * .35, native: 1,
+    wide: 1.03 + t * .04, macro: 2.22 + t * .35, native: 1, drift: 1.20 + t * .15,
   }[motion];
-  const slide = motion === 'track' ? -42 + 84 * t : motion === 'macro' ? 145 - 160 * t : 0;
+  const slide = motion === 'track' ? -42 + 84 * t : motion === 'macro' ? 145 - 160 * t : motion === 'drift' ? -76 + 152 * t : 0;
   const rise = motion === 'macro' ? -120 + 105 * t : 0;
   const media: React.CSSProperties = {
     width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${focus[0]}% ${focus[1]}%`,
@@ -80,6 +81,10 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, t
           opacity: Math.min(1, Math.max(0, (frame - i * 11) / 12)), textShadow: '0 4px 19px #191012',
         }}>{point}</div>)}
       </AbsoluteFill>}
+    {motion === 'drift' && <AbsoluteFill style={{
+      background: `radial-gradient(ellipse 90% 105% at ${-32 + 164 * t}% 38%, ${palette.light}62, transparent 72%)`,
+      mixBlendMode: 'screen', pointerEvents: 'none',
+    }}/>}
     <AbsoluteFill style={{background: 'linear-gradient(to bottom,#0b0909a8 0%,transparent 22%,transparent 56%,#0b0909a0 70%,#0b0909f8 80%,#0b0909e8 89%,#0b09097a 100%)'}}/>
     {s.captionShade && <AbsoluteFill style={{background: 'linear-gradient(to bottom,transparent 63%,#100c0cb8 73%,#100c0ce8 84%,transparent 100%)'}}/>}
     {s.contextTitle && s.footage && <div dir="auto" style={{

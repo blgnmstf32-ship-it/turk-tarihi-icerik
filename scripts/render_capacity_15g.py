@@ -188,14 +188,37 @@ def render(props, assets, browser, output, log, span=None, *, legacy=False):
         subprocess.run(cmd,cwd=batch.ROOT,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=1000)
 
 
+def locate_cue_onset(video, cue, model):
+    """Independently recognize the start of an unmatched cue in the final mix."""
+    start = max(0, cue['start'] - .38)
+    duration = min(3.0, cue['end'] - start + .35)
+    if duration < .3:
+        return None
+    with TemporaryDirectory() as temporary:
+        audio = Path(temporary) / 'cue.wav'
+        subprocess.run(['ffmpeg','-nostdin','-v','error','-ss',str(start),'-i',str(video),'-t',str(duration),
+                        '-vn','-ac','1','-ar','16000','-c:a','pcm_s16le',str(audio)],check=True,timeout=20)
+        speech = transcribe(audio, model, '', hint='Türkçe konuşma.')
+    expected = tokens(cue['text'])
+    aligned = matches(expected, speech)
+    if 0 in aligned and len(aligned) >= min(2,len(expected)) and 0 <= aligned[0][0] <= 1:
+        return start + aligned[0][0]
+    return None
+
+
 def evidence(video, plan, captions, voice, state, model, speech=None):
     speech=transcribe(video,model,plan['topic']['id'],hint=plan.get('asr_hint')) if speech is None else speech
     raw=metrics(video,captions,model,timeline=True,transcript=speech)
     starts=matches(tokens(' '.join(cue['text'] for cue in captions)),speech)
     index=0
     offsets=[]
+    targeted=[]
     for cue,item in zip(captions,raw['cue_matches']):
         onset=starts[index][0] if index in starts else None
+        if onset is None and plan.get('asr_hint'):
+            onset=locate_cue_onset(video,cue,model)
+            if onset is not None:
+                targeted.append(round(cue['start'] * FPS))
         offset=None if onset is None else abs(onset-cue['start'])*1000
         if offset is not None:
             offsets.append(offset)
@@ -228,7 +251,7 @@ def evidence(video, plan, captions, voice, state, model, speech=None):
     result,_=lab.evaluate(plan,evidence=report,state=state)
     result['actual']={'subtitle_max_ms':max(offsets,default=None),'subtitle_measured':len(offsets),'caption_count':len(captions),
                       'mobile_measured':len(mobile),'cut_details':cuts,'unplanned_cuts':sorted(observed),'samples':samples,
-                      'cue_matches':raw['cue_matches'],'speech':raw['asr']}
+                      'cue_matches':raw['cue_matches'],'speech':raw['asr'],'targeted_acoustic_anchors':targeted}
     return result,speech
 
 
@@ -257,14 +280,23 @@ def combine_short_mobile_cues(cues, samples, shots):
         current, before = cues[i], cues[i-1]
         text = before['text'] + ' ' + current['text']
         if (len(current['text'].split()) != 1 or current['end']-current['start'] > .35
-                or abs(current['start']-before['end']) > .04 or len(text) > 48):
+                or abs(current['start']-before['end']) > .04):
             continue
         start, end = math.floor(before['start']*FPS), math.ceil(current['end']*FPS)
         if not any(s['start']<=start<end<=s['end'] for s in shots):
             continue
-        cues[i-1] = {**before,'text':text,'end':current['end'],
-                     'wordStarts':before['wordStarts']+current['wordStarts']}
-        del cues[i]
+        if len(text) <= 48:
+            cues[i-1] = {**before,'text':text,'end':current['end'],
+                         'wordStarts':before['wordStarts']+current['wordStarts']}
+            del cues[i]
+        else:
+            prefix, _, tail = before['text'].rpartition(' ')
+            anchor = before['wordStarts'][-1]
+            if not prefix or not before['start'] + .35 <= anchor < current['start'] or current['end']-anchor < .35:
+                continue
+            cues[i-1] = {**before,'text':prefix,'end':anchor,'wordStarts':before['wordStarts'][:-1]}
+            cues[i] = {**current,'text':tail+' '+current['text'],'start':anchor,
+                       'wordStarts':[anchor,*current['wordStarts']]}
         spans.append((start,end))
     return spans
 
@@ -446,7 +478,8 @@ def run(opts, *, profile=None):
         if (completed != plan or director._read(recheck/'TTS_TAKE.json') != take
                 or prior_licenses.keys() != licenses.keys() or not changed.issubset(may_change)):
             raise ValueError('Preserved media, scene boundaries, voice or attribution diverged')
-        observed = checked_frame_video(recheck/'INSPECTION_REQUIRED.mp4', length=duration)
+        resumed_mp4 = recheck/'INSPECTION_REQUIRED.mp4'
+        observed = checked_frame_video(resumed_mp4, length=duration)
         if observed['video_frames'] != cuts[-1] or observed['audio_codec'] != 'aac':
             raise ValueError('Preserved input has a different timebase or mix')
         previous = director._read(recheck/'PERFORMANCE.json')
@@ -496,7 +529,7 @@ def run(opts, *, profile=None):
                          'scope': 'scene_preparation'}
             batch.write(out/'CINEMATIC_EXECUTION.json', execution)
             if recheck:
-                copyfile(recheck/'INSPECTION_REQUIRED.mp4',final)
+                copyfile(resumed_mp4,final)
                 copyfile(recheck/'CINEMATIC_EXECUTION.json',out/'CINEMATIC_EXECUTION.json')
                 meter.measure('reuse_normalize_voice',normalize)
             else:
