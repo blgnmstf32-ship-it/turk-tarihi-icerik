@@ -1,6 +1,6 @@
 # Proje durumu
 
-30 Kasım 2026. Etkin çalışma dalı `stage-15i-cinematic`. 15N.2'nin teknik kabulü `5a59a7b` medya tabanına dayanır. 16A kimlik entegrasyonu ve takvimleri `bac2051` ile kaydedildi. Logo ve güzellik adı kullanıcı tarafından onaylandı. Tarih için Facebook Sayfası bağlantısı görüldü. Yeni Instagram kullanıcı adıyla canlı Meta API doğrulaması bekliyor. [16B durumu](#16b--instagram-hesap-bağlantısı-ve-yayın-altyapısı). Eski pilot sonuçları aşağıda kendi commit'leriyle kayıtlıdır.
+30 Kasım 2026. Etkin çalışma dalı `stage-15i-cinematic`. 15N.2'nin teknik kabulü `5a59a7b` medya tabanına dayanır. 16A kimlik entegrasyonu ve takvimleri `bac2051` ile kaydedildi. Logo ve güzellik adı kullanıcı tarafından onaylandı. Tarih için Facebook Sayfası ve güncel Instagram kullanıcı adı, GitHub Actions üzerinden canlı Meta API ile doğrulandı. [16B durumu](#16b--instagram-hesap-bağlantısı-ve-yayın-altyapısı). Eski pilot sonuçları aşağıda kendi commit'leriyle kayıtlıdır.
 
 ## Korunan altyapı
 
@@ -550,9 +550,9 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 
 30 Kasım 2026. Tarih için Arşiv Kapısı, güzellik için Bakım Akışı ve Bir Damla Merak adı onaylandı. Tarih için **Tarihin Bilinmeyen Gerçekleri** Facebook Sayfası oluşturuldu ve kullanıcının açtığı yeni Instagram hesabıyla bağlantı, Facebook'un Bağlı Hesaplar ekranında görüldü. Kullanıcı, tarih profilini tamamladığını ve kullanıcı adını `@tarihinbilinmeyen_gercekleri` yaptığını bildirdi. [Kurulum ve yayın adımları](INSTAGRAM_16B.md)
 
-- Tarihin yeni kullanıcı adı marka yapılandırmasına işlendi. Yeni adın bağlı Instagram kimliğiyle Meta API üzerinden eşleşmesi bekliyor. Güzellik hesabının eşlemesi ayrıca açık.
+- `instagram-tarih` ortamı `stage-15i-cinematic` dalına sınırlı. Facebook Sayfası üzerinden `@tarihinbilinmeyen_gercekleri` için `verify` geçti. Hesap ve kullanıcı adı eşleşti, 100 API yayın hakkı bulundu. [GitHub Actions doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46353331315)
 - Reels ve JPEG/MP4 hikâyeler için marka bazlı hesap kontrolü ve insan onaylı paket işleme eklendi. Salt okunur verify, yayınlanmamış prepare ve ayrıca izin verilen publish aşamaları ayrıdır. Yeniden denemede aynı Meta kapsayıcısı ve yayın durumu kullanılır.
-- GitHub'da marka ortamları, Meta uygulaması izinleri ve dosya sunucusu doğrulaması bekliyor. Her iki Meta bağlantısı verify ile görülmeden canlı çalışır kabul etme. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
+- Meta, tarih Sayfa anahtarı için bitiş tarihi göstermiyor. Veri erişim bitişi ayrı olarak 28 Şubat 2027, 07.24 (Türkiye) görünüyor. Güzellik hesabının Meta bağlantı doğrulaması, hikâyeler için işletme türü teyidi ve medya sunucusu doğrulaması bekliyor. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
 
 ### 16B · Facebook Sayfası gerektirmeyen yol
 

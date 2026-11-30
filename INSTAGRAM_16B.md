@@ -11,7 +11,7 @@ Profil fotoğrafları, profil adı ve biyografi 16B profil paketindedir. Güzell
 
 ## Meta ve GitHub bağlantısı
 
-Tarih için Facebook Sayfası yolu hazırdır. `instagram-tarih` ortamında `IG_AUTH_MODE=facebook_page` ve `IG_EXPECTED_USERNAME=tarihinbilinmeyen_gercekleri` kullan. Tarihe ait Sayfa ve bağlı Instagram kimliklerini, yetkilendirilen Sayfa hesabının Meta yanıtından al. Yeni hesaba ait token ve kimlikler korumalı ortama girildiğinde önce yalnız `verify` çalıştır. Yeni kullanıcı adıyla canlı API doğrulaması bekliyor.
+Tarih için Facebook Sayfası yolu canlı doğrulandı. `instagram-tarih` ortamı `stage-15i-cinematic` dalına sınırlı. `IG_AUTH_MODE=facebook_page`, `IG_EXPECTED_USERNAME=tarihinbilinmeyen_gercekleri` ve korumalı kimliklerle `verify` hesabın eşleştiğini ve 100 kullanılabilir yayın hakkı olduğunu gösterdi. Meta, Sayfa anahtarı için bitiş tarihi göstermedi. Veri erişim bitişi 28 Şubat 2027, 07.24 (Türkiye). [GitHub Actions doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46353331315)
 
 1. Her mevcut Instagram hesabını Meta tarafında kendi Facebook Sayfasıyla eşleştir. Hikâyeler için profesyonel **İşletme** hesabı gerekir. Reels için uygun profesyonel hesap yeterlidir. Entegrasyon mevcut Meta Graph rotasını, Instagram API with Facebook Login ile kullanır. [Meta · Facebook Login](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api)
 2. Meta uygulamasında uygun erişim seviyesini doğrula. Yayın için instagram_basic, instagram_content_publish ve pages_read_engagement kapsamlarını ver. Kullanıcının Sayfalarını listelemek için pages_show_list gerekir. Gerekli olduğunda Meta uygulamanın erişim ve Sayfa yayınlama yetkilendirmesi adımlarını gösterir. [Meta · yayın izinleri](https://developers.facebook.com/documentation/instagram-platform/content-publishing) · [Meta · Sayfa tokenı ve hesap kimliği](https://www.postman.com/meta/instagram/http-request/23987686-78137ba3-2f22-4f9d-a67d-b594e7c1df01)
@@ -27,7 +27,7 @@ Tarih için Facebook Sayfası yolu hazırdır. `instagram-tarih` ortamında `IG_
 
 İçerik takvimi bu iş akışını tetiklemez. Onaylı paketin işlenmesi otomatiktir. Mevcut medya yeniden render edilmez ve Instagram Insights ayrı kalır. [İş akışı](.github/workflows/instagram_publish_manual.yml) · [Python istemcisi](scripts/instagram_publish.py)
 
-Canlı Meta yetkilendirmesi, korumalı hesap ortamları ve bağlantı denetimleri hesap sahibinin erişimini bekliyor. Gerçek yayın onay bekliyor.
+Canlı Meta yetkilendirmesi ve bağlantı denetimi tarih için tamamlandı. Güzellik hesabının doğrulaması ile yayın önkoşulları bekliyor. Gerçek yayın onay bekliyor.
 
 ## Facebook Sayfası olmadan bağlantı
 
@@ -35,4 +35,4 @@ Mevcut profesyonel Instagram hesapları için, yeni Meta uygulamasında **Instag
 
 - Meta Geliştirici Paneli → **Use cases → Instagram API → API setup with Unified login**. Uygulama sahipliğini doğru portföye bağla. Meta geliştirme modunda kendi profesyonel hesabını **Instagram Tester** olarak davet etme ve kabul sonrası test tokenı üretme yolunu belgeler. Açık yayın yetkisi gereken tam entegrasyonda HTTPS OAuth dönüş adresi, Meta yapılandırması ve gereken erişim incelemeleri tamamlanır. [Meta · kurulum ve test tokenı](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started)
 - GitHub marka ortamında **IG_AUTH_MODE=unified** değişkenini ayarla. Meta işletme kimliği **IG_BUSINESS_ID**, mevcut profesyonel Instagram hesap kimliği **IG_USER_ID**, Meta'nın verdiği Business Integration System User erişim tokenı **IG_ACCESS_TOKEN** gizli değerleridir. **IG_EXPECTED_USERNAME** uygulamada doğrulanan mevcut kullanıcı adıdır. Unified Login, IG_PAGE_ID kullanmaz.
-- **verify** kipinde sistem GET /me ile tokenın işletme portföyünü, GET /me/assigned_instagram_accounts ile bu uygulamaya atanmış Instagram hesap kimliği ve kullanıcı adını, son olarak hesabın yayın kota uç noktasını denetler. Facebook Sayfası yolu varsayılan olarak ayrı tutulur. Canlı yetkilendirme, işletme portföyü bağlantısı ve iki hesap için GET doğrulaması henüz yapılmadı. [Meta · hesap kimlikleri](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started#instagram-account-ids)
+- **verify** kipinde sistem GET /me ile tokenın işletme portföyünü, GET /me/assigned_instagram_accounts ile bu uygulamaya atanmış Instagram hesap kimliği ve kullanıcı adını, son olarak hesabın yayın kota uç noktasını denetler. Facebook Sayfası yolu varsayılan olarak ayrı tutulur. Unified Login yoluyla canlı yetkilendirme ve GET doğrulaması bekliyor. [Meta · hesap kimlikleri](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started#instagram-account-ids)
