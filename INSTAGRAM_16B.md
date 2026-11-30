@@ -27,7 +27,7 @@ Tarih için Facebook Sayfası yolu canlı doğrulandı. `instagram-tarih` ortam�
 
 İçerik takvimi bu iş akışını tetiklemez. Onaylı paketin işlenmesi otomatiktir. Mevcut medya yeniden render edilmez ve Instagram Insights ayrı kalır. [İş akışı](.github/workflows/instagram_publish_manual.yml) · [Python istemcisi](scripts/instagram_publish.py)
 
-Canlı Meta yetkilendirmesi ve bağlantı denetimi tarih için tamamlandı. Bir Damla Merak için `instagram-bakim` ortamında `IG_EXPECTED_USERNAME=birdamlamerak.tr` kaydı, Meta yetkilendirmesi ve salt okunur `verify` bekliyor. Gerçek yayın onay bekliyor.
+Canlı Meta yetkilendirmesi ve bağlantı denetimi tarih için tamamlandı. Bir Damla Merak için `instagram-bakim` ortamında `IG_EXPECTED_USERNAME=birdamlamerak.tr` kaydı doğrulandı. Ayrı Bir Damla Merak uygulamasının Graph API Explorer denemesinde `pages_show_list` ve `instagram_basic` izinleri marka varlıklarıyla sınırlı. `GET /{ig-user-id}?fields=id,username` isteği `birdamlamerak.tr` döndürdü. `GET /me/accounts` boş döndü ve doğrudan Sayfa sorgusu Meta kod 100 ile `pages_read_engagement` izni istedi. GitHub Actions `verify`, Sayfa erişim anahtarı ve yayın kotası denetimi bekliyor. Gerçek yayın onay bekliyor.
 
 ## Facebook Sayfası olmadan bağlantı
 
