@@ -31,6 +31,23 @@ Bir Damla Merak için Graph API Explorer ve GitHub Actions `verify`, Facebook Sa
 
 Graph API Explorer testinde `instagram_content_publish` ve sonradan onaylanan `ads_read` için `GET /me/permissions` durumu `granted` görüldü. Sayfa ve Instagram seçimi Bir Damla Merak ve `@birdamlamerak.tr` ile sınırlıydı. `GET /{ig-user-id}/content_publishing_limit?fields=quota_usage,config` yeni kullanıcı anahtarıyla yine `OAuthException` kod 10 döndürdü. `GET /me/accounts?fields=id,tasks` boş liste verdi. Meta, yayın kapsayıcısı oluşturmak için bağlı Sayfada `CREATE_CONTENT` veya `MANAGE` görevi ister. Önceki İstatistikler atamasıyla bu görev doğrulanamadı. Bu testlerde reklam raporu veya web olayı işlenmedi, yeni anahtar GitHub'a kaydedilmedi ve yayın yapılmadı. [Meta kota gereksinimleri](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit) · [Meta içerik görevleri](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media)
 
+## Bir Damla Merak · Canlı yayın kotası
+
+1 Aralık 2026’da Meta Business Suite’te Sayfa sahibi oturumu doğrulandı. İşletme araçlarındaki kısmi erişimde yalnız Bir Damla Merak Facebook Sayfası için **İçerik** seçeneği açıldı. İstatistikler erişimi açık kaldı. Meta, bağlı `@birdamlamerak.tr` Instagram varlığında İçerik seçeneğini otomatik olarak açık ve düzenlenemez gösterdi. Instagram varlığına ayrı atama yapılmadı.
+
+Graph API Explorer v27.0’da Bir Damla Merak uygulaması ve görevi alan Facebook kullanıcısının anahtarı kullanıldı. `GET /me/permissions` çıktısında `pages_show_list`, `pages_read_engagement`, `instagram_basic`, `instagram_content_publish` ve `ads_read` izinleri `granted` döndü. Sayfanın `instagram_business_account{id,username}` alanı hedef kullanıcı adını doğruladı. `GET /me/accounts?fields=id,tasks` boş liste döndürdü. Bu nedenle `CREATE_CONTENT` görev kodu API listesinden doğrulanamadı.
+
+Bağlı Instagram Graph API hesap kimliğine `GET /{ig-user-id}/content_publishing_limit?fields=quota_usage,config` isteği başarıyla yanıtlandı.
+
+| Alan | Meta yanıtı |
+| --- | ---: |
+| Kullanım (`quota_usage`) | 0 |
+| Toplam kota (`quota_total`) | 100 |
+| Kota penceresi (`quota_duration`) | 86.400 saniye (24 saat) |
+| Kullanılabilir hak | 100 |
+
+Aynı gün `stage-15i-cinematic` dalındaki `57c186d` commit’iyle tetiklenen `verify` / `bakim` koşusu mevcut korumalı `IG_ACCESS_TOKEN` ile `RuntimeError` verdi. Günlük Meta hata kodunu veya hatanın oluştuğu uç noktayı göstermedi. Explorer’daki kullanıcı anahtarı GitHub ortamına aktarılmadı. Meta, Facebook Login ile kota sorgusu için Facebook kullanıcı erişim anahtarı belgeler. Bu oturumda yalnız `GET` sorguları çalıştı. Gerçek yayın ve otomatik yayın kapalı. [GitHub Actions koşusu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46515282122) · [Meta kota gereksinimleri](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit)
+
 ## Facebook Sayfası olmadan bağlantı
 
 Mevcut profesyonel Instagram hesapları için, yeni Meta uygulamasında **Instagram API with Unified Login** kullan. İki hesabın da sahibi telefonda erişimi olduğunu doğruladı. Bu yol Facebook Sayfası gerektirmez. Uygulama bir Meta işletme portföyüne ait olmalı ve mevcut Instagram hesapları Meta'nın izin ekranında ayrı ayrı seçilmelidir. Bu, yeni Instagram hesabı oluşturmaz. [Meta · Unified Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login)
