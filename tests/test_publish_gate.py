@@ -72,6 +72,53 @@ class ApprovedBatchTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.client.verify()
 
+    def api_quota_denial(self, *, code=10, message="(#10) Requires instagram_content_publish permission to manage the object"):
+        from unittest.mock import Mock
+
+        self.session.request.side_effect = [
+            Mock(status_code=200, json=Mock(return_value=self.linked())),
+            Mock(status_code=400, json=Mock(return_value={"error": {"code": code, "message": message}})),
+        ]
+
+    def test_cli_verify_reports_account_match_with_read_only_token(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+
+        self.api_quota_denial()
+        result = StringIO()
+        with (patch.object(self.api, "MetaClient", return_value=self.client),
+              patch.object(self.api.sys, "argv", ["instagram_publish", "verify", "--brand", "tarih"]),
+              redirect_stdout(result)):
+            self.assertEqual(self.api.main(), 0)
+        report = json.loads(result.getvalue())
+        self.assertTrue(report["account_link_verified"])
+        self.assertIsNone(report["available_api_posts"])
+        self.assertEqual(report["publishing_quota_status"], "permission_required")
+        self.assertEqual([call.args[0] for call in self.session.request.call_args_list], ["GET", "GET"])
+
+        self.api_quota_denial(code=190, message="Invalid OAuth access token")
+        with self.assertRaisesRegex(RuntimeError, "HTTP 400"):
+            self.client.verify(allow_missing_quota_permission=True)
+
+    def test_missing_quota_permission_blocks_prepare_and_publish(self):
+        from unittest.mock import Mock
+
+        self.api_quota_denial()
+        check = Mock()
+        out = self.folder / "receipt.json"
+        with self.assertRaisesRegex(RuntimeError, "requires content publishing permission"):
+            self.api.prepare_batch(self.client, self.approval, self.digest, out, check=check)
+        check.assert_not_called()
+
+        self.api_quota_denial()
+        receipt = {"brand": "tarih", "account": "220", "approval_sha256": self.digest, "published": False,
+                   "containers": [{"id": "350", "sha256": self.sha}]}
+        with self.assertRaisesRegex(RuntimeError, "requires content publishing permission"):
+            self.api.publish_batch(self.client, self.approval, self.digest, receipt, out, self.api.APPROVE)
+        self.assertFalse(out.exists())
+        self.assertTrue(all(call.args[0] == "GET" for call in self.session.request.call_args_list))
+
     def unified_client(self):
         return self.api.MetaClient("bakim", {
             "IG_AUTH_MODE": "unified", "IG_BUSINESS_ID": "330", "IG_USER_ID": "220",

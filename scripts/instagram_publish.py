@@ -121,6 +121,10 @@ def check_media(item, *, requester=requests, clock=time.monotonic):
         raise ValueError("Approved media bytes do not match the reviewed SHA-256")
 
 
+class PublishingQuotaPermissionError(RuntimeError):
+    """Meta requires content publishing permission to read the quota."""
+
+
 class MetaClient:
     def __init__(self, kind, env, *, session=None):
         self.brand = kind
@@ -153,6 +157,16 @@ class MetaClient:
         except requests.RequestException:
             raise RuntimeError(f"Meta {method} request failed. Check status before any retry.") from None
         if response.status_code != 200:
+            if (method == "GET" and route == f"{self.account_id}/content_publishing_limit"
+                    and response.status_code in {400, 403}):
+                try:
+                    payload = response.json()
+                except ValueError:
+                    payload = None
+                error = payload.get("error") if isinstance(payload, dict) else None
+                message = error.get("message") if isinstance(error, dict) and error.get("code") == 10 else None
+                if isinstance(message, str) and "Requires instagram_content_publish permission" in message:
+                    raise PublishingQuotaPermissionError("Meta requires content publishing permission to read the quota")
             raise RuntimeError(f"Meta {method} returned HTTP {response.status_code}. Check permissions and status.")
         try:
             result = response.json()
@@ -175,22 +189,28 @@ class MetaClient:
             raise RuntimeError("Meta did not return the assigned Instagram accounts")
         return next((row for row in accounts if isinstance(row, dict) and row.get("id") == self.account_id), {})
 
-    def verify(self):
+    def verify(self, *, allow_missing_quota_permission=False):
         account = self.authorized_account()
         handle = account.get("username")
         if account.get("id") != self.account_id or not isinstance(handle, str) or handle.lower() not in {
                 self.username, self.target}:
             raise PermissionError("Meta is linked to an unexpected Instagram account or handle")
-        rows = self.request("GET", f"{self.account_id}/content_publishing_limit",
-                            {"fields": "quota_usage,config"}).get("data", [])
+        result = {"brand": self.brand, "auth_mode": self.auth_mode, "account_link_verified": True,
+                  "handle_matched": True, "target_handle_active": handle.lower() == self.target,
+                  "business_type_declared_by_owner": self.account_type == "BUSINESS"}
+        try:
+            rows = self.request("GET", f"{self.account_id}/content_publishing_limit",
+                                {"fields": "quota_usage,config"}).get("data", [])
+        except PublishingQuotaPermissionError:
+            if not allow_missing_quota_permission:
+                raise
+            return {**result, "available_api_posts": None, "publishing_quota_status": "permission_required"}
         if len(rows) != 1:
             raise RuntimeError("Meta publishing quota unavailable")
         used, cap = rows[0].get("quota_usage"), rows[0].get("config", {}).get("quota_total")
         if type(used) is not int or type(cap) is not int or not 0 <= used <= cap:
             raise RuntimeError("Meta publishing quota response was invalid")
-        return {"brand": self.brand, "auth_mode": self.auth_mode, "account_link_verified": True, "handle_matched": True,
-                "target_handle_active": handle.lower() == self.target, "available_api_posts": cap - used,
-                "business_type_declared_by_owner": self.account_type == "BUSINESS"}
+        return {**result, "available_api_posts": cap - used}
 
     def create(self, item):
         kind = item["kind"]
@@ -292,7 +312,7 @@ def main():
     try:
         client = MetaClient(args.brand, os.environ)
         if args.action == "verify":
-            result = client.verify()
+            result = client.verify(allow_missing_quota_permission=True)
         else:
             if not hex_sha(args.approval_digest) or args.out is None:
                 raise ValueError("The approved batch digest and output are required")
