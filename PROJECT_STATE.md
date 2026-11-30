@@ -556,6 +556,8 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 
 - Bir Damla Merak Facebook Sayfası ve `@birdamlamerak.tr` eşleşmesi Graph API Explorer ve GitHub Actions `verify` ile doğrulandı. Ayrı Meta uygulamasında yalnız seçili Bir Damla Merak varlıkları için `pages_show_list`, `pages_read_engagement` ve `instagram_basic` yetkileri kullanıldı. Anahtar ve hesap kimlikleri GitHub'ın `instagram-bakim` ortamında saklanıyor. Meta, kota okuması için `instagram_content_publish` istiyor. Doğrulama raporunda kota `null`, durum `permission_required`. [GitHub Actions doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46461006258)
 
+- Son Meta testi. Bir Damla Merak uygulamasında `instagram_content_publish` Teste hazır. Yalnız `@birdamlamerak.tr` ve bağlı Bir Damla Merak Sayfası seçildi. `GET /me/permissions` kapsamı `granted` gösterdi. `content_publishing_limit`, hem kullanıcı hem Sayfa anahtarıyla `OAuthException` kod 10 döndürdü. Canlı kota doğrulaması bekliyor. GitHub `instagram-bakim` ortamındaki salt okunur yetki korunuyor. [Meta kota gereksinimleri](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit)
+
 ### 16B · Facebook Sayfası gerektirmeyen yol
 
 Unified Login, profesyonel hesapları Meta işletme portföyü üzerinden bağlayan diğer seçenektir. Salt okunur doğrulama doğru portföyü, atanmış hesap kimliğini, kullanıcı adını ve yayın kotasını kontrol eder. Tarih için eldeki Facebook Sayfası bağlantısı varsayılan doğrulama yoludur. Gerçek yayın kapalı. [Kurulum](INSTAGRAM_16B.md#facebook-sayfası-olmadan-bağlantı)
