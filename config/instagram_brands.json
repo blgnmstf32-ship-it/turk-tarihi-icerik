@@ -41,7 +41,7 @@
       "name": "Bir Damla Merak",
       "design_approved": true,
       "selected_design": {"label": "Bakım Akışı", "mark": "wave", "reverse": true},
-      "target_username": "birdamlamerak",
+      "target_username": "birdamlamerak.tr",
       "story_style": "studio",
       "colors": {"base": "#392C3D", "surface": "#694D62", "accent": "#F6C7BF", "paper": "#F8EDE7", "ink": "#392C3D"},
       "fonts": {"title": "DejaVuSans-Bold.ttf", "body": "DejaVuSans.ttf"},

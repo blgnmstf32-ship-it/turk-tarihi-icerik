@@ -5,9 +5,9 @@
 | Marka | Onaylı işaret | Hedef kullanıcı adı |
 | --- | --- | --- |
 | Tarihin Bilinmeyen Gerçekleri | Arşiv Kapısı | @tarihinbilinmeyen_gercekleri |
-| Bir Damla Merak | Bakım Akışı | @birdamlamerak |
+| Bir Damla Merak | Bakım Akışı | @birdamlamerak.tr |
 
-Profil fotoğrafları, profil adı ve biyografi 16B profil paketindedir. Güzellik hesabı için **Profili düzenle** ekranından mevcut kullanıcı adını al. Bildirilen yazım Türkçe bir karakter içeriyor. Hesap eşlemesinde Instagram’ın gösterdiği değeri kullan. Uygulamanın verdiği müsaitlik sonucuna göre yalnız onaylı hedef adı kaydet. Profil adı, biyografi ve profil fotoğrafını aynı hesapta düzenle. [Meta · IGUser alanları](https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/)
+Facebook Sayfasının **Bağlı Hesaplar** ekranı Bir Damla Merak için `@birdamlamerak.tr` hesabını doğruladı. Profil adı, biyografi ve Bakım Akışı profil fotoğrafı 16B profil paketindedir. Instagram profilindeki uygulamaları aynı kullanıcı adıyla doğrula. [Meta · IGUser alanları](https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/)
 
 ## Meta ve GitHub bağlantısı
 
@@ -27,7 +27,7 @@ Tarih için Facebook Sayfası yolu canlı doğrulandı. `instagram-tarih` ortam�
 
 İçerik takvimi bu iş akışını tetiklemez. Onaylı paketin işlenmesi otomatiktir. Mevcut medya yeniden render edilmez ve Instagram Insights ayrı kalır. [İş akışı](.github/workflows/instagram_publish_manual.yml) · [Python istemcisi](scripts/instagram_publish.py)
 
-Canlı Meta yetkilendirmesi ve bağlantı denetimi tarih için tamamlandı. Güzellik hesabının doğrulaması ile yayın önkoşulları bekliyor. Gerçek yayın onay bekliyor.
+Canlı Meta yetkilendirmesi ve bağlantı denetimi tarih için tamamlandı. Bir Damla Merak için `instagram-bakim` ortamında `IG_EXPECTED_USERNAME=birdamlamerak.tr` kaydı, Meta yetkilendirmesi ve salt okunur `verify` bekliyor. Gerçek yayın onay bekliyor.
 
 ## Facebook Sayfası olmadan bağlantı
 

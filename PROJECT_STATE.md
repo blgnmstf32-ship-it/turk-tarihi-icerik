@@ -552,7 +552,7 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 
 - `instagram-tarih` ortamı `stage-15i-cinematic` dalına sınırlı. Facebook Sayfası üzerinden `@tarihinbilinmeyen_gercekleri` için `verify` geçti. Hesap ve kullanıcı adı eşleşti, 100 API yayın hakkı bulundu. [GitHub Actions doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46353331315)
 - Reels ve JPEG/MP4 hikâyeler için marka bazlı hesap kontrolü ve insan onaylı paket işleme eklendi. Salt okunur verify, yayınlanmamış prepare ve ayrıca izin verilen publish aşamaları ayrıdır. Yeniden denemede aynı Meta kapsayıcısı ve yayın durumu kullanılır.
-- Meta, tarih Sayfa anahtarı için bitiş tarihi göstermiyor. Veri erişim bitişi ayrı olarak 28 Şubat 2027, 07.24 (Türkiye) görünüyor. Güzellik hesabının Meta bağlantı doğrulaması, hikâyeler için işletme türü teyidi ve medya sunucusu doğrulaması bekliyor. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
+- Meta, tarih Sayfa anahtarı için bitiş tarihi göstermiyor. Veri erişim bitişi ayrı olarak 28 Şubat 2027, 07.24 (Türkiye) görünüyor. Facebook, Bir Damla Merak Sayfasının `@birdamlamerak.tr` hesabına bağlı olduğunu gösterdi. Güzellik hesabı için GitHub ortam değişkeni, Meta API yetkilendirmesi ve salt okunur doğrulama bekliyor. Hikâyeler için işletme türü ve medya sunucusu ayrıca doğrulanacak. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
 
 ### 16B · Facebook Sayfası gerektirmeyen yol
 

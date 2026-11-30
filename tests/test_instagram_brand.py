@@ -21,7 +21,7 @@ class InstagramBrandTests(unittest.TestCase):
         self.assertEqual(beauty["name_status"], "fixed")
         self.assertEqual((history["selected_design"]["mark"], beauty["selected_design"]["mark"]), ("arch", "wave"))
         self.assertEqual((history["target_username"], beauty["target_username"]),
-                         ("tarihinbilinmeyen_gercekleri", "birdamlamerak"))
+                         ("tarihinbilinmeyen_gercekleri", "birdamlamerak.tr"))
         self.assertEqual((history["voice"], beauty["voice"]), ("Charon", "Sulafat"))
         self.assertNotEqual(history["colors"], beauty["colors"])
         for brand, profile in (("tarih", history), ("bakim", beauty)):
