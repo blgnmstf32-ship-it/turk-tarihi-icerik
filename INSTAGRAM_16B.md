@@ -27,7 +27,7 @@ Tarih için Facebook Sayfası yolu canlı doğrulandı. `instagram-tarih` ortam�
 
 İçerik takvimi bu iş akışını tetiklemez. Onaylı paketin işlenmesi otomatiktir. Mevcut medya yeniden render edilmez ve Instagram Insights ayrı kalır. [İş akışı](.github/workflows/instagram_publish_manual.yml) · [Python istemcisi](scripts/instagram_publish.py)
 
-Canlı Meta yetkilendirmesi ve GitHub bağlantı denetimi tarih için tamamlandı. Bir Damla Merak için Graph API Explorer'da `GET /{page-id}?fields=id,name,instagram_business_account{id,username}` isteği Facebook Sayfasıyla `birdamlamerak.tr` hesabının eşleştiğini doğruladı. `pages_show_list`, `pages_read_engagement` ve `instagram_basic` izinleri yalnız bu marka varlıklarıyla sınırlı. `instagram-bakim` ortamında `IG_EXPECTED_USERNAME=birdamlamerak.tr`, `IG_PAGE_ID` ve `IG_USER_ID` hazır. Sayfa erişim anahtarının `IG_ACCESS_TOKEN` olarak eklenmesi, GitHub Actions `verify` ve yayın kotası denetimi bekliyor. Gerçek yayın onay bekliyor.
+Bir Damla Merak için Graph API Explorer ve GitHub Actions `verify`, Facebook Sayfasının `birdamlamerak.tr` hesabına bağlı olduğunu doğruladı. `pages_show_list`, `pages_read_engagement` ve `instagram_basic` izinleri yalnız bu marka varlıklarıyla sınırlı. `instagram-bakim` ortamında Sayfa anahtarı `IG_ACCESS_TOKEN` olarak saklanıyor. Meta, `GET /{ig-user-id}/content_publishing_limit` isteği için `instagram_content_publish` izni istedi. Salt okunur `verify` hesap eşleşmesini raporladı ve kota için `available_api_posts: null`, `publishing_quota_status: permission_required` döndürdü. `prepare` ve `publish` için geçerli kota doğrulaması zorunlu. [GitHub Actions doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46461006258)
 
 ## Facebook Sayfası olmadan bağlantı
 
