@@ -125,6 +125,22 @@ class PublishingQuotaPermissionError(RuntimeError):
     """Meta requires content publishing permission to read the quota."""
 
 
+class MetaVerificationError(RuntimeError):
+    """A verification failure with diagnostic fields safe for Actions logs."""
+
+    def __init__(self, stage, reason, *, status=None, error=None):
+        self.diagnostic = {"stage": stage, "reason": reason}
+        if type(status) is int:
+            self.diagnostic["http_status"] = status
+        if isinstance(error, dict):
+            for key in ("code", "error_subcode"):
+                value = error.get(key)
+                if type(value) is int and 0 <= value < 10000000:
+                    self.diagnostic[key] = value
+        detail = f" (HTTP {status})" if type(status) is int else ""
+        super().__init__(f"Meta verification failed at {stage}: {reason}{detail}")
+
+
 class MetaClient:
     def __init__(self, kind, env, *, session=None):
         self.brand = kind
@@ -140,6 +156,7 @@ class MetaClient:
         if self.auth_mode not in {"facebook_page", "unified"}:
             raise ValueError("Unsupported Instagram authentication mode")
         self.api = META_UNIFIED if self.auth_mode == "unified" else META
+        self.facebook_user_token = env.get("IG_FACEBOOK_USER_TOKEN") if self.auth_mode == "facebook_page" else None
         if not self.token or not numeric_id(self.account_id):
             raise PermissionError("Configure the Instagram account ID and authorized Meta token")
         if self.auth_mode == "unified" and not numeric_id(self.business_id):
@@ -149,44 +166,59 @@ class MetaClient:
         if not re.fullmatch(r"[a-z0-9._]{1,30}", self.username):
             raise PermissionError("Confirm the existing Instagram handle in the protected brand environment")
 
-    def request(self, method, route, data=None):
+    def request(self, method, route, data=None, *, verification_stage=None):
+        token = self.token
+        api = self.api
+        if verification_stage and self.facebook_user_token:
+            token = self.facebook_user_token
+            api = META_UNIFIED  # Match the Graph version used to validate the Facebook user token.
         try:
             kwargs = {"params" if method == "GET" else "data": data}
-            response = self.session.request(method, f"{self.api}/{route}", allow_redirects=False, timeout=(8, 30),
-                                            headers={"Authorization": f"Bearer {self.token}"}, **kwargs)
+            response = self.session.request(method, f"{api}/{route}", allow_redirects=False, timeout=(8, 30),
+                                            headers={"Authorization": f"Bearer {token}"}, **kwargs)
         except requests.RequestException:
+            if verification_stage:
+                raise MetaVerificationError(verification_stage, "request_failed") from None
             raise RuntimeError(f"Meta {method} request failed. Check status before any retry.") from None
         if response.status_code != 200:
-            if (method == "GET" and route == f"{self.account_id}/content_publishing_limit"
-                    and response.status_code in {400, 403}):
+            if verification_stage:
                 try:
                     payload = response.json()
                 except ValueError:
                     payload = None
                 error = payload.get("error") if isinstance(payload, dict) else None
                 message = error.get("message") if isinstance(error, dict) and error.get("code") == 10 else None
-                if isinstance(message, str) and "Requires instagram_content_publish permission" in message:
+                if (verification_stage == "publishing_quota" and response.status_code in {400, 403}
+                        and isinstance(message, str) and "Requires instagram_content_publish permission" in message):
                     raise PublishingQuotaPermissionError("Meta requires content publishing permission to read the quota")
+                raise MetaVerificationError(verification_stage, "api_rejected", status=response.status_code, error=error)
             raise RuntimeError(f"Meta {method} returned HTTP {response.status_code}. Check permissions and status.")
         try:
             result = response.json()
         except ValueError:
+            if verification_stage:
+                raise MetaVerificationError(verification_stage, "invalid_json", status=response.status_code) from None
             raise RuntimeError(f"Meta {method} response is invalid") from None
         if not isinstance(result, dict) or "error" in result:
+            if verification_stage:
+                error = result.get("error") if isinstance(result, dict) else None
+                raise MetaVerificationError(verification_stage, "invalid_response", status=response.status_code, error=error)
             raise RuntimeError(f"Meta {method} did not confirm the operation")
         return result
 
     def authorized_account(self):
         if self.auth_mode == "facebook_page":
-            page = self.request("GET", self.page_id, {"fields": "instagram_business_account{id,username}"})
+            page = self.request("GET", self.page_id, {"fields": "instagram_business_account{id,username}"},
+                                verification_stage="page_link")
             return page.get("instagram_business_account") or {}
-        business = self.request("GET", "me", {"fields": "client_business_id"})
+        business = self.request("GET", "me", {"fields": "client_business_id"}, verification_stage="portfolio_link")
         if business.get("client_business_id") != self.business_id:
             raise PermissionError("Meta token belongs to an unexpected business portfolio")
-        assigned = self.request("GET", "me/assigned_instagram_accounts", {"fields": "id,username", "limit": 100})
+        assigned = self.request("GET", "me/assigned_instagram_accounts", {"fields": "id,username", "limit": 100},
+                                verification_stage="assigned_accounts")
         accounts = assigned.get("data")
         if not isinstance(accounts, list):
-            raise RuntimeError("Meta did not return the assigned Instagram accounts")
+            raise MetaVerificationError("assigned_accounts", "invalid_rows")
         return next((row for row in accounts if isinstance(row, dict) and row.get("id") == self.account_id), {})
 
     def verify(self, *, allow_missing_quota_permission=False):
@@ -197,20 +229,36 @@ class MetaClient:
             raise PermissionError("Meta is linked to an unexpected Instagram account or handle")
         result = {"brand": self.brand, "auth_mode": self.auth_mode, "account_link_verified": True,
                   "handle_matched": True, "target_handle_active": handle.lower() == self.target,
+                  "verification_credential": "facebook_user_secret" if self.facebook_user_token else "existing_secret",
                   "business_type_declared_by_owner": self.account_type == "BUSINESS"}
+        if self.facebook_user_token:
+            permissions = self.request("GET", "me/permissions", verification_stage="user_permissions").get("data")
+            if not isinstance(permissions, list):
+                raise MetaVerificationError("user_permissions", "invalid_rows")
+            granted = {row.get("permission") for row in permissions if isinstance(row, dict)
+                       and isinstance(row.get("permission"), str) and row.get("status") == "granted"}
+            required = {"instagram_basic", "instagram_content_publish", "pages_read_engagement"}
+            if not required <= granted:
+                raise MetaVerificationError("user_permissions", "missing_required_scopes")
+            result["granted_verification_scopes"] = sorted(granted & (required | {"pages_show_list", "ads_read", "ads_management"}))
         try:
             rows = self.request("GET", f"{self.account_id}/content_publishing_limit",
-                                {"fields": "quota_usage,config"}).get("data", [])
+                                {"fields": "quota_usage,config"}, verification_stage="publishing_quota").get("data")
         except PublishingQuotaPermissionError:
             if not allow_missing_quota_permission:
                 raise
             return {**result, "available_api_posts": None, "publishing_quota_status": "permission_required"}
-        if len(rows) != 1:
-            raise RuntimeError("Meta publishing quota unavailable")
-        used, cap = rows[0].get("quota_usage"), rows[0].get("config", {}).get("quota_total")
+        if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+            raise MetaVerificationError("publishing_quota", "missing_or_invalid_rows")
+        config = rows[0].get("config")
+        if not isinstance(config, dict):
+            raise MetaVerificationError("publishing_quota", "invalid_config")
+        used, cap = rows[0].get("quota_usage"), config.get("quota_total")
         if type(used) is not int or type(cap) is not int or not 0 <= used <= cap:
-            raise RuntimeError("Meta publishing quota response was invalid")
-        return {**result, "available_api_posts": cap - used}
+            raise MetaVerificationError("publishing_quota", "invalid_usage_or_total")
+        duration = config.get("quota_duration")
+        return {**result, "available_api_posts": cap - used, "quota_usage": used, "quota_total": cap,
+                "quota_duration_seconds": duration if type(duration) is int and duration > 0 else None}
 
     def create(self, item):
         kind = item["kind"]
@@ -329,6 +377,9 @@ def main():
                                        os.getenv("IG_ALLOW_PUBLISH"))
         print(json.dumps(result, ensure_ascii=False))
         return 0
+    except MetaVerificationError as exc:
+        print(json.dumps({"brand": args.brand, "action": args.action, **exc.diagnostic}), file=sys.stderr)
+        return 1
     except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
         # Do not emit exceptions that may contain secrets, URLs or operator-supplied data.
         print(f"Instagram {args.action} stopped ({type(exc).__name__}). Consult the protected configuration and receipt.",

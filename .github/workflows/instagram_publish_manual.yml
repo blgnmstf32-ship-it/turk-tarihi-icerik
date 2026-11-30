@@ -98,6 +98,7 @@ jobs:
           IG_ALLOW_PUBLISH: ${{ inputs.confirmed }}
           APPROVAL_DIGEST: ${{ inputs.approval_digest }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
           IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
           IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
           IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}

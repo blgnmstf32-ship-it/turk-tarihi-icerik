@@ -119,6 +119,43 @@ class ApprovedBatchTests(unittest.TestCase):
         self.assertFalse(out.exists())
         self.assertTrue(all(call.args[0] == "GET" for call in self.session.request.call_args_list))
 
+    def test_cli_verification_reports_numeric_meta_error_without_provider_message(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        from unittest.mock import Mock, patch
+
+        self.session.request.return_value = Mock(status_code=400, json=Mock(return_value={
+            "error": {"code": 190, "error_subcode": 463, "message": "sensitive-provider-message"},
+        }))
+        error = StringIO()
+        with (patch.object(self.api, "MetaClient", return_value=self.client),
+              patch.object(self.api.sys, "argv", ["instagram_publish", "verify", "--brand", "tarih"]),
+              redirect_stderr(error)):
+            self.assertEqual(self.api.main(), 1)
+        self.assertEqual(json.loads(error.getvalue()), {
+            "brand": "tarih", "action": "verify", "stage": "page_link", "reason": "api_rejected",
+            "http_status": 400, "code": 190, "error_subcode": 463,
+        })
+
+    def test_user_secret_verifies_with_get_and_keeps_media_credential(self):
+        client = self.api.MetaClient("tarih", {
+            "IG_PAGE_ID": "110", "IG_USER_ID": "220", "IG_EXPECTED_USERNAME": "example.user",
+            "IG_ACCESS_TOKEN": "mock-page-token", "IG_FACEBOOK_USER_TOKEN": "mock-user-token",
+        }, session=self.session)
+        required = ["instagram_basic", "instagram_content_publish", "pages_read_engagement"]
+        self.responses(self.linked(), {"data": [
+            {"permission": scope, "status": "granted"} for scope in required
+        ]}, self.quota(), {"id": "351"})
+        result = client.verify()
+        self.assertEqual(result["verification_credential"], "facebook_user_secret")
+        self.assertEqual(result["granted_verification_scopes"], sorted(required))
+        for call in self.session.request.call_args_list:
+            self.assertEqual(call.args[0], "GET")
+            self.assertTrue(call.args[1].startswith(self.api.META_UNIFIED + "/"))
+            self.assertEqual(call.kwargs["headers"]["Authorization"], "Bearer mock-user-token")
+        client.create(self.item)
+        self.assertEqual(self.session.request.call_args.kwargs["headers"]["Authorization"], "Bearer mock-page-token")
+
     def unified_client(self):
         return self.api.MetaClient("bakim", {
             "IG_AUTH_MODE": "unified", "IG_BUSINESS_ID": "330", "IG_USER_ID": "220",
