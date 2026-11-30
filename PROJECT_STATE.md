@@ -554,7 +554,7 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 - Reels ve JPEG/MP4 hikâyeler için marka bazlı hesap kontrolü ve insan onaylı paket işleme eklendi. Salt okunur verify, yayınlanmamış prepare ve ayrıca izin verilen publish aşamaları ayrıdır. Yeniden denemede aynı Meta kapsayıcısı ve yayın durumu kullanılır.
 - Meta, tarih Sayfa anahtarı için bitiş tarihi göstermiyor. Veri erişim bitişi ayrı olarak 28 Şubat 2027, 07.24 (Türkiye) görünüyor. Hikâyeler için işletme türü ve medya sunucusu ayrıca doğrulanacak. Otomatik takvim ve gerçek yayın kapalı. [İş akışı](.github/workflows/instagram_publish_manual.yml)
 
-- Bir Damla Merak Facebook Sayfası `@birdamlamerak.tr` hesabına bağlı. `instagram-bakim` ortamında `IG_EXPECTED_USERNAME=birdamlamerak.tr` doğrulandı. Ayrı Bir Damla Merak Meta uygulamasında yalnız bu iki varlık için `pages_show_list` ve `instagram_basic` yetkilendirildi. Graph API Explorer, Instagram hesabına doğrudan GET isteğinde beklenen kullanıcı adını döndürdü. `GET /me/accounts` boş döndü ve doğrudan Facebook Sayfası sorgusu `pages_read_engagement` izni istedi. GitHub Actions `verify`, Sayfa erişim anahtarı ve yayın kotası denetimi bekliyor.
+- Bir Damla Merak Facebook Sayfası ve `@birdamlamerak.tr` eşleşmesi Graph API Explorer'da doğrudan Sayfa GET isteğiyle doğrulandı. Ayrı Bir Damla Merak Meta uygulamasında `pages_show_list`, `pages_read_engagement` ve `instagram_basic` izinleri seçili Facebook Sayfası ve Instagram hesabıyla sınırlı. GitHub `instagram-bakim` ortamında `IG_EXPECTED_USERNAME=birdamlamerak.tr`, `IG_PAGE_ID` ve `IG_USER_ID` doğrulandı. `IG_ACCESS_TOKEN` ve GitHub Actions `verify` çalıştırması bekliyor.
 
 ### 16B · Facebook Sayfası gerektirmeyen yol
 
