@@ -563,3 +563,11 @@ Son Actions koşusu 46226264557'de her değiştirilen kare kendi aralığıyla e
 ### 16B · Facebook Sayfası gerektirmeyen yol
 
 Unified Login, profesyonel hesapları Meta işletme portföyü üzerinden bağlayan diğer seçenektir. Salt okunur doğrulama doğru portföyü, atanmış hesap kimliğini, kullanıcı adını ve yayın kotasını kontrol eder. Tarih için eldeki Facebook Sayfası bağlantısı varsayılan doğrulama yoludur. Gerçek yayın kapalı. [Kurulum](INSTAGRAM_16B.md#facebook-sayfası-olmadan-bağlantı)
+
+## 16B.1 · İlk yayın incelemesi ve canlı doğrulama
+
+1 Aralık 2026. Tarih için GitHub Actions `verify`, mevcut korumalı bağlantıyla hedef kullanıcı adını ve Instagram hesap kimliğinin yapılandırmadaki değerle eşleştiğini doğruladı. Kota 24 saatte 0/100 kullanımdır. [Tarih doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46520765841)
+
+Bir Damla Merak'ta ilk Sayfa bağlantısı GET isteği HTTP 401, Meta kodu 190 ve alt kodu 467 döndürdü. Mevcut Sayfa anahtarı artık geçersiz. Önceki Graph API Explorer kullanıcı anahtarıyla canlı kota 0/100 dönmüştü. Kullanıcı anahtarını ayrı korumalı ortam sırrından kullanma yolu eklendi. Yeni anahtarın eklenmesi, kesin bitiş süresi ve GitHub üzerinden başarılı güzellik kotası doğrulaması bekliyor. [Bakım teşhisi](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46520741209) · [Meta hata kodları](https://developers.facebook.com/docs/graph-api/guides/error-handling)
+
+2 onaylı 15N.2 Reels baytları ve 20 özgün hikâye PNG'si kendi SHA-256 kayıtlarıyla eşleşti. JPEG hikâye kopyaları, kapak kareleri, açıklamalar, atıflar ve ilk uygun günün önerilen saatleri kullanıcı incelemesi için hazırlandı. Yerel TLS testinde 22 yayın dosyasının MIME türü ve SHA-256'sı doğrulandı. GitHub ortamlarında `IG_MEDIA_HOST` ve `IG_ACCOUNT_TYPE` eksik olduğundan gerçek aktarım sunucusu ve Stories için İşletme türü henüz doğrulanmadı. Gerçek yayın ve otomatik yayın kapalı. [16B.1 iş akışı ve medya](INSTAGRAM_16B.md#16b1--ilk-yayın-paketinin-incelemesi)

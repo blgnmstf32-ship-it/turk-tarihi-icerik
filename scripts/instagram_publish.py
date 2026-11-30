@@ -151,12 +151,12 @@ class MetaClient:
         self.username = env.get("IG_EXPECTED_USERNAME", "").lower()
         self.target = profiles()["brands"][kind]["target_username"]
         self.account_type = env.get("IG_ACCOUNT_TYPE", "")
-        self.token = env.get("IG_ACCESS_TOKEN")
         self.session = session or requests.Session()
         if self.auth_mode not in {"facebook_page", "unified"}:
             raise ValueError("Unsupported Instagram authentication mode")
-        self.api = META_UNIFIED if self.auth_mode == "unified" else META
         self.facebook_user_token = env.get("IG_FACEBOOK_USER_TOKEN") if self.auth_mode == "facebook_page" else None
+        self.token = self.facebook_user_token or env.get("IG_ACCESS_TOKEN")
+        self.api = META_UNIFIED if self.auth_mode == "unified" or self.facebook_user_token else META
         if not self.token or not numeric_id(self.account_id):
             raise PermissionError("Configure the Instagram account ID and authorized Meta token")
         if self.auth_mode == "unified" and not numeric_id(self.business_id):
@@ -167,15 +167,10 @@ class MetaClient:
             raise PermissionError("Confirm the existing Instagram handle in the protected brand environment")
 
     def request(self, method, route, data=None, *, verification_stage=None):
-        token = self.token
-        api = self.api
-        if verification_stage and self.facebook_user_token:
-            token = self.facebook_user_token
-            api = META_UNIFIED  # Match the Graph version used to validate the Facebook user token.
         try:
             kwargs = {"params" if method == "GET" else "data": data}
-            response = self.session.request(method, f"{api}/{route}", allow_redirects=False, timeout=(8, 30),
-                                            headers={"Authorization": f"Bearer {token}"}, **kwargs)
+            response = self.session.request(method, f"{self.api}/{route}", allow_redirects=False, timeout=(8, 30),
+                                            headers={"Authorization": f"Bearer {self.token}"}, **kwargs)
         except requests.RequestException:
             if verification_stage:
                 raise MetaVerificationError(verification_stage, "request_failed") from None

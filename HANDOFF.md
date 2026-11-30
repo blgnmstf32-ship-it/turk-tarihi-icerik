@@ -312,3 +312,10 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 - GitHub’daki mevcut `instagram-bakim` anahtarıyla `verify` koşusu `RuntimeError` ile durdu. İş akışı Meta hata kodunu yazmadı. Korumalı anahtar değiştirilmedi. [16B uygulama kaydı](INSTAGRAM_16B.md#bir-damla-merak--canlı-yayın-kotası) · [GitHub Actions doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46515282122)
 
 **Unified Login devri.** Bu yol seçilen marka için işletme portföyü sahibi bağlantısı, Instagram hesabı ataması ve ayrı token gerektirir. GitHub marka ortamında `IG_AUTH_MODE=unified` ve `IG_BUSINESS_ID` tanımlanır. Güzellik hesabının Unified Login doğrulaması bekliyor. [Kurulum](INSTAGRAM_16B.md#facebook-sayfası-olmadan-bağlantı)
+
+## 16B.1 · Canlı doğrulama ve inceleme paketi devri
+
+- [Tarih koşusu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46520765841) hedefi ve hesap kimliği eşleşmesini doğruladı. 24 saatte 100 hak mevcut. Tarih anahtarını veya mevcut marka bağlantısını değiştirme.
+- [Bir Damla Merak teşhis koşusu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46520741209) `page_link` adımında HTTP 401 / Meta 190 / 467 gördü. Başarılı kullanıcı yetkilendirmesine ait Facebook User anahtarını Meta Access Token Debugger'da tür, geçerlilik, kapsamlar ve bitiş açısından doğrula. Ayrı `IG_FACEBOOK_USER_TOKEN` değeri için yalnız `instagram-bakim` ortamının Secret alanını kullan. Ardından yalnız `verify` / `bakim` çalıştır ve taze hesabı/kotayı doğrula.
+- İki markanın önizleme ve medya paketi hazırlanmış durumda. 2 MP4 ve 20 PNG kaynak özetleriyle eşleşti. JPG hikâyeler API biçimine dönüştürüldü. Yerel TLS/özet denetimi geçti. Gerçek medya sunucusunda 22 dosya bütünlüğünü ve iki hesabın İşletme türünü doğrula. [16B.1 ayrıntıları](INSTAGRAM_16B.md#16b1--ilk-yayın-paketinin-incelemesi)
+- İlk yayın için yeni kullanıcı onayı, erişilebilir tarih görsel atıfları ve hedef medya adresleri gerekir. İnceleme manifesti canlı onay dosyası değildir. Otomasyon ve gerçek yayın çağrılarından önce dur.

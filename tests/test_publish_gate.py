@@ -137,7 +137,7 @@ class ApprovedBatchTests(unittest.TestCase):
             "http_status": 400, "code": 190, "error_subcode": 463,
         })
 
-    def test_user_secret_verifies_with_get_and_keeps_media_credential(self):
+    def test_user_secret_verifies_with_get_and_is_reused_by_media_client(self):
         client = self.api.MetaClient("tarih", {
             "IG_PAGE_ID": "110", "IG_USER_ID": "220", "IG_EXPECTED_USERNAME": "example.user",
             "IG_ACCESS_TOKEN": "mock-page-token", "IG_FACEBOOK_USER_TOKEN": "mock-user-token",
@@ -154,7 +154,7 @@ class ApprovedBatchTests(unittest.TestCase):
             self.assertTrue(call.args[1].startswith(self.api.META_UNIFIED + "/"))
             self.assertEqual(call.kwargs["headers"]["Authorization"], "Bearer mock-user-token")
         client.create(self.item)
-        self.assertEqual(self.session.request.call_args.kwargs["headers"]["Authorization"], "Bearer mock-page-token")
+        self.assertEqual(self.session.request.call_args.kwargs["headers"]["Authorization"], "Bearer mock-user-token")
 
     def unified_client(self):
         return self.api.MetaClient("bakim", {
