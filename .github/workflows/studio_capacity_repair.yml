@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        topic: [kultepe-kil-borc-kaydi, ife-heykel-mum-kalip, firca-kurutma-duzeni, goz-makyaji-aplikatoru]
+        topic: [kultepe-kil-borc-kaydi, ife-heykel-mum-kalip]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,7 +43,7 @@ jobs:
           run-id: 46111381101
           name: verified-15g-free-narration
           path: output/voices
-      - name: Prepare the existing media toolchain and source assets
+      - name: Prepare the existing media toolchain
         env:
           TOPIC: ${{ matrix.topic }}
         run: |
@@ -66,7 +66,7 @@ jobs:
             curl --fail --silent --show-error --retry 2 --location "$base/$model_file" -o "$model/$model_file"
           done
           printf '%s  %s\n' "$checksum" "$model/model.bin" | sha256sum -c
-          python -m scripts.render_capacity_15g --topic "$TOPIC" --assets output/assets --fetch-assets
+          mkdir -p output/assets # Untouched source scenes are carried by the archived MP4.
       - name: Repair and remeasure the preserved MP4 without network
         env:
           TOPIC: ${{ matrix.topic }}

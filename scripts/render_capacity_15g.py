@@ -398,7 +398,7 @@ def visual_repairs(shots, result):
 
 
 def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log,
-            *, legacy=False, picture=None, source_cues=None, replace_visuals=False):
+            *, legacy=False, picture=None, source_cues=None, replace_visuals=False, reviewed_assets=None):
     picture = picture or {}
     cues=props['captions']
     measured=result['actual']
@@ -440,7 +440,12 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
                 replacement = {**replacement, 'image': None, 'footage': None,
                                'label': 'TEMSİLÎ ŞEMA', 'credit': 'Kaynaklar ekte',
                                'diagram': plan['topic']['id']}
-            shots = [replacement if shot['id'] == s['id'] else shot for shot in props['shots']]
+            elif reviewed_assets is not None and (asset := replacement['image'] or replacement['footage']):
+                local = assets / asset
+                if not local.is_file() or batch.digest(local) != reviewed_assets[asset]['delivered_sha256']:
+                    raise ValueError('A redrawn scene still needs its verified source asset')
+            shots = [replacement] if replace_visuals else [
+                replacement if shot['id'] == s['id'] else shot for shot in props['shots']]
             render({**props, 'shots': shots, 'captions': new_cues}, assets, browser, clip, log, (start, end))
             renderers.add('Remotion')
         clips.append((start,end,clip))
@@ -560,18 +565,14 @@ def run(opts, *, profile=None):
                    visual_reference=profile['reference'] if profile else None)
     if verdict['status']!='passes_edit_index' or verdict['best']['total']<85:
         raise ValueError('The editorial score gate failed')
-    licenses=director._read(assets/'ATTRIBUTION.json')
-    if cinematic_resume:
-        prior_licenses = director._read(cinematic_resume/'ATTRIBUTION.json')
-        if prior_licenses != licenses:
-            raise ValueError('The archived source assets and their hashes must remain unchanged')
+    licenses = director._read((cinematic_resume or assets) / 'ATTRIBUTION.json')
     picture = (profile or {}).get('repair_motion', {})
     shots=[]
     captions_proof = [beat['visual_proof'] for beat in topic['beats']] if profile else PROOF[key]
     for i,(scene,beat,proof) in enumerate(zip(plan['scenes'],topic['beats'],captions_proof)):
         name=profile['assets'][i] if profile else VISUALS[key].get(i)
         item=licenses.get(name)
-        if name and (not item or batch.digest(assets/name)!=item['delivered_sha256']):
+        if name and (not item or not cinematic_resume and batch.digest(assets/name)!=item['delivered_sha256']):
             raise ValueError('Local media has diverged from its reviewed receipt')
         duration_frames=scene['end_frame']-scene['start_frame']
         video=bool(item and name.endswith('.mp4'))
@@ -684,7 +685,8 @@ def run(opts, *, profile=None):
                 qa,cues,repair_report=meter.measure(stage,recover,final,plan,props,prior,qa,speech,state,dry,
                                                    model,assets,opts.browser.resolve(),work,log,
                                                    legacy=bool(baseline and not cinematic_resume), picture=picture,
-                                                   source_cues=source_cues, replace_visuals=bool(cinematic_resume))
+                                                   source_cues=source_cues, replace_visuals=bool(cinematic_resume),
+                                                   reviewed_assets=licenses if cinematic_resume else None)
             except (ValueError,RuntimeError,subprocess.SubprocessError) as error:
                 repair_report={'status':'original_retained','reason':str(error)}
     create_timed(cues,out/'TR.srt')

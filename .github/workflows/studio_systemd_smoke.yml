@@ -1,0 +1,75 @@
+name: 16B systemd runtime check
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths: [.github/workflows/studio_systemd_smoke.yml]
+permissions:
+  contents: read
+jobs:
+  systemd:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the actual timer on an isolated runner with no Meta credentials
+        run: |
+          set -euo pipefail
+          sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin media-studio
+          sudo install -d -m 0755 /opt/media-studio
+          sudo cp -R scripts config /opt/media-studio/
+          sudo install -d -m 0750 -o root -g media-studio /etc/media-studio
+          sudo python3 -m venv /opt/media-studio/.venv
+          sudo /opt/media-studio/.venv/bin/pip -q install 'requests==2.34.2'
+          printf '%s\n' '{"IG_EXPECTED_USERNAME":"birdamlamerak.tr","STUDIO_STOP":"1"}' \
+            | sudo install -m 0600 -o media-studio -g media-studio /dev/stdin /etc/media-studio/bakim.json
+          printf '%s\n' '{"IG_EXPECTED_USERNAME":"tarihinbilinmeyen_gercekleri","STUDIO_STOP":"1"}' \
+            | sudo install -m 0600 -o media-studio -g media-studio /dev/stdin /etc/media-studio/tarih.json
+          sudo install -m 0644 service/media-studio.{timer,service} /etc/systemd/system/
+          sudo install -d /etc/systemd/system/media-studio.service.d
+          printf '%s\n' '[Service]' 'PrivateNetwork=yes' \
+            | sudo install -m 0644 /dev/stdin /etc/systemd/system/media-studio.service.d/offline.conf
+          sudo systemd-analyze verify /etc/systemd/system/media-studio.{service,timer}
+          sudo systemctl daemon-reload
+          sudo systemctl enable --now media-studio.timer
+      - name: Observe automatic ticks and prove SQLite survives between runs
+        run: |
+          sudo python3 - <<'PY'
+          import json
+          import sqlite3
+          import subprocess
+          import time
+          from pathlib import Path
+
+          path = Path('/var/lib/media-studio/delivery.sqlite3')
+
+          def ticks(count):
+              for _ in range(45):
+                  journal = subprocess.check_output(['journalctl', '-u', 'media-studio.service', '-o', 'cat'], text=True)
+                  rows = [json.loads(line) for line in journal.splitlines() if line.startswith('{"checked_at"')]
+                  if len(rows) >= count:
+                      return rows
+                  time.sleep(2)
+              raise RuntimeError('No automatic timer tick in 90 seconds')
+
+          first = ticks(1)[0]
+          inode = path.stat().st_ino
+          with sqlite3.connect(path) as db:
+              db.execute('PRAGMA user_version = 16')
+          second = ticks(2)[1]
+          with sqlite3.connect(path) as db:
+              retained = db.execute('PRAGMA user_version').fetchone()[0] == 16 and path.stat().st_ino == inode
+              row_count = db.execute('SELECT count(*) FROM delivery').fetchone()[0]
+          for row in (first, second):
+              assert len(row['brands']) == 2
+              assert all(len(brand['ingestion']) == 2 and brand['delivery'] == {'instagram': [], 'facebook': []}
+                         for brand in row['brands'].values())
+          assert retained and first['checked_at'] != second['checked_at'] and row_count == 0
+          print(json.dumps({'timer_ticks': [first['checked_at'], second['checked_at']], 'sqlite_preserved': retained,
+                            'live_publications': 0, 'runtime': 'ephemeral GitHub Actions VM'}))
+          PY
+      - name: Stop the isolated test timer
+        if: always()
+        run: sudo systemctl disable --now media-studio.timer || true
