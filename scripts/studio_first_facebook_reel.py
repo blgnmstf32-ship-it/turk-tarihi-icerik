@@ -27,9 +27,20 @@ def video_state(page, video):
     return row, status
 
 
+def meta_publish_time(phase):
+    value = phase.get("publish_time")
+    if isinstance(value, str) and value.isdecimal():
+        value = int(value)
+    if type(value) is int:
+        return datetime.fromtimestamp(value, ISTANBUL)
+    if isinstance(value, str):
+        return datetime.fromisoformat(value).astimezone(ISTANBUL)
+    return None
+
+
 def published_receipt(receipt, row, phase):
-    when = phase.get("publish_time")
-    published_at = datetime.fromtimestamp(when, ISTANBUL).isoformat() if type(when) is int else row.get("created_time")
+    actual = meta_publish_time(phase)
+    published_at = actual.isoformat() if actual else row.get("created_time")
     return {**receipt, "state": "published", "media_id": receipt["upload_id"], "published_at": published_at}
 
 
@@ -92,7 +103,7 @@ def release(brand, env):
         state = phase.get("publish_status")
         if state == "published":
             return published_receipt(receipt, row, phase)
-        if scheduled and state == "scheduled" and str(phase.get("publish_time")) == payload["scheduled_publish_time"]:
+        if scheduled and state == "scheduled" and meta_publish_time(phase) == due:
             return {**receipt, "state": "scheduled", "confirmed_at": datetime.now(ISTANBUL).isoformat()}
         if failure and not failure.ambiguous:
             raise failure

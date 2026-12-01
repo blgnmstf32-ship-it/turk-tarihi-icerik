@@ -1,0 +1,54 @@
+name: 16B first Instagram Stories
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_first_instagram_story.yml
+permissions:
+  contents: read
+jobs:
+  release:
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15i-cinematic' && github.actor == github.repository_owner && github.run_attempt == 1 && github.event.head_commit.message == '16B: launch the December 1 Instagram pilot Stories'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [bakim, tarih]
+    concurrency:
+      group: studio-first-instagram-story-20261201-${{ matrix.brand }}
+      cancel-in-progress: false
+    environment: instagram-${{ matrix.brand }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Release the reviewed Instagram Story
+        env:
+          STUDIO_BRAND: ${{ matrix.brand }}
+          STUDIO_STOP: ${{ vars.STUDIO_STOP }}
+          STUDIO_STOP_INSTAGRAM: ${{ vars.STUDIO_STOP_INSTAGRAM }}
+          STUDIO_STOP_INSTAGRAM_STORIES: ${{ vars.STUDIO_STOP_INSTAGRAM_STORIES }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
+          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+        run: |
+          set -o pipefail
+          python3 -m pip install 'requests==2.34.2'
+          python3 -m scripts.studio_first_instagram_story --brand "$STUDIO_BRAND" | tee instagram-story-pilot.json
+      - name: Save Meta receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-story-pilot-${{ matrix.brand }}
+          path: instagram-story-pilot.json
+          if-no-files-found: ignore
