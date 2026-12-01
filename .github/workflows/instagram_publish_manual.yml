@@ -114,6 +114,34 @@ jobs:
           python -m scripts.instagram_publish "$IG_ACTION" --brand "$IG_BRAND" \
             --approval-digest "$APPROVAL_DIGEST" --receipt output/instagram-prepared/prepare.json \
             --out "output/instagram/$IG_ACTION.json"
+      - name: Verify current Meta credentials and Facebook Page separately
+        if: always() && inputs.action == 'verify'
+        env:
+          IG_BRAND: ${{ inputs.brand }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
+          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+        run: |
+          if [ -z "$META_APP_ACCESS_TOKEN" ] || [ -z "$META_APP_ID" ]; then
+            echo '{"credential_debug":"not_configured"}'
+          else
+            result=0
+            python -m scripts.media_studio verify --brand "$IG_BRAND" --platform instagram || result=1
+            if [ -n "$FB_PAGE_ACCESS_TOKEN" ]; then
+              python -m scripts.media_studio verify --brand "$IG_BRAND" --platform facebook || result=1
+            else
+              echo '{"platform":"facebook","status":"page_credential_not_configured"}'
+            fi
+            exit "$result"
+          fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always() && inputs.action == 'prepare'
         with:

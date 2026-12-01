@@ -1,0 +1,369 @@
+"""Plan, verify and run the owner-authorized cross-platform publishing queue."""
+import argparse
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta, timezone
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import sys
+
+from scripts.facebook_publish import FacebookPage, IG_SCOPES, MetaRequestError, inspect_token, meta_id, send
+from scripts.instagram_brand import profiles
+from scripts.instagram_publish import BRANDS, MetaClient, check_media, numeric_id
+from scripts.studio_schedule import GRACE, PLATFORMS, edition, plan, slots
+from scripts.studio_insights import capture, observations
+
+PREPARE_EARLY = timedelta(minutes=10).total_seconds()
+MAX_ATTEMPTS = 3
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS delivery (
+    brand TEXT NOT NULL, platform TEXT NOT NULL, day TEXT NOT NULL, slot TEXT NOT NULL,
+    account TEXT NOT NULL, sha TEXT NOT NULL, due INTEGER NOT NULL, deadline INTEGER NOT NULL,
+    item TEXT NOT NULL, pilot INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'scheduled',
+    remote TEXT, media_id TEXT, published_at INTEGER, next_try INTEGER NOT NULL DEFAULT 0,
+    attempts INTEGER NOT NULL DEFAULT 0, reason TEXT,
+    PRIMARY KEY (brand, platform, day, slot),
+    UNIQUE (brand, platform, sha)
+);
+"""
+ACTIVE = ("scheduled", "allocating", "preparing", "publishing", "retry_publish")
+
+
+class InstagramDestination:
+    def __init__(self, brand, env, *, session=None):
+        self.client = MetaClient(brand, env, session=session)
+        self.account_id = self.client.account_id
+        self.env = env
+
+    def verify(self):
+        client = self.client
+        result = client.verify()
+        if not result["target_handle_active"]:
+            raise PermissionError("The current Instagram username does not match the approved brand")
+        asset_ids = {client.account_id}
+        if client.page_id:
+            asset_ids.add(client.page_id)
+        kind = {"SYSTEM_USER"} if client.auth_mode == "unified" else {"USER"} if client.facebook_user_token else {"USER", "PAGE"}
+        credential = inspect_token(client.session, client.token, self.env.get("META_APP_ACCESS_TOKEN"),
+                                   self.env.get("META_APP_ID"), IG_SCOPES, kind, asset_ids)
+        return {**result, "account_id": self.account_id, "credential": credential}
+
+    def request(self, method, route, operation, data=None):
+        client = self.client
+        return send(client.session, method, f"{client.api}/{route}", operation, token=client.token, data=data)
+
+    def allocate(self, item):
+        kind = item["kind"]
+        data = {"media_type": "REELS" if kind == "reel" else "STORIES",
+                "image_url" if kind == "story_image" else "video_url": item["url"],
+                "is_ai_generated": str(item["ai_generated"]).lower()}
+        if kind == "reel":
+            data["caption"] = item["captions"]["instagram"]
+            if cover := item.get("cover"):
+                data["cover_url"] = cover["url"]
+        result = self.request("POST", f"{self.account_id}/media", "container_create", data)
+        return {"id": meta_id(result.get("id"))}
+
+    def status(self, remote):
+        return self.request("GET", remote["id"], "container_status", {"fields": "status_code"}).get("status_code")
+
+    def ready(self, item, remote):
+        status = self.status(remote)
+        if status in {"ERROR", "EXPIRED"}:
+            raise PermissionError("Instagram processing rejected this media")
+        return status == "FINISHED"
+
+    def published(self, item, remote):
+        # Meta's container status can confirm publication after a lost response, but does
+        # not supply the public media ID. Preserve the container and avoid false IDs.
+        return "" if self.status(remote) == "PUBLISHED" else None
+
+    def publish(self, item, remote):
+        result = self.request("POST", f"{self.account_id}/media_publish", "publish", {"creation_id": remote["id"]})
+        return meta_id(result.get("id"))
+
+
+def connection(path):
+    db = sqlite3.connect(path, timeout=20)
+    db.row_factory = sqlite3.Row
+    db.executescript(SCHEMA)
+    return db
+
+
+@contextmanager
+def destination_lock(path, brand, platform):
+    with open(f"{path}.{brand}.{platform}.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def key(row):
+    return tuple(row[name] for name in ("brand", "platform", "day", "slot"))
+
+
+def save(db, row, **changes):
+    with db:
+        db.execute(f"UPDATE delivery SET {', '.join(name + ' = ?' for name in changes)} "
+                   "WHERE brand = ? AND platform = ? AND day = ? AND slot = ?",
+                   (*changes.values(), *key(row)))
+
+
+def enqueue(db, data, host, accounts, *, evidence_dir, pilot=False):
+    day, brand, items = edition(data, host, pilot=pilot)
+    if any(not numeric_id(accounts.get(platform)) for platform in PLATFORMS):
+        raise PermissionError("Both protected destination IDs are required")
+    for item in items.values():
+        quality = {**item["quality"]}
+        evidence_sha = quality.pop("receipt_sha256")
+        raw = (evidence_dir / (evidence_sha + ".json")).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != evidence_sha or json.loads(raw) != {
+                "brand": brand, "topic_id": item["topic_id"], "media_sha256": item["sha256"], "quality": quality}:
+            raise PermissionError("The verdict receipt does not match the exact media and checks")
+    created = 0
+    with db:
+        for platform in PLATFORMS:
+            for slot, item in items.items():
+                when = slots(day, brand, platform)[slot][0]
+                values = (brand, platform, day.isoformat(), slot, accounts[platform], item["sha256"],
+                          int(when.timestamp()), int((when + GRACE).timestamp()),
+                          json.dumps(item, ensure_ascii=False, sort_keys=True), int(pilot))
+                count = db.execute("INSERT INTO delivery (brand,platform,day,slot,account,sha,due,deadline,item,pilot) "
+                                   "VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(brand,platform,day,slot) DO NOTHING",
+                                   values).rowcount
+                if not count:
+                    current = db.execute("SELECT brand,platform,day,slot,account,sha,due,deadline,item,pilot "
+                                         "FROM delivery WHERE brand=? AND platform=? AND day=? AND slot=?",
+                                         values[:4]).fetchone()
+                    if tuple(current) != values:
+                        raise ValueError("The slot is already bound to another delivery")
+                created += count
+    return created
+
+
+def consent(env, row):
+    if env.get("STUDIO_DIRECT_ONLY") != "1" or env.get("STUDIO_STOP") == "1":
+        return False
+    channel = "REELS" if row["slot"].startswith("reel-") else "STORIES"
+    target = row["platform"].upper()
+    if env.get(f"STUDIO_STOP_{target}") == "1" or env.get(f"STUDIO_STOP_{target}_{channel}") == "1":
+        return False
+    return env.get(f"STUDIO_{'PILOT' if row['pilot'] else 'AUTO'}_{target}_{channel}") == "1"
+
+
+def pilot_passed(db, row):
+    prefix = "reel-" if row["slot"].startswith("reel-") else "story-"
+    return db.execute("SELECT 1 FROM delivery WHERE brand=? AND platform=? AND account=? "
+                      "AND pilot=1 AND slot LIKE ? AND state='published' AND media_id <> '' LIMIT 1",
+                      (row["brand"], row["platform"], row["account"], prefix + "%")).fetchone() is not None
+
+
+def backoff(db, row, state, error, instant, attempts):
+    if attempts >= MAX_ATTEMPTS:
+        save(db, row, state="held", reason="retry_limit")
+    else:
+        wait = max(30 * 2 ** attempts, error.retry_after)
+        save(db, row, state=state, next_try=instant + wait, reason="rate_limited")
+
+
+def process(db, row, target, enabled, now, *, checker=check_media):
+    instant = int(now().timestamp())
+    item = json.loads(row["item"])
+    state = row["state"]
+    attempts = row["attempts"]
+    remote = json.loads(row["remote"]) if row["remote"] else None
+
+    if state in {"publishing", "retry_publish"}:
+        media_id = target.published(item, remote)
+        if media_id is not None:
+            save(db, row, state="published" if media_id else "published_missing_id", media_id=media_id,
+                 published_at=instant, reason=None if media_id else "provider_confirmed_without_public_id")
+            return
+        if state == "publishing":
+            if instant > row["deadline"] + 3600:
+                save(db, row, state="held", reason="publish_result_unknown")
+            return  # A request may already have reached Meta. Never submit it again blindly.
+
+    if instant > row["deadline"]:
+        save(db, row, state="expired", reason="slot_elapsed")
+        return
+    if not enabled or instant < row["due"] - PREPARE_EARLY:
+        return
+    if state == "allocating":
+        save(db, row, state="held", reason="unconfirmed_remote_allocation")
+        return
+
+    if state == "scheduled":
+        checker(item)
+        if cover := item.get("cover"):
+            checker({"kind": "story_image", **cover})
+        if int(now().timestamp()) > row["deadline"]:
+            save(db, row, state="expired", reason="slot_elapsed")
+            return
+        save(db, row, state="allocating", attempts=attempts + 1, reason=None)
+        try:
+            remote = target.allocate(item)
+        except MetaRequestError as exc:
+            if exc.throttled:
+                backoff(db, row, "scheduled", exc, instant, attempts + 1)
+                return
+            raise
+        save(db, row, state="preparing", remote=json.dumps(remote), attempts=0, next_try=0)
+        attempts = 0
+
+    if not target.ready(item, remote) or int(now().timestamp()) < row["due"]:
+        return
+    if int(now().timestamp()) > row["deadline"]:
+        save(db, row, state="expired", reason="slot_elapsed")
+        return
+    save(db, row, state="publishing", attempts=attempts + 1, reason=None)
+    try:
+        media_id = target.publish(item, remote)
+    except MetaRequestError as exc:
+        if exc.throttled:
+            backoff(db, row, "retry_publish", exc, instant, attempts + 1)
+            return
+        raise
+    if media_id:
+        save(db, row, state="published", media_id=media_id, published_at=int(now().timestamp()), reason=None)
+
+
+def target_for(brand, platform, env):
+    username = profiles()["brands"][brand]["target_username"]
+    if env.get("IG_EXPECTED_USERNAME") != username:
+        raise PermissionError("Execution environment does not match this brand")
+    return InstagramDestination(brand, env) if platform == "instagram" else FacebookPage(env)
+
+
+def verify(brand, platform, env):
+    target = target_for(brand, platform, env)
+    result = target.verify()
+    if platform == "facebook":
+        try:
+            result["stories_read_access"] = target.story_edge()
+        except MetaRequestError as exc:
+            result.update(stories_read_access=False, stories_error=exc.diagnostic())
+        result["stories_live_publish_verified"] = False
+    return {"brand": brand, "platform": platform, **result}
+
+
+def dispatch(db, brand, platform, env, *, now=lambda: datetime.now(timezone.utc)):
+    instant = int(now().timestamp())
+    eligible = db.execute("SELECT * FROM delivery WHERE brand=? AND platform=? AND "
+                          "state IN (?,?,?,?,?) AND due<=? AND next_try<=? ORDER BY due",
+                          (brand, platform, *ACTIVE, instant + PREPARE_EARLY, instant)).fetchall()
+    if not eligible:
+        return []
+    state_due = {"publishing", "retry_publish"}
+    for row in eligible:
+        if instant > row["deadline"] and row["state"] not in state_due:
+            save(db, row, state="expired", reason="slot_elapsed")
+    candidates = [row for row in eligible if
+                  (row["state"] in state_due or instant <= row["deadline"] and consent(env, row)
+                   and (row["pilot"] or pilot_passed(db, row)))]
+    if not candidates:
+        return []
+    target = target_for(brand, platform, env)
+    checked = target.verify()
+    account = checked.get("account_id") if platform == "instagram" else checked["page_id"]
+    if any(row["account"] != account for row in candidates):
+        raise PermissionError("Queued destination does not match the live account")
+    reports = []
+    remaining = checked.get("available_api_posts") or 0
+    for row in candidates:
+        story = row["slot"].startswith("story-")
+        enabled = consent(env, row) and (row["pilot"] or pilot_passed(db, row))
+        if platform == "instagram":
+            enabled = enabled and remaining > 0 and (not story or checked["business_type_declared_by_owner"])
+        try:
+            if platform == "facebook" and story and not target.story_edge():
+                raise PermissionError("Facebook Stories edge is unavailable")
+            process(db, row, target, enabled, now)
+        except MetaRequestError as exc:
+            current = db.execute("SELECT state FROM delivery WHERE brand=? AND platform=? AND day=? AND slot=?",
+                                 key(row)).fetchone()["state"]
+            if exc.throttled or exc.ambiguous or current in {"publishing", "retry_publish"}:
+                save(db, row, next_try=int(now().timestamp()) + max(60, exc.retry_after),
+                     reason=exc.operation)
+            else:
+                save(db, row, state="held", reason=exc.operation)
+            reports.append({"slot": row["slot"], **exc.diagnostic()})
+        except (ValueError, PermissionError, RuntimeError) as exc:
+            if row["state"] not in state_due:
+                save(db, row, state="held", reason=type(exc).__name__)
+            reports.append({"slot": row["slot"], "error": type(exc).__name__})
+        status = db.execute("SELECT state,media_id,published_at,reason FROM delivery "
+                            "WHERE brand=? AND platform=? AND day=? AND slot=?", key(row)).fetchone()
+        if status["state"] in {"published", "published_missing_id", "publishing"}:
+            remaining = max(remaining - 1, 0)
+        reports.append({"slot": row["slot"], **dict(status)})
+    return reports
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("plan", "verify", "enqueue", "dispatch", "receipts", "insights"))
+    parser.add_argument("--brand", choices=BRANDS)
+    parser.add_argument("--platform", choices=PLATFORMS)
+    parser.add_argument("--date", type=date.fromisoformat)
+    parser.add_argument("--db", type=Path)
+    parser.add_argument("--edition", type=Path)
+    parser.add_argument("--evidence-dir", type=Path)
+    parser.add_argument("--pilot", action="store_true")
+    args = parser.parse_args(argv)
+    env = os.environ
+    if args.command in {"verify", "dispatch", "insights"} and not (args.brand and args.platform):
+        parser.error("--brand and --platform are required")
+    try:
+        if args.command == "plan":
+            if args.date is None:
+                parser.error("--date is required")
+            result = plan(args.date)
+        elif args.command == "verify":
+            result = verify(args.brand, args.platform, env)
+        else:
+            if not args.db:
+                parser.error("--db must point to the shared persistent SQLite queue")
+            with connection(args.db) as db:
+                if args.command == "enqueue":
+                    if args.edition is None or args.evidence_dir is None:
+                        parser.error("--edition and --evidence-dir are required")
+                    data = json.loads(args.edition.read_text())
+                    brand = data["brand"]
+                    if env.get("IG_EXPECTED_USERNAME") != profiles()["brands"][brand]["target_username"]:
+                        raise PermissionError("The edition does not match this brand environment")
+                    result = {"queued": enqueue(db, data, env.get("IG_MEDIA_HOST"),
+                              {"instagram": env.get("IG_USER_ID"), "facebook": env.get("IG_PAGE_ID")},
+                              evidence_dir=args.evidence_dir, pilot=args.pilot)}
+                elif args.command == "dispatch":
+                    with destination_lock(args.db, args.brand, args.platform):
+                        result = dispatch(db, args.brand, args.platform, env)
+                elif args.command == "insights":
+                    target = target_for(args.brand, args.platform, env)
+                    checked = target.verify()
+                    scope = "instagram_manage_insights" if args.platform == "instagram" else "read_insights"
+                    if scope not in checked["credential"]["granted_scopes"]:
+                        raise PermissionError("Insights scope is missing")
+                    account = checked.get("account_id") or checked.get("page_id")
+                    with destination_lock(args.db, args.brand, args.platform):
+                        result = {"snapshots": capture(db, args.brand, args.platform, account, target),
+                                  "learning": observations(db, args.brand, args.platform)}
+                else:
+                    result = [dict(row) for row in db.execute("SELECT brand,platform,day,slot,state,media_id,"
+                              "published_at,reason FROM delivery ORDER BY due")]
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
+    except MetaRequestError as exc:
+        print(json.dumps(exc.diagnostic()), file=sys.stderr)
+    except (KeyError, OSError, RuntimeError, ValueError, TypeError, sqlite3.Error) as exc:
+        error = {"error": type(exc).__name__}
+        if fields := getattr(exc, "diagnostic", None):
+            error.update(fields)
+        print(json.dumps(error), file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

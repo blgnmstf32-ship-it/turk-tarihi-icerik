@@ -1,0 +1,184 @@
+import hashlib
+import json
+import tempfile
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+from scripts import media_studio as studio
+from scripts.facebook_publish import FB_SCOPES, FacebookPage, MetaRequestError, inspect_token
+from scripts.studio_schedule import PILOT_TOPICS, QUALITY, edition, local_time, plan
+
+DAY = date(2026, 12, 2)
+HOST = "media.example.org"
+ACCOUNTS = {"instagram": "220", "facebook": "110"}
+
+
+class StudioTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        self.db = studio.connection(self.dir / "ledger.sqlite3")
+        self.addCleanup(self.db.close)
+        self.topic, self.digest = PILOT_TOPICS["tarih"]
+        self.slot = "reel-1"
+        self.item = {
+            "slot": self.slot, "kind": "reel", "title": "Reşit Taşı", "sha256": self.digest,
+            "url": f"https://{HOST}/{self.digest}.mp4", "topic_id": self.topic, "ai_generated": True,
+            "captions": {"instagram": "Kaç dil var? #tarih #misir #arkeoloji", "facebook": "Yazıları ayıralım. #tarih"},
+            "voice": "Charon", "resolution": [1080, 1920], "fps": 30, "duration_seconds": 64.63,
+        }
+        self.set_quality(8.5)
+        self.data = {"day": DAY.isoformat(), "brand": "tarih", "items": [self.item]}
+        self.now = local_time(DAY, "12:30")
+        self.target = Mock()
+        self.target.verify.return_value = {"account_id": "220", "page_id": "110", "available_api_posts": 100,
+                                           "business_type_declared_by_owner": True}
+        self.target.allocate.return_value = {"id": "550"}
+        self.target.ready.return_value = True
+        self.target.published.return_value = None
+        self.target.publish.return_value = "720"
+        self.env = {"STUDIO_DIRECT_ONLY": "1", "STUDIO_PILOT_INSTAGRAM_REELS": "1"}
+
+    def set_quality(self, curiosity):
+        evidence = {key: True for key in QUALITY} | {"curiosity": curiosity}
+        raw = json.dumps({"brand": "tarih", "topic_id": self.topic, "media_sha256": self.item["sha256"],
+                          "quality": evidence}).encode()
+        sha = hashlib.sha256(raw).hexdigest()
+        (self.dir / (sha + ".json")).write_bytes(raw)
+        self.item["quality"] = {**evidence, "receipt_sha256": sha}
+
+    def enqueue(self):
+        return studio.enqueue(self.db, self.data, HOST, ACCOUNTS, evidence_dir=self.dir, pilot=True)
+
+    def current(self, platform="instagram"):
+        return self.db.execute("SELECT * FROM delivery WHERE platform=?", (platform,)).fetchone()
+
+    def test_nominal_schedule_has_48_placements_and_24_shared_slots(self):
+        rows = plan(DAY)["delivery"]
+        self.assertEqual(len(rows), 48)
+        self.assertEqual(len({(row["brand"], row["slot"]) for row in rows}), 24)
+        self.assertIn({"brand": "bakim", "platform": "facebook", "slot": "reel-2", "description": "Reels 2",
+                       "local": "2026-12-02T19:15:00+03:00", "utc": "2026-12-02T16:15:00+00:00"}, rows)
+        self.assertEqual([r["local"][11:16] for r in rows if r["brand"] == "tarih"
+                          and r["platform"] == "facebook" and r["slot"] == "story-10"], ["22:15"])
+
+    def test_same_hash_is_queued_once_per_destination_with_independent_status(self):
+        self.assertEqual(self.enqueue(), 2)
+        self.assertEqual(self.enqueue(), 0)
+        self.assertEqual(self.current()["sha"], self.current("facebook")["sha"])
+        studio.process(self.db, self.current(), self.target, True, lambda: self.now, checker=Mock())
+        self.assertEqual(self.current()["media_id"], "720")
+        self.assertEqual(self.current("facebook")["state"], "scheduled")
+
+    def test_replayed_hash_and_changed_slot_are_refused(self):
+        self.enqueue()
+        self.data["day"] = "2026-12-03"
+        with self.assertRaises(studio.sqlite3.IntegrityError):
+            self.enqueue()
+        self.data["day"] = DAY.isoformat()
+        self.item["title"] = "Değiştirilmiş başlık"
+        with self.assertRaisesRegex(ValueError, "already bound"):
+            self.enqueue()
+        self.assertEqual(self.db.execute("SELECT count(*) FROM delivery").fetchone()[0], 2)
+
+    def test_missing_proof_or_quality_threshold_stops_enrollment(self):
+        with self.assertRaisesRegex(ValueError, "curiosity"):
+            edition(self.data, HOST)
+        path = self.dir / (self.item["quality"]["receipt_sha256"] + ".json")
+        path.write_text("{}")
+        with self.assertRaisesRegex(PermissionError, "verdict receipt"):
+            self.enqueue()
+
+    def test_wrong_account_and_zero_quota_never_allocate(self):
+        self.enqueue()
+        with patch.object(studio, "target_for", return_value=self.target):
+            self.target.verify.return_value["account_id"] = "221"
+            with self.assertRaisesRegex(PermissionError, "live account"):
+                studio.dispatch(self.db, "tarih", "instagram", self.env, now=lambda: self.now)
+            self.target.verify.return_value.update(account_id="220", available_api_posts=0)
+            studio.dispatch(self.db, "tarih", "instagram", self.env, now=lambda: self.now)
+        self.target.allocate.assert_not_called()
+
+    def test_missed_slot_and_kill_switch_do_not_allocate(self):
+        self.enqueue()
+        with patch.object(studio, "target_for", side_effect=AssertionError("no network")):
+            studio.dispatch(self.db, "tarih", "instagram", self.env | {"STUDIO_STOP_INSTAGRAM": "1"},
+                            now=lambda: self.now)
+            self.assertEqual(self.current()["state"], "scheduled")
+            studio.dispatch(self.db, "tarih", "instagram", self.env, now=lambda: self.now + timedelta(hours=1))
+            self.assertEqual(self.current()["state"], "expired")
+        self.target.allocate.assert_not_called()
+
+    def test_timeout_is_reconciled_without_second_post(self):
+        self.enqueue()
+        self.target.publish.side_effect = MetaRequestError("publish")
+        with self.assertRaises(MetaRequestError):
+            studio.process(self.db, self.current(), self.target, True, lambda: self.now, checker=Mock())
+        self.assertEqual(self.current()["state"], "publishing")
+        studio.process(self.db, self.current(), self.target, True, lambda: self.now)
+        self.target.published.return_value = ""
+        studio.process(self.db, self.current(), self.target, True, lambda: self.now)
+        self.target.publish.assert_called_once()
+        self.target.allocate.assert_called_once()
+        self.assertEqual(self.current()["state"], "published_missing_id")
+
+    def test_429_retries_same_remote_and_stops_at_limit(self):
+        self.enqueue()
+        self.target.publish.side_effect = MetaRequestError("publish", status=429, retry_after="45")
+        for _ in range(studio.MAX_ATTEMPTS):
+            studio.process(self.db, self.current(), self.target, True, lambda: self.now, checker=Mock())
+        self.assertEqual(self.current()["state"], "held")
+        self.assertEqual(self.target.publish.call_count, studio.MAX_ATTEMPTS)
+        self.target.allocate.assert_called_once()
+        self.assertEqual(self.target.published.call_count, studio.MAX_ATTEMPTS - 1)
+
+    def test_daily_channel_requires_matching_pilot_media_id(self):
+        self.enqueue()
+        row = self.current()
+        self.assertFalse(studio.pilot_passed(self.db, row))
+        studio.save(self.db, row, state="published", media_id="720")
+        self.assertTrue(studio.pilot_passed(self.db, self.current()))
+        self.assertFalse(studio.pilot_passed(self.db, self.current("facebook")))
+
+
+class FacebookTests(unittest.TestCase):
+    def setUp(self):
+        self.session = Mock()
+        self.env = {"IG_PAGE_ID": "110", "IG_USER_ID": "220", "IG_EXPECTED_USERNAME": "example",
+                    "FB_PAGE_ACCESS_TOKEN": "mock", "META_APP_ACCESS_TOKEN": "mock-app", "META_APP_ID": "330"}
+
+    def responses(self, *results):
+        self.session.request.side_effect = [Mock(status_code=200, json=Mock(return_value=r)) for r in results]
+
+    def test_page_token_validation_requires_matching_asset_and_expiry(self):
+        valid = {"app_id": "330", "is_valid": True, "type": "PAGE", "profile_id": "110",
+                 "scopes": sorted(FB_SCOPES), "expires_at": 0, "data_access_expires_at": 1800000000}
+        self.responses({"id": "110", "instagram_business_account": {"id": "220", "username": "example"}},
+                       {"data": valid})
+        self.assertTrue(FacebookPage(self.env, session=self.session).verify()["publish_scopes_verified"])
+        self.responses({"data": valid | {"expires_at": 1}})
+        with self.assertRaisesRegex(PermissionError, "expired"):
+            inspect_token(self.session, "mock", "mock-app", "330", FB_SCOPES, {"PAGE"}, {"110"})
+
+    def test_photo_story_post_binds_staged_image_and_retains_real_post_id(self):
+        self.responses({"id": "550"}, {"success": True, "post_id": "110_720"})
+        target = FacebookPage(self.env, session=self.session)
+        image = {"kind": "story_image", "url": "https://media.example.org/story.jpg"}
+        ref = target.allocate(image)
+        self.assertEqual(target.publish(image, ref), "110_720")
+        self.assertEqual([it.args[1].rsplit("/", 1)[-1] for it in self.session.request.call_args_list],
+                         ["photos", "photo_stories"])
+        self.assertEqual(self.session.request.call_args_list[0].kwargs["data"]["published"], "false")
+
+    def test_upload_url_cannot_forward_page_token_to_another_host(self):
+        self.responses({"video_id": "550", "upload_url": "https://wrong.example.org/video-upload/v27.0/550"})
+        with self.assertRaisesRegex(MetaRequestError, "unexpected_upload_url"):
+            FacebookPage(self.env, session=self.session).allocate({"kind": "reel"})
+        self.session.request.assert_called_once()
+
+
+if __name__ == "__main__":
+    unittest.main()
