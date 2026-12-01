@@ -38,7 +38,7 @@ Facebook hikâyeleri tablodaki her saatten 15 dakika sonrasına gelir. 00.30 ara
 | Hedef | Son canlı kanıt | Yayın durumu |
 | --- | --- | --- |
 | Tarih Instagram | Hesap ve kullanıcı adı eşleşti. 24 saatte 0 kullanım, 100 hak. | Canlı pilot ve İşletme türü doğrulaması bekliyor. |
-| Güzellik Instagram | GitHub `verify/bakim` uzun süreli Facebook User anahtarıyla bağlı hesabı ve 24 saatlik 0/100 kotayı doğruladı. | Canlı pilot ve İşletme hesabı türü doğrulaması bekliyor. |
+| Güzellik Instagram | GitHub hedef hesabı ve kotayı doğruladı. Hesap sahibi İşletme geçişini bildirdi. Meta, sabit hikâye dosyasının yayımlanmamış kapsayıcısını `FINISHED` olarak işledi. | Canlı pilot yayını bekliyor. |
 | Tarih Facebook | Hedef Sayfa ve bağlı Instagram hesabı, PAGE anahtarının üç yayın kapsamı ve Stories okuma erişimi GitHub Actions ile doğrulandı. | Canlı Reels ve Stories pilotu bekliyor. |
 | Güzellik Facebook | Hedef Sayfa ve bağlı Instagram hesabı, PAGE anahtarının üç yayın kapsamı ve Stories okuma erişimi GitHub Actions ile doğrulandı. | Canlı Reels ve Stories pilotu bekliyor. |
 
@@ -99,3 +99,10 @@ Açık GitHub sürümünden arşiv HTTPS üzerinden tekrar indirildi ve özgün 
 1 Aralık 2026 13.52 TSİ. Her iki mevcut uygulamaya kullanıcı onayıyla **Manage everything on your Page** kullanım durumu ve `pages_manage_posts` kapsamı eklendi. OAuth varlık seçiminde her uygulama kendi mevcut Sayfası ve bağlı Instagram profiliyle sınırlandı. Meta Access Token Debugger iki `PAGE` anahtarının da doğru uygulamaya ve doğru Sayfaya bağlı olduğunu gösterdi. Anahtarlar yalnız ilgili marka ortamındaki `FB_PAGE_ACCESS_TOKEN` sırrında. Tarih denetimi için aynı uygulamanın geliştirici kullanıcı anahtarı kullanılıyor. Bir Damla Merak denetimi önceden doğrulanmış Instagram kullanıcı anahtarını yeniden kullanıyor. Meta uygulama sırrı aktarılmadı. [İki markanın doğrulama koşusu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46630832374)
 
 Her iki Page anahtarında `pages_manage_posts`, `pages_read_engagement` ve `pages_show_list` doğrulandı. Meta Page anahtarlarına bitiş tarihi göstermedi. [Token süre kaydı](config/studio_token_expiry.json) veri erişimi için Tarih'te 1 Mart 2027 13.46 TSİ, Güzellik'te 1 Mart 2027 13.42 TSİ kaydeder. Her iki gönderi hedefi için Stories okuma başarılı. İlk sosyal yayın ve gerçek Meta medya kimliği henüz yok. Instagram Business alt türü her profilin yerel ayarından doğrulanmayı bekliyor.
+
+
+## Bir Damla Merak Instagram hikâye ön kontrolü
+
+1 Aralık 2026. Profil sahibi `@birdamlamerak.tr` hesabını Instagram uygulamasında İşletme türüne geçirdiğini bildirdi. `IG_ACCOUNT_TYPE=BUSINESS` yalnız `instagram-bakim` ortamına kaydedildi. Canlı ön kontrol doğru Meta varlığını, yayın kotasını, geçmişte onaylanan hikâye JPEG'inin HTTPS erişimini ve SHA-256 özetini doğruladı. Meta kapsayıcısı `17939420856147259` `FINISHED` durumunda. Kapsayıcı yayımlanmamıştır ve yayın kimliği değildir. `media_publish` çağrılmadı. [GitHub Actions ön kontrolü](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46636100517)
+
+İlk ön kontrol, geçerli Meta User anahtarının `expires_at=0` yanıtını reddetti. Yeni doğrulayıcı bu durumu yalnız aynı uygulama ve kapsamı doğrulanmış, ileride sonlanan veri erişim süresine sahip geçerli User anahtarında kabul ediyor. Son canlı yanıtta ayrı token bitişi bulunmadı. Meta veri erişimi 1 Mart 2027 13.42 TSİ'ye kadar. Tarih Instagram hesabının İşletme beyanı hâlâ bekliyor.
