@@ -1,0 +1,35 @@
+name: 16B Facebook Page verification
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_page_verify.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15i-cinematic' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [tarih, bakim]
+    environment: instagram-${{ matrix.brand }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read Page identity, token metadata and Stories access
+        env:
+          STUDIO_BRAND: ${{ matrix.brand }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+        run: |
+          python3 -m pip install 'requests==2.34.2'
+          python3 -m scripts.media_studio verify --brand "$STUDIO_BRAND" --platform facebook
