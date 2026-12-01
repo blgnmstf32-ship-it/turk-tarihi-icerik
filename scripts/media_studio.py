@@ -126,6 +126,12 @@ def enqueue(db, data, host, accounts, *, evidence_dir, pilot=False):
     with db:
         for platform in PLATFORMS:
             for slot, item in items.items():
+                if item["kind"] == "reel" and db.execute(
+                    "SELECT 1 FROM delivery WHERE brand=? AND platform=? AND day<>? "
+                    "AND slot LIKE 'reel-%' AND json_extract(item, '$.topic_id')=? LIMIT 1",
+                    (brand, platform, day.isoformat(), item["topic_id"])
+                ).fetchone():
+                    raise ValueError("The Reel topic already appears in another edition")
                 when = slots(day, brand, platform)[slot][0]
                 values = (brand, platform, day.isoformat(), slot, accounts[platform], item["sha256"],
                           int(when.timestamp()), int((when + GRACE).timestamp()),
@@ -213,7 +219,20 @@ def process(db, row, target, enabled, now, *, checker=check_media):
         save(db, row, state="preparing", remote=json.dumps(remote), attempts=0, next_try=0)
         attempts = 0
 
-    if not target.ready(item, remote) or int(now().timestamp()) < row["due"]:
+    ready = target.ready(item, remote)
+    if ready == "needs_upload":
+        uploads = remote.get("upload_attempts", 0)
+        if uploads >= MAX_ATTEMPTS:
+            save(db, row, state="held", reason="upload_retry_limit")
+            return
+        if int(now().timestamp()) > row["deadline"]:
+            save(db, row, state="expired", reason="slot_elapsed")
+            return
+        remote["upload_attempts"] = uploads + 1
+        save(db, row, remote=json.dumps(remote), next_try=instant + 60)
+        target.upload(item, remote)
+        return
+    if not ready or int(now().timestamp()) < row["due"]:
         return
     if int(now().timestamp()) > row["deadline"]:
         save(db, row, state="expired", reason="slot_elapsed")

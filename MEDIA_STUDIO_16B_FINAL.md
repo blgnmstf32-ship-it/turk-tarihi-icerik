@@ -1,0 +1,72 @@
+# 16B Final · Instagram ve Facebook yayın stüdyosu
+
+1 Aralık 2026. Kullanıcı günlük üretim ve paylaşım için ayrı otomatik moda yetki verdi. Bu takvim 16A ve 16B.1'deki önceki yayın önerilerinin yerini alır. Mevcut tek paketli manuel Instagram yolu kullanılabilir durumda.
+
+## Marka ve teslim hedefleri
+
+| Marka | Instagram | Facebook | Logo | Anlatıcı | Günlük özgün varlık |
+| --- | --- | --- | --- | --- | --- |
+| Tarihin Bilinmeyen Gerçekleri | @tarihinbilinmeyen_gercekleri | Mevcut bağlı tarih Sayfası | Arşiv Kapısı | Charon | 2 Reels, 10 hikâye |
+| Bir Damla Merak | @birdamlamerak.tr | Bir Damla Merak | Bakım Akışı | Sulafat | 2 Reels, 10 hikâye |
+
+Her marka iki farklı Reels konusu işler. Ortak 4 Reels ve 20 hikâye Instagram ve Facebook için 48 yayın konumu doldurur. Aynı SHA-256 ve HTTPS nesnesi iki hedefe bağlanır. Instagram açıklaması 3–5, Facebook açıklaması 1–3 farklı konu etiketi taşır. Hikâyedeki metin ve gerekiyorsa AI açıklaması görselin kendisinde kalır.
+
+## Türkiye saatiyle ilk 14 gün
+
+| Reels | Instagram | Facebook |
+| --- | --- | --- |
+| Tarih | 12.30, 20.30 | 12.45, 20.45 |
+| Güzellik | 11.30, 19.00 | 11.45, 19.15 |
+
+| Sıra | Tarih Instagram | Güzellik Instagram |
+| --- | --- | --- |
+| 1 | 08.00 Günün tarihi bilgisi | 08.00 Sabah bakım önerisi |
+| 2 | 09.30 Bilinmeyen gerçek | 09.30 Bakım hatası |
+| 3 | 11.00 Tarihi eser veya belge | 11.00 İlk Reels tanıtımı |
+| 4 | 12.00 İlk Reels tanıtımı | 12.00 İlk Reels sonrası bilgi |
+| 5 | 13.00 İlk Reels sonrası ek bilgi | 14.00 Kozmetik içerik bilgisi |
+| 6 | 15.30 Tarihi olay | 15.30 Doğru bilinen yanlış |
+| 7 | 17.00 Arkeolojik keşif | 17.00 Ürün etiketi incelemesi |
+| 8 | 19.30 Tarihi gizem | 18.30 İkinci Reels tanıtımı |
+| 9 | 20.00 İkinci Reels tanıtımı | 19.30 İkinci Reels sonrası bilgi |
+| 10 | 22.00 İkinci Reels sonrası bilgi | 22.00 Akşam bakım bilgisi |
+
+Facebook hikâyeleri tablodaki her saatten 15 dakika sonrasına gelir. 00.30 araştırma, 01.00 editoryal çalışma, 02.00 medya üretimi, 06.00 kalite, 07.00 paketleme ve 23.30 performans raporu hedefleridir. İşçiler tarih ve saatleri `Europe/Istanbul` ile hesaplar ve UTC karşılıklarını makbuzda saklar. Yayın işleri hazırlığa en çok 10 dakika erken başlayabilir. 12 dakikadan fazla geciken yayın konumu kapanır. Geçmiş konumlar toplu gönderime dönüşmez. 
+
+## Uygulama ve canlı önkoşullar
+
+| Hedef | Son canlı kanıt | Yayın durumu |
+| --- | --- | --- |
+| Tarih Instagram | Hesap ve kullanıcı adı eşleşti. 24 saatte 0 kullanım, 100 hak. | Canlı pilot ve İşletme türü doğrulaması bekliyor. |
+| Güzellik Instagram | Explorer'da doğru hesabın kotası 0/100. GitHub'da mevcut anahtar ilk Sayfa sorgusunda HTTP 401, Meta 190/467. | Korumalı alana geçerli Facebook User anahtarı bağlanması ve yeni GitHub doğrulaması bekliyor. |
+| Tarih Facebook | Mevcut Sayfa, önceki Instagram bağlantısında eşleşti. | Sayfa anahtarının türü, izinleri ve ayrı yayın pilotu bekliyor. |
+| Güzellik Facebook | Sayfa, önceki Explorer sorgusunda doğru Instagram hesabını döndürdü. | Sayfa anahtarının türü, izinleri ve ayrı yayın pilotu bekliyor. |
+
+Tarih bağlantısını ve eski başarılı anahtarları koru. Güzellikte canlı Explorer kotası veren kullanıcı anahtarı için `instagram-bakim` ortamındaki `IG_FACEBOOK_USER_TOKEN` ayrı sırdır. Facebook yayın izni için her marka ortamında ayrı bir `FB_PAGE_ACCESS_TOKEN` gerekir. İki hedef için aynı hesap eşlemesi korumalı `IG_USER_ID`, `IG_PAGE_ID` ve `IG_EXPECTED_USERNAME` ile doğrulanır. Token denetimi, ilgili Meta uygulamasının korumalı `META_APP_ACCESS_TOKEN` değeri ve `META_APP_ID` değişkenini kullanır. Program sadece token türünü, onaylı kapsamları, geçerlilik tarihini ve veri erişimi bitişini raporlar. [Tarih GitHub doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46520765841) · [Güzellik teşhisi](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46520741209) · [Meta hata kodları](https://developers.facebook.com/docs/graph-api/guides/error-handling)
+
+Facebook Sayfa anahtarı `pages_manage_posts`, `pages_read_engagement` ve `pages_show_list` gerektirir. İçerik görevine sahip kullanıcı tarafından alınır. Reels ve Stories ayrı API kullanır. Stories listesinin okunabilmesi, tek başına yayın izni veya başarılı pilot sayılmaz. Desteklenmeyen çıkartma ve interaktif özellikler makbuza eklenmez. [Facebook Reels](https://developers.facebook.com/documentation/video-api/guides/reels-publishing) · [Facebook Stories](https://developers.facebook.com/documentation/video-api/page-stories-api) · [Instagram yayın](https://developers.facebook.com/documentation/instagram-platform/content-publishing)
+
+`IG_MEDIA_HOST` iki ortamda da bulunmadığı için gerçek aktarım adresi bekliyor. Herkese açık onaylı HTTPS alan adında dosya isimleri SHA-256 ile sabit olmalı, Meta dosyayı oturum açmadan indirebilmeli ve yönlendirmesiz GET MIME türü ile özeti doğrulamalı. Facebook video isteği sadece Meta'nın doğrulanmış yükleme sunucusuna gider. Yerel HTTPS testi 16B.1'de geçti. Github Pages bu depoda devre dışı.
+
+## Çalışma akışı
+
+| Adım | Girdi ve sonuç |
+| --- | --- |
+| Takvim | `python -m scripts.media_studio plan --date YYYY-MM-DD` gönderi ve çalışma saatlerini verir. |
+| 15N.2 pilot hazırlığı | `python -m scripts.studio_pilot --archive PAKET.zip --date YYYY-MM-DD --out DIZIN` iki Reels, yirmi hikâye ve iki kapağı mevcut dosyalardan ortak SHA-256 adlarıyla hazırlar. Tarih kaynağı ve görsel atıf listesinin izleyici tarafından erişilebilir olması yayın önkoşuludur. |
+| Salt okunur doğrulama | Mevcut GitHub Actions `verify` kipinde Instagram ve Facebook hesap kimliği ile kimlik bilgisi denetimleri ayrı çalışır. `python -m scripts.media_studio verify --brand MARKA --platform PLATFORM` aynı korumalı değerleri kullanır. |
+| Kuyruğa alma | `enqueue --db KALICI_DB --edition PAKET.json --evidence-dir KARAR_DIZINI`. İki platforma aynı dosyayı yazar. İki farklı konu, geçerli SHA-256, iki açıklama ve kalite kararının baytları doğrulanır. |
+| Pilot | Kayda `--pilot` eklenir. Her markada yalnız özgün 15N.2 Reels SHA-256'sı ve ilk mevcut hikâye kartı bu moda kabul edilir. İlk pilot günlük yuvasını kullanır. |
+| Yayın | `dispatch --db KALICI_DB --brand MARKA --platform PLATFORM`. Her marka/platform ayrı süreçtir. Kalıcı SQLite, aynı hedef ve SHA-256 için ikinci kaydı engeller. Dağıtımda tek kalıcı disk ve hedef başına süreç kilidi gerekir. |
+| Makbuz | `receipts --db KALICI_DB` marka, hedef, yayın durumu, gerçek medya kimliği ve UTC işlem zamanını döndürür. Eksik kimlik uydurulmaz. |
+| Ölçüm | `insights --db KALICI_DB --brand MARKA --platform PLATFORM`. Beklenen Insights kapsamı yoksa işlem açık hata verir. |
+
+Kuyruk öğeleri `slot`, `kind`, `sha256`, `url`, `topic_id`, `title`, `ai_generated` ve `quality` alanlarını taşır. Reels ayrıca `voice`, `resolution`, `fps`, `duration_seconds`, `captions.instagram`, `captions.facebook` ve varsa `cover` alır. Kalite kararı ayrı `SHA256.json` dosyasında `brand`, `topic_id`, `media_sha256` ve `quality` alanlarıyla bağlanır. Karar, gerçek kaynak, telif, görsel etiket, açılış, merak, anlatı, görüntü, ses ve altyazı kontrollerinden gelir. Yeni Reels için merak eşiği 9/10'dur. Keşif ve tahmin puanları gerçek izleyici verisi olarak kaydedilmez. 15N.2 pilotu kullanıcının seçtiği özgün dosyalarla sınırlı. Önceki merak değerlendirmeleri 8,5 ve 8,0 idi.
+
+Facebook ve Instagram otomatik çapraz paylaşımı kapalı olduğu doğrulandığında `STUDIO_DIRECT_ONLY=1` kullanılabilir. Hedef ve format için pilot anahtarı `STUDIO_PILOT_<PLATFORM>_<REELS|STORIES>`, sonraki günlük yayın anahtarı `STUDIO_AUTO_<PLATFORM>_<REELS|STORIES>` olur. Anahtarlar varsayılan kapalıdır. Günlük mod bir pilot yayında gerçek Meta kimliği doğrulanana kadar ilgili hattı açmaz. Acil durdurma `STUDIO_STOP`, `STUDIO_STOP_<PLATFORM>` veya `STUDIO_STOP_<PLATFORM>_<REELS|STORIES>` ile uygulanır. Her marka kendi ortamını kullanır. Ağ sonucu belirsiz kaldığında önce platformun durum sorgusu yapılır. İstek yayınlanmış olabilirken ikinci kez gönderilmez. Açık kota reddinde aynı kapsayıcı için sınırlı yeniden deneme yapılır.
+
+## Gözlem, kapasite ve devir
+
+Instagram ve Facebook Insights ayrı makbuzlara yazılır. Reels başlangıç ölçüm aralıkları 24, 72 ve 168 saat, hikâye aralıkları 1 ve 19 saattir. Facebook Stories video/erişim ölçümleri doğrulanmış bir uç nokta yoksa erişilemez olarak kaydedilir. 14 ayrı gözlem günü ve saat başına en az 14 ölçüm oluşmadan zaman karşılaştırması hazır sayılmaz. Sonuçlar gözlemseldir. [Instagram Media Insights](https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights) · [Facebook Video Insights](https://developers.facebook.com/docs/graph-api/reference/video/video_insights/)
+
+Günlük kaynak araştırması ve üretiminin bu kuyruğa bağlanması, mevcut Güzelik Sulafat medya girdileri, gerçek 4+20 kapasite koşusu, kalıcı çalışma ortamı ve kullanıcıya arıza bildirimi bekliyor. Mevcut 40 uzman ve 175 Registry kaydı korunuyor. 16B.1 onaylı 2+20 dosyanın ortak pilot deposu 22 medya nesnesi ve 2 kapak içerir. Bu hazırlık yeni günlük kapasite testi değildir. Bu aşamada yeni ses, görsel ve model çağrısı yapılmadı. GitHub Actions `schedule` varsayılan dalda çalışır. `main` değişikliği olmadan otomasyon için korumalı kalıcı bir zamanlayıcı ve veri deposu gerekiyor. [GitHub Actions zamanlama belgeleri](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)

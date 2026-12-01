@@ -76,7 +76,7 @@ class StudioTests(unittest.TestCase):
     def test_replayed_hash_and_changed_slot_are_refused(self):
         self.enqueue()
         self.data["day"] = "2026-12-03"
-        with self.assertRaises(studio.sqlite3.IntegrityError):
+        with self.assertRaisesRegex(ValueError, "another edition"):
             self.enqueue()
         self.data["day"] = DAY.isoformat()
         self.item["title"] = "Değiştirilmiş başlık"
@@ -142,6 +142,17 @@ class StudioTests(unittest.TestCase):
         studio.save(self.db, row, state="published", media_id="720")
         self.assertTrue(studio.pilot_passed(self.db, self.current()))
         self.assertFalse(studio.pilot_passed(self.db, self.current("facebook")))
+
+    def test_facebook_upload_retries_same_remote_at_most_three_times(self):
+        self.enqueue()
+        self.target.ready.return_value = "needs_upload"
+        now = local_time(DAY, "12:45")
+        for _ in range(studio.MAX_ATTEMPTS + 1):
+            studio.process(self.db, self.current("facebook"), self.target, True, lambda: now, checker=Mock())
+        self.target.allocate.assert_called_once()
+        self.target.publish.assert_not_called()
+        self.assertEqual(self.target.upload.call_count, studio.MAX_ATTEMPTS)
+        self.assertEqual(self.current("facebook")["state"], "held")
 
 
 class FacebookTests(unittest.TestCase):

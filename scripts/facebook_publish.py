@@ -155,12 +155,13 @@ class FacebookPage:
         phase = (status.get("uploading_phase") or {}).get("status")
         if phase == "complete":
             return True
-        if phase in {"not_started", "error"}:
-            result = send(self.session, "POST", remote["upload_url"], "video_upload", token=self.token,
-                          data={"file_url": item["url"]}, upload=True)
-            if result.get("success") is not True:
-                raise MetaRequestError("video_upload_unconfirmed")
-        return False
+        return "needs_upload" if phase in {"not_started", "error"} else False
+
+    def upload(self, item, remote):
+        result = send(self.session, "POST", remote["upload_url"], "video_upload", token=self.token,
+                      data={"file_url": item["url"]}, upload=True)
+        if result.get("success") is not True:
+            raise MetaRequestError("video_upload_unconfirmed")
 
     def published(self, item, remote):
         if item["kind"] == "reel":
