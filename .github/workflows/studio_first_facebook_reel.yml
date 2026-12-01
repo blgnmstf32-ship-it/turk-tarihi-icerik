@@ -1,0 +1,49 @@
+name: 16B first Facebook Reels
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_first_facebook_reel.yml
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15i-cinematic' && github.actor == github.repository_owner && github.run_attempt == 1 && github.event.head_commit.message == '16B: release the December 1 Facebook pilot Reels'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [bakim, tarih]
+    concurrency:
+      group: studio-first-facebook-reel-20261201-${{ matrix.brand }}
+      cancel-in-progress: false
+    environment: instagram-${{ matrix.brand }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Release the reviewed Facebook Reel
+        env:
+          STUDIO_BRAND: ${{ matrix.brand }}
+          STUDIO_STOP: ${{ vars.STUDIO_STOP }}
+          STUDIO_STOP_FACEBOOK: ${{ vars.STUDIO_STOP_FACEBOOK }}
+          STUDIO_STOP_FACEBOOK_REELS: ${{ vars.STUDIO_STOP_FACEBOOK_REELS }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+        run: |
+          set -o pipefail
+          python3 -m pip install 'requests==2.34.2'
+          python3 -m scripts.studio_first_facebook_reel --brand "$STUDIO_BRAND" | tee facebook-pilot.json
+      - name: Save Meta receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-pilot-${{ matrix.brand }}
+          path: facebook-pilot.json
+          if-no-files-found: ignore
