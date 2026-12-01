@@ -1,0 +1,89 @@
+name: 16B Instagram Story container preflight
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_instagram_story_preflight.yml
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: Verified Business profile
+        type: choice
+        options: [bakim, tarih]
+        default: bakim
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: studio-story-preflight-${{ inputs.brand || 'bakim' }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15i-cinematic' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: instagram-${{ inputs.brand || 'bakim' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact account and allocate one unpublished Story
+        env:
+          STUDIO_BRAND: ${{ inputs.brand || 'bakim' }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
+          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+        run: |
+          python3 -m pip install 'requests==2.34.2'
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+
+          from scripts.facebook_publish import MetaRequestError, meta_id
+          from scripts.instagram_publish import check_media, MetaVerificationError
+          from scripts.media_studio import target_for
+          from scripts.studio_schedule import PILOT_STORIES
+
+          brand = os.environ["STUDIO_BRAND"]
+          host = "blgnmstf32-ship-it.github.io"
+          if os.environ.get("IG_MEDIA_HOST") != host:
+              raise SystemExit("Pilot host does not match the verified Pages deployment")
+          digest = PILOT_STORIES[brand]
+          url = f"https://{host}/turk-tarihi-icerik/media/{digest}.jpg"
+
+          try:
+              target = target_for(brand, "instagram", os.environ)
+              checked = target.verify()
+              if not checked["business_type_declared_by_owner"] or not checked["available_api_posts"]:
+                  raise SystemExit("The Business declaration and available Instagram quota are required")
+              check_media({"kind": "story_image", "url": url, "sha256": digest})
+              result = target.request("POST", f"{target.account_id}/media", "story_preflight",
+                                      {"media_type": "STORIES", "image_url": url})
+              container = {"id": meta_id(result.get("id"))}
+              status = None
+              for _ in range(10):
+                  status = target.status(container)
+                  if status in {"FINISHED", "ERROR", "EXPIRED"}:
+                      break
+                  time.sleep(4)
+              print(json.dumps({"brand": brand, "business_declared_by_owner": True,
+                                "story_sha256": digest, "container_id": container["id"],
+                                "container_status": status, "published": False}))
+              if status != "FINISHED":
+                  raise SystemExit("The unpublished Story container did not finish")
+          except MetaRequestError as exc:
+              print(json.dumps(exc.diagnostic()))
+              raise SystemExit(1) from None
+          except MetaVerificationError as exc:
+              print(json.dumps(exc.diagnostic))
+              raise SystemExit(1) from None
+          PY
