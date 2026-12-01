@@ -108,3 +108,10 @@ Her iki Page anahtarında `pages_manage_posts`, `pages_read_engagement` ve `page
 İlk ön kontrol, geçerli Meta User anahtarının `expires_at=0` yanıtını reddetti. Yeni doğrulayıcı bu durumu yalnız aynı uygulama ve kapsamı doğrulanmış, ileride sonlanan veri erişim süresine sahip geçerli User anahtarında kabul ediyor. Son canlı yanıtta ayrı token bitişi bulunmadı. Meta veri erişimi 1 Mart 2027 13.42 TSİ'ye kadar. Tarih Instagram hesabının İşletme beyanı hâlâ bekliyor.
 
 1 Aralık 2026 14.38 TSİ. Profil sahibi `@tarihinbilinmeyen_gercekleri` hesabının İşletme geçişini bildirdi. `instagram-tarih` ortamına `IG_ACCOUNT_TYPE=BUSINESS` kaydedildi. Meta, onaylı ilk hikâye dosyasından `17903027562395423` yayımlanmamış kapsayıcısını oluşturdu ve `FINISHED` döndürdü. Aynı anda bağlı hesap, kota, yayın kapsamları ve 1 Mart 2027 13.46 TSİ veri erişimi bitişi doğrulandı. Bu koşu gerçek paylaşım yapmadı. [Tarih hikâye ön kontrolü](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46638316098)
+
+
+## Dört hedefte yayımlanmamış pilot medya doğrulaması
+
+1 Aralık 2026 14.41 TSİ. İki özgün 15N.2 MP4 dosyası, iki Instagram hesabında Facebook Login ile ilgili Sayfanın `PAGE` anahtarını kullanarak `FINISHED` Reels kapsayıcısına dönüştü. Tarih Instagram kapsayıcısı `17903027988395423`, Güzellik Instagram kapsayıcısı `17939423769147259`. Facebook, aynı iki MP4 yüklemesini tamamladı ve ilk hikâye JPEG'lerini yayımlanmamış fotoğraf olarak kabul etti. Tarih Facebook video yüklemesi `1193890696654818`, fotoğraf `122104045323561762`. Güzellik Facebook video yüklemesi `2138104280133013`, fotoğraf `122096462895572627`. [Dört hedefin GitHub Actions koşusu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46638685616)
+
+Bu kimlikler hazırlama kimliğidir. İlk canlı Meta medya makbuzları yok. Çift gönderiyi önlemek için her markada Reel ve Hikâye otomatik çapraz paylaşım durumunu doğrula ve yayın kuyruğu için doğrulanmış ayrı zaman penceresini kullan. Pilot, iki hesap türü ve iki Sayfa yayın yetkisi doğrulandığı için yayımlanmamış medya işleme aşamasını tamamladı. `STUDIO_DIRECT_ONLY` ve otomatik yayın anahtarları devreye alınmadı.
