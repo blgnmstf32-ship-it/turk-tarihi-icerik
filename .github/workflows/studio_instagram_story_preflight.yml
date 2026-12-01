@@ -15,21 +15,21 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: studio-story-preflight-${{ inputs.brand || 'bakim' }}
+  group: studio-story-preflight-${{ inputs.brand || 'tarih' }}
   cancel-in-progress: false
 jobs:
   preflight:
     if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15i-cinematic' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    environment: instagram-${{ inputs.brand || 'bakim' }}
+    environment: instagram-${{ inputs.brand || 'tarih' }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Verify exact account and allocate one unpublished Story
         env:
-          STUDIO_BRAND: ${{ inputs.brand || 'bakim' }}
+          STUDIO_BRAND: ${{ inputs.brand || 'tarih' }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
           IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
