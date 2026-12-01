@@ -71,5 +71,21 @@ jobs:
               receipt["instagram_window_read"] = isinstance(recent, list)
           except MetaRequestError as exc:
               receipt["instagram_error"] = exc.diagnostic()
+          if brand == "bakim":
+              from scripts.studio_first_facebook_story import PHOTO
+              try:
+                  stories = page.request("GET", f"{page.page_id}/stories", "care_page_story_receipt", {"limit": 100})
+                  rows = stories.get("data")
+                  if isinstance(rows, list):
+                      receipt["facebook_story_count"] = len(rows)
+                      receipt["facebook_story_rows"] = [
+                          {"keys": sorted(row.keys()), "status": row.get("status"), "media_type": row.get("media_type"),
+                           "matches_pilot": str(row.get("media_id")) == PHOTO,
+                           **({k: row[k] for k in ("post_id", "creation_time") if k in row}
+                              if str(row.get("media_id")) == PHOTO else {})}
+                          for row in rows[:10] if isinstance(row, dict)
+                      ]
+              except MetaRequestError as exc:
+                  receipt["facebook_stories_error"] = exc.diagnostic()
           print(json.dumps(receipt))
           PY
