@@ -579,3 +579,7 @@ Bir Damla Merak'ta ilk Sayfa bağlantısı GET isteği HTTP 401, Meta kodu 190 v
 Başlangıç `2bc2916` üzerinde Graphify 0.9.121 code-only 159 dosya, 1.775 düğüm ve 5.727 bağ doğruladı. Beş soruda `tiktoken 0.14.0 / o200k_base` ile tam dosyalar 25.691 token, Graphify 2.754 token ve hedefli Git Grep 414 token döndürdü. Graphify tam okumaya göre %89,3 daha az çıktı ile 8 kaynağın 7'sini buldu. Kalan konum Git Grep ile doğrulandı. Çıkarım 5,04 saniye, model/API çağrısı 0.
 
 Bir Damla Merak için Meta Graph Explorer kotası ve GitHub 190/467 teşhisi önceki canlı kanıttan devralındı. Yeni Meta anahtarı, Facebook Sayfa izinleri, gerçek medya adresi, platform pilotları ve kalıcı zamanlayıcı bekliyor. 15N.2 paketinin 22 medya dosyası ile iki kapağı yeniden render edilmeden SHA-256 adlarıyla hazırlandı. Gerçek yayın ve yeni üretim koşusu yok.
+
+### 16B Final · Güncel bağlantı ve medya işletimi
+
+Bir Damla Merak Instagram bağlantısı [GitHub Actions ikinci denemesinde](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46586634448/attempts/2) 0/100 kota ile doğrulandı. Son token ve veri erişimi tarihleri için 30/15/7/1 gün uyarısı, iki marka için ayrı takip ve onaylı 15N.2 dosyalarını doğrulayan GitHub Pages ön kontrolü eklendi. Facebook yayın kimlik bilgileri, Instagram Business alt türü, gerçek Meta pilotları ve günlük kapasite koşuları ayrıdır. [Güncel 16B kaydı](MEDIA_STUDIO_16B_FINAL.md#token-takibi-ve-https-pilotu)

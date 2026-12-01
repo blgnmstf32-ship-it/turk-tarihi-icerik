@@ -1,0 +1,48 @@
+name: 16B pilot media HTTPS
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_pilot_pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-pilot-pages
+  cancel-in-progress: false
+jobs:
+  media:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15i-cinematic' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the approved public pilot with a pinned checksum
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --connect-timeout 10 --max-time 180 --max-filesize 125000000 \
+            --output pilot.zip 'https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/releases/download/studio-media-16b-pilot-v1/16B_15N2_Media.zip'
+          echo 'b1c6ab15299696b4f32ce1de89a0e230a8041cbe4c56c57d9100357cf00cb24c  pilot.zip' | sha256sum --check
+          python3 -m zipfile -e pilot.zip pilot-site
+          touch pilot-site/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: pilot-site
+      - name: Deploy the approved media and attribution pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify every public object over HTTPS
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 -m pip install 'requests==2.34.2'
+          python3 -m scripts.studio_media_preflight --media-dir pilot-site/media --base-url "$PAGES_URL"

@@ -326,3 +326,8 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 - Önce `instagram-bakim` ortamında Meta'nın başarılı Facebook User yetkilendirmesini güvenli biçimde yenile. Doğrulanmış Tarih bağlantısını koru. İki Facebook Sayfa yetkisini ayrı doğrula. Her marka için ayrı `verify` çalıştır ve gerçek sonuçları kaydet.
 - Kalıcı yayın deposu hazır olduğunda, yayın dosyalarının HTTPS/MIME/SHA-256 kontrolünü gerçek sunucu üzerinde tamamla. İlk yayın öncesi tarih görsel atıflarını erişilebilir göster. Desteklenen kanal başına 15N.2 pilotu aynı günlük konuma yerleşir. Hedefe ait gerçek Meta kimliği olmadan günlük kip açılmaz.
 - GitHub `main` ve mevcut manuel onay yolu korunur. Kalıcı bir çalıştırıcıda tam günlük kaynak, editoryal karar, dört özgün video ve 20 hikâye, sahne onarımı ve bildirim akışını gerçek ölç. Otonom üretimi veya yayınları sadece test edilmiş oldukları düzeyde tamamlandı olarak raporla.
+
+### 16B Final · Token süresi ve HTTPS pilotu
+
+- Bir Damla Merak Instagram bağlantısı uzun süreli User anahtarıyla [başarılı Actions koşusunda](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46586634448/attempts/2) doğrulandı. Eski 190/467 tarihsel kayıttır. [Token süreleri ve 30/15/7/1 gün bildirimi](MEDIA_STUDIO_16B_FINAL.md#token-takibi-ve-https-pilotu).
+- Pilot ön sürümü yalnız 24 onaylı medya nesnesi ve görsel atıfları içerir. Pages iş akışında gerçek HTTPS nesneleri başarılı olunca, önce hesabın türünü ve kanal iznini, sonra URL'leri ve bağlı hesabı doğrula. Medya aktarım koşusu sosyal ağ yayını sayılmaz.

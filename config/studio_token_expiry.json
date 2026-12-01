@@ -1,0 +1,30 @@
+[
+  {
+    "brand": "tarih",
+    "platform": "instagram",
+    "type": "PAGE",
+    "expires_at": null,
+    "data_access_expires_at": "2027-02-28T07:24:00+03:00"
+  },
+  {
+    "brand": "bakim",
+    "platform": "instagram",
+    "type": "USER",
+    "expires_at": "2027-01-29T18:55:35+03:00",
+    "data_access_expires_at": "2027-02-28T23:54:48+03:00"
+  },
+  {
+    "brand": "tarih",
+    "platform": "facebook",
+    "type": null,
+    "expires_at": null,
+    "data_access_expires_at": null
+  },
+  {
+    "brand": "bakim",
+    "platform": "facebook",
+    "type": null,
+    "expires_at": null,
+    "data_access_expires_at": null
+  }
+]
