@@ -14,7 +14,8 @@ jobs:
   reels:
     if: >-
       github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
-      github.actor == github.repository_owner && github.run_attempt == 1
+      github.actor == github.repository_owner && github.run_attempt == 1 &&
+      contains(github.event.head_commit.message, '[stories-only]') == false
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -131,7 +132,7 @@ jobs:
           persist-credentials: false
       - name: Render 10 distinct sourced story cards per brand
         run: |
-          python3 -m pip install -r requirements.txt
+          python3 -m pip install -r requirements.txt 'psutil==7.2.2'
           python3 - <<'PY_STORIES'
           from pathlib import Path
           from scripts.daily_15n_render import render_stories
@@ -148,7 +149,8 @@ jobs:
     needs: [reels, stories]
     if: >-
       always() && github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
-      github.actor == github.repository_owner && github.run_attempt == 1
+      github.actor == github.repository_owner && github.run_attempt == 1 &&
+      contains(github.event.head_commit.message, '[stories-only]') == false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

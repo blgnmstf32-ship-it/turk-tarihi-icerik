@@ -1,6 +1,6 @@
-"""Use one verified 15N.2 Story per brand in a December 1 follow-up slot."""
+"""Use one verified 15N.2 Story per brand in a bounded pilot slot."""
 import argparse
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import json
 import os
 import time
@@ -15,10 +15,11 @@ from scripts.studio_schedule import GRACE, ISTANBUL, PILOT_STORIES, slots
 FOLLOW_UP = {"bakim": "story-09", "tarih": "story-10"}
 
 
-def publish_story(brand, env):
-    due = slots(DAY, brand, "instagram")[FOLLOW_UP[brand]][0]
+def publish_story(brand, env, *, day=DAY, slot=None):
+    slot = slot or FOLLOW_UP[brand]
+    due = slots(day, brand, "instagram")[slot][0]
     now = datetime.now(ISTANBUL)
-    if now.date() != DAY or now >= due + GRACE:
+    if now.date() != day or now >= due + GRACE:
         raise PermissionError("The approved one-time Story slot has closed")
     if any(env.get(key) == "1" for key in ("STUDIO_STOP", "STUDIO_STOP_INSTAGRAM", "STUDIO_STOP_INSTAGRAM_STORIES")):
         raise PermissionError("The Instagram Story stop control is active")
@@ -32,6 +33,10 @@ def publish_story(brand, env):
     verified = target.verify()
     if not verified["business_type_declared_by_owner"] or not verified["available_api_posts"]:
         raise PermissionError("Instagram Business status and available quota are required")
+    if day != DAY:
+        active = target.request("GET", f"{target.account_id}/stories", "story_duplicate_check", {"fields": "id", "limit": 24})
+        if active.get("data") != [] or (active.get("paging") or {}).get("next"):
+            raise PermissionError("The history recovery requires a fully checked, empty active Story list")
     remote = target.allocate(item)
     print(json.dumps({"brand": brand, "container_id": remote["id"], "state": "allocated", "sha256": item["sha256"]}), flush=True)
     wait_ready(lambda: target.status(remote))
@@ -45,7 +50,7 @@ def publish_story(brand, env):
         state = target.status(remote)
         print(json.dumps({"brand": brand, "container_id": remote["id"], "container_status": state}), flush=True)
         raise
-    receipt = {"brand": brand, "platform": "instagram", "format": "story", "slot": FOLLOW_UP[brand],
+    receipt = {"brand": brand, "platform": "instagram", "format": "story", "slot": slot,
                "username": env["IG_EXPECTED_USERNAME"], "sha256": item["sha256"], "container_id": remote["id"],
                "media_id": meta_id(media), "state": "accepted_pending_readback", "planned_at": due.isoformat()}
     print(json.dumps(receipt), flush=True)
@@ -61,9 +66,15 @@ def publish_story(brand, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--brand", choices=FOLLOW_UP, required=True)
+    parser.add_argument("--date", type=date.fromisoformat, default=DAY)
+    parser.add_argument("--recovery", action="store_true", help="Use the first Story slot on a new date")
     args = parser.parse_args()
+    if args.recovery and (args.brand != "tarih" or args.date <= DAY):
+        parser.error("Only the failed history Story can use a later first-slot recovery")
+    if args.date != DAY and not args.recovery:
+        parser.error("A new day is only for a verified failed history Story recovery")
     try:
-        print(json.dumps(publish_story(args.brand, os.environ)))
+        print(json.dumps(publish_story(args.brand, os.environ, day=args.date, slot="story-01" if args.recovery else None)))
     except MetaRequestError as exc:
         print(json.dumps(exc.diagnostic()))
         return 1

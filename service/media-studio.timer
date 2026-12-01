@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the studio's Istanbul publication windows every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:15 Europe/Istanbul
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

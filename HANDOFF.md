@@ -336,3 +336,8 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 
 - 15N.2 medya kaynağı ve mevcut Meta bağlantıları doğrulandı. [Canlı makbuz tablosunu](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-canlı-pilotu) esas al. Pilot çalıştırmalarını yeniden tetikleme. Yalnız [salt okunur makbuz doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46687221873) gerektiğinde tekrar kullanılabilir.
 - Instagram Reels ve Facebook Stories için aynı medya gönderilmeden önce Meta çapraz paylaşım ayarını hesap ve içerik türü bazında doğrula. Bir önceki yayının oluşup oluşmadığı belirsizse aynı kimliğin durumunu sorgula. Günlük mod anahtarları doğrulanmış pilotlar ve kalıcı çalışma ortamı hazır olunca açılır.
+
+### 16B Final · Otonom devreye alma devri
+
+- [Güncel canlı hata ve kurtarma yolu](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-otonom-devreye-alma). Tarih hikâye işi yayın çağrısına ulaşmadı. İki markada Meta API erişimi kod 200 ve alt kod 5258005 ile durdu. Hesap sahibinin Meta erişimi tekrar doğrulanınca önce salt okunur dört hedef kontrolü, sonra yalnız eksik pilotlar.
+- `scripts.studio_tick` ve `service/media-studio.timer` için kalıcı Linux çalıştırıcısı ve korumalı marka ortamı gerekir. Kurulum hazırlığı ve yerel test, gerçek günlük otomasyon etkinliği sayılmaz. [Kuyruk ve zamanlayıcı](MEDIA_STUDIO_16B_FINAL.md#kalıcı-kuyruk-ve-zamanlayıcı)
