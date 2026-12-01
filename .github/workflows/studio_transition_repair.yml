@@ -1,0 +1,44 @@
+name: 16B localized transition verification
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths: [.github/workflows/studio_transition_repair.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: [firca-kurutma-duzeni, goz-makyaji-aplikatoru]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse the localized repair with verified captions
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46746370828
+          name: 16b-local-repair-${{ matrix.topic }}
+          path: output/prior
+      - name: Retouch only the two missing planned boundaries and remeasure
+        run: |
+          python -m pip install -r requirements.txt 'opencv-python-headless==4.13.0.92' 'scenedetect==0.6.7.1' 'psutil==7.2.2'
+          python -m scripts.studio_cut_repair --baseline output/prior --out output/boundaries
+      - name: Keep the measured MP4 and integrity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 16b-boundary-repair-${{ matrix.topic }}
+          path: output/boundaries/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
