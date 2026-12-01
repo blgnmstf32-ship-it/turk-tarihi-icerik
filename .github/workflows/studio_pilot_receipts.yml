@@ -87,6 +87,33 @@ jobs:
                   receipt.update(media_id=video, created_time=row.get("created_time"))
           except MetaRequestError as exc:
               receipt["video_error"] = exc.diagnostic()
+          if brand == "tarih" and "video_status" in receipt:
+              # Never finalize or re-upload a Reel while Meta may still release the original.
+              try:
+                  details = page.request("GET", video, "pilot_video_visibility",
+                                         {"fields": "id,published,permalink_url,scheduled_publish_time"})
+                  if details.get("id") == video:
+                      receipt["facebook_video_visibility"] = {
+                          "published": details.get("published"),
+                          "has_permalink": bool(details.get("permalink_url")),
+                          "scheduled_publish_time": details.get("scheduled_publish_time"),
+                      }
+              except MetaRequestError as exc:
+                  receipt["facebook_video_visibility_error"] = exc.diagnostic()
+              for edge, fields in (("scheduled_posts", "id,object_id,is_published,scheduled_publish_time"),
+                                   ("videos", "id,published,scheduled_publish_time")):
+                  try:
+                      result = page.request("GET", f"{page.page_id}/{edge}", f"pilot_{edge}",
+                                            {"fields": fields, "limit": 50})
+                      rows = result.get("data")
+                      if isinstance(rows, list):
+                          receipt[f"facebook_{edge}"] = {
+                              "rows_checked": len(rows), "more_rows": bool((result.get("paging") or {}).get("next")),
+                              "matches": [entry for entry in rows if isinstance(entry, dict) and
+                                          video in (entry.get("id"), str(entry.get("object_id")))],
+                          }
+                  except MetaRequestError as exc:
+                      receipt[f"facebook_{edge}_error"] = exc.diagnostic()
           try:
               recent = page.request("GET", f"{page.ig_id}/media", "linked_instagram_reels",
                                     {"fields": "id,caption,media_product_type,timestamp", "limit": 20}).get("data")
