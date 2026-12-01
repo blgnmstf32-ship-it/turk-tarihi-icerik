@@ -31,6 +31,7 @@ jobs:
           path: output/prior
       - name: Retouch only the two missing planned boundaries and remeasure
         run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
           python -m pip install -r requirements.txt 'opencv-python-headless==4.13.0.92' 'scenedetect==0.6.7.1' 'psutil==7.2.2'
           python -m scripts.studio_cut_repair --baseline output/prior --out output/boundaries
       - name: Keep the measured MP4 and integrity report
