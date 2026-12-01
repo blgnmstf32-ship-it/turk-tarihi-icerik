@@ -8,7 +8,8 @@ permissions:
   contents: read
 jobs:
   release:
-    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15i-cinematic' && github.actor == github.repository_owner && github.run_attempt == 1 && github.event.head_commit.message == '16B: release the December 1 Facebook pilot Reels'
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15i-cinematic' && github.actor == github.repository_owner && github.run_attempt == 1 && github.event.head_commit.message == '16B: launch the December 1 Facebook pilot Reels'
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     strategy:
