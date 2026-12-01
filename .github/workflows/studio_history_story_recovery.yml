@@ -1,0 +1,69 @@
+name: 16B December 2 history Story pilot
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths: [approval/studio/2026-12-02-history-story.json]
+permissions:
+  contents: read
+concurrency:
+  group: studio-history-story-20261202
+  cancel-in-progress: false
+jobs:
+  post:
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.actor == github.repository_owner && github.run_attempt == 1 &&
+      github.event.head_commit.message == '16B: run the December 2 history Story pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    environment: instagram-tarih
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the bounded pilot window
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timedelta
+          import json
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          trigger = Path('approval/studio/2026-12-02-history-story.json')
+          assert json.loads(trigger.read_text()) == {'day': '2026-12-02', 'pilot': 'history-story'}
+          due = datetime(2026, 12, 2, 8, tzinfo=ZoneInfo('Europe/Istanbul'))
+          if not due - timedelta(minutes=12) <= datetime.now(due.tzinfo) < due + timedelta(minutes=12):
+              raise SystemExit('The December 2 history pilot window is closed')
+          PY
+          python3 -m pip install 'requests==2.34.2'
+      - name: Publish and verify the original approved History JPEG on Instagram then Facebook
+        env:
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
+          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+          STUDIO_STOP: ${{ vars.STUDIO_STOP }}
+          STUDIO_STOP_INSTAGRAM: ${{ vars.STUDIO_STOP_INSTAGRAM }}
+          STUDIO_STOP_INSTAGRAM_STORIES: ${{ vars.STUDIO_STOP_INSTAGRAM_STORIES }}
+          STUDIO_STOP_FACEBOOK: ${{ vars.STUDIO_STOP_FACEBOOK }}
+          STUDIO_STOP_FACEBOOK_STORIES: ${{ vars.STUDIO_STOP_FACEBOOK_STORIES }}
+        run: |
+          set -o pipefail
+          python3 -m scripts.studio_first_instagram_story --brand tarih --date 2026-12-02 --recovery | tee instagram-story-recovery.jsonl
+          python3 -m scripts.studio_first_facebook_story --brand tarih --date 2026-12-02 \
+            --instagram-receipt instagram-story-recovery.jsonl | tee facebook-story-recovery.jsonl
+      - name: Retain separate live Meta publication receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: history-story-recovery-receipts
+          path: '*-story-recovery.jsonl'
+          if-no-files-found: ignore
