@@ -187,7 +187,7 @@ class FacebookPage:
             return remote["id"] if phase.get("publish_status") == "published" else None
         result = self.request("GET", f"{self.page_id}/stories", "stories_access", {"limit": 100})
         for row in result.get("data", []):
-            if isinstance(row, dict) and str(row.get("media_id")) == remote["id"] and row.get("status") == "PUBLISHED":
+            if isinstance(row, dict) and str(row.get("media_id")) == remote["id"] and str(row.get("status")).upper() == "PUBLISHED":
                 return meta_id(row.get("post_id"))
         return None
 

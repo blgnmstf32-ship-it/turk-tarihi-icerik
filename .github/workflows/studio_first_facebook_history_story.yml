@@ -1,0 +1,70 @@
+name: 16B paired Facebook history Story
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_first_facebook_history_story.yml
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: studio-first-facebook-story-20261201-tarih
+  cancel-in-progress: false
+jobs:
+  story:
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.actor == github.repository_owner && github.run_attempt == 1 &&
+      github.event.head_commit.message == '16B: start guarded Facebook history Story follow-up'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    environment: instagram-tarih
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for the December 1 Facebook slot
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timedelta
+          import time
+          from zoneinfo import ZoneInfo
+
+          zone = ZoneInfo("Europe/Istanbul")
+          due = datetime(2026, 12, 1, 22, 15, tzinfo=zone)
+          now = datetime.now(zone)
+          if now.date() != due.date() or now > due + timedelta(minutes=12):
+              raise SystemExit("The one-time story window has closed")
+          time.sleep(max(0, (due - now).total_seconds()))
+          PY
+      - name: Retrieve the receipt from the original Instagram pilot
+        uses: actions/download-artifact@v4
+        with:
+          name: instagram-story-pilot-tarih
+          path: .verified-instagram
+          run-id: 46687852426
+          github-token: ${{ github.token }}
+      - name: Confirm the same Story and check the Facebook Page before publishing
+        env:
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+          STUDIO_STOP: ${{ vars.STUDIO_STOP }}
+          STUDIO_STOP_FACEBOOK: ${{ vars.STUDIO_STOP_FACEBOOK }}
+          STUDIO_STOP_FACEBOOK_STORIES: ${{ vars.STUDIO_STOP_FACEBOOK_STORIES }}
+        run: |
+          set -o pipefail
+          python3 -m pip install 'requests==2.34.2'
+          python3 -m scripts.studio_first_facebook_story --brand tarih \
+            --instagram-receipt .verified-instagram/instagram-story-pilot.json | tee facebook-story-pilot.json
+      - name: Save the Meta receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-story-pilot-tarih
+          path: facebook-story-pilot.json
+          if-no-files-found: ignore

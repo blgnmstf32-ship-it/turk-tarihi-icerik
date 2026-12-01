@@ -132,3 +132,11 @@ Kullanıcı ilk gerçek yayınları başlatma talimatı verdi. 15N.2 kaynak dosy
 Bu pilotta doğrudan API Facebook için yalnız Reels, Instagram için yalnız hikâye gönderir. Aynı dosyanın ikinci hedefteki doğrudan gönderimi, Meta çapraz paylaşım durumu teyit edilene kadar kapalıdır. Her hedef kendi kimlik ve izin kontrolüne tabi. Yayın yanıtı kaybolursa önce kapsayıcı veya video durumu okunur. 23.30 TSİ tek seferlik makbuz takibi, zamanlanmış içeriği ancak gerçek yayın durumu görüldüğünde sayar.
 
 Günlük otonom dağıtım ve üretim hâlâ kapalı. Instagram Reels ve Facebook Stories doğrudan pilotları, kalıcı iş kuyruğu ve zamanlayıcı, dört yeni Reels ve 20 yeni hikâyenin gerçek kapasite deneyi, Insights ve günlük öğrenme işletimi bekliyor. 40 uzman, 175 Registry kaydı, Charon, Sulafat ve manuel yol korundu. Bu pilotta ücretli hizmet, yeni model çağrısı veya GPU/TPU kullanımı olmadı.
+
+### 1 Aralık · Bir Damla Merak iki platform hikâye makbuzu
+
+Onaylı SPF kartı iki platformda aynı JPEG ile yayımlandı. SHA-256 `8b291f7458bb46c9b592418a83169c0c16d8728b4670ca1385fd53ae77aa6fb2`. Instagram, `@birdamlamerak.tr` hikâyesini 19.30.02 TSİ'de canlı listede doğruladı. Instagram medya kimliği `18130268326672204`. [Instagram koşusu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46687852426/job/142786703393)
+
+Daha sonra Facebook Sayfasının aktif hikâyeleri boş görüldü ve önceki hazırlama fotoğrafı `122096462895572627` doğrudan hikâyeye dönüştürüldü. Gönderi kimliği `1131346053129617`. 20.03.50 TSİ'deki salt okunur çağrı, aynı Sayfada `published` durumunu ve doğru fotoğraf kimliğini döndürdü. İlk koşu yanıtı büyük harfle beklediği için gerçek gönderiyi başarısız raporladı. Belirsizlikte yeniden gönderme yapılmadı. Facebook istemcisi artık durum değerinde büyük ve küçük harfi kabul ediyor. [Gerçek Facebook makbuzu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46698625279/job/142825564650)
+
+Tarih markası için Facebook hikâyesi 22.15 TSİ sonrasında bir kez denenebilir. Önce özgün 22.00 Instagram koşusunun `published` makbuzu, doğru hesap, aynı JPEG özeti ve Meta'nın canlı hikâye listesi eşleşmeli. Facebook Sayfasında aynı kartın zaten bulunabileceği bir aktif hikâye varsa doğrudan gönderim durur. Bu iki tek seferlik pilot, düzenli oto-yayın ve tam günlük kapasite doğrulaması yerine geçmez.
