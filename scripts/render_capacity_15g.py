@@ -376,7 +376,29 @@ def compose_scenes(original, clips, output, total_frames):
     )
 
 
-def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log, *, legacy=False, picture=None, source_cues=None):
+def visual_repairs(shots, result):
+    """Break measured repeat pairs and missing cuts by changing one side at a time."""
+    def shot_at(frame):
+        return next(shot['id'] for shot in shots if shot['start'] <= frame < shot['end'])
+
+    pairs = {tuple(sorted(shot_at(frame) for frame in sample['frames']))
+             for sample in result['actual']['samples']['repeat_pairs'] if sample['distance'] < 6}
+    tolerance = lab.RULES['transitions'][1]['max_boundary_error_frames'][1]
+    pairs.update(tuple(cut['id'].split('--')) for cut in result['actual']['cut_details']
+                 if cut['observed_frame'] is None or cut['error_frames'] > tolerance)
+    selected = set()
+    while pairs:
+        candidates = {scene for pair in pairs for scene in pair}
+        choice = max(candidates, key=lambda scene: (
+            sum(scene in pair for pair in pairs),
+            any(shot['id'] == scene and not (shot['image'] or shot['footage']) for shot in shots), scene))
+        selected.add(choice)
+        pairs = {pair for pair in pairs if choice not in pair}
+    return selected
+
+
+def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log,
+            *, legacy=False, picture=None, source_cues=None, replace_visuals=False):
     picture = picture or {}
     cues=props['captions']
     measured=result['actual']
@@ -384,10 +406,11 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
     new_cues,timing_spans=repair.retime(cues,measured['cue_matches'],indices)
     timing_spans.extend(combine_short_mobile_cues(new_cues,measured['samples']['mobile_subtitle_samples'],props['shots']))
     freezes=[i['frames'] for i in result['issues'] if i['check']=='frozen_frames' and i['frames']]
+    visual = visual_repairs(props['shots'], result) if replace_visuals else set()
     changes={}
     for s in props['shots']:
         intersects=lambda spans:any(s['start']<end and start<s['end'] for start,end in spans)
-        if intersects(timing_spans) or intersects(freezes) or s['id'] in picture:
+        if intersects(timing_spans) or intersects(freezes) or s['id'] in picture or s['id'] in visual:
             changes[s['id']]=(intersects(timing_spans),intersects(freezes))
     if not changes:
         return result,cues,{'status':'no_supported_local_repair','before':result}
@@ -412,8 +435,12 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
             motion = picture.get(s['id'])
             if motion is None and move:
                 motion = 'track' if s.get('motion') != 'track' else 'reveal'
-            shots = [{**shot, 'motion': motion} if motion and shot['id'] == s['id'] else shot
-                     for shot in props['shots']]
+            replacement = {**s, 'motion': motion} if motion else s
+            if s['id'] in visual:
+                replacement = {**replacement, 'image': None, 'footage': None,
+                               'label': 'TEMSİLÎ ŞEMA', 'credit': 'Kaynaklar ekte',
+                               'diagram': plan['topic']['id']}
+            shots = [replacement if shot['id'] == s['id'] else shot for shot in props['shots']]
             render({**props, 'shots': shots, 'captions': new_cues}, assets, browser, clip, log, (start, end))
             renderers.add('Remotion')
         clips.append((start,end,clip))
@@ -432,13 +459,14 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
     accepted=passes(after)
     # Retain an explicit picture repair for inspection even if other checks still fail.
     # The published success flag remains exclusively tied to all quality gates.
-    retained = accepted or bool(picture)
+    retained = accepted or bool(picture) or bool(visual)
     if retained:
         trial.replace(video)
     status = 'accepted' if accepted else 'art_repaired_technical_review_required' if retained else 'original_retained'
     return after if retained else result,new_cues if retained else cues,{
         'status':status,'touched':list(changes),'identical_frames':len(preserved),
-        'picture_motion_changes':picture,'replacement_spans':[[left,right] for left,right,_ in clips],
+        'picture_motion_changes':picture, 'illustration_replacements':sorted(visual),
+        'replacement_spans':[[left,right] for left,right,_ in clips],
         'replacement_frames_verified':not legacy,
         'aac_identical':True,'rechecked_transitions':check['evaluated_transition_ids'],
         'renderers_executed': sorted(renderers | {'FFmpeg'}), 'before':result,'after':after}
@@ -477,6 +505,11 @@ def run(opts, *, profile=None):
 
     source_cues = (profile or {}).get('alignment', {}).get('cues')
     baseline = opts.resume_inspection
+    cinematic_resume = getattr(opts, 'resume_cinematic', None)
+    if cinematic_resume:
+        if baseline or profile or getattr(opts, 'recheck_media', None):
+            raise ValueError('The stage 16B repair accepts only one baseline')
+        baseline = cinematic_resume
     recheck = getattr(opts, 'recheck_media', None)
     if recheck and (baseline or not profile):
         raise ValueError('Media reuse after analysis interruption requires the authored profile')
@@ -528,6 +561,10 @@ def run(opts, *, profile=None):
     if verdict['status']!='passes_edit_index' or verdict['best']['total']<85:
         raise ValueError('The editorial score gate failed')
     licenses=director._read(assets/'ATTRIBUTION.json')
+    if cinematic_resume:
+        prior_licenses = director._read(cinematic_resume/'ATTRIBUTION.json')
+        if prior_licenses != licenses:
+            raise ValueError('The archived source assets and their hashes must remain unchanged')
     picture = (profile or {}).get('repair_motion', {})
     shots=[]
     captions_proof = [beat['visual_proof'] for beat in topic['beats']] if profile else PROOF[key]
@@ -600,8 +637,11 @@ def run(opts, *, profile=None):
         if baseline:
             copyfile(source_video,final)
             qa = director._read(baseline/'VIDEO_QUALITY_LAB.json')
-            if passes(qa) or len(qa['actual']['cue_matches']) != len(cues):
+            if (passes(qa) or len(qa['actual']['cue_matches']) != len(cues)
+                    or cinematic_resume and qa.get('asset_sha256') != status['video_sha256']):
                 raise ValueError('Prior evidence has no matching unresolved caption inspection')
+            if cinematic_resume:
+                copyfile(cinematic_resume/'CINEMATIC_EXECUTION.json', out/'CINEMATIC_EXECUTION.json')
             speech = None
             meter.measure('resume_normalize_voice',normalize)
         else:
@@ -642,7 +682,9 @@ def run(opts, *, profile=None):
             try:
                 stage = 'resumed_bounded_scene_repair' if baseline else 'bounded_scene_repair'
                 qa,cues,repair_report=meter.measure(stage,recover,final,plan,props,prior,qa,speech,state,dry,
-                                                   model,assets,opts.browser.resolve(),work,log,legacy=bool(baseline),picture=picture,source_cues=source_cues)
+                                                   model,assets,opts.browser.resolve(),work,log,
+                                                   legacy=bool(baseline and not cinematic_resume), picture=picture,
+                                                   source_cues=source_cues, replace_visuals=bool(cinematic_resume))
             except (ValueError,RuntimeError,subprocess.SubprocessError) as error:
                 repair_report={'status':'original_retained','reason':str(error)}
     create_timed(cues,out/'TR.srt')
@@ -697,6 +739,7 @@ def main():
     cli.add_argument('--assets',type=Path,required=True)
     cli.add_argument('--fetch-assets',action='store_true')
     cli.add_argument('--resume-inspection',type=Path)
+    cli.add_argument('--resume-cinematic',type=Path,help='Repair only measured defects in a preserved 16B capacity artifact')
     cli.add_argument('--presentation',type=Path,help='Local JSON with look, safeArea and language')
     cli.add_argument('--depth-model',type=Path,help='Optional pinned local Depth Anything V2 Small ONNX')
     for arg in ('model','voices','browser','out'):

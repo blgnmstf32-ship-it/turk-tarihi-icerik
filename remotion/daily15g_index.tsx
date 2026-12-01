@@ -3,6 +3,7 @@ import {AbsoluteFill, Composition, Img, OffthreadVideo, Sequence, registerRoot, 
 import gsap from 'gsap';
 import {z} from 'zod';
 import motionPresets from '../media_pilot/motion_presets.json';
+import {StudioRepairDiagram} from './studio_repair_diagram';
 
 const fps = 30;
 const shot = z.object({
@@ -16,6 +17,7 @@ const shot = z.object({
   titleStyle: z.literal('product').optional(),
   captionShade: z.boolean().optional(),
   contextTitle: z.string().optional(),
+  diagram: z.string().optional(),
 });
 const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
 const theme = z.object({ink: color, accent: color, light: color});
@@ -40,7 +42,7 @@ const themes: Record<string, Theme> = {
 };
 const defaultArea = {left: 108, right: 122, titleTop: 286, captionTop: 1468};
 
-const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, theme: palette, safe}) => {
+const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea; brand: string}> = ({shot: s, theme: palette, safe, brand}) => {
   const frame = useCurrentFrame();
   const motion = s.motion ?? 'push';
   const focus = s.focus ?? [50, 50];
@@ -59,7 +61,9 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea}> = ({shot: s, t
   const opening = motionPresets['lines-reveal'];
   const titleProgress = ease(Math.min(1, frame / (s.openingEffect ? opening.duration_ms * fps / 1000 : 14)));
   return <AbsoluteFill style={{backgroundColor: palette.ink, color: '#fff9ed', fontFamily: 'DejaVu Sans,sans-serif', overflow: 'hidden'}}>
-    {s.footage ? <OffthreadVideo src={staticFile(s.footage)} muted playbackRate={s.rate} style={media}/> :
+    {s.diagram ? <StudioRepairDiagram topic={s.diagram} index={s.layout} progress={fraction}
+      brand={brand} proof={s.proof}/> :
+    s.footage ? <OffthreadVideo src={staticFile(s.footage)} muted playbackRate={s.rate} style={media}/> :
       s.image ? <>
         <Img src={staticFile(s.image)} style={media}/>
         {s.layers?.map(layer => <Img key={layer.name} src={staticFile(layer.name)} style={{
@@ -117,7 +121,7 @@ const Reel: React.FC<Props> = ({brand, shots, captions, look, language = 'tr', s
   const active = caption?.wordStarts.reduce((index, start, i) => start <= at ? i : index, -1);
   return <AbsoluteFill lang={language}>
     {shots.map(s => <Sequence key={s.id} from={s.start} durationInFrames={s.end - s.start} premountFor={12}>
-      <Scene theme={palette} safe={safe} shot={s}/>
+      <Scene theme={palette} safe={safe} shot={s} brand={brand}/>
     </Sequence>)}
     {caption && <div dir="auto" style={{
       position: 'absolute', top: safe.captionTop, left: safe.left, right: safe.right, color: '#fff9ed',
