@@ -79,7 +79,7 @@ def prepare(day, output, ledger):
     return receipt
 
 
-def narrate(brief, output, quota):
+def narrate(brief, output, quota, *, retry_duration=True):
     output.mkdir(parents=True, exist_ok=True)
     quota.parent.mkdir(parents=True, exist_ok=True)
     path = output / 'TTS_REPORT.json'
@@ -105,7 +105,7 @@ def narrate(brief, output, quota):
                 tempo = max(95, min(158, round(len(reel['script'].split()) * 60 / 68)))
                 measured = take(topic, budget, output, target_seconds=68, tempo_wpm=tempo)
                 report['takes'].append(measured)
-                if 'rejected_seconds' in measured:
+                if retry_duration and 'rejected_seconds' in measured:
                     revised = max(95, min(158, round(tempo * measured['rejected_seconds'] / 68)))
                     measured = take(topic, budget, output, target_seconds=68, tempo_wpm=revised)
                     report['takes'].append(measured)
@@ -115,19 +115,51 @@ def narrate(brief, output, quota):
     return report
 
 
+def revise_short_takes(brief, output):
+    additions = {
+        'cilt-bariyeri-katmanlari': ('aad-dry', 6, 'Havluyla sertçe ovalamak yerine cildin suyunu temiz bir havluyla hafifçe almak da aynı bakım önerisinin bir parçası.'),
+        'nazik-sac-bakimi': ('aad-hair', 3, 'Aynı rehber, her şampuanlamadan sonra saç kremi kullanmayı saçın yıkama sonrası bakımına eklemeyi öneriyor.'),
+    }
+    path = output / 'voices' / 'TTS_REPORT.json'
+    old = read(path)
+    if old['edition'] != brief['edition'] or old['free_project_confirmation'] != 'owner_verified_and_runner_matched':
+        raise ValueError('The archived free-project receipt is required for this recovery')
+    if {row['id'] for row in old['takes'] if row['status'] == 'recorded'} != {row['topic_id'] for row in brief['briefs']['tarih']}:
+        raise ValueError('The history narrator takes must already be recorded')
+    if {row['topic_id'] for row in brief['briefs']['bakim']} != additions.keys():
+        raise ValueError('This recovery is limited to the two measured beauty scripts')
+    for row in brief['briefs']['bakim']:
+        source, index, statement = additions[row['topic_id']]
+        unsuccessful = [take for take in old['takes'] if take['id'] == row['topic_id']]
+        if (source not in row['sources'] or len(unsuccessful) != 2
+                or any(take['status'] != 'duration_out_of_range' or take.get('rejected_seconds', 60) >= 60 for take in unsuccessful)):
+            raise ValueError('Only a documented short narration may be revised')
+        lines = row['script'].splitlines()
+        lines[index] += ' ' + statement
+        row['script'] = '\n'.join(lines)
+        row['duration_recovery_source'] = row['sources'][source]
+    json_write(output / 'BRIEFS_REVISED.json', brief)
+    return brief
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', type=date.fromisoformat, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ledger', type=Path)
     parser.add_argument('--voice-quota', type=Path, help='Opt into the verified free narrator project and use this persistent quota ledger')
+    parser.add_argument('--recover-short-takes', action='store_true')
     args = parser.parse_args()
     result = prepare(args.date, args.out, args.ledger)
+    if args.recover_short_takes:
+        if not args.voice_quota or not args.voice_quota.is_file():
+            parser.error('Recovery requires the original persistent voice quota ledger')
+        result = revise_short_takes(result, args.out)
     print(json.dumps({'edition': result['edition'], 'new_scripts': {brand: [row['topic_id'] for row in rows]
                       for brand, rows in result['briefs'].items()}, 'research': result['research_counts'],
                       'research_failures': result['research_failures']}, ensure_ascii=False))
     if args.voice_quota:
-        voices = narrate(result, args.out / 'voices', args.voice_quota)
+        voices = narrate(result, args.out / 'voices', args.voice_quota, retry_duration=not args.recover_short_takes)
         print(json.dumps({'verified_free_project': voices['free_project_confirmation'], 'takes': voices['takes']},
                          ensure_ascii=False))
         if len({row['id'] for row in voices['takes'] if row['status'] == 'recorded'}) != 4:

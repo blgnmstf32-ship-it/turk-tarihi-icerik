@@ -1,0 +1,58 @@
+name: 16B recover two short Sulafat takes
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths: [.github/workflows/studio_voice_duration_recovery.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: studio-new-edition-20261203
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46749821565
+          name: 16b-20261203-brief-and-voice
+          path: output/edition
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/editorial-llm.sqlite3
+            .cache/gemini-quota.sqlite3
+            .cache/gemini-voice
+          key: editorial-llm-v1-46749821565-1
+          fail-on-cache-miss: true
+      - name: Reuse both Charon WAVs and attempt only the two revised Sulafat drafts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
+        run: python -m scripts.studio_next_brief --date 2026-12-03 --out output/edition --voice-quota .cache/gemini-quota.sqlite3 --recover-short-takes
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.cache/gemini-quota.sqlite3') != ''
+        with:
+          path: |
+            .cache/editorial-llm.sqlite3
+            .cache/gemini-quota.sqlite3
+            .cache/gemini-voice
+          key: editorial-llm-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 16b-20261203-revised-voice
+          path: output/edition/
+          if-no-files-found: warn
+          retention-days: 30
