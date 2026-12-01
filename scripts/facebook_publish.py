@@ -91,9 +91,14 @@ def inspect_token(session, token, app_token, app_id, scopes, allowed_types, asse
         if value is None and key == "data_access_expires_at":
             checked[key] = None
             continue
-        if type(value) is not int or value < 0 or (value and value <= instant) or (key == "expires_at" and value == 0 and kind != "PAGE"):
+        if type(value) is not int or value < 0 or (value and value <= instant):
             raise MetaTokenValidityError(kind, key, value)
         checked[key] = value
+    # A valid Meta USER token may have no separate token expiry. Its positive,
+    # unexpired data-access deadline must still bound the use of that credential.
+    if (checked["expires_at"] == 0 and kind != "PAGE"
+            and not (kind == "USER" and checked["data_access_expires_at"])):
+        raise MetaTokenValidityError(kind, "expires_at", 0)
     return {"type": kind, **checked, "granted_scopes": sorted(set(x for x in granted if isinstance(x, str))
             & (scopes | ALLOWED_METRIC_SCOPES))}
 

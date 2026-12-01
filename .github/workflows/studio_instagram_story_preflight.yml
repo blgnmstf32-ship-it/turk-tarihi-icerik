@@ -77,7 +77,8 @@ jobs:
                   time.sleep(4)
               print(json.dumps({"brand": brand, "business_declared_by_owner": True,
                                 "story_sha256": digest, "container_id": container["id"],
-                                "container_status": status, "published": False}))
+                                "container_status": status, "published": False,
+                                "credential": checked["credential"]}))
               if status != "FINISHED":
                   raise SystemExit("The unpublished Story container did not finish")
           except MetaRequestError as exc:

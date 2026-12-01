@@ -174,6 +174,18 @@ class FacebookTests(unittest.TestCase):
         with self.assertRaisesRegex(PermissionError, "expired"):
             inspect_token(self.session, "mock", "mock-app", "330", FB_SCOPES, {"PAGE"}, {"110"})
 
+    def test_user_token_without_token_expiry_requires_current_data_access_deadline(self):
+        valid = {"app_id": "330", "is_valid": True, "type": "USER", "scopes": sorted(FB_SCOPES),
+                 "expires_at": 0, "data_access_expires_at": 1800000000}
+        now = local_time(DAY, "12:45")
+        self.responses({"data": valid})
+        checked = inspect_token(self.session, "mock", "mock-app", "330", FB_SCOPES, {"USER"}, {"110"}, now=now)
+        self.assertEqual(checked["expires_at"], 0)
+        for end in (None, 0, 1):
+            self.responses({"data": valid | {"data_access_expires_at": end}})
+            with self.assertRaises(PermissionError):
+                inspect_token(self.session, "mock", "mock-app", "330", FB_SCOPES, {"USER"}, {"110"}, now=now)
+
     def test_photo_story_post_binds_staged_image_and_retains_real_post_id(self):
         self.responses({"id": "550"}, {"success": True, "post_id": "110_720"})
         target = FacebookPage(self.env, session=self.session)
