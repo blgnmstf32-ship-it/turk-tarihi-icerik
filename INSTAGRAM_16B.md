@@ -78,3 +78,7 @@ GitHub'da `verify` / `tarih` hedef hesabı ve kotayı doğruladı. `verify` / `b
 [16B Final günlük takvimi ve Facebook yayın yolu](MEDIA_STUDIO_16B_FINAL.md), bu belgedeki önceki saat önerilerinin yerini alır. Mevcut manuel akış kullanılabilir. Ayrı otomatik yol canlı hesap ve içerik kontrolü, doğrulanmış pilot medya kimliği ve marka/platform anahtarları gerektirir. 16B.1 canlı kanıtları tarihsel kayıt olarak korunur.
 
 Bir Damla Merak `verify/bakim` artık geçerli uzun süreli User anahtarıyla geçiyor ve kullanım 0/100. Tarih anahtarı değişmedi. Üretim ve pilot için doğrulama kapıları ile güncel HTTPS medya ve token takip kaydı [16B Final belgesindedir](MEDIA_STUDIO_16B_FINAL.md#token-takibi-ve-https-pilotu).
+
+### 1 Aralık · İlk Instagram hikâye pilotu
+
+İki İşletme hesabı üzerinden özgün paketteki ilk hikâyenin JPEG ve SHA-256 özeti yeniden kullanılıyor. Bir Damla Merak 19.30, Tarihin Bilinmeyen Gerçekleri 22.00 TSİ. Instagram hikâyelerinin gerçek medya kimliği ancak ilgili hesabın canlı hikâye listesinde bulununca kesinleşir. [Pilot iş akışı](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46687852426) · [Güncel pilot tablosu](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-canlı-pilotu)

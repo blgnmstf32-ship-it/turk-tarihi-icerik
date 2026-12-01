@@ -38,10 +38,14 @@ def meta_publish_time(phase):
     return None
 
 
-def published_receipt(receipt, row, phase):
+def published_receipt(receipt, phase):
     actual = meta_publish_time(phase)
-    published_at = actual.isoformat() if actual else row.get("created_time")
-    return {**receipt, "state": "published", "media_id": receipt["upload_id"], "published_at": published_at}
+    checked_at = datetime.now(ISTANBUL)
+    due = datetime.fromisoformat(receipt["planned_at"])
+    # A completed Facebook Reel can retain the upload time in publish_time.
+    valid_time = actual is not None and due <= actual <= checked_at
+    return {**receipt, "state": "published", "media_id": receipt["upload_id"],
+            "published_at": actual.isoformat() if valid_time else None, "verified_at": checked_at.isoformat()}
 
 
 def release(brand, env):
@@ -74,10 +78,10 @@ def release(brand, env):
     if datetime.now(ISTANBUL) >= deadline:
         raise PermissionError("The publishing window elapsed during preparation")
 
-    row, status = video_state(page, video)
+    _, status = video_state(page, video)
     publishing = status.get("publishing_phase") or {}
     if publishing.get("publish_status") == "published":
-        return published_receipt(receipt, row, publishing)
+        return published_receipt(receipt, publishing)
     if (publishing.get("status") != "not_started" or publishing.get("publish_status")
             or (status.get("uploading_phase") or {}).get("status") != "complete"):
         raise PermissionError("The prepared video is already scheduled, processing, or in an unexpected state")
@@ -98,11 +102,11 @@ def release(brand, env):
     for attempt in range(12 if not scheduled else 5):
         if attempt:
             time.sleep(5)
-        row, status = video_state(page, video)
+        _, status = video_state(page, video)
         phase = status.get("publishing_phase") or {}
         state = phase.get("publish_status")
         if state == "published":
-            return published_receipt(receipt, row, phase)
+            return published_receipt(receipt, phase)
         if scheduled and state == "scheduled" and meta_publish_time(phase) == due:
             return {**receipt, "state": "scheduled", "confirmed_at": datetime.now(ISTANBUL).isoformat()}
         if failure and not failure.ambiguous:

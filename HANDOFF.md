@@ -331,3 +331,8 @@ Arşiv süresi dolduysa önce onaylı yedeği ve SHA-256 kayıtlarını bul. Eks
 
 - Bir Damla Merak Instagram bağlantısı uzun süreli User anahtarıyla [başarılı Actions koşusunda](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46586634448/attempts/2) doğrulandı. Eski 190/467 tarihsel kayıttır. [Token süreleri ve 30/15/7/1 gün bildirimi](MEDIA_STUDIO_16B_FINAL.md#token-takibi-ve-https-pilotu).
 - Pilot ön sürümü yalnız 24 onaylı medya nesnesi ve görsel atıfları içerir. Pages iş akışında gerçek HTTPS nesneleri başarılı olunca, önce hesabın türünü ve kanal iznini, sonra URL'leri ve bağlı hesabı doğrula. Medya aktarım koşusu sosyal ağ yayını sayılmaz.
+
+### 16B Final · İlk canlı pilot devri
+
+- 15N.2 medya kaynağı ve mevcut Meta bağlantıları doğrulandı. [Canlı makbuz tablosunu](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-canlı-pilotu) esas al. Pilot çalıştırmalarını yeniden tetikleme. Yalnız [salt okunur makbuz doğrulaması](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46687221873) gerektiğinde tekrar kullanılabilir.
+- Instagram Reels ve Facebook Stories için aynı medya gönderilmeden önce Meta çapraz paylaşım ayarını hesap ve içerik türü bazında doğrula. Bir önceki yayının oluşup oluşmadığı belirsizse aynı kimliğin durumunu sorgula. Günlük mod anahtarları doğrulanmış pilotlar ve kalıcı çalışma ortamı hazır olunca açılır.

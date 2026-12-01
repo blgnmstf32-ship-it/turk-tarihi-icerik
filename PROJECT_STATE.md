@@ -583,3 +583,9 @@ Bir Damla Merak için Meta Graph Explorer kotası ve GitHub 190/467 teşhisi ön
 ### 16B Final · Güncel bağlantı ve medya işletimi
 
 Bir Damla Merak Instagram bağlantısı [GitHub Actions ikinci denemesinde](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46586634448/attempts/2) 0/100 kota ile doğrulandı. Son token ve veri erişimi tarihleri için 30/15/7/1 gün uyarısı, iki marka için ayrı takip ve onaylı 15N.2 dosyalarını doğrulayan GitHub Pages ön kontrolü eklendi. Facebook yayın kimlik bilgileri, Instagram Business alt türü, gerçek Meta pilotları ve günlük kapasite koşuları ayrıdır. [Güncel 16B kaydı](MEDIA_STUDIO_16B_FINAL.md#token-takibi-ve-https-pilotu)
+
+### 16B Final · İlk canlı pilot
+
+1 Aralık 2026. 15N.2 medya kimlikleri dört hedefte hazırlanmış canlı kanıt ile devralındı. Facebook Reels ilk yayın yolu ve Instagram Stories ilk yayın yolu farklı dosyalarla tek seferlik çalıştırıldı. [Güncel yayın makbuzları ve bekleyen hedefler](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-canlı-pilotu). Her iki Instagram İşletme hesabı ve her iki bağlı Facebook Sayfa kimliği doğrulanmış durumda. Günlük 4+20 kapasitesi ve otomatik günlük yayın henüz doğrulanmadı.
+
+`edcffbd` kaynak sürümü için code-only bilgi grafiği Graphify 0.9.121 ile doğrulandı. 170 dosya, 1.895 düğüm, 6.172 bağ ve 0 model/API çağrısı. Beş gezinme sorusunda tam dosya okuması 25.691 token, grafik çıktısı 2.754 token ve hedefli Git Grep 366 token. Grafik tam okumadan %89,3 daha az çıktı ile sekiz kaynak konumunun yedisini verdi. Git Grep sekizini de buldu. Yerel kalite testleri 289/289 geçti.
