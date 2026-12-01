@@ -4,6 +4,7 @@ on:
     branches: [stage-15i-cinematic]
     paths:
       - .github/workflows/studio_pilot_receipts.yml
+      - scripts/facebook_publish.py
 permissions:
   contents: read
 jobs:

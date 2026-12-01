@@ -18,13 +18,19 @@ class MetaRequestError(RuntimeError):
         self.status = status
         self.code = error.get("code") if isinstance(error, dict) and type(error.get("code")) is int else None
         self.subcode = error.get("error_subcode") if isinstance(error, dict) and type(error.get("error_subcode")) is int else None
+        self.reason = None
+        if (self.code, self.subcode) == (200, 5258005):
+            wording = " ".join(value for key in ("message", "error_user_title", "error_user_msg")
+                               if isinstance((value := error.get(key)), str)).casefold()
+            if "confirm" in wording and "account" in wording:
+                self.reason = "meta_account_confirmation_required"
         self.throttled = status == 429 or self.code in {4, 17, 32, 613}
         self.ambiguous = status is None or status >= 500
         self.retry_after = int(retry_after) if isinstance(retry_after, str) and retry_after.isdecimal() and len(retry_after) <= 5 else 60
         super().__init__(f"Meta operation failed: {operation}")
 
     def diagnostic(self):
-        return {k: v for k in ("operation", "status", "code", "subcode")
+        return {k: v for k in ("operation", "status", "code", "subcode", "reason")
                 if (v := getattr(self, k)) is not None}
 
 
