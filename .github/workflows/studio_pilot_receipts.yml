@@ -1,0 +1,75 @@
+name: 16B live pilot receipt verification
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_pilot_receipts.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [bakim, tarih]
+    environment: instagram-${{ matrix.brand }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read the Page Reel and linked Instagram timeline
+        env:
+          STUDIO_BRAND: ${{ matrix.brand }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+        run: |
+          python3 -m pip install 'requests==2.34.2'
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import json
+          import os
+
+          from scripts.facebook_publish import MetaRequestError
+          from scripts.media_studio import target_for
+          from scripts.studio_first_facebook_reel import UPLOADS, video_state
+          from scripts.studio_pilot import FACEBOOK_COPY
+
+          brand = os.environ["STUDIO_BRAND"]
+          page = target_for(brand, "facebook", os.environ)
+          identity = page.verify()
+          video, title = UPLOADS[brand]
+          receipt = {"brand": brand, "platform": "facebook", "target": identity["instagram_username"],
+                     "upload_id": video, "checked_at": datetime.now(timezone.utc).isoformat()}
+          try:
+              row, status = video_state(page, video)
+              phase = status.get("publishing_phase") or {}
+              receipt["video_status"] = status.get("video_status")
+              receipt["publishing_phase"] = {k: phase[k] for k in ("status", "publish_status", "publish_time") if k in phase}
+              if phase.get("publish_status") == "published":
+                  receipt.update(media_id=video, created_time=row.get("created_time"))
+          except MetaRequestError as exc:
+              receipt["video_error"] = exc.diagnostic()
+          try:
+              recent = page.request("GET", f"{page.ig_id}/media", "linked_instagram_reels",
+                                    {"fields": "id,caption,media_product_type,timestamp", "limit": 20}).get("data")
+              topic = ("Reşit Taşı",) if brand == "tarih" else ("Güneş koruyucu", "SPF")
+              copy_start = FACEBOOK_COPY[brand].split(". ", 1)[0]
+              receipt["instagram_recent_reels"] = [
+                  {k: reel[k] for k in ("id", "timestamp") if k in reel}
+                  for reel in recent or []
+                  if reel.get("media_product_type") == "REELS"
+                  and (copy_start in (reel.get("caption") or "")
+                       or any(word.casefold() in (reel.get("caption") or "").casefold() for word in topic))
+              ]
+              receipt["instagram_window_read"] = isinstance(recent, list)
+          except MetaRequestError as exc:
+              receipt["instagram_error"] = exc.diagnostic()
+          print(json.dumps(receipt))
+          PY
