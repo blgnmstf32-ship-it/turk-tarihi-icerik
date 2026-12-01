@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        topic: [kultepe-kil-borc-kaydi, ife-heykel-mum-kalip]
+        topic: ${{ fromJSON(github.event.head_commit.message == '16B: retime the single residual Ife caption' && '["ife-heykel-mum-kalip"]' || '["kultepe-kil-borc-kaydi", "ife-heykel-mum-kalip"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,8 +33,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46734817112
-          name: 16b-capacity-${{ matrix.topic }}
+          run-id: ${{ github.event.head_commit.message == '16B: retime the single residual Ife caption' && '46748552838' || '46734817112' }}
+          name: ${{ github.event.head_commit.message == '16B: retime the single residual Ife caption' && '16b-local-repair' || '16b-capacity' }}-${{ matrix.topic }}
           path: output/prior
       - name: Reuse the exact approved narrator takes
         uses: actions/download-artifact@v4

@@ -398,7 +398,8 @@ def visual_repairs(shots, result):
 
 
 def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log,
-            *, legacy=False, picture=None, source_cues=None, replace_visuals=False, reviewed_assets=None):
+            *, legacy=False, picture=None, source_cues=None, replace_visuals=False, reviewed_assets=None,
+            prior_diagrams=()):
     picture = picture or {}
     cues=props['captions']
     measured=result['actual']
@@ -436,7 +437,7 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
             if motion is None and move:
                 motion = 'track' if s.get('motion') != 'track' else 'reveal'
             replacement = {**s, 'motion': motion} if motion else s
-            if s['id'] in visual:
+            if s['id'] in visual or s['id'] in prior_diagrams:
                 replacement = {**replacement, 'image': None, 'footage': None,
                                'label': 'TEMSİLÎ ŞEMA', 'credit': 'Kaynaklar ekte',
                                'diagram': plan['topic']['id']}
@@ -470,7 +471,7 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
     status = 'accepted' if accepted else 'art_repaired_technical_review_required' if retained else 'original_retained'
     return after if retained else result,new_cues if retained else cues,{
         'status':status,'touched':list(changes),'identical_frames':len(preserved),
-        'picture_motion_changes':picture, 'illustration_replacements':sorted(visual),
+        'picture_motion_changes':picture, 'illustration_replacements':sorted(visual | set(prior_diagrams)),
         'replacement_spans':[[left,right] for left,right,_ in clips],
         'replacement_frames_verified':not legacy,
         'aac_identical':True,'rechecked_transitions':check['evaluated_transition_ids'],
@@ -511,6 +512,7 @@ def run(opts, *, profile=None):
     source_cues = (profile or {}).get('alignment', {}).get('cues')
     baseline = opts.resume_inspection
     cinematic_resume = getattr(opts, 'resume_cinematic', None)
+    prior_diagrams = ()
     if cinematic_resume:
         if baseline or profile or getattr(opts, 'recheck_media', None):
             raise ValueError('The stage 16B repair accepts only one baseline')
@@ -643,6 +645,8 @@ def run(opts, *, profile=None):
                 raise ValueError('Prior evidence has no matching unresolved caption inspection')
             if cinematic_resume:
                 copyfile(cinematic_resume/'CINEMATIC_EXECUTION.json', out/'CINEMATIC_EXECUTION.json')
+                earlier_repair = director._read(cinematic_resume/'SCENE_REPAIR.json')
+                prior_diagrams = earlier_repair.get('illustration_replacements', ())
             speech = None
             meter.measure('resume_normalize_voice',normalize)
         else:
@@ -686,7 +690,7 @@ def run(opts, *, profile=None):
                                                    model,assets,opts.browser.resolve(),work,log,
                                                    legacy=bool(baseline and not cinematic_resume), picture=picture,
                                                    source_cues=source_cues, replace_visuals=bool(cinematic_resume),
-                                                   reviewed_assets=licenses if cinematic_resume else None)
+                                                   reviewed_assets=licenses if cinematic_resume else None, prior_diagrams=prior_diagrams)
             except (ValueError,RuntimeError,subprocess.SubprocessError) as error:
                 repair_report={'status':'original_retained','reason':str(error)}
     create_timed(cues,out/'TR.srt')

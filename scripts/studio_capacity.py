@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 REELS = {
     "kultepe-kil-borc-kaydi": ("tarih", "Charon"),
@@ -22,11 +23,37 @@ def digest(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
-def receipt(root):
+def boundary_repair(folder, topic, voice):
+    path = folder / 'TRANSITION_REPAIR.json'
+    media = folder / 'INSPECTION_REQUIRED.mp4'
+    if not path.is_file() or not media.is_file():
+        return {'topic': topic, 'passed': False, 'reason': 'transition_receipt_missing'}
+    result = read(path)
+    if (result.get('topic') != topic or result.get('passed') is not True
+            or result.get('aac_identical') is not True or result.get('subtitle_band_identical') is not True
+            or not result.get('identical_frames') or digest(media) != result.get('video_sha256')):
+        return {**result, 'passed': False, 'reason': 'transition_proof_mismatch'}
+    probe = subprocess.run(['ffprobe', '-v', 'error', '-show_entries',
+                            'stream=codec_type,codec_name,width,height,avg_frame_rate:format=duration',
+                            '-of', 'json', str(media)], capture_output=True, text=True, check=True, timeout=12)
+    info = json.loads(probe.stdout)
+    video = next(row for row in info['streams'] if row['codec_type'] == 'video')
+    audio = next(row for row in info['streams'] if row['codec_type'] == 'audio')
+    seconds = float(info['format']['duration'])
+    passed = ([video['width'], video['height']] == [1080, 1920] and video['avg_frame_rate'] == '30/1'
+              and audio['codec_name'] == 'aac' and 60 <= seconds <= 75)
+    return {**result, 'passed': passed, 'seconds': seconds, 'voice': voice}
+
+
+def receipt(root, *, repaired=False):
     reels = []
     stories = []
     for topic, (brand, voice) in REELS.items():
-        folder = root / f"16b-capacity-{topic}"
+        transitions = root / f'16b-boundary-repair-{topic}'
+        if repaired and transitions.is_dir():
+            reels.append({**boundary_repair(transitions, topic, voice), 'brand': brand})
+            continue
+        folder = root / f'{"16b-local-repair" if repaired else "16b-capacity"}-{topic}'
         status_path = folder / "STATUS.json"
         if not status_path.is_file():
             reels.append({"brand": brand, "topic": topic, "passed": False, "reason": "receipt_missing"})
@@ -57,7 +84,9 @@ def receipt(root):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, required=True)
-    result = receipt(cli.parse_args().root)
+    cli.add_argument('--repaired', action='store_true', help='Use locally repaired, hash-verified artifacts')
+    args = cli.parse_args()
+    result = receipt(args.root, repaired=args.repaired)
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     return 0 if result["technical_capacity_complete"] else 1
 
