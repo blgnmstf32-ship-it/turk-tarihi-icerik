@@ -49,6 +49,18 @@ def send(session, method, url, operation, *, token, data=None, upload=False):
     return result
 
 
+class MetaTokenValidityError(PermissionError):
+    def __init__(self, kind, field, value):
+        super().__init__("The Meta token validity window is missing or expired")
+        self.diagnostic = {
+            "operation": "token_validity",
+            "token_type": kind,
+            "field": field,
+            "reported_epoch": value if type(value) is int and 0 <= value < 4_102_444_800 else None,
+            "reported_type": type(value).__name__,
+        }
+
+
 def inspect_token(session, token, app_token, app_id, scopes, allowed_types, asset_ids, *, now=None):
     """Return non-secret debug metadata; missing scopes, app or expiry fails closed."""
     if not app_token or not numeric_id(app_id):
@@ -80,7 +92,7 @@ def inspect_token(session, token, app_token, app_id, scopes, allowed_types, asse
             checked[key] = None
             continue
         if type(value) is not int or value < 0 or (value and value <= instant) or (key == "expires_at" and value == 0 and kind != "PAGE"):
-            raise PermissionError("The Meta token validity window is missing or expired")
+            raise MetaTokenValidityError(kind, key, value)
         checked[key] = value
     return {"type": kind, **checked, "granted_scopes": sorted(set(x for x in granted if isinstance(x, str))
             & (scopes | ALLOWED_METRIC_SCOPES))}

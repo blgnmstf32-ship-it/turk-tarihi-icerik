@@ -48,7 +48,7 @@ jobs:
           import os
           import time
 
-          from scripts.facebook_publish import MetaRequestError, meta_id
+          from scripts.facebook_publish import MetaRequestError, MetaTokenValidityError, meta_id
           from scripts.instagram_publish import check_media, MetaVerificationError
           from scripts.media_studio import target_for
           from scripts.studio_schedule import PILOT_STORIES
@@ -83,7 +83,7 @@ jobs:
           except MetaRequestError as exc:
               print(json.dumps(exc.diagnostic()))
               raise SystemExit(1) from None
-          except MetaVerificationError as exc:
+          except (MetaVerificationError, MetaTokenValidityError) as exc:
               print(json.dumps(exc.diagnostic))
               raise SystemExit(1) from None
           PY
