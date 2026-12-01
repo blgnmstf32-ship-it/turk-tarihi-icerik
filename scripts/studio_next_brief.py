@@ -1,0 +1,134 @@
+"""Discover signals and prepare four source-bound scripts for a new studio edition."""
+import argparse
+from contextlib import closing
+from datetime import date, datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+import sqlite3
+
+from scripts import beauty_production, capacity_15b, content_strategy, daily_editorial, editorial_research
+from scripts.daily_15n_access import known_free_key
+from scripts.instagram_publish import json_write
+from scripts.provider_budget import Budget
+from scripts.studio_schedule import ISTANBUL, PILOT_TOPICS, VOICES, slots
+from scripts.voice_capacity_15g import take
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def excluded_topics(ledger):
+    ids = {topic for topic, _ in PILOT_TOPICS.values()}
+    ids.add(daily_editorial.APPROVED_PIRI)
+    ids.update(read(ROOT / 'data/capacity_15g_input.json')['plans'])
+    if ledger is not None and ledger.is_file():
+        with closing(sqlite3.connect(ledger.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+            for (item,) in db.execute("SELECT DISTINCT item FROM delivery WHERE slot LIKE 'reel-%'"):
+                ids.add(json.loads(item)['topic_id'])
+    return ids
+
+
+def pick_rows(day, research, exclusions, previous):
+    history = [row for row in read(ROOT / 'data/topics.json') if row.get('narration') and row.get('sources')]
+    score = content_strategy.score_ideas(research, previous)
+    ranking = {row['id']: i for i, row in enumerate(score)}
+    history.sort(key=lambda row: ranking.get(row['id'], len(ranking)))
+    beauty = [beauty_production.load_topic(key) for key in read(beauty_production.CATALOG)['topics']]
+    terms = set(daily_editorial.normalized(' '.join(row['title'] for row in research['trends'])).split())
+    beauty.sort(key=lambda row: -len(terms & set(daily_editorial.normalized(row['title']).split())))
+    briefs = {}
+    for brand, rows in (('tarih', history), ('bakim', beauty)):
+        selected = [row for row in rows if row['id'] not in exclusions][:2]
+        if len(selected) != 2:
+            raise ValueError(f'{brand}: two distinct source-backed candidates are required')
+        briefs[brand] = []
+        for index, row in enumerate(selected, 1):
+            slot = f'reel-{index}'
+            if brand == 'bakim':
+                beauty_production.make_plan(row)  # Validates every beat against its approved source list.
+                script = '\n'.join(beat['text'] for beat in row['beats'])
+            else:
+                script = '\n'.join(row['narration'])
+            briefs[brand].append({'topic_id': row['id'], 'title': row['title'], 'voice': VOICES[brand],
+                                  'sources': row['sources'], 'script': script, 'slot': slot,
+                                  'planned': {platform: slots(day, brand, platform)[slot][0].isoformat()
+                                              for platform in ('instagram', 'facebook')}})
+    return briefs
+
+
+def prepare(day, output, ledger):
+    output.mkdir(parents=True, exist_ok=True)
+    path = output / 'BRIEFS.json'
+    if path.exists():
+        prior = read(path)
+        if prior['edition'] != day.isoformat():
+            raise ValueError('The directory belongs to a different studio edition')
+        return prior
+    research = editorial_research.collect_public_research(read(ROOT / 'config/research_sources.json'))
+    previous = content_strategy.load_learning(ROOT / 'data/performance.jsonl')
+    briefs = pick_rows(day, research, excluded_topics(ledger), previous)
+    json_write(output / 'RESEARCH.json', research)
+    receipt = {'edition': day.isoformat(), 'prepared_at': datetime.now(ISTANBUL).isoformat(), 'briefs': briefs,
+               'research_counts': research['evidence_counts'], 'research_failures': len(research['errors']),
+               'source_claim_review': 'pending', 'voice_calls': 0, 'finished_media': 0}
+    json_write(path, receipt)
+    return receipt
+
+
+def narrate(brief, output, quota):
+    output.mkdir(parents=True, exist_ok=True)
+    quota.parent.mkdir(parents=True, exist_ok=True)
+    path = output / 'TTS_REPORT.json'
+    prior = read(path) if path.exists() else {}
+    finished = {row['id']: row for row in prior.get('takes', []) if row['status'] == 'recorded'}
+    approved = bool(known_free_key())
+    report = {'edition': brief['edition'], 'free_project_confirmation':
+              'owner_verified_and_runner_matched' if approved else 'unverified', 'takes': []}
+    budget = Budget(quota)
+    for brand, reels in brief['briefs'].items():
+        for reel in reels:
+            key = reel['topic_id']
+            wav = output / f'{key}.wav'
+            cached = finished.get(key)
+            signature = sha256(reel['script'].encode()).hexdigest()
+            if cached and wav.is_file() and (cached['voice'], cached['script_sha256'], cached['audio_sha256']) == (
+                    VOICES[brand], signature, capacity_15b.digest(wav)):
+                report['takes'].append({**cached, 'api_calls': 0, 'reused': True})
+            elif not approved:
+                report['takes'].append({'id': key, 'status': 'free_project_or_quota_unavailable', 'api_calls': 0})
+            else:
+                topic = {'id': key, 'brand': brand, 'beats': [{'text': line} for line in reel['script'].splitlines()]}
+                tempo = max(95, min(158, round(len(reel['script'].split()) * 60 / 68)))
+                measured = take(topic, budget, output, target_seconds=68, tempo_wpm=tempo)
+                report['takes'].append(measured)
+                if 'rejected_seconds' in measured:
+                    revised = max(95, min(158, round(tempo * measured['rejected_seconds'] / 68)))
+                    measured = take(topic, budget, output, target_seconds=68, tempo_wpm=revised)
+                    report['takes'].append(measured)
+                if measured['status'] in {'provider_quota', 'local_quota'} or measured['http_status'] in {401, 403}:
+                    approved = False
+            json_write(path, report)
+    return report
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--date', type=date.fromisoformat, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--ledger', type=Path)
+    parser.add_argument('--voice-quota', type=Path, help='Opt into the verified free narrator project and use this persistent quota ledger')
+    args = parser.parse_args()
+    result = prepare(args.date, args.out, args.ledger)
+    print(json.dumps({'edition': result['edition'], 'new_scripts': {brand: [row['topic_id'] for row in rows]
+                      for brand, rows in result['briefs'].items()}, 'research': result['research_counts'],
+                      'research_failures': result['research_failures']}, ensure_ascii=False))
+    if args.voice_quota:
+        voices = narrate(result, args.out / 'voices', args.voice_quota)
+        print(json.dumps({'verified_free_project': voices['free_project_confirmation'], 'takes': voices['takes']},
+                         ensure_ascii=False))
+        if len({row['id'] for row in voices['takes'] if row['status'] == 'recorded'}) != 4:
+            raise SystemExit(1)
