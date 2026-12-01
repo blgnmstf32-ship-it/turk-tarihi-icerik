@@ -26,6 +26,10 @@ jobs:
           IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           META_APP_ID: ${{ vars.META_APP_ID }}
           META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
@@ -71,8 +75,9 @@ jobs:
               receipt["instagram_window_read"] = isinstance(recent, list)
           except MetaRequestError as exc:
               receipt["instagram_error"] = exc.diagnostic()
-          if brand == "bakim":
-              from scripts.studio_first_facebook_story import PHOTO
+          if brand in {"bakim", "tarih"}:
+              from scripts.studio_first_facebook_story import PHOTOS
+              photo = PHOTOS[brand]
               try:
                   stories = page.request("GET", f"{page.page_id}/stories", "care_page_story_receipt", {"limit": 100})
                   rows = stories.get("data")
@@ -80,12 +85,38 @@ jobs:
                       receipt["facebook_story_count"] = len(rows)
                       receipt["facebook_story_rows"] = [
                           {"keys": sorted(row.keys()), "status": row.get("status"), "media_type": row.get("media_type"),
-                           "matches_pilot": str(row.get("media_id")) == PHOTO,
+                           "matches_pilot": str(row.get("media_id")) == photo,
                            **({k: row[k] for k in ("post_id", "creation_time") if k in row}
-                              if str(row.get("media_id")) == PHOTO else {})}
+                              if str(row.get("media_id")) == photo else {})}
                           for row in rows[:10] if isinstance(row, dict)
                       ]
               except MetaRequestError as exc:
                   receipt["facebook_stories_error"] = exc.diagnostic()
+          try:
+              active = page.request("GET", f"{page.ig_id}/stories", "linked_instagram_story_list",
+                                    {"fields": "id,timestamp,media_type", "limit": 12}).get("data")
+              receipt["active_instagram_stories"] = active if isinstance(active, list) else None
+          except MetaRequestError as exc:
+              receipt["active_instagram_stories_error"] = exc.diagnostic()
+          if brand == "tarih":
+              from scripts.facebook_publish import GRAPH, IG_SCOPES, inspect_token
+              from scripts.instagram_publish import MetaClient, META, META_UNIFIED
+              for name, secret, graph in (("legacy_v25", "IG_ACCESS_TOKEN", META),
+                                          ("legacy_v27", "IG_ACCESS_TOKEN", META_UNIFIED),
+                                          ("page_v27", "FB_PAGE_ACCESS_TOKEN", GRAPH)):
+                  settings = {**os.environ, "IG_AUTH_MODE": "facebook_page", "IG_FACEBOOK_USER_TOKEN": "",
+                              "IG_ACCESS_TOKEN": os.environ.get(secret)}
+                  try:
+                      client = MetaClient(brand, settings)
+                      client.api = graph
+                      grant = inspect_token(client.session, client.token, page.app_token, page.app_id,
+                                            IG_SCOPES, {"PAGE", "USER"}, {page.page_id, page.ig_id})
+                      verified = client.verify()
+                      receipt[name] = {**grant, "quota": verified["available_api_posts"],
+                                       "matches_target": verified["target_handle_active"]}
+                  except MetaRequestError as exc:
+                      receipt[name] = exc.diagnostic()
+                  except (OSError, RuntimeError, ValueError) as exc:
+                      receipt[name] = getattr(exc, "diagnostic", None) or {"error": type(exc).__name__}
           print(json.dumps(receipt))
           PY
