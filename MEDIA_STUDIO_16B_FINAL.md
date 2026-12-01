@@ -37,7 +37,7 @@ Facebook hikâyeleri tablodaki her saatten 15 dakika sonrasına gelir. 00.30 ara
 
 | Hedef | Son canlı kanıt | Yayın durumu |
 | --- | --- | --- |
-| Tarih Instagram | Hesap ve kullanıcı adı eşleşti. 24 saatte 0 kullanım, 100 hak. | Canlı pilot ve İşletme türü doğrulaması bekliyor. |
+| Tarih Instagram | Sahip İşletme geçişini bildirdi. Hedef profesyonel hesap, kota ve `FINISHED` durumundaki yayımlanmamış hikâye kapsayıcısı doğrulandı. | Canlı pilot yayını bekliyor. |
 | Güzellik Instagram | GitHub hedef hesabı ve kotayı doğruladı. Hesap sahibi İşletme geçişini bildirdi. Meta, sabit hikâye dosyasının yayımlanmamış kapsayıcısını `FINISHED` olarak işledi. | Canlı pilot yayını bekliyor. |
 | Tarih Facebook | Hedef Sayfa ve bağlı Instagram hesabı, PAGE anahtarının üç yayın kapsamı ve Stories okuma erişimi GitHub Actions ile doğrulandı. | Canlı Reels ve Stories pilotu bekliyor. |
 | Güzellik Facebook | Hedef Sayfa ve bağlı Instagram hesabı, PAGE anahtarının üç yayın kapsamı ve Stories okuma erişimi GitHub Actions ile doğrulandı. | Canlı Reels ve Stories pilotu bekliyor. |
@@ -106,3 +106,5 @@ Her iki Page anahtarında `pages_manage_posts`, `pages_read_engagement` ve `page
 1 Aralık 2026. Profil sahibi `@birdamlamerak.tr` hesabını Instagram uygulamasında İşletme türüne geçirdiğini bildirdi. `IG_ACCOUNT_TYPE=BUSINESS` yalnız `instagram-bakim` ortamına kaydedildi. Canlı ön kontrol doğru Meta varlığını, yayın kotasını, geçmişte onaylanan hikâye JPEG'inin HTTPS erişimini ve SHA-256 özetini doğruladı. Meta kapsayıcısı `17939420856147259` `FINISHED` durumunda. Kapsayıcı yayımlanmamıştır ve yayın kimliği değildir. `media_publish` çağrılmadı. [GitHub Actions ön kontrolü](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46636100517)
 
 İlk ön kontrol, geçerli Meta User anahtarının `expires_at=0` yanıtını reddetti. Yeni doğrulayıcı bu durumu yalnız aynı uygulama ve kapsamı doğrulanmış, ileride sonlanan veri erişim süresine sahip geçerli User anahtarında kabul ediyor. Son canlı yanıtta ayrı token bitişi bulunmadı. Meta veri erişimi 1 Mart 2027 13.42 TSİ'ye kadar. Tarih Instagram hesabının İşletme beyanı hâlâ bekliyor.
+
+1 Aralık 2026 14.38 TSİ. Profil sahibi `@tarihinbilinmeyen_gercekleri` hesabının İşletme geçişini bildirdi. `instagram-tarih` ortamına `IG_ACCOUNT_TYPE=BUSINESS` kaydedildi. Meta, onaylı ilk hikâye dosyasından `17903027562395423` yayımlanmamış kapsayıcısını oluşturdu ve `FINISHED` döndürdü. Aynı anda bağlı hesap, kota, yayın kapsamları ve 1 Mart 2027 13.46 TSİ veri erişimi bitişi doğrulandı. Bu koşu gerçek paylaşım yapmadı. [Tarih hikâye ön kontrolü](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46638316098)
