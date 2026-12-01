@@ -1,0 +1,171 @@
+name: 16B measured 4 Reels and 20 Stories
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_capacity.yml
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: studio-capacity-16b
+  cancel-in-progress: false
+jobs:
+  reels:
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      REEL_ARTIFACT_FILES: |
+        output/15g-reel/*.mp4
+        output/15g-reel/*.jpg
+        output/15g-reel/*.json
+        output/15g-reel/*.srt
+        output/15g-reel/*.otio
+        output/15g-reel/REMOTION.log
+        output/15g-reel/CINEMATIC_SCENES/**
+    concurrency:
+      group: daily-production-15g-${{ github.ref }}-${{ matrix.topic }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: [kultepe-kil-borc-kaydi, ife-heykel-mum-kalip, firca-kurutma-duzeni, goz-makyaji-aplikatoru]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Reuse the verified Charon and Sulafat WAV artifact
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46111381101
+          name: verified-15g-free-narration
+          path: output/15g-input/voices
+      - name: Prepare the existing CPU media toolchain
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python -m pip install -r requirements.txt faster-whisper==1.2.1 ctranslate2==4.9.1 av==17.1.0 \
+            opencv-python-headless==4.13.0.92 scenedetect==0.6.7.1 scipy==1.17.0 psutil==7.2.2
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r requirements-scene-otio.txt
+          npm ci --ignore-scripts --no-audit
+          npx --no-install remotion browser ensure
+      - name: Type-check the changed Remotion composition
+        if: matrix.topic == 'kultepe-kil-borc-kaydi'
+        run: |
+          set +e
+          npm run typecheck > "$RUNNER_TEMP/15g-typecheck.log" 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then tail -n 35 "$RUNNER_TEMP/15g-typecheck.log"; fi
+          exit "$status"
+      - name: Prepare the reviewed asset and the pinned offline speech model
+        env:
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          model=output/15g-input/whisper
+          mkdir -p "$model"
+          base=https://huggingface.co/Systran/faster-whisper-medium/resolve/08e178d48790749d25932bbc082711ddcfdfbc4f
+          checksum=9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae
+          if [ "$TOPIC" = goz-makyaji-aplikatoru ]; then
+            base=https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120
+            checksum=3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671
+          fi
+          for model_file in model.bin config.json tokenizer.json vocabulary.txt; do
+            curl --fail --silent --show-error --retry 2 --location "$base/$model_file" -o "$model/$model_file"
+          done
+          printf '%s  %s\n' "$checksum" "$model/model.bin" | sha256sum -c
+          python -m scripts.render_capacity_15g --topic "$TOPIC" --assets output/15g-input/assets --fetch-assets
+      - name: Render, measure, and repair without network or secrets
+        env:
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          browser=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -n 1)
+          test -x "$browser"
+          sudo unshare --net -- bash -euc '
+            ip link set lo up
+            test -z "$(ip route show default)"
+            exec runuser -u "$1" -- env -i PATH="$2" HOME="$HOME" LANG=C.UTF-8 DO_NOT_TRACK=1 \
+              HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 GITHUB_RUN_ID="$3" \
+              "$4" -m scripts.render_capacity_15g --topic "$5" --browser "$6" --model output/15g-input/whisper \
+              --assets output/15g-input/assets --voices output/15g-input/voices --out output/15g-reel
+          ' _ "$(id -un)" "$PATH" "$GITHUB_RUN_ID" "$(command -v python)" "$TOPIC" "$browser"
+      - name: Retain measured previews and receipts
+        id: reel-artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: 16b-capacity-${{ matrix.topic }}
+          path: ${{ env.REEL_ARTIFACT_FILES }}
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Retry an interrupted artifact transfer
+        uses: actions/upload-artifact@v4
+        if: always() && steps.reel-artifact.outcome == 'failure'
+        with:
+          name: 16b-capacity-${{ matrix.topic }}
+          path: ${{ env.REEL_ARTIFACT_FILES }}
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+  stories:
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Render 10 distinct sourced story cards per brand
+        run: |
+          python3 -m pip install -r requirements.txt
+          python3 - <<'PY_STORIES'
+          from pathlib import Path
+          from scripts.daily_15n_render import render_stories
+
+          render_stories(Path("output/16b-stories"))
+          PY_STORIES
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 16b-capacity-stories
+          path: output/16b-stories/
+          if-no-files-found: error
+  result:
+    needs: [reels, stories]
+    if: >-
+      always() && github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 16b-capacity-*
+          path: measured
+      - name: Verify four distinct rendered files and twenty story hashes
+        run: |
+          set -o pipefail
+          python3 -m scripts.studio_capacity --root measured | tee CAPACITY.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 16b-measured-capacity
+          path: CAPACITY.json
+          if-no-files-found: error

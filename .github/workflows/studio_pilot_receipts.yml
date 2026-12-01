@@ -47,10 +47,36 @@ jobs:
 
           brand = os.environ["STUDIO_BRAND"]
           page = target_for(brand, "facebook", os.environ)
-          identity = page.verify()
           video, title = UPLOADS[brand]
-          receipt = {"brand": brand, "platform": "facebook", "target": identity["instagram_username"],
+          receipt = {"brand": brand, "platform": "facebook", "target": page.username,
                      "upload_id": video, "checked_at": datetime.now(timezone.utc).isoformat()}
+          try:
+              receipt["page_credential"] = page.verify()["credential"]
+          except MetaRequestError as exc:
+              receipt["page_credential_error"] = exc.diagnostic()
+          except (OSError, RuntimeError, ValueError) as exc:
+              receipt["page_credential_error"] = getattr(exc, "diagnostic", None) or {"error": type(exc).__name__}
+          if brand in {"bakim", "tarih"}:
+              from scripts.facebook_publish import GRAPH, IG_SCOPES, inspect_token
+              from scripts.instagram_publish import MetaClient, META, META_UNIFIED
+              for name, secret, graph in (("legacy_v25", "IG_ACCESS_TOKEN", META),
+                                          ("legacy_v27", "IG_ACCESS_TOKEN", META_UNIFIED),
+                                          ("page_v27", "FB_PAGE_ACCESS_TOKEN", GRAPH),
+                                          ("user_v27", "IG_FACEBOOK_USER_TOKEN", GRAPH)):
+                  settings = {**os.environ, "IG_AUTH_MODE": "facebook_page", "IG_FACEBOOK_USER_TOKEN": "",
+                              "IG_ACCESS_TOKEN": os.environ.get(secret)}
+                  try:
+                      client = MetaClient(brand, settings)
+                      client.api = graph
+                      grant = inspect_token(client.session, client.token, page.app_token, page.app_id,
+                                            IG_SCOPES, {"PAGE", "USER"}, {page.page_id, page.ig_id})
+                      verified = client.verify()
+                      receipt[name] = {**grant, "quota": verified["available_api_posts"],
+                                       "matches_target": verified["target_handle_active"]}
+                  except MetaRequestError as exc:
+                      receipt[name] = exc.diagnostic()
+                  except (OSError, RuntimeError, ValueError) as exc:
+                      receipt[name] = getattr(exc, "diagnostic", None) or {"error": type(exc).__name__}
           try:
               row, status = video_state(page, video)
               phase = status.get("publishing_phase") or {}
@@ -98,25 +124,5 @@ jobs:
               receipt["active_instagram_stories"] = active if isinstance(active, list) else None
           except MetaRequestError as exc:
               receipt["active_instagram_stories_error"] = exc.diagnostic()
-          if brand == "tarih":
-              from scripts.facebook_publish import GRAPH, IG_SCOPES, inspect_token
-              from scripts.instagram_publish import MetaClient, META, META_UNIFIED
-              for name, secret, graph in (("legacy_v25", "IG_ACCESS_TOKEN", META),
-                                          ("legacy_v27", "IG_ACCESS_TOKEN", META_UNIFIED),
-                                          ("page_v27", "FB_PAGE_ACCESS_TOKEN", GRAPH)):
-                  settings = {**os.environ, "IG_AUTH_MODE": "facebook_page", "IG_FACEBOOK_USER_TOKEN": "",
-                              "IG_ACCESS_TOKEN": os.environ.get(secret)}
-                  try:
-                      client = MetaClient(brand, settings)
-                      client.api = graph
-                      grant = inspect_token(client.session, client.token, page.app_token, page.app_id,
-                                            IG_SCOPES, {"PAGE", "USER"}, {page.page_id, page.ig_id})
-                      verified = client.verify()
-                      receipt[name] = {**grant, "quota": verified["available_api_posts"],
-                                       "matches_target": verified["target_handle_active"]}
-                  except MetaRequestError as exc:
-                      receipt[name] = exc.diagnostic()
-                  except (OSError, RuntimeError, ValueError) as exc:
-                      receipt[name] = getattr(exc, "diagnostic", None) or {"error": type(exc).__name__}
           print(json.dumps(receipt))
           PY
