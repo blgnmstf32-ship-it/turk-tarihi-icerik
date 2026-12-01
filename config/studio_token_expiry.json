@@ -16,15 +16,15 @@
   {
     "brand": "tarih",
     "platform": "facebook",
-    "type": null,
+    "type": "PAGE",
     "expires_at": null,
-    "data_access_expires_at": null
+    "data_access_expires_at": "2027-03-01T13:46:58+03:00"
   },
   {
     "brand": "bakim",
     "platform": "facebook",
-    "type": null,
+    "type": "PAGE",
     "expires_at": null,
-    "data_access_expires_at": null
+    "data_access_expires_at": "2027-03-01T13:42:15+03:00"
   }
 ]
