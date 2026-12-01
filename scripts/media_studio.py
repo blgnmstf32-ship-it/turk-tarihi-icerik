@@ -77,8 +77,14 @@ class InstagramDestination:
         return status == "FINISHED"
 
     def published(self, item, remote):
-        # Meta's container status can confirm publication after a lost response, but does
-        # not supply the public media ID. Preserve the container and avoid false IDs.
+        if media_id := remote.get("accepted_media_id"):
+            edge = "media" if item["kind"] == "reel" else "stories"
+            result = self.request("GET", f"{self.account_id}/{edge}", "published_account_media",
+                                  {"fields": "id", "limit": 100})
+            if any(row.get("id") == media_id for row in result.get("data", []) if isinstance(row, dict)):
+                return media_id
+            return None
+        # A container cannot supply the published asset ID after a lost response.
         return "" if self.status(remote) == "PUBLISHED" else None
 
     def publish(self, item, remote):
@@ -246,7 +252,10 @@ def process(db, row, target, enabled, now, *, checker=check_media):
             return
         raise
     if media_id:
-        save(db, row, state="published", media_id=media_id, published_at=int(now().timestamp()), reason=None)
+        remote["accepted_media_id"] = media_id
+        save(db, row, remote=json.dumps(remote))
+        if target.published(item, remote) == media_id:
+            save(db, row, state="published", media_id=media_id, published_at=int(now().timestamp()), reason=None)
 
 
 def target_for(brand, platform, env):

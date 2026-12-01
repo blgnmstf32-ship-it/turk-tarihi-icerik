@@ -69,6 +69,7 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(self.enqueue(), 2)
         self.assertEqual(self.enqueue(), 0)
         self.assertEqual(self.current()["sha"], self.current("facebook")["sha"])
+        self.target.published.return_value = "720"
         studio.process(self.db, self.current(), self.target, True, lambda: self.now, checker=Mock())
         self.assertEqual(self.current()["media_id"], "720")
         self.assertEqual(self.current("facebook")["state"], "scheduled")
@@ -124,6 +125,19 @@ class StudioTests(unittest.TestCase):
         self.target.publish.assert_called_once()
         self.target.allocate.assert_called_once()
         self.assertEqual(self.current()["state"], "published_missing_id")
+
+    def test_publish_ack_waits_for_account_readback_and_survives_restart(self):
+        self.enqueue()
+        studio.process(self.db, self.current(), self.target, True, lambda: self.now, checker=Mock())
+        self.assertEqual(self.current()["state"], "publishing")
+        self.assertIsNone(self.current()["media_id"])
+        self.assertEqual(json.loads(self.current()["remote"])["accepted_media_id"], "720")
+        self.target.published.return_value = "720"
+        with studio.connection(self.dir / "ledger.sqlite3") as reopened:
+            row = reopened.execute("SELECT * FROM delivery WHERE platform='instagram'").fetchone()
+            studio.process(reopened, row, self.target, True, lambda: self.now)
+        self.assertEqual(self.current()["media_id"], "720")
+        self.target.publish.assert_called_once()
 
     def test_429_retries_same_remote_and_stops_at_limit(self):
         self.enqueue()

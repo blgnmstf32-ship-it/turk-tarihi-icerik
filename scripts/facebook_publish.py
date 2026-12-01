@@ -194,7 +194,10 @@ class FacebookPage:
         result = self.request("GET", f"{self.page_id}/stories", "stories_access", {"limit": 100})
         for row in result.get("data", []):
             if isinstance(row, dict) and str(row.get("media_id")) == remote["id"] and str(row.get("status")).upper() == "PUBLISHED":
-                return meta_id(row.get("post_id"))
+                media_id = meta_id(row.get("post_id"))
+                if remote.get("accepted_media_id", media_id) != media_id:
+                    raise MetaRequestError("page_story_acknowledgement_mismatch")
+                return media_id
         return None
 
     def publish(self, item, remote):

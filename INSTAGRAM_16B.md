@@ -82,3 +82,7 @@ Bir Damla Merak `verify/bakim` artık geçerli uzun süreli User anahtarıyla ge
 ### 1 Aralık · İlk Instagram hikâye pilotu
 
 İki İşletme hesabı üzerinden özgün paketteki ilk hikâyenin JPEG ve SHA-256 özeti yeniden kullanılıyor. Bir Damla Merak 19.30, Tarihin Bilinmeyen Gerçekleri 22.00 TSİ. Instagram hikâyelerinin gerçek medya kimliği ancak ilgili hesabın canlı hikâye listesinde bulununca kesinleşir. [Pilot iş akışı](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46687852426) · [Güncel pilot tablosu](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-canlı-pilotu)
+
+### 16B Final · Tarih hikâyesi erişim kesintisi
+
+1 Aralık 2026 21.57 TSİ. Tarih Instagram hikâyesi Facebook Sayfa bağlantı sorgusunda Meta HTTP 400 / kod 200 aldı. Kapsayıcı ve gönderi oluşturulmadı. İki markanın 23.13 tanısında Meta belirteç incelemesi v25/v27 için 200/5258005 döndürdü. Korunan anahtar değerleri değişmedi. [Canlı teşhis ve kurtarma](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-otonom-devreye-alma)

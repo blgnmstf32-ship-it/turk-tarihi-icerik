@@ -589,3 +589,7 @@ Bir Damla Merak Instagram bağlantısı [GitHub Actions ikinci denemesinde](http
 1 Aralık 2026. 15N.2 medya kimlikleri dört hedefte hazırlanmış canlı kanıt ile devralındı. Facebook Reels ilk yayın yolu ve Instagram Stories ilk yayın yolu farklı dosyalarla tek seferlik çalıştırıldı. [Güncel yayın makbuzları ve bekleyen hedefler](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-canlı-pilotu). Her iki Instagram İşletme hesabı ve her iki bağlı Facebook Sayfa kimliği doğrulanmış durumda. Günlük 4+20 kapasitesi ve otomatik günlük yayın henüz doğrulanmadı.
 
 `edcffbd` kaynak sürümü için code-only bilgi grafiği Graphify 0.9.121 ile doğrulandı. 170 dosya, 1.895 düğüm, 6.172 bağ ve 0 model/API çağrısı. Beş gezinme sorusunda tam dosya okuması 25.691 token, grafik çıktısı 2.754 token ve hedefli Git Grep 366 token. Grafik tam okumadan %89,3 daha az çıktı ile sekiz kaynak konumunun yedisini verdi. Git Grep sekizini de buldu. Yerel kalite testleri 289/289 geçti.
+
+### 16B Final · Otonom devreye alma kontrolü
+
+1 Aralık 2026. İki markada Meta API erişim kesintisi gözlendi. Tarih Instagram hikâyesi Facebook Sayfa bağlantısı GET sorgusunda durdu. Facebook hikâyesi önceki aşamanın yayın makbuzu olmadığı için gönderilmedi. 20 hikâye dosyası ve 48 slotlu kalıcı SQLite kuyruk testi yerelde doğrulandı. Tam 4+20 günlük kalite ve üretim kapasitesi, ilk otonom üretim ve canlı yayın henüz doğrulanmadı. [Kalan kapılar ve canlı kanıtlar](MEDIA_STUDIO_16B_FINAL.md#16b-final--1-aralık-otonom-devreye-alma)
