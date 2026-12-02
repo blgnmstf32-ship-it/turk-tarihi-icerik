@@ -1,0 +1,74 @@
+name: 16B Instagram Reel pilot
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/studio_first_instagram_reel.yml
+      - approval/studio/instagram-reels-16b.json
+permissions:
+  contents: read
+concurrency:
+  group: studio-instagram-reel-pilot-16b
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [bakim, tarih]
+    environment: instagram-${{ matrix.brand }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage the hash-bound 15N.2 pilot archive
+        run: |
+          python3 -m pip install 'requests==2.34.2'
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 60 \
+            --output pilot.zip 'https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/releases/download/studio-media-16b-pilot-v1/16B_15N2_Media.zip'
+          python3 -m scripts.studio_pilot --archive pilot.zip --date "$(TZ=Europe/Istanbul date +%F)" --out pilot
+      - name: Verify target and existing posts or run the one-time approved release
+        env:
+          STUDIO_BRAND: ${{ matrix.brand }}
+          BEFORE_SHA: ${{ github.event.before }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
+          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+          STUDIO_DIRECT_ONLY: ${{ vars.STUDIO_DIRECT_ONLY }}
+          STUDIO_STOP: ${{ vars.STUDIO_STOP }}
+          STUDIO_STOP_INSTAGRAM: ${{ vars.STUDIO_STOP_INSTAGRAM }}
+          STUDIO_STOP_INSTAGRAM_REELS: ${{ vars.STUDIO_STOP_INSTAGRAM_REELS }}
+        run: |
+          set -euo pipefail
+          approval=approval/studio/instagram-reels-16b.json
+          args=(--stage verify)
+          if [ "$RUN_ATTEMPT" = 1 ] && [ -f "$approval" ] \
+              && git diff --name-only --diff-filter=A "$BEFORE_SHA" HEAD -- "$approval" | grep -Fxq "$approval"; then
+            deadline=$(jq -er --arg brand "$STUDIO_BRAND" '.[$brand] // ""' "$approval")
+            if [ -n "$deadline" ]; then
+              args=(--stage publish --deadline "$deadline")
+            fi
+          fi
+          python3 -m scripts.studio_first_instagram_reel --brand "$STUDIO_BRAND" --bundle pilot/pilot-staging.json \
+            "${args[@]}" | tee instagram-reel-pilot.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instagram-reel-pilot-${{ matrix.brand }}
+          path: instagram-reel-pilot.jsonl
+          retention-days: 90
+          if-no-files-found: ignore
