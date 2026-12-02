@@ -92,10 +92,15 @@ class InstagramDestination:
         return meta_id(result.get("id"))
 
 
-def connection(path):
-    db = sqlite3.connect(path, timeout=20)
+class StudioConnection(sqlite3.Connection):
+    checkpoint = None
+
+
+def connection(path, *, checkpoint=None):
+    db = sqlite3.connect(path, timeout=20, factory=StudioConnection)
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA)
+    db.checkpoint = checkpoint
     return db
 
 
@@ -115,6 +120,8 @@ def save(db, row, **changes):
         db.execute(f"UPDATE delivery SET {', '.join(name + ' = ?' for name in changes)} "
                    "WHERE brand = ? AND platform = ? AND day = ? AND slot = ?",
                    (*changes.values(), *key(row)))
+    if db.checkpoint is not None:
+        db.checkpoint(db)
 
 
 def enqueue(db, data, host, accounts, *, evidence_dir, pilot=False):
@@ -152,6 +159,8 @@ def enqueue(db, data, host, accounts, *, evidence_dir, pilot=False):
                     if tuple(current) != values:
                         raise ValueError("The slot is already bound to another delivery")
                 created += count
+    if created and db.checkpoint is not None:
+        db.checkpoint(db)
     return created
 
 

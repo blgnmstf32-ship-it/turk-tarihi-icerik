@@ -9,12 +9,30 @@ on:
       - remotion/daily15g_index.tsx
       - data/capacity_15g_input.json
   workflow_dispatch:
+    inputs:
+      studio_operation:
+        description: 16B stage operation
+        type: choice
+        options: [legacy, verify, initialize, prepare, tick]
+        default: legacy
 
 permissions:
   contents: read
   actions: read
 
 jobs:
+  studio:
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.ref == 'refs/heads/stage-15i-cinematic' && github.event_name == 'workflow_dispatch' &&
+      github.actor == github.repository_owner && inputs.studio_operation != 'legacy'
+    uses: ./.github/workflows/studio_automation_worker.yml
+    with:
+      operation: ${{ inputs.studio_operation }}
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
+
   navigation:
     if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.ref == 'refs/heads/stage-15g-daily-capacity'
     runs-on: ubuntu-24.04
