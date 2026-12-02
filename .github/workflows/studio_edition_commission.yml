@@ -78,7 +78,9 @@ jobs:
           compression-level: 0
           if-no-files-found: warn
   stories:
-    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.actor == github.repository_owner && !contains(github.event.head_commit.message, '[reels-only]')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

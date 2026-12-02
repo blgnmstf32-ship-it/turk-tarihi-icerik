@@ -78,7 +78,8 @@ def transcribe(path, model, key, *, hint=None):
                 word['text'] = 'bin sekiz yüz elli dokuzda'
     elif key == 'antikythera-disli':
         for i in range(len(words) - 1, 0, -1):
-            if tokens(words[i - 1]['text'] + ' ' + words[i]['text']) == ['antiki', 'teraadini']:
+            if tokens(words[i - 1]['text']) == ['antiki'] and tokens(words[i]['text']) in (
+                    ['teraadini'], ['teradini']):
                 words[i - 1] = {'text': 'Antikitera adını', 'start': words[i - 1]['start'], 'end': words[i]['end']}
                 del words[i]
         for word in words:
@@ -641,7 +642,7 @@ def run(opts, *, profile=None):
         rate=min(1,max(.05,(float(item['probe']['format']['duration'])-.16)*FPS/duration_frames)) if video else 1
         shots.append({'id':scene['id'],'start':scene['start_frame'],'end':scene['end_frame'],'title':beat['heading'],
             'proof':proof.split('|'),'image':name if not video else None,'footage':name if video else None,'layout':i,'rate':rate,
-            'label':(item['label'] if profile else
+            'label':(item['label'] if profile and item else
                      'STOK · TEMSİLÎ UYGULAMA' if video else 'ARŞİV GÖRÜNTÜSÜ' if item else 'TEMSİLÎ ŞEMA'),
             'credit':item['attribution'] if item else 'Özgün çizim · Kaynaklar ekte'})
         if profile and profile.get('original_diagrams'):
