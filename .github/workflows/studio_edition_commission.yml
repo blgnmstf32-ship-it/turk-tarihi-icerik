@@ -1,0 +1,103 @@
+name: 16B new four-Reel and twenty-Story commissioning edition
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths: [.github/workflows/studio_edition_commission.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: studio-commissioning-20261203
+  cancel-in-progress: false
+jobs:
+  reels:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 33
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: [antikythera-disli, pig-war-1859, cilt-bariyeri-katmanlari, nazik-sac-bakimi]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46751562719
+          name: 16b-20261203-revised-voice
+          path: output/edition-input
+      - name: Prepare the pinned CPU renderer and speech model
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python -m pip install -r requirements.txt faster-whisper==1.2.1 ctranslate2==4.9.1 av==17.1.0 \
+            opencv-python-headless==4.13.0.92 scenedetect==0.6.7.1 scipy==1.17.0 psutil==7.2.2
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r requirements-scene-otio.txt
+          npm ci --ignore-scripts --no-audit
+          npx --no-install remotion browser ensure
+          model=output/whisper
+          mkdir -p "$model"
+          base=https://huggingface.co/Systran/faster-whisper-medium/resolve/08e178d48790749d25932bbc082711ddcfdfbc4f
+          for name in model.bin config.json tokenizer.json vocabulary.txt; do
+            curl -fsSL --retry 2 --connect-timeout 15 --max-time 210 "$base/$name" -o "$model/$name"
+          done
+          echo '9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae  output/whisper/model.bin' | sha256sum -c
+      - name: Render the new voice and scenes, then inspect the actual final MP4
+        env:
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          browser=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -n 1)
+          test -x "$browser"
+          sudo unshare --net -- bash -euc '
+            ip link set lo up
+            test -z "$(ip route show default)"
+            exec runuser -u "$1" -- env -i PATH="$2" HOME="$HOME" LANG=C.UTF-8 DO_NOT_TRACK=1 \
+              HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 GITHUB_RUN_ID="$3" \
+              "$4" -m scripts.studio_edition_render --topic "$5" --browser "$6" --model output/whisper \
+              --input output/edition-input --out output/reel
+          ' _ "$(id -un)" "$PATH" "$GITHUB_RUN_ID" "$(command -v python)" "$TOPIC" "$browser"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-new-reel-${{ matrix.topic }}
+          path: |
+            output/reel/*.mp4
+            output/reel/*.json
+            output/reel/*.srt
+            output/reel/*.otio
+            output/reel/REMOTION.log
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: warn
+  stories:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46751562719
+          name: 16b-20261203-revised-voice
+          path: output/edition-input
+      - run: python -m pip install -r requirements.txt psutil==7.2.2
+      - run: python -m scripts.studio_edition_render --input output/edition-input --out output/stories
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-new-stories
+          path: output/stories/
+          retention-days: 7

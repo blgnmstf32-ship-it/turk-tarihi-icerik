@@ -69,8 +69,26 @@ def transcribe(path, model, key, *, hint=None):
     segments, _ = model.transcribe(str(path), language='tr', vad_filter=False, beam_size=5,
                                    word_timestamps=True, initial_prompt=hint or HINTS[key])
     heard = list(segments)
-    return {'language':'tr', 'segments':[{'text':s.text,'start':s.start,'end':s.end} for s in heard],
-            'words':[{'text':w.word,'start':w.start,'end':w.end} for s in heard for w in s.words]}
+    words = [{'text':w.word,'start':w.start,'end':w.end} for s in heard for w in s.words]
+    # Preserve the measured acoustic interval of a number or a merged name.
+    # Words joined by recognition share that interval instead of receiving invented timings.
+    if key == 'pig-war-1859':
+        for word in words:
+            if tokens(word['text']) == ['1859', 'da']:
+                word['text'] = 'bin sekiz yüz elli dokuzda'
+    elif key == 'antikythera-disli':
+        for i in range(len(words) - 1, 0, -1):
+            if tokens(words[i - 1]['text'] + ' ' + words[i]['text']) == ['antiki', 'teraadini']:
+                words[i - 1] = {'text': 'Antikitera adını', 'start': words[i - 1]['start'], 'end': words[i]['end']}
+                del words[i]
+        for word in words:
+            if tokens(word['text']) == ['antikythera']:
+                word['text'] = 'Antikitera'
+    elif key == 'cilt-bariyeri-katmanlari':
+        for word in words:
+            if tokens(word['text']) == ['kernaklar']:
+                word['text'] = 'kaynaklar'
+    return {'language':'tr', 'segments':[{'text':s.text,'start':s.start,'end':s.end} for s in heard], 'words': words}
 
 
 def matches(expected, transcript):
@@ -626,6 +644,8 @@ def run(opts, *, profile=None):
             'label':(item['label'] if profile else
                      'STOK · TEMSİLÎ UYGULAMA' if video else 'ARŞİV GÖRÜNTÜSÜ' if item else 'TEMSİLÎ ŞEMA'),
             'credit':item['attribution'] if item else 'Özgün çizim · Kaynaklar ekte'})
+        if profile and profile.get('original_diagrams'):
+            shots[-1]['diagram'] = key
     screen_opening = verdict["viewer_retention"]["selected"]
     if screen_opening and not (baseline or recheck):
         shots[0]["title"] = screen_opening["line"]

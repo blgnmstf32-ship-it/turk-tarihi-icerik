@@ -1,9 +1,38 @@
 import React from 'react';
 
 type ObjectName = 'tablet' | 'envelope' | 'silver' | 'seal' | 'shelf' | 'wax' | 'shell' | 'metal' |
-  'brush' | 'drop' | 'towel' | 'table' | 'wand' | 'bottle' | 'hand' | 'eye';
+  'brush' | 'drop' | 'towel' | 'table' | 'wand' | 'bottle' | 'hand' | 'eye' |
+  'gear' | 'orbit' | 'ship' | 'island' | 'pig' | 'chart' | 'brick' | 'strand' | 'air';
 type View = {primary: ObjectName; secondary?: ObjectName; layout: number};
 const views: Record<string, View[]> = {
+  'antikythera-disli': [
+    {primary: 'gear', secondary: 'orbit', layout: 0}, {primary: 'ship', secondary: 'island', layout: 2},
+    {primary: 'metal', secondary: 'gear', layout: 5}, {primary: 'chart', secondary: 'metal', layout: 1},
+    {primary: 'orbit', secondary: 'gear', layout: 4}, {primary: 'orbit', layout: 9},
+    {primary: 'chart', secondary: 'orbit', layout: 3}, {primary: 'metal', secondary: 'chart', layout: 8},
+    {primary: 'gear', secondary: 'gear', layout: 6}, {primary: 'orbit', secondary: 'ship', layout: 7},
+  ],
+  'pig-war-1859': [
+    {primary: 'pig', secondary: 'island', layout: 2}, {primary: 'pig', secondary: 'table', layout: 7},
+    {primary: 'envelope', secondary: 'pig', layout: 8}, {primary: 'island', secondary: 'chart', layout: 0},
+    {primary: 'chart', secondary: 'island', layout: 6}, {primary: 'ship', secondary: 'island', layout: 1},
+    {primary: 'island', secondary: 'envelope', layout: 5}, {primary: 'envelope', secondary: 'chart', layout: 3},
+    {primary: 'pig', secondary: 'chart', layout: 4}, {primary: 'chart', secondary: 'pig', layout: 9},
+  ],
+  'cilt-bariyeri-katmanlari': [
+    {primary: 'brick', secondary: 'drop', layout: 9}, {primary: 'drop', secondary: 'brick', layout: 0},
+    {primary: 'brick', layout: 2}, {primary: 'brick', secondary: 'bottle', layout: 3},
+    {primary: 'drop', secondary: 'air', layout: 6}, {primary: 'hand', secondary: 'bottle', layout: 1},
+    {primary: 'towel', secondary: 'drop', layout: 8}, {primary: 'hand', secondary: 'chart', layout: 5},
+    {primary: 'brick', secondary: 'chart', layout: 4}, {primary: 'chart', secondary: 'bottle', layout: 7},
+  ],
+  'nazik-sac-bakimi': [
+    {primary: 'strand', secondary: 'towel', layout: 0}, {primary: 'bottle', secondary: 'drop', layout: 8},
+    {primary: 'strand', secondary: 'hand', layout: 5}, {primary: 'bottle', secondary: 'strand', layout: 6},
+    {primary: 'towel', secondary: 'strand', layout: 2}, {primary: 'hand', secondary: 'strand', layout: 1},
+    {primary: 'air', secondary: 'strand', layout: 9}, {primary: 'strand', secondary: 'air', layout: 3},
+    {primary: 'chart', secondary: 'drop', layout: 7}, {primary: 'envelope', secondary: 'strand', layout: 4},
+  ],
   'kultepe-kil-borc-kaydi': [
     {primary: 'tablet', layout: 0}, {primary: 'tablet', secondary: 'hand', layout: 1},
     {primary: 'silver', secondary: 'tablet', layout: 2}, {primary: 'envelope', secondary: 'tablet', layout: 3},
@@ -35,6 +64,26 @@ const views: Record<string, View[]> = {
 };
 
 const forms: Record<ObjectName, React.ReactNode> = {
+  gear: <><circle r="117" fill="currentColor" fillOpacity=".23"/><circle r="34"/>{Array.from({length: 14}, (_, n) =>
+    <rect key={n} x="-14" y="-146" width="28" height="30" fill="currentColor" transform={`rotate(${n*360/14})`}/>)}
+    <path d="M0-116v82m0 68v82M-116 0h82m68 0h82M-82-82l58 58m48 48 58 58"/></>,
+  orbit: <><ellipse rx="166" ry="83" transform="rotate(-24)"/><circle r="72" fill="currentColor" fillOpacity=".5"/>
+    <circle cx="91" cy="-96" r="30" fill="currentColor"/><path d="M-120 113H124m-95-20v42m57-42v42"/></>,
+  ship: <><path d="M-157 56h310l-49 60h-200z" fill="currentColor" fillOpacity=".55"/>
+    <path d="M0 56v-194m0 0-114 158H0zm18 20 87 121H18zM-170 147q36-24 70 0t70 0 70 0 70 0 70 0"/></>,
+  island: <><path d="M-183-47q30-92 110-64 43 24 50 68 7 36-45 84l-45 67-65-43zM45-88q23-52 86-42l40 111-46 108-58-34-28-89z"
+    fill="currentColor" fillOpacity=".52"/><path d="M-6-142C-45-46 49-6 14 59S-11 111 8 155" strokeDasharray="11 12"/></>,
+  pig: <><ellipse rx="127" ry="75" cy="4" fill="currentColor" fillOpacity=".58"/>
+    <path d="M72-38 109-98 120-38 165-1v32l-82 1m-167 27v55m47-45v45m97-44v44m35-54v54M-126-14q-42 15-37-26 25-21 29 7"/>
+    <circle r="5" cx="113" cy="-8" fill="currentColor"/></>,
+  chart: <><rect x="-151" y="-118" width="302" height="236" rx="12" fill="currentColor" fillOpacity=".2"/>
+    <path d="M-116 81V-85m0 166h236m-212-19 62-56 55 22 81-76M-100-42h198m-198 48h198" strokeDasharray="10 6"/></>,
+  brick: <>{[0,1,2].map(row => <g key={row} transform={`translate(${row % 2 ? 27 : 0} ${row * 70 - 85})`}>
+    {[-125,-26,73].map(x => <rect key={x} x={x} y="0" width="91" height="59" rx="6" fill="currentColor" fillOpacity=".45"/>)}</g>)}</>,
+  strand: <>{[-90,-45,0,45,90].map((x,i) => <path key={x} d={`M${x} -145q-18 58 20 110 55 83-14 178`}
+    strokeWidth={8+i*2}/>)}</>,
+  air: <><path d="M-154-71H62q57-1 41-40-13-29-39-9M-179-2h292q48 0 38 36-7 26-32 20M-154 72H21q32 0 31 25-3 22-27 22"/>
+    <circle r="21" cx="-120" cy="-121" fill="currentColor" fillOpacity=".4"/></>,
   tablet: <><path d="M-147-172 Q-74-197 106-162 Q161-138 146 119 Q135 181-111 173 Q-168 144-147-172Z" fill="currentColor" fillOpacity=".75"/><path d="M-105-122H98M-107-63H118M-110-3H103M-90 65H99M-75 121H93" stroke="#322326" strokeDasharray="11 15"/></>,
   envelope: <><path d="M-173-125Q0-178 169-120L152 142Q0 176-179 128Z" fill="currentColor" fillOpacity=".65"/><path d="m-165-113 166 107 159-110M-159 132l122-112m192 113L47 20"/></>,
   silver: <><path d="m-180 24 72-140 91 21 34 133-104 94zm150 59 55-135 136-55 24 137-75 103Z" fill="currentColor" fillOpacity=".6"/><path d="m-180 24 93 108-21-248M25-52 110 133l51-240"/></>,
