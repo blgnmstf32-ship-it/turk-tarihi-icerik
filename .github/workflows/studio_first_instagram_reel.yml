@@ -25,12 +25,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Stage the hash-bound 15N.2 pilot archive
-        run: |
-          python3 -m pip install 'requests==2.34.2'
-          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 60 \
-            --output pilot.zip 'https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/releases/download/studio-media-16b-pilot-v1/16B_15N2_Media.zip'
-          python3 -m scripts.studio_pilot --archive pilot.zip --date "$(TZ=Europe/Istanbul date +%F)" --out pilot
+      - run: python3 -m pip install 'requests==2.34.2'
       - name: Verify target and existing posts or run the one-time approved release
         env:
           STUDIO_BRAND: ${{ matrix.brand }}
@@ -63,7 +58,7 @@ jobs:
               args=(--stage publish --deadline "$deadline")
             fi
           fi
-          python3 -m scripts.studio_first_instagram_reel --brand "$STUDIO_BRAND" --bundle pilot/pilot-staging.json \
+          python3 -m scripts.studio_first_instagram_reel --brand "$STUDIO_BRAND" --bundle config/studio_instagram_reel_pilot.json \
             "${args[@]}" | tee instagram-reel-pilot.jsonl
       - uses: actions/upload-artifact@v4
         if: always()

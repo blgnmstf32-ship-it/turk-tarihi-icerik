@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "f4af3eecced6c4ffd19cb2b4efcd1b8ab1dc8664e3e593a29acdd27127d136cb",
+  "brands": {
+    "tarih": {
+      "reel": {
+        "sha256": "6fb9a9c16cea605a225cfc33c149db321cf6088792d373f34c5d8fde89d0f497",
+        "platform_captions": {
+          "instagram": "Bu taşta kaç dil var? Reşit Taşı aynı kararnameyi üç yazıyla kayda geçiriyor. Üstte hiyeroglif, ortada demotik, altta Yunanca var. İlk iki bölüm Mısır dilinde. MÖ 196 tarihli metnin bu düzeni, araştırmacılara yazıları karşılaştırmak için bir başlangıç verdi.\n\nVideoyu izlerken üç yazı bandını ayırmayı dene.\n\nKaynak: British Museum, Reşit Taşı (EA24). Fotoğraflar: BabelStone (CC BY-SA 3.0), Ken Eckert, Alexguide ve DiverDave (CC BY-SA 4.0), Hans Hillewaert (CC BY-SA 2.5), Vyacheslav Argenberg (CC BY 4.0). Léon Cogniet portresi kamu malı. Görseller kadrajlandı ve bazıları hareketlendirildi. Tam bağlantılar görsel atıf listesinde.\nhttps://blgnmstf32-ship-it.github.io/turk-tarihi-icerik/atiflar/tarih.html\n\n#ReşitTaşı #AntikMısır #Hiyeroglif #Arkeoloji #TarihinBilinmeyenGerçekleri"
+        }
+      },
+      "cover": {
+        "object": "d74f69297e0a7f9182589f9a5600815cd77a40607555b1c36888cb60d60c166d.jpg",
+        "sha256": "d74f69297e0a7f9182589f9a5600815cd77a40607555b1c36888cb60d60c166d"
+      }
+    },
+    "bakim": {
+      "reel": {
+        "sha256": "990276b6f69de51ccbde6c02ee298610d2d605a646ab9de600acf1e1582185bf",
+        "platform_captions": {
+          "instagram": "SPF’yi gördün. Yanındaki ibare ne söylüyor? ABD tipi güneş koruyucu etiketinde “geniş spektrum”, UVA ve UVB kapsamını anlatır. Suya dayanıklılık ibaresinin yanındaki 40 veya 80 dakika ise ürüne uygulanan teste aittir. SPF, güneşte kalabileceğin süreyi göstermez.\n\nKendi ürününde üç yere bak: SPF, koruma kapsamı ve yenileme talimatı. Videodaki etiketler örnek gösterimdir.\n\nKaynak: FDA, Sunscreen: How to Help Protect Your Skin from the Sun.\n\n#GüneşKoruyucu #SPF #CiltBakımı #GenişSpektrum #BirDamlaMerak"
+        }
+      },
+      "cover": {
+        "object": "88babd175588d0154b5b231b83cf3aa130fb54ef293ce82d5b668181db3f50c1.jpg",
+        "sha256": "88babd175588d0154b5b231b83cf3aa130fb54ef293ce82d5b668181db3f50c1"
+      }
+    }
+  }
+}
