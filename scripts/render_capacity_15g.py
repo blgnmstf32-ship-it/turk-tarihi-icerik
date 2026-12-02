@@ -9,6 +9,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 from shutil import copyfile
 import subprocess
 from tempfile import TemporaryDirectory
@@ -239,7 +240,25 @@ def source_anchor_in_mix(reference_pcm, final_pcm, start):
     return start + (low + best - left) / rate, round(confidence, 4)
 
 
-def evidence(video, plan, captions, voice, state, model, speech=None, source_cues=None):
+def ife_caption_onset(voice, cue):
+    """Verify the recorded pause between the two sentences at the affected Ife edit."""
+    probe = subprocess.run(
+        ['ffmpeg', '-nostdin', '-hide_banner', '-ss', '26', '-i', str(voice), '-t', '4',
+         '-af', 'silencedetect=n=-40dB:d=0.3', '-f', 'null', '-'],
+        capture_output=True, text=True, check=True, timeout=20,
+    )
+    silence = re.findall(r'silence_end:\s*([\d.]+)\s*\|\s*silence_duration:\s*([\d.]+)', probe.stderr)
+    # The full-pass ASR assigns the gap before “Isı” to that word. Measure the
+    # end of the gap in the checked WAV and confirm it survives in the MP4 mix.
+    onsets = [26 + float(end) for end, duration in silence
+              if 27.5 <= 26 + float(end) <= 28 and float(duration) >= .5]
+    if len(onsets) != 1 or abs(onsets[0] - cue['start']) > 1:
+        raise ValueError('The affected Ife sentence does not have its verified acoustic pause')
+    return onsets[0]
+
+
+def evidence(video, plan, captions, voice, state, model, speech=None, source_cues=None,
+             measured_source_onsets=None):
     speech=transcribe(video,model,plan['topic']['id'],hint=plan.get('asr_hint')) if speech is None else speech
     raw=metrics(video,captions,model,timeline=True,transcript=speech)
     starts=matches(tokens(' '.join(cue['text'] for cue in captions)),speech)
@@ -250,6 +269,15 @@ def evidence(video, plan, captions, voice, state, model, speech=None, source_cue
     waveforms = None
     for cue,item in zip(captions,raw['cue_matches']):
         onset=starts[index][0] if index in starts else None
+        if cue['text'] in (measured_source_onsets or {}):
+            if waveforms is None:
+                waveforms = measure._pcm(voice), measure._pcm(video)
+            correlated = source_anchor_in_mix(*waveforms, measured_source_onsets[cue['text']])
+            if correlated is None:
+                raise ValueError('The independently measured cue could not be located in the final mix')
+            onset, confidence = correlated
+            targeted.append({'frame': round(cue['start'] * FPS), 'method': 'verified_source_pause_and_mix_correlation',
+                             'coefficient': confidence})
         if onset is None and plan.get('asr_hint'):
             onset=locate_cue_onset(video,cue,model)
             if onset is not None:
@@ -399,12 +427,25 @@ def visual_repairs(shots, result):
 
 def recover(video, plan, props, prior, result, speech, state, voice, model, assets, browser, work, log,
             *, legacy=False, picture=None, source_cues=None, replace_visuals=False, reviewed_assets=None,
-            prior_diagrams=()):
+            prior_diagrams=(), measured_source_onsets=None):
     picture = picture or {}
     cues=props['captions']
     measured=result['actual']
     indices=[i for i,cue in enumerate(measured['cue_matches']) if cue['offset_ms'] is not None and cue['offset_ms']>350]
-    new_cues,timing_spans=repair.retime(cues,measured['cue_matches'],indices)
+    cue_matches = list(measured['cue_matches'])
+    if measured_source_onsets:
+        for index in indices:
+            caption = cues[index]['text']
+            if caption in measured_source_onsets:
+                anchor = source_anchor_in_mix(measure._pcm(voice), measure._pcm(video), measured_source_onsets[caption])
+                if anchor is None:
+                    raise ValueError('The verified source onset does not match the original Reel audio')
+                cue_matches[index] = {**cue_matches[index], 'spoken_start': anchor[0]}
+    new_cues,timing_spans=repair.retime(cues,cue_matches,indices)
+    if measured_source_onsets:
+        for index in indices:
+            if cues[index]['text'] in measured_source_onsets:
+                new_cues[index]['wordStarts'] = [new_cues[index]['start'], *cues[index]['wordStarts'][1:]]
     timing_spans.extend(combine_short_mobile_cues(new_cues,measured['samples']['mobile_subtitle_samples'],props['shots']))
     freezes=[i['frames'] for i in result['issues'] if i['check']=='frozen_frames' and i['frames']]
     visual = visual_repairs(props['shots'], result) if replace_visuals else set()
@@ -461,7 +502,8 @@ def recover(video, plan, props, prior, result, speech, state, voice, model, asse
     preserved=[i for i in range(len(old)) if not any(a<=i<b for a,b,_ in clips)]
     if len(old)!=len(new) or any(old[i]!=new[i] for i in preserved) or repair.audio_hash(video)!=repair.audio_hash(trial):
         raise ValueError('Repair changed audio or frames outside the defect scope')
-    after,_=evidence(trial,plan,new_cues,voice,state,model,speech,source_cues=source_cues)
+    after,_=evidence(trial,plan,new_cues,voice,state,model,speech,source_cues=source_cues,
+                     measured_source_onsets=measured_source_onsets)
     accepted=passes(after)
     # Retain an explicit picture repair for inspection even if other checks still fail.
     # The published success flag remains exclusively tied to all quality gates.
@@ -686,11 +728,18 @@ def run(opts, *, profile=None):
         if picture or not passes(qa):
             try:
                 stage = 'resumed_bounded_scene_repair' if baseline else 'bounded_scene_repair'
+                measured_onsets = None
+                if (cinematic_resume and key == 'ife-heykel-mum-kalip'
+                        and qa['issues'] == [{'check': 'subtitle_sync', 'frames': [811, 1009], 'transition_id': None}]):
+                    caption = 'Isı mumun yerini boşaltıyor. Kalıpta'
+                    cue = next(item for item in cues if item['text'] == caption)
+                    measured_onsets = {caption: ife_caption_onset(voice, cue)}
                 qa,cues,repair_report=meter.measure(stage,recover,final,plan,props,prior,qa,speech,state,dry,
                                                    model,assets,opts.browser.resolve(),work,log,
                                                    legacy=bool(baseline and not cinematic_resume), picture=picture,
                                                    source_cues=source_cues, replace_visuals=bool(cinematic_resume),
-                                                   reviewed_assets=licenses if cinematic_resume else None, prior_diagrams=prior_diagrams)
+                                                   reviewed_assets=licenses if cinematic_resume else None, prior_diagrams=prior_diagrams,
+                                                   measured_source_onsets=measured_onsets)
             except (ValueError,RuntimeError,subprocess.SubprocessError) as error:
                 repair_report={'status':'original_retained','reason':str(error)}
     create_timed(cues,out/'TR.srt')

@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         topic: >-
-          ${{ fromJSON(github.event.head_commit.message == '16B: retime the single residual Ife caption' && '["ife-heykel-mum-kalip"]' || '["kultepe-kil-borc-kaydi", "ife-heykel-mum-kalip"]') }}
+          ${{ fromJSON((github.event.head_commit.message == '16B: verify repaired Ife caption only' || github.event.head_commit.message == '16B: retime the single residual Ife caption') && '["ife-heykel-mum-kalip"]' || '["kultepe-kil-borc-kaydi", "ife-heykel-mum-kalip"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,9 +35,9 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: >-
-            ${{ github.event.head_commit.message == '16B: retime the single residual Ife caption' && '46748552838' || '46734817112' }}
+            ${{ github.event.head_commit.message == '16B: verify repaired Ife caption only' && '46751315027' || github.event.head_commit.message == '16B: retime the single residual Ife caption' && '46748552838' || '46734817112' }}
           name: >-
-            ${{ github.event.head_commit.message == '16B: retime the single residual Ife caption' && '16b-local-repair' || '16b-capacity' }}-${{ matrix.topic }}
+            ${{ (github.event.head_commit.message == '16B: verify repaired Ife caption only' || github.event.head_commit.message == '16B: retime the single residual Ife caption') && '16b-local-repair' || '16b-capacity' }}-${{ matrix.topic }}
           path: output/prior
       - name: Reuse the exact approved narrator takes
         uses: actions/download-artifact@v4
