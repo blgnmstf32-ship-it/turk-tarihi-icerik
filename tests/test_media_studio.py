@@ -150,6 +150,10 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(self.target.published.call_count, studio.MAX_ATTEMPTS - 1)
 
     def test_daily_channel_requires_matching_pilot_media_id(self):
+        # Exercise the queue path alone; config/studio_live_receipts.json records real off-queue pilots.
+        patcher = patch.object(studio, "LIVE_RECEIPTS", self.dir / "no-receipts.json")
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.enqueue()
         row = self.current()
         self.assertFalse(studio.pilot_passed(self.db, row))
