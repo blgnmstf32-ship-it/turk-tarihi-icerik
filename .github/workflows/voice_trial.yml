@@ -1,0 +1,47 @@
+name: Free Turkish voice listening test
+# One-off comparison for a possible backup narrator. Publishes nothing and uses no Gemini quota.
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - .github/workflows/voice_trial.yml
+      - scripts/voice_trial.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [yazgi, chatterbox]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the model (Apache-2.0 yazgi-tts-1 or MIT Chatterbox Multilingual)
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python -m pip install --upgrade pip
+          if [ "$ENGINE" = yazgi ]; then
+            python -m pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile normalizer-tr==0.7.0
+          else
+            python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
+          fi
+      - name: Read the Göbeklitepe script
+        run: python -m scripts.voice_trial "${{ matrix.engine }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-trial-${{ matrix.engine }}
+          path: output/voice-trial/
+          retention-days: 14
+          if-no-files-found: warn
