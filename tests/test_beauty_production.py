@@ -59,7 +59,7 @@ class GeneralBeautyProductionTests(unittest.TestCase):
 
     def test_all_six_topics_preserve_format_sources_and_subtitle_boundaries(self):
         catalogue = beauty.director._read(beauty.CATALOG)
-        self.assertEqual(len(catalogue["topics"]), 6)
+        self.assertGreaterEqual(len(catalogue["topics"]), 6)
         for topic_id in catalogue["topics"]:
             with self.subTest(topic=topic_id):
                 topic = beauty.load_topic(topic_id)

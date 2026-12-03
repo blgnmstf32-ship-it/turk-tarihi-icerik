@@ -1,0 +1,36 @@
+{
+  "updated": "2026-12-03",
+  "purpose": "Konu hafızası: hangi kalıpların izlendiği, sıradaki adaylar ve neden bekledikleri. Yayımlanan konular studio-edition-* sürümlerindeki TOPICS.json dosyalarından otomatik dışlanır.",
+  "what_works": {
+    "tarih": [
+      "Açılışta soru, şaşırtan bir iddia ya da izleyiciye doğrudan seslenme (ör. 'Bu taşları çiftçiler dikmedi.').",
+      "'Ders kitabında yazmayan asıl sebep' kalıbı: bilinen bir olayın az bilinen nedeni.",
+      "Osmanlı ve Türk tarihinde gündelik hayat (kahvehane, çarşı, aile) Türkiye'de güçlü ilgi görüyor.",
+      "Rekor ve sayı içeren başlıklar (en kısa savaş, 4600 yıllık oyun), sayı kaynakta varsa.",
+      "Kapanışta tek bir tartışma sorusu yorum getiriyor."
+    ],
+    "bakim": [
+      "Viral bir inancı dermatolog kaynağıyla çürütmek ('yağlı cilt nemlendirici istemez mi?').",
+      "Somut sayı ve süre (30 saniye, iki saatte bir, yüzde 80) akılda kalıyor.",
+      "Her konuda bir 'ne zaman doktora gitmeli' sahnesi."
+    ],
+    "evidence": [
+      {"note": "Bilim ve tarih kısa videolarında soru, şok iddia ve doğrudan seslenme açılışları öne çıkıyor.", "url": "https://virlo.ai/agents/science-history-reels-mzcm5y", "checked": "2026-12-03"},
+      {"note": "EADV 2026'da sunulan çalışma: viral 'cam cilt' TikTok videolarının yaklaşık %95'inde en az bir yanıltıcı iddia.", "url": "https://www.dermatologytimes.com/view/nearly-95-of-viral-korean-skincare-tiktok-videos-contain-misleading-claims", "checked": "2026-12-03"},
+      {"note": "Türkiye'de 'derin tarih' kısa videoları: Osmanlı'da bir gelin, obada doğum gibi gündelik hayat konuları.", "url": "https://www.gzt.com/reel/6307", "checked": "2026-12-03"}
+    ]
+  },
+  "backlog": [
+    {"id": "derinkuyu-hava", "brand": "tarih", "status": "needs_research", "reason": "Kat sayısı (8–18) ve kapasite kaynaklarda çelişkili; Kültür Portalı sayfası okunamadı."},
+    {"id": "hatsepsut-heykel", "brand": "tarih", "status": "needs_research", "reason": "Met Müzesi sayfası heykelin kasten kırıldığını doğrulamıyor; Met'in Hatşepsut makalesi bulunmalı."},
+    {"id": "maya-lidar-yollar", "brand": "tarih", "status": "needs_research", "reason": "Fikir listesinde; hakemli çalışma açılıp sayılar doğrulanmalı."},
+    {"id": "osmanli-gunluk-hayat", "brand": "tarih", "status": "idea", "reason": "Çok izlenen tür; TDV İslâm Ansiklopedisi maddeleriyle (çarşı, hamam, mahalle) dizi yapılabilir."},
+    {"id": "viking-efsaneleri", "brand": "tarih", "status": "idea", "reason": "Efsane çürütme formatı yükselişte; boynuzlu miğfer gibi iddialar müze kaynağıyla ele alınmalı."},
+    {"id": "cam-cilt-rutini", "brand": "bakim", "status": "idea", "reason": "Çok adımlı viral rutinler; AAD basit rutin önerisiyle karşılaştırma."}
+  ],
+  "rules": [
+    "Tarih anlatımı 10 satır ve 136–150 kelime (60–75 sn Charon kaydı).",
+    "Güzellik anlatımı 130–150 kelime, açılış en fazla 7 kelime, en az bir sağlık uyarısı, son sahne kaynak.",
+    "Her bilgi açılmış bir resmî/akademik kaynağa dayanır; çelişkili sayı kullanılmaz, tartışmalı olduğu söylenir."
+  ]
+}

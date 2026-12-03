@@ -357,7 +357,7 @@
       "Bugün Ani dediğimiz yer, onuncu ve on birinci yüzyıllarda Bagratlı Ermeni Krallığı’nın başkentiydi.",
       "Ama hikâye yalnızca bir başkentin hikâyesi değil. Ani, İpek Yolu ağının bir kolu üzerinde büyüdü.",
       "Bir haritada önce vadiyi, sonra platoyu bulun. Kentin çevresiyle kurduğu ilişkiyi bu yükseklikten okuyabilirsiniz.",
-      "Kalın duvarlar kentin askerî geçmişini anlatır. Dinî ve sivil yapılar ise aynı yerde farklı geleneklerin izini taşır.",
+      "Kalın duvarlar kentin askerî geçmişini anlatır. Dinî ve sivil yapılar ise aynı yerde farklı geleneklerin izini taşır. UNESCO, kentteki yapıların yaklaşık yedinci ve on üçüncü yüzyıllar arasına yayıldığını belirtiyor.",
       "Kent el değiştirdi. Yüzyılların izi tek bir bina ya da tek bir duvarla sınırlı kalmadı.",
       "Bu yüzden Ani’yi anlamak için taşlara tek tek bakmak kadar, onları yan yana görmek gerekir.",
       "Bugün sessiz görünen bu plato, bir zamanlar farklı coğrafyaları birbirine bağlayan bir güzergâhın üzerindeydi.",
@@ -403,7 +403,7 @@
     "narration": [
       "Kapı çatıda!",
       "Bir yerleşime girdiğini düşün. Önünde bir sokak yok, ama evler hemen yanında yükseliyor.",
-      "Konya’daki Çatalhöyük’ün Neolitik yerleşiminde yapılar sırt sırta duruyordu.",
+      "Konya’daki Çatalhöyük’ün Neolitik yerleşiminde yapılar sırt sırta duruyordu. UNESCO’ya göre doğu höyüğündeki yaşam yaklaşık MÖ 7400 ile 6200 arasına uzanıyor. Yerleşim aynı yerde iki bin yıldan uzun sürdü.",
       "UNESCO’nun tanımına göre evlere giriş çatıdan sağlanıyordu. Mahalleye bakmanın yolu da bu yüzden biraz değişiyor.",
       "Bugün bir semti sokaklarından tanırız. Buradaysa çatıların ilişkisi, yapıları tek tek okumak kadar önemli.",
       "Doğu ve batı höyükleri aynı döneme ait birer kopya değil. Doğu höyüğü Neolitik, batı höyüğü Kalkolitik yaşamı anlamaya yardım ediyor.",
@@ -458,7 +458,7 @@
       "Taş yapıların tarihi yaklaşık bin iki yüz ile bin beş yüz arasına uzanıyor.",
       "Bütünü anlamak için tek bir duvara bakmak yetmez. Kıyıyı, suyu ve yapıların yan yana gelişini de görmek gerekir.",
       "Bugün gördüğümüz izler, yapımın her ayrıntısını söylemiyor. Ama farklı amaçlara ayrılan alanları suyun ortasında birlikte düşünmemizi sağlıyor.",
-      "Nan Madol, tek bir anıttan çok daha geniş bir tarih anlatıyor.",
+      "Nan Madol, tek bir anıttan çok daha geniş bir tarih anlatıyor. Bugün ise kanallara dolan alüvyon, mangrovların kontrolsüz büyümesine ve yapıların zarar görmesine yol açıyor.",
       "Bu görüntüde ilk dikkatinizi çeken şey ne: suyun içindeki düzen mi, taş duvarlar mı?"
     ],
     "sources": [
@@ -505,7 +505,7 @@
       "Yolun kentle kesiştiği yerde uzun bir yapı tarihi de var.",
       "Eski Cami, Eski Hamam ve Süleyman Paşa Medresesi bin üç yüz yirmi ikiye tarihleniyor.",
       "Bu üç yapı bir döneme işaret ediyor. Safranbolu mimarisinin etkisi ise sonraki yüzyıllarda da sürdü.",
-      "Özellikle on yedinci yüzyılda, buradaki mimari Osmanlı İmparatorluğu’nun başka kentlerindeki yapılaşmaya da yansıdı.",
+      "Özellikle on yedinci yüzyılda, buradaki mimari Osmanlı İmparatorluğu’nun başka kentlerindeki yapılaşmaya da yansıdı. Çukur, Kıranköy ve Bağlar adlı üç tarihî semt bugün de ayakta.",
       "Bugün bir cepheye yakından bakmakla kentin eski ticaret ağındaki yerini görmek aynı hikâyenin farklı parçaları.",
       "Bir dahaki sefere Safranbolu’yu düşündüğünde yalnızca evleri değil, kente varan yolları da hatırla.",
       "Sence bir kentin mirasını en çok yapıları mı korur, hikâyesini taşıyan yollar mı?"
@@ -555,7 +555,7 @@
       "Sistemde yalnızca kanallar ve değirmenler yoktu. Su seviyesinin ölçüldüğü bir kule, bentler, köprüler ve havuzlar da bulunuyordu.",
       "UNESCO, bu altyapının köklerini Ahameniş dönemine kadar izliyor.",
       "Bu tarih, bütün parçaların aynı çağda yapılmış olduğunu göstermiyor. Bugünkü yapılar, suyu yönlendirmeye yönelik uzun bir geçmişin izlerini taşıyor.",
-      "Gargar kanalı bugün de kente su sağlıyor. Kayaya yakın bir noktada aşağıdaki havzaya doğru dökülen su, sistemin en görünür parçası.",
+      "Gargar kanalı bugün de kente su sağlıyor. Kayaya yakın bir noktada aşağıdaki havzaya doğru dökülen su, sistemin en görünür parçası. UNESCO’ya göre bu su, kentin güneyindeki yaklaşık kırk bin hektarlık ovayı da suluyor.",
       "Şuşter’in en ilginç yanı, suyun yolunu değiştirirken kentin çalışma biçiminin de değişmesi.",
       "Böyle bir sistemi gezerken önce neyi izlerdiniz: suyun kaynağını mı, ulaştığı değirmeni mi?"
     ],
@@ -566,5 +566,421 @@
       }
     ],
     "image_prompt": "Huzistan, İran — Antik Çağ’dan günümüze; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "gobeklitepe-belgesel",
+    "story_group": "gobeklitepe",
+    "title": "Göbeklitepe’yi kimler dikti?",
+    "hook": "Bu dev taşları çiftçiler dikmedi.",
+    "category": "kesif",
+    "color": "gold",
+    "visual_mode": "2d",
+    "date": "MÖ 9600–8200",
+    "era": "Neolitik Çağ",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Göbeklitepe",
+      "Neolitik",
+      "Şanlıurfa"
+    ],
+    "visual_search_queries": [
+      "Gobekli Tepe pillars",
+      "Gobekli Tepe enclosure",
+      "T-shaped pillar relief"
+    ],
+    "context": "Göbeklitepe, avcı toplayıcıların anıtsal yapılar kurabildiğini gösteren en erken yerlerden biridir.",
+    "evidence_boundary": "Yapıların amacı kesin değildir. UNESCO ritüel ve büyük olasılıkla ölümle ilgili bir kullanımdan söz eder; bu bir yorum olarak verilmelidir.",
+    "facts": [
+      "UNESCO’ya göre Göbeklitepe’deki yapılar MÖ 9600 ile 8200 arasında, Çanak Çömleksiz Neolitik Çağ’da avcı toplayıcılar tarafından inşa edildi.",
+      "Yuvarlak ve dikdörtgen yapılardaki T biçimli kireçtaşı sütunların bazıları 5,5 metreye kadar yükselir; üzerlerinde yaban hayvanı kabartmaları vardır.",
+      "UNESCO, yapıların büyük olasılıkla ritüellerle, özellikle de ölümle ilgili törenlerle bağlantılı olduğunu belirtir."
+    ],
+    "narration": [
+      "Bu dev taşları çiftçiler dikmedi.",
+      "Şanlıurfa yakınlarında, Germuş dağlarının eteğinde, yuvarlak ve dikdörtgen taş yapılardan oluşan bir tepe yükseliyor.",
+      "UNESCO’ya göre bu yapılar MÖ 9600 ile 8200 arasında, Çanak Çömleksiz Neolitik Çağ’da avcı toplayıcılar tarafından kuruldu.",
+      "Yani insanlar henüz çömlek yapmadan önce, bazıları beş buçuk metreye kadar yükselen taş sütunlar diktiler.",
+      "Sütunların çoğu T biçiminde. Üzerlerinde yaban hayvanları kabartma olarak işlenmiş.",
+      "Bazı sütunlarda kemer ve peştamal gibi giysi ayrıntıları da görülüyor. Bu ayrıntılar, taşların neyi anlattığı sorusunu büyütüyor.",
+      "Peki bu yapılar neden kuruldu? UNESCO, büyük olasılıkla ritüellerle, özellikle de ölümle ilgili törenlerle bağlantılı olduklarını belirtiyor.",
+      "Bu kesin bir hüküm değil. Kazılar ve araştırmalar her sezon yeni sorular doğuruyor.",
+      "Ama bir şey açık: Bu anıtsal yapıları kuranlar, birlikte çalışmayı başaran avcı toplayıcı topluluklardı.",
+      "Sence insanları ilk kez böyle büyük bir iş için bir araya getiren şey neydi: ihtiyaç mı, inanç mı?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO · Göbekli Tepe",
+        "url": "https://whc.unesco.org/en/list/1572/"
+      }
+    ],
+    "image_prompt": "Şanlıurfa, Türkiye — Neolitik Çağ; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "vindolanda-davetiye",
+    "story_group": "vindolanda",
+    "title": "Roma sınırından iki bin yıllık bir doğum günü daveti",
+    "hook": "Bu davetiye neredeyse iki bin yaşında.",
+    "category": "kesif",
+    "color": "teal",
+    "visual_mode": "2d",
+    "date": "MS 97–105",
+    "era": "Roma Dönemi",
+    "scope": "dunya",
+    "instagram_keywords": [
+      "Vindolanda",
+      "Roma Britanyası",
+      "Arkeoloji"
+    ],
+    "visual_search_queries": [
+      "Vindolanda tablet 291",
+      "Vindolanda Roman fort",
+      "Roman writing tablet ink"
+    ],
+    "context": "Vindolanda tabletleri, Roma ordusunun sınırdaki gündelik yaşamını mürekkepli tahta tabletlerden okumayı sağlar.",
+    "evidence_boundary": "Tabletin tarihi MS 97–105 aralığı olarak verilir. Severa’nın satırları için 'bilinen en eski' ifadesi kaynaklarda temkinli kullanılır.",
+    "facts": [
+      "Vindolanda 291 numaralı tablet, Claudia Severa’nın Sulpicia Lepidina’yı 11 Eylül’deki doğum gününe davet ettiği mektubu taşır.",
+      "Mektubun büyük bölümü bir kâtip tarafından yazıldı; kapanış satırları farklı bir el yazısıyla eklendi.",
+      "Tablet 1985’te Vindolanda’da bulundu ve bugün British Museum’da korunuyor."
+    ],
+    "narration": [
+      "Bu davetiye neredeyse iki bin yaşında.",
+      "Kuzey İngiltere’de, Hadrian Duvarı’nın güneyindeki Vindolanda Roma kalesinde, ince tahta tabletlere mürekkeple mektuplar yazıldı.",
+      "Bunlardan 291 numaralı tablet 1985’te bulundu ve bugün British Museum’da korunuyor.",
+      "Mektubu, yakındaki bir kalenin komutanının eşi Claudia Severa, Vindolanda’daki arkadaşı Sulpicia Lepidina’ya gönderdi.",
+      "Konusu bugün de tanıdık geliyor: 11 Eylül’deki doğum günü kutlamasına sıcak bir davet. Severa, onun gelişinin günü kendisi için daha da keyifli yapacağını yazıyor.",
+      "Mektubun büyük bölümünü bir kâtip yazdı. Ama sondaki selam satırları farklı bir el yazısıyla eklendi.",
+      "Bu satırlar Severa’nın kendi eline atfediliyor ve bir kadının Latince el yazısının bilinen en eski örnekleri arasında gösteriliyor.",
+      "Kapanışta şöyle diyor: Seni bekleyeceğim kardeşim. Hoşça kal kardeşim, canım benim.",
+      "Bir sınır kalesinden kalan bu küçük tahta parçası, Roma dünyasında dostluğun ve gündelik hayatın sesini taşıyor.",
+      "Sence iki bin yıl sonra bizden kalan hangi mesaj okunur?"
+    ],
+    "sources": [
+      {
+        "title": "Roman Inscriptions of Britain · Tab.Vindol. 291",
+        "url": "https://romaninscriptionsofbritain.org/inscriptions/TabVindol291"
+      },
+      {
+        "title": "British Museum · Doğum günü davetli yazı tableti",
+        "url": "https://artsandculture.google.com/asset/writing-tablet-with-a-letter-inviting-sulpicia-lepidina-the-commander-s-wife-to-a-birthday-party/kAHBJkxO7nDWsw"
+      }
+    ],
+    "image_prompt": "Vindolanda, İngiltere — Roma Dönemi; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "ur-oyunu-kurallari",
+    "story_group": "ur",
+    "title": "4600 yıllık bir oyunun kuralları nasıl okundu?",
+    "hook": "Bu oyun tahtası yaklaşık 4600 yaşında.",
+    "category": "tarihi_gizem",
+    "color": "gold",
+    "visual_mode": "2d",
+    "date": "MÖ 26. yüzyıl – MÖ 177",
+    "era": "Tunç Çağı",
+    "scope": "dunya",
+    "instagram_keywords": [
+      "Ur",
+      "Mezopotamya",
+      "Antik oyunlar"
+    ],
+    "visual_search_queries": [
+      "Royal Game of Ur board",
+      "Ur royal cemetery",
+      "cuneiform tablet game rules"
+    ],
+    "context": "Ur oyunu, kuralları bir kil tablet sayesinde kısmen yeniden kurulan en eski masa oyunlarından biridir.",
+    "evidence_boundary": "Tablet, oyunun binlerce yıl sonraki daha karmaşık bir sürümünü anlatır. İlk dönemin kuralları bu nedenle bir yeniden kurgudur.",
+    "facts": [
+      "Ur kentindeki kraliyet mezarlığında bulunan oyun tahtası yaklaşık 4600 yıllıktır ve yirmi kareli bir düzene sahiptir.",
+      "Getty’nin eğitim notuna göre oyun yalnız seçkinler arasında değil, toplumun her kesiminde sevildi.",
+      "Kurallar, British Museum’daki bir çivi yazılı tableti çözen Irving Finkel tarafından kısmen yeniden kuruldu."
+    ],
+    "narration": [
+      "Bu oyun tahtası yaklaşık 4600 yaşında.",
+      "Bugünkü Irak’ta, antik Ur kentinin kraliyet mezarlığında yapılan kazılarda kakmalı oyun tahtaları gün ışığına çıktı.",
+      "Tahtada yirmi kare var. İki oyuncu, taşlarını bu karelerin üzerinde yarıştırıyordu. Tahta, deniz kabuğu kakmalarıyla süslenmişti.",
+      "Getty’nin eğitim notuna göre oyun yalnızca saraylarda kalmadı. Toplumun her kesimi tarafından sevildi.",
+      "Peki binlerce yıl önce nasıl oynandığını nereden biliyoruz?",
+      "Cevap bir kil tablette. Babilli bir kâtip, çivi yazısıyla oyunun kurallarının bir bölümünü kayda geçirdi. Tablet, MÖ 177 yılına tarihleniyor.",
+      "British Museum’dan Irving Finkel bu tableti çözdü ve oyunun nasıl oynanabileceğini yeniden kurdu.",
+      "Ama dikkat: Tablet, oyunun yüzyıllar sonra gelişen daha karmaşık bir sürümünü anlatıyor. İlk dönemin kuralları bu yüzden bir yeniden kurgu.",
+      "Yine de bir tahta, birkaç taş ve tek bir kil tablet, binlerce yıllık bir eğlenceyi yeniden oynanabilir hâle getirdi.",
+      "Sen olsan bu oyunu bir kez dener miydin?"
+    ],
+    "sources": [
+      {
+        "title": "CDLI · Rules for the Royal Game (P498293)",
+        "url": "https://cdli.earth/P498293"
+      },
+      {
+        "title": "Getty · Royal Game of Ur bilgi ve kurallar",
+        "url": "https://www.getty.edu/education/college/ancient_rome_at_home/pdf/ur_game.pdf"
+      }
+    ],
+    "image_prompt": "Ur, Irak — Tunç Çağı; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "uluburun-batigi",
+    "story_group": "uluburun",
+    "title": "Kaş açıklarındaki batık neden bir ticaret haritası?",
+    "hook": "Bir süngercinin tarifi her şeyi başlattı.",
+    "category": "kesif",
+    "color": "teal",
+    "visual_mode": "2d",
+    "date": "MÖ 14. yüzyıl",
+    "era": "Geç Tunç Çağı",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Uluburun",
+      "Sualtı arkeolojisi",
+      "Tunç Çağı"
+    ],
+    "visual_search_queries": [
+      "Uluburun shipwreck",
+      "oxhide copper ingot",
+      "Uluburun excavation"
+    ],
+    "context": "Uluburun batığı, Geç Tunç Çağı’nda Doğu Akdeniz’deki ticaret ağını tek bir geminin yüküyle gösterir.",
+    "evidence_boundary": "Batma tarihi yaklaşık olarak verilir. Yükün kökeni ve rotası araştırmacılar arasında hâlâ inceleniyor.",
+    "facts": [
+      "Batık 1982 yazında Kaş yakınlarında bir süngerci tarafından fark edildi ve Sualtı Arkeolojisi Enstitüsü tarafından 1984–1994 arasında kazıldı.",
+      "Kazı on bir sezon sürdü ve 22 binden fazla dalış yapıldı.",
+      "Ana yük bakır ve kalay külçeleriydi; ambarda renkli cam külçeler ve Nefertiti adını taşıyan bir skarab da bulundu."
+    ],
+    "narration": [
+      "Bir süngercinin tarifi her şeyi başlattı.",
+      "1982 yazında Kaş yakınlarındaki Uluburun’da dalan süngerci Mehmet Çakır, kulaklı metal bisküvilere benzeyen nesneler gördüğünü anlattı.",
+      "Bunlar, Tunç Çağı’na özgü öküz derisi biçimli bakır külçelerdi. Benzerleri daha önce başka Tunç Çağı batıklarında da bulunmuştu.",
+      "Sualtı Arkeolojisi Enstitüsü batığı 1984 ile 1994 arasında on bir sezon boyunca kazdı. Yirmi iki binden fazla dalış yapıldı.",
+      "Amerika Arkeoloji Enstitüsü’ne göre gemi yaklaşık MÖ 1320 yıllarında battı.",
+      "Ana yükü bakır ve kalaydı. Bu iki metal, tunç üretmenin temel malzemeleriydi.",
+      "Ama ambarda bunlardan fazlası vardı: renkli cam külçeler, seramik kaplar ve Mısır kraliçesi Nefertiti’nin adını taşıyan bir skarab.",
+      "Farklı coğrafyalardan gelen bu eşyalar, Doğu Akdeniz’in o dönemde ne kadar geniş bir ticaret ağına bağlı olduğunu gösteriyor.",
+      "Amerika Arkeoloji Enstitüsü bu gemiyi, Tunç Çağı’nın en büyük batığı olarak tanıtıyor.",
+      "Sence bir geminin yükü, bir dönemi yazılı belgelerden daha iyi anlatabilir mi?"
+    ],
+    "sources": [
+      {
+        "title": "Archaeological Institute of America · Uncovering Uluburun",
+        "url": "https://www.archaeological.org/wp-content/uploads/2026/04/Uluburun-Booklet-Sneak-Preview.pdf"
+      },
+      {
+        "title": "Rijksdienst voor het Cultureel Erfgoed · Uluburun",
+        "url": "https://mass.cultureelerfgoed.nl/uluburun"
+      },
+      {
+        "title": "Cemal Pulak · The Uluburun Shipwreck and Late Bronze Age Trade (2008)",
+        "url": "https://cgs.la.psu.edu/wp-content/uploads/sites/27/2020/12/Pulak-2008-Reading.pdf"
+      }
+    ],
+    "image_prompt": "Kaş, Antalya, Türkiye — Geç Tunç Çağı; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "kahvehane-yasagi",
+    "story_group": "kahvehane",
+    "title": "IV. Murad kahvehaneleri neden kapattı?",
+    "hook": "Bir yangın, kahvehanelerin kapısını kapattı.",
+    "category": "az_bilinen_olay",
+    "color": "red",
+    "visual_mode": "2d",
+    "date": "1633",
+    "era": "17. yüzyıl",
+    "scope": "turk",
+    "instagram_keywords": [
+      "Osmanlı",
+      "IV. Murad",
+      "Kahvehane"
+    ],
+    "visual_search_queries": [
+      "Ottoman coffeehouse miniature",
+      "Istanbul 17th century",
+      "Ottoman coffee"
+    ],
+    "context": "Kahvehaneler, Osmanlı İstanbul’unda sohbet, haber ve gösteri mekânıydı; yönetim ise bu mekânlara uzun süre şüpheyle baktı.",
+    "evidence_boundary": "Kahvenin İstanbul’a geliş tarihi kesin değildir. Popüler anlatılardaki sert ceza hikâyeleri burada kullanılmadı.",
+    "facts": [
+      "Kâtib Çelebi, kahvenin 1543’te gemilerle İstanbul’a geldiğini yazar; ilk kahvehaneler 1553–1555 arasında açıldı.",
+      "2 Eylül 1633’teki Cibali yangınının sebebi olarak kahvehanelerde içilen tütün gösterildi; ardından bir fermanla kahvehaneler kapatıldı.",
+      "Yasak, IV. Mehmed’in saltanatının ilk yıllarında kaldırıldı."
+    ],
+    "narration": [
+      "Bir yangın, kahvehanelerin kapısını kapattı.",
+      "Kâtib Çelebi’ye göre kahve, 1543’te gemilerle İstanbul’a geldi. Kısa süre sonra kentte ilk kahvehaneler açıldı.",
+      "Kahvehaneler hızla sohbetin, haberin ve gösterilerin merkezi oldu. Karagöz ve meddah da buralarda sahneye çıkıyordu.",
+      "Ama yönetim bu mekânlara hep şüpheyle baktı. On altıncı yüzyıldan itibaren kapatma emirleri tekrar tekrar çıktı. Bazı yetkililer onları kargaşanın ve siyasi huzursuzluğun merkezi olarak görüyordu.",
+      "Asıl kırılma 2 Eylül 1633’te geldi. İstanbul’da Cibali’de büyük bir yangın çıktı.",
+      "Yangının sebebi olarak kahvehanelerde içilen tütün gösterildi.",
+      "Ardından IV. Murad döneminde çıkarılan bir fermanla Osmanlı şehirlerindeki kahvehaneler kapatıldı. Verilen fetvada kahve ve tütün kötü bir yenilik olarak nitelendi.",
+      "Tarihçi Naîmâ bu yasağı, zorbaları ve asileri disipline etmenin bir yolu olarak savundu.",
+      "Yine de yasak kalıcı olmadı. IV. Mehmed’in saltanatının ilk yıllarında kaldırıldı.",
+      "Sence bir şehirde insanların buluştuğu yerleri kapatmak, konuşmayı gerçekten durdurur mu?"
+    ],
+    "sources": [
+      {
+        "title": "TDV İslâm Ansiklopedisi · Kahve",
+        "url": "https://islamansiklopedisi.org.tr/kahve"
+      },
+      {
+        "title": "TDV İslâm Ansiklopedisi · Kahvehane",
+        "url": "https://islamansiklopedisi.org.tr/kahvehane"
+      }
+    ],
+    "image_prompt": "İstanbul, Türkiye — 17. yüzyıl; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "malazgirt-belgesel",
+    "story_group": "malazgirt",
+    "title": "Malazgirt’te esir düşen imparatora ne oldu?",
+    "hook": "Bir imparator esir düştü.",
+    "category": "unutulmus_savas",
+    "color": "red",
+    "visual_mode": "battle_map",
+    "date": "26 Ağustos 1071",
+    "era": "Orta Çağ",
+    "scope": "turk",
+    "instagram_keywords": [
+      "Malazgirt",
+      "Alparslan",
+      "Selçuklu"
+    ],
+    "visual_search_queries": [
+      "Malazgirt plain",
+      "Manzikert battle map",
+      "Seljuk cavalry illustration"
+    ],
+    "context": "Malazgirt Muharebesi, Anadolu’nun kapılarını Türklere açan savaş olarak anılır.",
+    "evidence_boundary": "Ordu büyüklükleri kaynaklarda çok farklıdır; burada sayı verilmedi. Taktik ayrıntılar TDV İslâm Ansiklopedisi’ndeki anlatıya dayanır.",
+    "facts": [
+      "Malazgirt Muharebesi 26 Ağustos 1071 Cuma günü Selçuklu Sultanı Alparslan ile Bizans İmparatoru Romanos Diogenes arasında yapıldı.",
+      "Alparslan atlı birlikleri bir vadide gizledi ve geri çekiliyormuş gibi yaparak Bizans merkezini pusuya çekti.",
+      "Esir alınan Romanos, kaynaklara göre hükümdar gibi ağırlandı ve antlaşmanın ardından İstanbul’a gönderildi."
+    ],
+    "narration": [
+      "Bir imparator esir düştü.",
+      "26 Ağustos 1071, Cuma. Malazgirt yakınlarında Selçuklu Sultanı Alparslan ile Bizans İmparatoru Romanos Diogenes karşı karşıya geldi.",
+      "İki ordunun büyüklüğü kaynaklarda çok farklı veriliyor. Bu yüzden kesin sayılar tartışmalı.",
+      "TDV İslâm Ansiklopedisi’ne göre Alparslan atlı birliklerini dar bir vadide gizledi ve geri çekiliyormuş gibi yaptı.",
+      "Bizans merkezi ilerledikçe pusuya çekildi. Geri çekilen birlikler dönüp saldırıya geçti.",
+      "Bizans ordusunun sağ kanadındaki Türk kökenli askerlerin çoğu da Selçuklu tarafına geçti ve ordu dağıldı.",
+      "Romanos esir alındı. Farklı dillerdeki kaynaklar, Alparslan’ın onu yanına oturtup bir hükümdar gibi ağırladığını aktarıyor.",
+      "Bir antlaşmanın ardından imparator ertesi gün İstanbul’a gönderildi. Ama yokluğunda tahtını çoktan kaybetmişti.",
+      "Savaştan sonraki birkaç yıl içinde Türkler Ege ve Marmara kıyılarına ulaştı, Anadolu’da yeni beylikler kuruldu. Pek çok tarihçi bu zaferi Yermük ve Kadisiye zaferleriyle karşılaştırdı.",
+      "Sence bir savaşın asıl sonucunu, savaştan sonra verilen kararlar mı belirler?"
+    ],
+    "sources": [
+      {
+        "title": "TDV İslâm Ansiklopedisi · Malazgirt Muharebesi",
+        "url": "https://islamansiklopedisi.org.tr/malazgirt-muharebesi"
+      }
+    ],
+    "image_prompt": "Malazgirt, Muş, Türkiye — Orta Çağ; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "zanzibar-1896",
+    "story_group": "zanzibar",
+    "title": "Tarihin en kısa savaşı kaç dakika sürdü?",
+    "hook": "Bu savaş bir maçın yarısından kısa sürdü.",
+    "category": "az_bilinen_olay",
+    "color": "teal",
+    "visual_mode": "battle_map",
+    "date": "27 Ağustos 1896",
+    "era": "19. yüzyıl",
+    "scope": "dunya",
+    "instagram_keywords": [
+      "Zanzibar",
+      "Kısa savaş",
+      "Sömürge tarihi"
+    ],
+    "visual_search_queries": [
+      "Zanzibar palace 1896",
+      "Anglo-Zanzibar War",
+      "Stone Town harbour"
+    ],
+    "context": "İngiliz-Zanzibar Savaşı, kayıtlı tarihin en kısa savaşı olarak bilinir.",
+    "evidence_boundary": "Süre kaynaklara göre 38 ile 45 dakika arasında verilir. Kayıp sayıları yaklaşık değerlerdir.",
+    "facts": [
+      "Savaş 27 Ağustos 1896’da Britanya İmparatorluğu ile Zanzibar Sultanlığı arasında yapıldı.",
+      "Sultan Hamad bin Thuwaini’nin 25 Ağustos’taki ölümünün ardından Halid bin Barguş, Britanya’nın onayı olmadan sarayı ele geçirdi.",
+      "Britannica’ya göre bombardıman yaklaşık kırk dakika sürdü; Halid Alman konsolosluğuna sığındı."
+    ],
+    "narration": [
+      "Bu savaş bir maçın yarısından kısa sürdü.",
+      "25 Ağustos 1896’da Zanzibar Sultanı Hamad bin Thuwaini öldü.",
+      "Britanya, yeni sultan olarak Hamud bin Muhammed’i istiyordu. Ama Halid bin Barguş sarayı ele geçirdi ve çevresine asker ile top yerleştirdi.",
+      "Britanya limana savaş gemileri gönderdi ve son tarih verdi: 27 Ağustos sabahı saat dokuza kadar çekil.",
+      "Halid reddetti. Uyarıdan birkaç dakika sonra çoğu ahşap olan saray bombalanmaya başladı.",
+      "Sultanlığın silahlı yatı Glasgow karşılık verdi, ama batırıldı.",
+      "Britannica’ya göre her şey yaklaşık kırk dakikada bitti. Kaynaklar süreyi 38 ile 45 dakika arasında veriyor. Bu süre, onu kayıtlı tarihin en kısa savaşı yapıyor.",
+      "Halid kaçarak Alman konsolosluğuna sığındı. Aynı öğleden sonra Hamud bin Muhammed sultan ilan edildi.",
+      "Bu kadar kısa bir çatışmanın bedeli ağırdı. Britannica, Zanzibar tarafında yaklaşık beş yüz kayıptan söz ediyor.",
+      "Sence bu kadar kısa bir çatışmaya savaş demek doğru mu?"
+    ],
+    "sources": [
+      {
+        "title": "Britannica · Anglo-Zanzibar War",
+        "url": "https://www.britannica.com/event/Anglo-Zanzibar-War"
+      }
+    ],
+    "image_prompt": "Zanzibar, Tanzanya — 19. yüzyıl; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "zeugma-cingene-kizi",
+    "story_group": "zeugma",
+    "title": "Çingene Kızı’nın kayıp parçaları nerede çıktı?",
+    "hook": "Bu yüzün parçaları okyanusu aştı.",
+    "category": "kesif",
+    "color": "gold",
+    "visual_mode": "2d",
+    "date": "MS 2. yüzyıl",
+    "era": "Roma Dönemi",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Zeugma",
+      "Çingene Kızı",
+      "Gaziantep"
+    ],
+    "visual_search_queries": [
+      "Zeugma mosaic museum",
+      "Gypsy Girl mosaic Zeugma",
+      "Zeugma ancient city Euphrates"
+    ],
+    "context": "Zeugma’nın Çingene Kızı mozaiği, kaçırılan parçalarının izini süren uzun bir iade sürecinin simgesi oldu.",
+    "evidence_boundary": "Kaynaklar Kültür ve Turizm Bakanlığı açıklamalarını aktaran yayın kuruluşlarıdır; tarihler ve panel sayıları bu açıklamalara dayanır.",
+    "facts": [
+      "Çingene Kızı mozaiği 1998’deki kurtarma kazıları sırasında Zeugma’da bulundu; MS 2. yüzyıla tarihlenir.",
+      "Mozaiğin kenar parçaları 1960’lardaki kaçak kazılarla yurt dışına çıkarıldı ve 2012’de ABD’de bir üniversitede sergilendiği belirlendi.",
+      "12 panel Kasım 2018’de Türkiye’ye döndü; Bakanlık daha sonra 13’üncü panelin de iade edildiğini açıkladı."
+    ],
+    "narration": [
+      "Bu yüzün parçaları okyanusu aştı.",
+      "Gaziantep’te, Fırat kıyısındaki Zeugma antik kentinde, 1998’deki kurtarma kazıları sırasında bir mozaik ortaya çıktı.",
+      "İri gözleri, küpeleri ve başındaki bağ yüzünden ona Çingene Kızı dendi. Mozaik, milattan sonra ikinci yüzyıla tarihleniyor.",
+      "Ama kompozisyon eksikti. Kenar parçaları, 1960’lardaki kaçak kazılarla yurt dışına çıkarılmıştı.",
+      "2012’de bu parçaların ABD’nin Ohio eyaletindeki Bowling Green Devlet Üniversitesi’nde sergilendiği belirlendi. Parçalar üniversitenin sanat merkezinde sergileniyordu.",
+      "İki ülke arasında yürüyen sürecin ardından on iki panel Kasım 2018’de Türkiye’ye getirildi.",
+      "Parçalar Zeugma Mozaik Müzesi’nde Çingene Kızı ile yeniden buluştu. Getirilen parçalar ilk gün yaklaşık üç bin ziyaretçi çekti.",
+      "Hikâye orada bitmedi. Kültür ve Turizm Bakanlığı, bir müzayedede izi sürülen on üçüncü panelin de ABD’den iade edildiğini açıkladı.",
+      "Her yeni parça, kaçakçılığın bir eseri nasıl böldüğünü ve onu yeniden bir araya getirmenin ne kadar uzun sürdüğünü gösteriyor.",
+      "Sence kaçırılan bir eserin hikâyesi, eserin kendisi kadar önemli mi?"
+    ],
+    "sources": [
+      {
+        "title": "TRT Haber · Kültür ve Turizm Bakanlığı kaçırılan eserleri takip ediyor",
+        "url": "https://www.trthaber.com/haber/kultur-sanat/kultur-ve-turizm-bakanligi-kacirilan-tarihi-eserleri-dedektif-gibi-takip-ediyor-387726.html"
+      },
+      {
+        "title": "Cumhuriyet · Çingene Kızı ziyarete açıldı",
+        "url": "https://www.cumhuriyet.com.tr/haber/cingene-kizi-ziyarete-acildi-1163737"
+      },
+      {
+        "title": "Habertürk · Çingene Kızı mozaiğinin kayıp parçası yeniden Türkiye’de",
+        "url": "https://www.haberturk.com/bakan-ersoy-dan-zeugma-mujdesi-cingene-kizi-mozaiginin-kayip-parcasi-yeniden-turkiyede-3887158"
+      },
+      {
+        "title": "Habertürk · Çingene Kızı mozaiğine ziyaretçi akını",
+        "url": "https://www.haberturk.com/cingene-kizi-mozaigine-ziyaretci-akini-2253886"
+      }
+    ],
+    "image_prompt": "Zeugma, Gaziantep, Türkiye — Roma Dönemi; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
   }
 ]

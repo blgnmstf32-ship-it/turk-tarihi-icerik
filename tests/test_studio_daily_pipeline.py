@@ -216,3 +216,32 @@ class ServeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CatalogLengthTests(unittest.TestCase):
+    """Narrations shorter than ~130 words recorded under 60 s on 3 Dec and stopped the whole edition."""
+
+    def test_every_history_reel_script_fits_a_60_to_75_second_take(self):
+        rows = [r for r in json.loads((Path(__file__).resolve().parents[1] / "data/topics.json").read_text())
+                if r.get("narration") and r.get("sources")]
+        self.assertGreaterEqual(len(rows), 16)
+        for row in rows:
+            with self.subTest(topic=row["id"]):
+                self.assertEqual(len(row["narration"]), 10)
+                self.assertTrue(136 <= sum(len(line.split()) for line in row["narration"]) <= 150)
+                self.assertTrue(all(s["url"].startswith("https://") for s in row["sources"]))
+
+    def test_every_beauty_reel_script_is_long_enough_and_valid(self):
+        from scripts import beauty_production
+        topics = json.loads(beauty_production.CATALOG.read_text())["topics"]
+        self.assertGreaterEqual(len(topics), 12)
+        for key in topics:
+            with self.subTest(topic=key):
+                row = beauty_production.load_topic(key)
+                beauty_production.make_plan(row)
+                self.assertTrue(130 <= sum(len(b["text"].split()) for b in row["beats"]) <= 150)
+
+    def test_topic_memory_backlog_is_well_formed(self):
+        memory = json.loads((Path(__file__).resolve().parents[1] / "data/topic_memory.json").read_text())
+        self.assertTrue(memory["backlog"])
+        self.assertTrue(all(row["status"] in {"needs_research", "idea"} and row["reason"] for row in memory["backlog"]))
