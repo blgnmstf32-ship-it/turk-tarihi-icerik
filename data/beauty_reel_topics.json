@@ -6,7 +6,24 @@
     "dermnet-barrier": {"title": "DermNet · Cilt bariyeri", "url": "https://dermnetnz.org/topics/skin-barrier-function"},
     "fda-cosmetics": {"title": "FDA · Kozmetiklerin güvenli kullanımı", "url": "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely"},
     "aad-hair": {"title": "AAD · Saç bakım alışkanlıkları", "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/habits-that-damage-hair"},
-    "fda-sun": {"title": "FDA · Güneşten korunma", "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun"}
+    "fda-sun": {"title": "FDA · Güneşten korunma", "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun"},
+    "aad-oily": {"title": "AAD · Yağlı cilt nasıl kontrol edilir", "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin"},
+    "aad-acne-moist": {"title": "AAD · Sivilceye eğilimli ciltte nemlendirici", "url": "https://www.aad.org/public/diseases/acne/skin-care/moisturizer"},
+    "aad-budget": {"title": "AAD · Bütçe dostu cilt bakımı", "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget"},
+    "aad-20s": {"title": "AAD · 20’li yaşlarda cilt bakımı", "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-in-your-20s"},
+    "aad-popping": {"title": "AAD · Sivilce sıkmak", "url": "https://www.aad.org/public/diseases/acne/skin-care/popping"},
+    "aad-acne-habits": {"title": "AAD · Sivilceyi kötüleştiren alışkanlıklar", "url": "https://www.aad.org/public/diseases/acne/skin-care/habits-stop"},
+    "aad-deep-pimple": {"title": "AAD · Derin ve ağrılı sivilce", "url": "https://www.aad.org/public/diseases/acne/diy/treat-deep-painful-pimple"},
+    "aad-acne-wont-clear": {"title": "AAD · Sivilce geçmediğinde", "url": "https://www.aad.org/public/diseases/acne/diy/wont-clear"},
+    "aad-acne-treat": {"title": "AAD · Sivilce nasıl tedavi edilir", "url": "https://www.aad.org/news/how-to-treat-acne"},
+    "aad-dandruff": {"title": "AAD · Kepek nasıl tedavi edilir", "url": "https://www.aad.org/public/diseases/hair-and-scalp-problems/dandruff-how-to-treat"},
+    "aad-dry-scalp": {"title": "AAD · Kuru saç derisi mi, kepek mi", "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/dry-scalp-conditions"},
+    "aad-curly": {"title": "AAD · Kıvırcık saç bakımı", "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/curly-hair-care"},
+    "aad-exfoliate": {"title": "AAD · Evde güvenli peeling", "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home"},
+    "aad-healthy-skin": {"title": "AAD · Sağlıklı Cilt Ayı", "url": "https://www.aad.org/public/public-health/awareness-campaigns/national-healthy-skin-month"},
+    "aad-pick-moist": {"title": "AAD · Cildinize uygun nemlendirici", "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/pick-moisturizer"},
+    "aad-sunscreen-faq": {"title": "AAD · Güneş kremi soruları", "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/sunscreen-faqs"},
+    "aad-lips": {"title": "AAD · Kuru ve çatlak dudaklar", "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/heal-dry-chapped-lips"}
   },
   "topics": {
     "nazik-cilt-bakimi": {"category": "cilt-bakimi", "title": "Kuru cilt için nazik duş rutini", "beats": [
@@ -80,6 +97,78 @@
       ["safety", "Koruyucuyla birlikte açık havada gölgeyi, koruyucu kıyafeti ve şapkayı da değerlendirin.", "Birlikte korunma", "fda-sun"],
       ["recap", "Geniş spektrum korunan ışınları anlatır. Suya dayanıklılık ise farklı bir test bilgisidir.", "Etiket özeti", "fda-sun"],
       ["sources", "Bu etiket örneği Amerikan Gıda ve İlaç Dairesinin güneşten korunma açıklamasına dayanıyor.", "Kaynak · FDA", "fda-sun"]
+    ]},
+    "yagli-cilt-nemlendirici": {"category": "cilt-bakimi", "title": "Yağlı cilt nemlendiriciden vazgeçmeli mi?", "beats": [
+      ["hook", "Yağlı cilt nemlendiriciden vazgeçmeli mi?", "Yağlı cilt efsanesi", "aad-oily"],
+      ["context", "Parlayan bir cilt için ilk refleks onu kurutmaya çalışmak olabilir. Dermatologlar ise dengeyi öneriyor.", "Kurutmak çözüm mü?", "aad-oily"],
+      ["mechanism", "Amerikan Dermatoloji Akademisi’ne göre çok sert bir temizleyici cildi tahriş edebilir ve daha fazla yağ üretimini tetikleyebilir. Cilt kuruduğunda vücut daha fazla yağ üretir. Fazla yağ gözenekleri tıkayıp sivilceye yol açabilir.", "Sert temizleyici", "aad-oily", "aad-acne-moist"],
+      ["application", "Yüzünüzü günde en fazla iki kez ve terledikten sonra yıkayın. Yıkarken ovalamaktan kaçının.", "Nazik temizlik", "aad-oily"],
+      ["product", "Akademi, yağlı cilt olsa bile yüzü, vücudu ve dudakları nemlendirmeyi hatırlatıyor. Nemli cilde sürmek suyu hapsetmeye yardım eder.", "Nemlendirme", "aad-budget"],
+      ["label", "Etikette gözenekleri tıkamaz anlamına gelen non-comedogenic ifadesini arayın.", "Etiket ipucu", "aad-20s"],
+      ["context", "Yağlı ciltin bir artısı da var. Akademiye göre bu cilt daha kalın olma ve daha az kırışma eğiliminde.", "Yağın faydası", "aad-oily"],
+      ["safety", "Sivilce ilaçları cildi kurutup tahriş edebilir. Bu dönemde nemlendiriciyi atlamamak cildin ilaca dayanmasına yardım eder.", "İlaç kullanıyorsanız", "aad-acne-moist"],
+      ["recap", "Kısacası: nazik temizlik, gözenek tıkamayan nemlendirici ve ovalamaya hayır.", "Üç adım", "aad-oily"],
+      ["sources", "Ayrıntılar Amerikan Dermatoloji Akademisi’nin yağlı cilt ve nemlendirici rehberlerinde.", "Kaynaklar", "aad-oily", "aad-acne-moist"]
+    ]},
+    "sivilce-sikmak": {"category": "cilt-bakimi", "title": "Sivilceyi sıkmak neden işleri kötüleştirir?", "beats": [
+      ["hook", "O sivilceyi sıkmadan önce dur.", "Bir saniye", "aad-popping"],
+      ["context", "Sivilceyi sıkmak en hızlı çözüm gibi görünebilir. Amerikan Dermatoloji Akademisi ise tersini söylüyor.", "Hızlı çözüm mü?", "aad-popping"],
+      ["mechanism", "Sıkınca içerideki irin, ölü hücre ve bakterilerin bir kısmı cildin daha derinine itilebilir. Bu da iltihabı artırır. Sonuç, daha belirgin ve daha ağrılı bir sivilce olabilir.", "Derine itmek", "aad-acne-habits", "aad-popping"],
+      ["safety", "Evde sıkmak enfeksiyon ve kalıcı iz riskini artırır. Koyu tenlerde renk değişikliği de görülebilir.", "Riskler", "aad-popping", "aad-deep-pimple"],
+      ["application", "Derin ve ağrılı sivilcelere hiç dokunmayın. Bunlar cildin altında gelişir ve sıkmak onları daha belirgin hâle getirebilir.", "Derin sivilceler", "aad-deep-pimple"],
+      ["application", "Elleri yüzden uzak tutun. Gün boyu yüze dokunmak sivilceyi alevlendirebilir.", "Eller uzakta", "aad-acne-treat"],
+      ["product", "Bir tedaviye başladıysanız en az dört hafta sabredin. İyileşme genellikle dört ila altı haftada fark edilir.", "Sabır", "aad-acne-wont-clear"],
+      ["label", "Etikette alkol içermez ifadesi olan nazik ürünler tercih edilebilir.", "Nazik ürün", "aad-acne-treat"],
+      ["safety", "Bir sivilcenin boşaltılması gerekiyorsa bunu doğru teknikle yapabilecek kişi dermatologdur. Kısacası: dokunma, sıkma, tedaviye zaman tanı.", "Kim yapmalı?", "aad-popping"],
+      ["sources", "Ayrıntılar Amerikan Dermatoloji Akademisi’nin sivilce rehberlerinde.", "Kaynaklar", "aad-popping", "aad-deep-pimple"]
+    ]},
+    "kepek-sampuani": {"category": "sac-bakimi", "title": "Kepek şampuanı nasıl kullanılmalı?", "beats": [
+      ["hook", "Kepek şampuanını yanlış mı kullanıyorsunuz?", "Kepek", "aad-dandruff"],
+      ["context", "Kepek, saç derisinden dökülen küçük kuru deri parçalarıdır ve kaşıntı yapabilir. Çok yaygındır, gelip gidebilir.", "Kepek nedir?", "aad-dry-scalp"],
+      ["mechanism", "Akademiye göre kepeğin birden fazla nedeni olabilir: bazı sağlık sorunları, saç bakım alışkanlıkları ya da yağlı cilt.", "Nedenleri", "aad-dandruff"],
+      ["label", "Etikette şu etken maddelerden birini arayın: çinko pirition, salisilik asit, kükürt, selenyum sülfür, ketokonazol ya da katran.", "Etken madde", "aad-dandruff"],
+      ["product", "Biri işe yaramazsa, farklı etken maddeli şampuanları dönüşümlü kullanmak denenebilir.", "Dönüşümlü kullanım", "aad-dandruff"],
+      ["application", "Şampuanı yalnız saç derisine uygulayın ve etikette yazan süre kadar bekletin. Bu süre genellikle iki ila on dakika arasındadır. Kullanım şekli ürüne göre değişir. Bu yüzden önce şişenin üzerindeki talimatı okuyun.", "Bekletme süresi", "aad-curly", "aad-dandruff"],
+      ["context", "Akademi, bazı kişilere kepek şampuanını haftada iki kez, kıvırcık saçlılara ise uygunsa haftada bir kez öneriyor.", "Ne sıklıkla?", "aad-dandruff"],
+      ["safety", "Kepek şampuanı saçı kurutabilir. Kaşıntı ve pullanma geçmezse başka bir saç derisi sorunu olabilir; dermatoloğa danışın.", "Ne zaman danışmalı?", "aad-curly", "aad-dry-scalp"],
+      ["recap", "Doğru etken madde, doğru bekletme süresi ve düzenli kullanım.", "Özet", "aad-dandruff"],
+      ["sources", "Ayrıntılar Amerikan Dermatoloji Akademisi’nin kepek rehberinde.", "Kaynaklar", "aad-dandruff", "aad-curly"]
+    ]},
+    "peeling-sikligi": {"category": "cilt-bakimi", "title": "Peeling her cilde iyi gelir mi?", "beats": [
+      ["hook", "Peeling her cilde iyi gelmez.", "Peeling efsanesi", "aad-exfoliate"],
+      ["context", "Peeling, cildin dış katmanındaki ölü hücreleri uzaklaştırma işlemidir. Herkese uygun değildir ve yanlış yapılırsa yarardan çok zarar verebilir.", "Peeling nedir?", "aad-exfoliate"],
+      ["mechanism", "İki ana yöntem var. Mekanik peeling fırça, sünger ya da scrub kullanır; kimyasal peeling ise kimyasal maddelerle çalışır.", "İki yöntem", "aad-exfoliate"],
+      ["application", "Seçimi cilt tipinize göre yapın: hassas, normal, kuru, yağlı ya da karma.", "Cilt tipi", "aad-exfoliate"],
+      ["application", "Ürünü küçük dairesel hareketlerle yaklaşık otuz saniye nazikçe uygulayın, sonra sıcak değil ılık suyla durulayın.", "Otuz saniye", "aad-exfoliate"],
+      ["mechanism", "Fazla peeling cildi kızarık ve tahriş olmuş bırakabilir. Bu yüzden size uygun bir sıklık bulun.", "Fazlası zarar", "aad-healthy-skin"],
+      ["context", "Kışın kuru ve soyulan cildi peelingle temizlemeye çalışmak sık yapılan bir hatadır. Bu, cildin nemini daha da azaltır. Böyle dönemlerde peeling yerine nemlendirmeye ağırlık verilmesi öneriliyor.", "Kış hatası", "aad-pick-moist"],
+      ["safety", "Yanlış peeling cildi tahriş edebilir ve sivilce alevlenmesine yol açabilir.", "Riskler", "aad-healthy-skin"],
+      ["recap", "Cilt tipini bil, nazik ol, sık yapma.", "Özet", "aad-exfoliate", "aad-healthy-skin"],
+      ["sources", "Ayrıntılar Amerikan Dermatoloji Akademisi’nin evde güvenli peeling rehberinde.", "Kaynaklar", "aad-exfoliate"]
+    ]},
+    "bulutlu-gunes-kremi": {"category": "gunes-korumasi", "title": "Bulutlu havada güneş kremi gerekir mi?", "beats": [
+      ["hook", "Hava bulutlu, güneş kremi gerekir mi?", "Bulutlu gün", "aad-sunscreen-faq"],
+      ["context", "Güneşi görmemek, güneş ışınlarının cildinize ulaşmadığı anlamına gelmiyor. Bulutlar ışığı azaltır ama UV ışınlarını tamamen durdurmaz.", "Görünmeyen ışın", "aad-sunscreen-faq"],
+      ["mechanism", "Amerikan Dermatoloji Akademisi’ne göre bulutlu günlerde bile zararlı UV ışınlarının yüzde sekseni bulutları geçebiliyor.", "Yüzde seksen", "aad-sunscreen-faq"],
+      ["product", "SPF 30, güneşin UVB ışınlarının yaklaşık yüzde doksan yedisini engelliyor.", "SPF 30", "aad-sunscreen-faq"],
+      ["application", "Kremi dışarı çıkmadan on beş dakika önce kuru cilde sürün. Yetişkinlerin açıkta kalan cildi kaplamak için yaklaşık bir shot bardağı dolusu kreme ihtiyacı var.", "On beş dakika", "aad-sunscreen-faq"],
+      ["application", "Dışarıdayken yaklaşık iki saatte bir, yüzdükten ya da terledikten sonra yeniden sürün.", "Yenileme", "aad-sunscreen-faq"],
+      ["label", "FDA, güneş kremlerinin en az üç yıl orijinal gücünü korumasını istiyor. Son kullanma tarihi geçen ürünü atın.", "Son kullanma", "aad-sunscreen-faq"],
+      ["safety", "Güneş kremi tek başına yetmeyebilir. Gölgede kalmak ve cildi örten kıyafetler de korumanın parçasıdır.", "Tam koruma", "fda-sun"],
+      ["recap", "Bulut olsa da: çıkmadan önce, bol miktarda ve iki saatte bir.", "Özet", "aad-sunscreen-faq"],
+      ["sources", "Ayrıntılar Amerikan Dermatoloji Akademisi’nin güneş kremi soruları sayfasında ve FDA rehberinde.", "Kaynaklar", "aad-sunscreen-faq", "fda-sun"]
+    ]},
+    "dudak-yalamak": {"category": "cilt-bakimi", "title": "Dudak yalamak neden kuruluğu artırır?", "beats": [
+      ["hook", "Dudaklarınızı yalamak onları kurutur.", "Dudak refleksi", "aad-lips"],
+      ["context", "Dudaklar kuruyunca yalamak bir refleks gibi gelir. Tükürük bir an nem veriyormuş gibi hissettirir.", "Neden yalarız?", "aad-lips"],
+      ["mechanism", "Ama Amerikan Dermatoloji Akademisi’ne göre tükürük buharlaştıkça dudaklar daha da kurur.", "Buharlaşma", "aad-lips"],
+      ["application", "Dudakları ısırmak ya da kabuklarını koparmak da tahrişi artırır ve iyileşmeyi yavaşlatır.", "Koparmayın", "aad-lips"],
+      ["label", "Parfümsüz ve hipoalerjenik dudak balmlarında vazelin, seramid ya da shea yağı arayın. Kâfur, mentol, okaliptüs ve parfüm içerenlerden kaçının. Turunçgil, tarçın ve nane aromaları da tahriş edebilir.", "İçerik", "aad-lips"],
+      ["product", "Güneş için çinko oksit ya da titanyum oksit içeren, SPF 30 veya daha yüksek bir dudak balmı seçin.", "Güneş koruması", "aad-lips"],
+      ["application", "Balmı gün içinde birkaç kez ve yatmadan önce sürün. Dışarıdayken iki saatte bir yenileyin.", "Ne sıklıkla?", "aad-lips"],
+      ["context", "Yeterince su için. Geceleri ağızdan nefes alıyorsanız oda nemlendiricisi işe yarayabilir.", "Su ve nem", "aad-lips"],
+      ["safety", "Bir ürün yanma ya da batma yaparsa bırakın. İki üç haftada düzelmezse alerji ya da enfeksiyon için dermatoloğa görünün.", "Ne zaman danışmalı?", "aad-lips"],
+      ["sources", "Yalamayın, doğru balmı seçin, sık yenileyin. Ayrıntılar Amerikan Dermatoloji Akademisi’nin kuru ve çatlak dudak rehberinde.", "Özet ve kaynaklar", "aad-lips"]
     ]}
   }
 }
