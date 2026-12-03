@@ -48,6 +48,14 @@
       "media_id": "18152679001559934",
       "verified": "2026-12-03T17:35+03:00",
       "evidence": "https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/workflows/studio_first_instagram_reel.yml (read-back after the 500/code 2 publish response)"
+    },
+    {
+      "brand": "tarih",
+      "platform": "instagram",
+      "kind": "reel",
+      "media_id": "18099496286676123",
+      "verified": "2026-12-03T17:29:17+03:00",
+      "evidence": "https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/47126978475"
     }
   ]
 }
