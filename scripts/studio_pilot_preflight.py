@@ -18,14 +18,14 @@ def pilot_asset(kind, digest):
     return {"kind": kind, "sha256": digest, "url": f"https://{HOST}/turk-tarihi-icerik/media/{digest}.{suffix}"}
 
 
-def wait_ready(reader):
-    for _ in range(20):
+def wait_ready(reader, *, attempts=20, interval=4):
+    for _ in range(attempts):
         state = reader()
         if state is True or state == "FINISHED":
             return
         if state in {"ERROR", "EXPIRED"}:
             raise RuntimeError("Meta rejected the media container")
-        time.sleep(4)
+        time.sleep(interval)
     raise TimeoutError("The unpublished media was not ready within the preflight window")
 
 
