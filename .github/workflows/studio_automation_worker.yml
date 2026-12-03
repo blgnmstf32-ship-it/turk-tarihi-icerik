@@ -1,4 +1,11 @@
 name: 16B isolated studio worker
+# Daily chain (operation=prepare), run once a day for the NEXT Istanbul day:
+#   brief (sources + Charon/Sulafat takes) -> 4 Reels + 20 Stories -> assemble edition.json and
+#   quality receipts -> GitHub Release (durable media) -> Pages (pilot + last 3 editions) ->
+#   HTTPS check -> ingest each brand into its private queue.
+# Delivery (operation=tick): one run per brand stays up to ~5.5 h and publishes every due slot,
+# then the relay job starts the next run, so serving is continuous. Cron lateness does not matter;
+# the scheduler's ticks only restart a broken chain. vars.STUDIO_STOP=1 ends the chain.
 on:
   workflow_call:
     secrets:
@@ -12,6 +19,10 @@ on:
       operation:
         required: true
         type: string
+      edition_date:
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -29,24 +40,36 @@ jobs:
           printf 'repo=%s ref=%s event=%s runner=%s run=%s\n' "$GITHUB_REPOSITORY" "$GITHUB_REF" "$GITHUB_EVENT_NAME" "$RUNNER_OS" "$GITHUB_RUN_ID"
           test "$GITHUB_REF" = refs/heads/stage-15i-cinematic
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
+
   initialize:
     if: inputs.operation == 'initialize'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
-    environment: instagram-tarih
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [tarih, bakim]
+    environment: instagram-${{ matrix.brand }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: python -m pip install 'requests==2.34.2'
-      - name: Verify or initialize the private SQLite queue
+      - name: Verify or initialize the brand's private SQLite queue
         env:
           STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
-        run: python -m scripts.studio_cloud_tick --initialize
-  prepare:
+        run: python -m scripts.studio_cloud_tick --initialize --brand ${{ matrix.brand }}
+
+  # ---------------------------------------------------------------- daily production chain
+  brief:
     if: inputs.operation == 'prepare'
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      day: ${{ steps.day.outputs.day }}
+      topics: ${{ steps.topics.outputs.topics }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,6 +78,27 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - id: day
+        env:
+          REQUESTED: ${{ inputs.edition_date }}
+        run: |
+          day="${REQUESTED:-$(TZ=Europe/Istanbul date -d tomorrow +%F)}"
+          python3 -c 'import sys,datetime; datetime.date.fromisoformat(sys.argv[1])' "$day"
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+      - name: Collect Reel topics already used by earlier editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p output/used
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName -q '.[].tagName' | grep '^studio-edition-' || true); do
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p TOPICS.json -O "output/used/$tag.json" || true
+          done
+          python3 - <<'PY'
+          import json, pathlib
+          used = sorted({t for p in pathlib.Path("output/used").glob("*.json") for t in json.loads(p.read_text())})
+          pathlib.Path("output/exclude.json").write_text(json.dumps(used))
+          print(json.dumps({"previously_used_topics": used}, ensure_ascii=False))
+          PY
       - uses: actions/cache/restore@v4
         with:
           path: |
@@ -67,9 +111,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
+          DAY: ${{ steps.day.outputs.day }}
         run: |
-          day=$(TZ=Europe/Istanbul date +%F)
-          python -m scripts.studio_next_brief --date "$day" --out output/edition --voice-quota .cache/gemini-quota.sqlite3
+          python -m scripts.studio_next_brief --date "$DAY" --out output/edition \
+            --voice-quota .cache/gemini-quota.sqlite3 --exclude output/exclude.json
       - uses: actions/cache/save@v4
         if: always() && hashFiles('.cache/gemini-quota.sqlite3') != ''
         with:
@@ -78,20 +123,242 @@ jobs:
             .cache/gemini-quota.sqlite3
             .cache/gemini-voice
           key: editorial-llm-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - id: topics
+        run: |
+          python3 -c 'import json; b=json.load(open("output/edition/BRIEFS.json")); print("topics="+json.dumps([r["topic_id"] for rows in b["briefs"].values() for r in rows]))' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: studio-edition-brief-and-voice
+          name: studio-edition-brief
           path: output/edition/
           retention-days: 7
           if-no-files-found: warn
-  tick:
-    if: inputs.operation == 'tick'
+
+  reels:
+    needs: brief
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 40
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
-      max-parallel: 1
+      matrix:
+        topic: ${{ fromJSON(needs.brief.outputs.topics) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-brief
+          path: output/edition-input
+      - name: Prepare the pinned CPU renderer and speech model
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python -m pip install -r requirements.txt faster-whisper==1.2.1 ctranslate2==4.9.1 av==17.1.0 \
+            opencv-python-headless==4.13.0.92 scenedetect==0.6.7.1 scipy==1.17.0 psutil==7.2.2
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r requirements-scene-otio.txt
+          npm ci --ignore-scripts --no-audit
+          npx --no-install remotion browser ensure
+          model=output/whisper
+          mkdir -p "$model"
+          base=https://huggingface.co/Systran/faster-whisper-medium/resolve/08e178d48790749d25932bbc082711ddcfdfbc4f
+          for name in model.bin config.json tokenizer.json vocabulary.txt; do
+            curl -fsSL --retry 2 --connect-timeout 15 --max-time 210 "$base/$name" -o "$model/$name"
+          done
+          echo '9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae  output/whisper/model.bin' | sha256sum -c
+      - name: Render the Reel offline, then inspect the actual final MP4
+        env:
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          browser=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -n 1)
+          test -x "$browser"
+          sudo unshare --net -- bash -euc '
+            ip link set lo up
+            test -z "$(ip route show default)"
+            exec runuser -u "$1" -- env -i PATH="$2" HOME="$HOME" LANG=C.UTF-8 DO_NOT_TRACK=1 \
+              HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 GITHUB_RUN_ID="$3" \
+              "$4" -m scripts.studio_edition_render --topic "$5" --browser "$6" --model output/whisper \
+              --input output/edition-input --out output/reel
+          ' _ "$(id -un)" "$PATH" "$GITHUB_RUN_ID" "$(command -v python)" "$TOPIC" "$browser"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-edition-reel-${{ matrix.topic }}
+          path: |
+            output/reel/*.mp4
+            output/reel/*.json
+            output/reel/*.srt
+            output/reel/*.otio
+            output/reel/REMOTION.log
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: warn
+
+  stories:
+    needs: brief
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-brief
+          path: output/edition-input
+      - run: python -m pip install -r requirements.txt psutil==7.2.2
+      - run: python -m scripts.studio_edition_render --input output/edition-input --out output/stories
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-edition-stories
+          path: output/stories/
+          retention-days: 7
+
+  assemble:
+    needs: [brief, reels, stories]
+    if: always() && needs.brief.result == 'success' && needs.stories.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          command -v ffprobe || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-brief
+          path: output/brief
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: studio-edition-reel-*
+          path: output/reels
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-stories
+          path: output/stories
+      - name: Build queue packages and content-addressed media
+        run: python -m scripts.studio_edition_assemble --brief output/brief --reels output/reels --stories output/stories --out output/assembled
+      - name: Keep the edition media durable as a GitHub Release
+        if: always() && hashFiles('output/assembled/ASSEMBLY.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.brief.outputs.day }}
+        run: |
+          cd output/assembled
+          (cd site && zip -qr ../media.zip media)
+          tar -czf editions.tar.gz editions
+          tag="studio-edition-$DAY"
+          gh release delete "$tag" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Studio edition $DAY" --notes "Automated studio edition. Media are content-addressed by SHA-256." \
+            media.zip editions.tar.gz TOPICS.json ASSEMBLY.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-edition-assembled
+          path: |
+            output/assembled/editions/
+            output/assembled/ASSEMBLY.json
+            output/assembled/TOPICS.json
+          retention-days: 7
+
+  pages:
+    needs: [brief, assemble]
+    if: always() && needs.assemble.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild the site from the pilot archive and the last three editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.brief.outputs.day }}
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --connect-timeout 10 --max-time 180 --max-filesize 125000000 \
+            --output pilot.zip 'https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/releases/download/studio-media-16b-pilot-v1/16B_15N2_Media.zip'
+          echo 'b1c6ab15299696b4f32ce1de89a0e230a8041cbe4c56c57d9100357cf00cb24c  pilot.zip' | sha256sum --check
+          python3 -m zipfile -e pilot.zip site
+          touch site/.nojekyll
+          # Editions stay online for three days so queued slots keep a reachable URL until they publish.
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName -q '.[].tagName' | grep '^studio-edition-' | sort -r | head -n 3); do
+            rm -rf edition && mkdir edition
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p media.zip -D edition
+            python3 -m zipfile -e edition/media.zip edition/
+            mkdir -p site/media
+            for f in edition/media/*; do
+              [ -e "site/media/$(basename "$f")" ] || cp "$f" site/media/
+            done
+          done
+          gh release download "studio-edition-$DAY" -R "$GITHUB_REPOSITORY" -p media.zip -O new-media.zip
+          python3 -m zipfile -e new-media.zip new
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy media and attribution pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify every new object over HTTPS with its SHA-256
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 -m pip install 'requests==2.34.2'
+          sleep 20
+          python3 - <<'PY'
+          import os, pathlib, time
+          from scripts.instagram_publish import check_media
+          base = os.environ["PAGES_URL"].rstrip("/") + "/media/"
+          files = sorted(pathlib.Path("new/media").iterdir())
+          for path in files:
+              kind = "reel" if path.suffix == ".mp4" else "story_image"
+              item = {"kind": kind, "url": base + path.name, "sha256": path.stem}
+              for attempt in range(6):
+                  try:
+                      check_media(item)
+                      break
+                  except (RuntimeError, ValueError):
+                      if attempt == 5:
+                          raise
+                      time.sleep(20)
+          print(f"https_objects_verified={len(files)}")
+          PY
+
+  ingest:
+    needs: pages
+    if: always() && needs.pages.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
       matrix:
         brand: [tarih, bakim]
     environment: instagram-${{ matrix.brand }}
@@ -100,7 +367,48 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install 'requests==2.34.2'
-      - name: Reconcile pending publication and deliver eligible items
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-assembled
+          path: output/assembled
+      - name: Add the ready edition to the brand queue
+        env:
+          BRAND: ${{ matrix.brand }}
+          STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+        run: |
+          package="output/assembled/editions/$BRAND"
+          if [ ! -f "$package/edition.json" ]; then
+            echo "No complete edition for $BRAND. See ASSEMBLY.json:"
+            cat output/assembled/ASSEMBLY.json
+            exit 1
+          fi
+          for attempt in 1 2 3 4; do
+            # A serving run may checkpoint at the same moment (HTTP 409); ingest is idempotent, so retry.
+            python -m scripts.studio_cloud_tick --brand "$BRAND" --ingest "$package" && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
+
+  # ---------------------------------------------------------------- delivery
+  tick:
+    if: inputs.operation == 'tick'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        brand: [tarih, bakim]
+    environment: instagram-${{ matrix.brand }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install 'requests==2.34.2'
+      - name: Serve due slots for up to five and a half hours
         env:
           STUDIO_BRAND: ${{ matrix.brand }}
           STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
@@ -128,4 +436,28 @@ jobs:
           STUDIO_AUTO_INSTAGRAM_STORIES: ${{ vars.STUDIO_AUTO_INSTAGRAM_STORIES }}
           STUDIO_AUTO_FACEBOOK_REELS: ${{ vars.STUDIO_AUTO_FACEBOOK_REELS }}
           STUDIO_AUTO_FACEBOOK_STORIES: ${{ vars.STUDIO_AUTO_FACEBOOK_STORIES }}
-        run: python -m scripts.studio_cloud_tick --brand "$STUDIO_BRAND"
+          STUDIO_PILOT_INSTAGRAM_REELS: ${{ vars.STUDIO_PILOT_INSTAGRAM_REELS }}
+          STUDIO_PILOT_INSTAGRAM_STORIES: ${{ vars.STUDIO_PILOT_INSTAGRAM_STORIES }}
+          STUDIO_PILOT_FACEBOOK_REELS: ${{ vars.STUDIO_PILOT_FACEBOOK_REELS }}
+          STUDIO_PILOT_FACEBOOK_STORIES: ${{ vars.STUDIO_PILOT_FACEBOOK_STORIES }}
+        run: python -m scripts.studio_cloud_tick --brand "$STUDIO_BRAND" --serve-minutes 330
+
+  relay:
+    needs: tick
+    if: always() && inputs.operation == 'tick'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next serving run so delivery never depends on cron timing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STOPPED: ${{ vars.STUDIO_STOP }}
+        run: |
+          if [ "$STOPPED" = "1" ]; then
+            echo "STUDIO_STOP=1: the serving chain ends here."
+            exit 0
+          fi
+          gh workflow run daily_production_15g.yml -R "$GITHUB_REPOSITORY" --ref stage-15i-cinematic -f studio_operation=tick
+          echo "Next serving run requested at $(TZ=Europe/Istanbul date -Is)."

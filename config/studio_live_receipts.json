@@ -1,0 +1,15 @@
+{
+  "note": "Real Meta publications verified by read-back in GitHub Actions. A channel opens for daily STUDIO_AUTO_* delivery only when it has a receipt here or a published pilot row in the queue. Add a receipt only after the platform shows the post live.",
+  "receipts": [
+    {"brand": "bakim", "platform": "facebook", "kind": "reel", "media_id": "2138104280133013",
+     "verified": "2026-12-01T19:15:33+03:00", "evidence": "https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46687221873/attempts/2"},
+    {"brand": "bakim", "platform": "facebook", "kind": "story", "media_id": "1131346053129617",
+     "verified": "2026-12-01T20:03:50+03:00", "evidence": "https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46698625279/job/142825564650"},
+    {"brand": "bakim", "platform": "instagram", "kind": "story", "media_id": "18130268326672204",
+     "verified": "2026-12-01T19:30:02+03:00", "evidence": "https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46687852426/job/142786703393"},
+    {"brand": "tarih", "platform": "instagram", "kind": "story", "media_id": "17980152515933865",
+     "verified": "2026-12-02", "evidence": "https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46813343368"},
+    {"brand": "tarih", "platform": "facebook", "kind": "story", "media_id": "2228463348065747",
+     "verified": "2026-12-02", "evidence": "https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46813343368"}
+  ]
+}
