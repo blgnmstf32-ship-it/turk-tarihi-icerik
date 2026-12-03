@@ -1,4 +1,4 @@
-"""Render the reviewed December 3 commissioning edition without another model call."""
+"""Render a reviewed studio edition (any date) without another model call."""
 import argparse
 from collections import Counter
 import json
@@ -45,10 +45,44 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# Story card motifs used when a brief has no hand-tuned story plan.
+DEFAULT_MOTIFS = {"tarih": ("tablet", "trade", "rock", "islands", "roof"),
+                  "bakim": ("drop", "flask", "sun", "calendar", "drop")}
+DEFAULT_STORY_LINES = (1, 2, 3, 5, 7)
+
+
+def heading_for(line, limit=34):
+    """Derive a short scene heading from the first clause of a narration line."""
+    clause = line.replace("?", ".").replace("!", ".").split(". ", 1)[0].split(", ", 1)[0].strip(" .")
+    words, out = clause.split(), []
+    for word in words:
+        if len(" ".join(out + [word])) > limit:
+            break
+        out.append(word)
+    return " ".join(out or words[:3])[:limit] or "Sahne"
+
+
+def spec_for(key, brand, row):
+    """Return the scene/story plan for a topic: hand-tuned for the Dec 3 edition, derived otherwise."""
+    if key in TOPICS:
+        return TOPICS[key]
+    lines = row["script"].splitlines()
+    headings = row.get("headings") or [heading_for(line) for line in lines]
+    source_count = max(1, len(sources(row)))
+    stories = [(index, motif, position % source_count)
+               for position, (index, motif) in enumerate(zip(DEFAULT_STORY_LINES, DEFAULT_MOTIFS[brand]))]
+    spec = {"brand": brand, "hint": row.get("hint") or f"Türkçe anlatım. {row['title']}.",
+            "headings": headings, "stories": stories}
+    if brand == "tarih":
+        spec.update(place=row.get("place"), era=row.get("era"))
+    return spec
+
+
 def reviewed(input_dir):
-    brief = read(input_dir / "BRIEFS_REVISED.json")
+    path = input_dir / "BRIEFS_REVISED.json"
+    brief = read(path if path.is_file() else input_dir / "BRIEFS.json")
     rows = {row["topic_id"]: (brand, row) for brand, items in brief["briefs"].items() for row in items}
-    if (brief["edition"] != "2026-12-03" or rows.keys() != TOPICS.keys()
+    if brief["edition"] == "2026-12-03" and (rows.keys() != TOPICS.keys()
             or any(brand != TOPICS[key]["brand"] for key, (brand, _) in rows.items())):
         raise ValueError("The commissioning edition changed")
     return rows
@@ -66,13 +100,13 @@ def render_stories(input_dir, out):
     counts = Counter()
     receipts = []
     for key, (brand, row) in rows.items():
-        spec = TOPICS[key]
+        spec = spec_for(key, brand, row)
         lines = row["script"].splitlines()
         for index, motif, source_index in spec["stories"]:
             counts[brand] += 1
             folder = out / brand
             folder.mkdir(parents=True, exist_ok=True)
-            item = {"id": f"{key}-story-{index:02}", "brand": brand, "title": spec["headings"][index],
+            item = {"id": f"{key}-story-{index:02}", "topic_id": key, "brand": brand, "title": spec["headings"][index],
                     "text": lines[index].split(". ", 1)[0].rstrip(".") + ".", "motif": motif,
                     "place": spec.get("place"), "era": spec.get("era")}
             source = sources(row)[source_index]
@@ -90,7 +124,7 @@ def render_stories(input_dir, out):
 
 def render_reel(args):
     brand, row = reviewed(args.input)[args.topic]
-    spec = TOPICS[args.topic]
+    spec = spec_for(args.topic, brand, row)
     descriptions = spec["headings"]
     lines = row["script"].splitlines()
     references = sources(row)
@@ -122,11 +156,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--topic", choices=TOPICS)
+    parser.add_argument("--topic")
     parser.add_argument("--browser", type=Path)
     parser.add_argument("--model", type=Path)
     args = parser.parse_args()
     if args.topic:
+        if args.topic not in reviewed(args.input):
+            parser.error("The topic is not part of this edition brief")
         if not args.browser or not args.model:
             parser.error("Reels require local Chromium and the pinned speech model")
         return 0 if render_reel(args) else 1

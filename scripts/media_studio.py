@@ -174,8 +174,23 @@ def consent(env, row):
     return env.get(f"STUDIO_{'PILOT' if row['pilot'] else 'AUTO'}_{target}_{channel}") == "1"
 
 
+LIVE_RECEIPTS = Path(__file__).resolve().parents[1] / "config" / "studio_live_receipts.json"
+
+
+def live_receipt(brand, platform, kind):
+    """A verified real publication recorded outside the queue (the first pilots ran before it existed)."""
+    try:
+        rows = json.loads(LIVE_RECEIPTS.read_text(encoding="utf-8"))["receipts"]
+    except (OSError, ValueError, KeyError):
+        return False
+    return any(r.get("brand") == brand and r.get("platform") == platform and r.get("kind") == kind
+               and str(r.get("media_id", "")).isdigit() for r in rows)
+
+
 def pilot_passed(db, row):
     prefix = "reel-" if row["slot"].startswith("reel-") else "story-"
+    if live_receipt(row["brand"], row["platform"], prefix[:-1]):
+        return True
     return db.execute("SELECT 1 FROM delivery WHERE brand=? AND platform=? AND account=? "
                       "AND pilot=1 AND slot LIKE ? AND state='published' AND media_id <> '' LIMIT 1",
                       (row["brand"], row["platform"], row["account"], prefix + "%")).fetchone() is not None

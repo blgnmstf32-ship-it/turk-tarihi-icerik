@@ -21,8 +21,9 @@ def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def excluded_topics(ledger):
+def excluded_topics(ledger, extra=()):
     ids = {topic for topic, _ in PILOT_TOPICS.values()}
+    ids.update(extra)
     ids.add(daily_editorial.APPROVED_PIRI)
     ids.update(read(ROOT / 'data/capacity_15g_input.json')['plans'])
     if ledger is not None and ledger.is_file():
@@ -48,19 +49,26 @@ def pick_rows(day, research, exclusions, previous):
         briefs[brand] = []
         for index, row in enumerate(selected, 1):
             slot = f'reel-{index}'
+            extra = {}
             if brand == 'bakim':
                 beauty_production.make_plan(row)  # Validates every beat against its approved source list.
                 script = '\n'.join(beat['text'] for beat in row['beats'])
+                extra['headings'] = [beat.get('heading') or '' for beat in row['beats']]
+                if not all(extra['headings']):
+                    del extra['headings']
+                extra['keywords'] = []  # Catalog categories are ASCII slugs; use the brand's Turkish tags.
             else:
                 script = '\n'.join(row['narration'])
+                extra.update(place=row.get('scope_label') or row.get('title'), era=row.get('era'),
+                             keywords=row.get('instagram_keywords') or [])
             briefs[brand].append({'topic_id': row['id'], 'title': row['title'], 'voice': VOICES[brand],
-                                  'sources': row['sources'], 'script': script, 'slot': slot,
+                                  'sources': row['sources'], 'script': script, 'slot': slot, **extra,
                                   'planned': {platform: slots(day, brand, platform)[slot][0].isoformat()
                                               for platform in ('instagram', 'facebook')}})
     return briefs
 
 
-def prepare(day, output, ledger):
+def prepare(day, output, ledger, exclude=()):
     output.mkdir(parents=True, exist_ok=True)
     path = output / 'BRIEFS.json'
     if path.exists():
@@ -70,7 +78,7 @@ def prepare(day, output, ledger):
         return prior
     research = editorial_research.collect_public_research(read(ROOT / 'config/research_sources.json'))
     previous = content_strategy.load_learning(ROOT / 'data/performance.jsonl')
-    briefs = pick_rows(day, research, excluded_topics(ledger), previous)
+    briefs = pick_rows(day, research, excluded_topics(ledger, exclude), previous)
     json_write(output / 'RESEARCH.json', research)
     receipt = {'edition': day.isoformat(), 'prepared_at': datetime.now(ISTANBUL).isoformat(), 'briefs': briefs,
                'research_counts': research['evidence_counts'], 'research_failures': len(research['errors']),
@@ -149,8 +157,10 @@ if __name__ == '__main__':
     parser.add_argument('--ledger', type=Path)
     parser.add_argument('--voice-quota', type=Path, help='Opt into the verified free narrator project and use this persistent quota ledger')
     parser.add_argument('--recover-short-takes', action='store_true')
+    parser.add_argument('--exclude', type=Path, help='JSON list of topic IDs already used by earlier editions')
     args = parser.parse_args()
-    result = prepare(args.date, args.out, args.ledger)
+    exclude = read(args.exclude) if args.exclude and args.exclude.is_file() else []
+    result = prepare(args.date, args.out, args.ledger, exclude)
     if args.recover_short_takes:
         if not args.voice_quota or not args.voice_quota.is_file():
             parser.error('Recovery requires the original persistent voice quota ledger')

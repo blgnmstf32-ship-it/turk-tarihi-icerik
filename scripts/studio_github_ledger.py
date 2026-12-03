@@ -13,6 +13,7 @@ REPOSITORY = "blgnmstf32-ship-it/media-studio-automation"
 BRANCH = "main"
 QUEUE = "queue/delivery.sqlite3"
 API = f"https://api.github.com/repos/{REPOSITORY}"
+BRAND_QUEUES = {"tarih": "queue/delivery-tarih.sqlite3", "bakim": "queue/delivery-bakim.sqlite3"}
 SQLITE_HEADER = b"SQLite format 3\0"
 MAX_BYTES = 20 * 1024 * 1024
 
@@ -25,7 +26,7 @@ class RepositoryLedger:
     def __init__(self, token, *, session=None, queue=QUEUE):
         if not token:
             raise QueueUnavailable("The private queue credential is missing")
-        if queue not in {QUEUE, "queue/commissioning.sqlite3"}:
+        if queue not in {QUEUE, "queue/commissioning.sqlite3", *BRAND_QUEUES.values()}:
             raise QueueUnavailable("Unexpected private queue path")
         self.session = session or requests.Session()
         self.headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",

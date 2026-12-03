@@ -15,6 +15,10 @@ on:
         type: choice
         options: [legacy, verify, initialize, prepare, tick]
         default: legacy
+      studio_edition_date:
+        description: Edition day for prepare (YYYY-MM-DD). Empty means tomorrow in Istanbul.
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -25,10 +29,18 @@ jobs:
     if: >-
       github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
       github.ref == 'refs/heads/stage-15i-cinematic' && github.event_name == 'workflow_dispatch' &&
-      github.actor == github.repository_owner && inputs.studio_operation != 'legacy'
+      inputs.studio_operation != 'legacy' &&
+      (github.actor == github.repository_owner ||
+       (github.actor == 'github-actions[bot]' && inputs.studio_operation == 'tick'))
+    permissions:
+      contents: write
+      actions: write
+      pages: write
+      id-token: write
     uses: ./.github/workflows/studio_automation_worker.yml
     with:
       operation: ${{ inputs.studio_operation }}
+      edition_date: ${{ inputs.studio_edition_date }}
     secrets:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}

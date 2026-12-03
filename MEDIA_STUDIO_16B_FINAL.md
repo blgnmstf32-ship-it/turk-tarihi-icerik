@@ -178,3 +178,21 @@ SQLite testinde 48 teslimat tek kez kaydedildi. 290 çevrimdışı test geçti. 
 - Tarih hikâyesi Instagram `17980152515933865` ve Facebook `2228463348065747` kimlikleriyle canlı. Aynı medya yeniden gönderilmez. Reşit Taşı Facebook Reels `1193890696654818`, 10.12 TSİ’de `ready`, `scheduled` ve `published=false` döndü. `scheduled_posts` sorgusu Meta kod 12 verdi. Özgün yükleme kimliği korunur ve ikinci Facebook yayın isteği gönderilmez. [Tarih hikâye makbuzu](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46813343368) · [Salt okunur Reels kontrolü](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46745590303/attempts/2)
 - Instagram Reels pilot iş akışı varsayılan olarak salt okunur. Onaylı 15N.2 MP4 ve kapakları HTTPS üzerinden özetleriyle doğrular. Canlı çalışma için iki markada Meta çapraz paylaşım tercihinin doğrulanması ve kısa süreli bir defalık tetikleyici gerekir. Yeniden çalıştırma salt okunur. [Pilot iş akışı](.github/workflows/studio_first_instagram_reel.yml)
 - systemd geçici Linux koşusunda 00.25 ve 00.26 TSİ’de iki kez çalıştı ve aynı SQLite dosyasını korudu. Kalıcı Linux ana makinesi, tam günlük paket üretimi ve 48 canlı teslimat bekliyor. Günlük otomatik yayın etkin değil. [systemd deneyi](https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/actions/runs/46748553116)
+
+## 3 Aralık · Uçtan uca günlük zincir
+
+Önceki durumda parçalar ayrı ayrı doğrulanmıştı ancak birbirine bağlı değildi. Kuyruk boştu. `prepare` yalnız brif ve ses üretiyordu, render işi 3 Aralık'a sabitti, `edition.json` üreten kod yoktu, yeni medya Pages'e çıkmıyordu ve kuyruğa ekleme adımı çağrılmıyordu. Pilot kapısı, kuyruk dışındaki gerçek pilotları göremediği için otomatik hatları hiç açamıyordu. GitHub zamanlanmış olayları bu hesapta 10 dakika ile 2,5 saat gecikmeli geldi (11.19 saat testi 13.50'de çalıştı) ve eski sinyal 18 dakikadan geç her tik'i düşürüyordu.
+
+Yeni akış (`studio_operation=prepare`, varsayılan olarak ertesi gün için):
+
+1. `brief`: Daha önce yayımlanan baskıların `TOPICS.json` listesi dışlanır, `studio_next_brief` dört kaynaklı senaryo ve Charon/Sulafat kaydı hazırlar.
+2. `reels` (konu başına) ve `stories`: `studio_edition_render` artık her tarih için çalışır. 3 Aralık konuları elle ayarlı planlarını korur, yeni konularda sahne başlıkları ve beş hikâye kartı anlatımdan türetilir.
+3. `assemble`: `studio_edition_assemble` her Reel ve hikâye için 12 kalite kapısını hangi otomatik kontrole dayandığıyla (`basis`, `review: automated`) yazar. Bir markanın iki Reel'i ve 10 hikâyesinin tamamı geçmezse o marka paketlenmez. Medya `studio-edition-GÜN` GitHub Release'ine konur.
+4. `pages`: Pilot arşivi ve son üç baskının medyası birlikte yayımlanır. Yeni her nesne HTTPS üzerinden SHA-256 ile doğrulanır.
+5. `ingest`: Her marka kendi özel kuyruğuna (`queue/delivery-tarih.sqlite3`, `queue/delivery-bakim.sqlite3`) eklenir.
+
+Teslim (`studio_operation=tick`): Her marka için tek bir koşu 5,5 saat boyunca 45 saniyede bir kuyruğu okur ve zamanı gelen yuvaları yayımlar. Bitince `relay` bir sonraki koşuyu başlatır. Zamanlayıcının tik'leri yalnız kopan zinciri yeniden başlatır. Kuyruktaki `serve_lease` satırı aynı markada ikinci bir koşunun aynı anda dağıtım yapmasını engeller. `STUDIO_STOP=1` zinciri de durdurur.
+
+Pilot kapısı: [config/studio_live_receipts.json](config/studio_live_receipts.json) içinde Actions'ta doğrulanmış gerçek yayınlar kayıtlıdır. Bir hat (marka, platform, Reels/Hikâye) burada veya kuyrukta yayımlanmış pilot kaydı varsa `STUDIO_AUTO_*` ile açılabilir. Şu an iki markada Instagram Reels ve Tarih Facebook Reels için gerçek yayın kaydı yoktur.
+
+İlk kurulum: `initialize` bir kez çalıştırılır (iki marka kuyruğu oluşur).
