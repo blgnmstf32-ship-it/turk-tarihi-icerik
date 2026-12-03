@@ -108,6 +108,23 @@ class AssembleTests(unittest.TestCase):
                 self.assertFalse((root / "out" / "editions" / "tarih" / "edition.json").exists())
 
 
+    def test_unvoiced_brand_is_reported_and_its_topics_stay_available(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root)
+            brief = json.loads((root / "brief" / "BRIEFS.json").read_text())
+            brief["briefs"]["bakim"] = [brief_row("bakim", "nazik-cilt-bakimi", "reel-1", []),
+                                        brief_row("bakim", "lazer-on-gorusme", "reel-2", [])]
+            (root / "brief" / "BRIEFS.json").write_text(json.dumps(brief, ensure_ascii=False))
+            (root / "brief" / "voices").mkdir()
+            (root / "brief" / "voices" / "VOICED.json").write_text(json.dumps({"brands": ["tarih"]}))
+            report = self.run_assembly(root)
+            self.assertTrue(report["brands"]["tarih"]["packaged"])
+            self.assertEqual(report["brands"]["bakim"]["problems"][0]["reason"], "narration_not_recorded")
+            spent = json.loads((root / "out" / "TOPICS.json").read_text())
+            self.assertEqual(spent, ["ani-belgesel", "catalhoyuk-belgesel"])
+
+
 class ReceiptTests(unittest.TestCase):
     def row(self, platform, slot):
         return {"brand": "bakim", "platform": platform, "account": "1", "slot": slot}

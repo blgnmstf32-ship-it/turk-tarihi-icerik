@@ -167,7 +167,13 @@ def assemble(brief_dir, reel_root, story_root, out):
     media_dir = out / "site" / "media"
     media_dir.mkdir(parents=True, exist_ok=True)
     report = {"edition": day_text, "brands": {}}
+    voiced_path = brief_dir / "voices" / "VOICED.json"
+    voiced = set(read(voiced_path)["brands"]) if voiced_path.is_file() else set(briefs)
     for brand, rows in briefs.items():
+        if brand not in voiced:
+            report["brands"][brand] = {"packaged": False, "problems": [{"reason": "narration_not_recorded",
+                                       "detail": "Both Reel narrations must be recorded within 60-75 seconds"}]}
+            continue
         problems, items, story_slots = [], [], [s for s in slots(day, brand, "instagram") if s.startswith("story-")]
         brand_dir = out / "editions" / brand
         quality_dir = brand_dir / "quality"
@@ -243,7 +249,9 @@ def assemble(brief_dir, reel_root, story_root, out):
             continue
         write(brand_dir / "edition.json", {"brand": brand, "day": day_text, "items": items})
         report["brands"][brand] = {"packaged": True, "items": len(items)}
-    write(out / "TOPICS.json", sorted(row["topic_id"] for rows in briefs.values() for row in rows))
+    # Only topics that were actually produced are spent; an unvoiced brand's topics stay available.
+    write(out / "TOPICS.json", sorted(row["topic_id"] for brand, rows in briefs.items() if brand in voiced
+                                      for row in rows))
     write(out / "ASSEMBLY.json", report)
     return report
 

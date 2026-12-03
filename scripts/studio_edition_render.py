@@ -81,7 +81,10 @@ def spec_for(key, brand, row):
 def reviewed(input_dir):
     path = input_dir / "BRIEFS_REVISED.json"
     brief = read(path if path.is_file() else input_dir / "BRIEFS.json")
-    rows = {row["topic_id"]: (brand, row) for brand, items in brief["briefs"].items() for row in items}
+    voiced_path = input_dir / "voices" / "VOICED.json"
+    voiced = set(read(voiced_path)["brands"]) if voiced_path.is_file() else set(brief["briefs"])
+    rows = {row["topic_id"]: (brand, row) for brand, items in brief["briefs"].items() if brand in voiced
+            for row in items}
     if brief["edition"] == "2026-12-03" and (rows.keys() != TOPICS.keys()
             or any(brand != TOPICS[key]["brand"] for key, (brand, _) in rows.items())):
         raise ValueError("The commissioning edition changed")
@@ -116,8 +119,9 @@ def render_stories(input_dir, out):
                 image.convert("RGB").save(path.with_suffix(".jpg"), quality=92, optimize=True)
             receipts.append({**item, **report, "file": f"{brand}/{path.name}", "production": "rendered",
                              "jpeg_sha256": batch.digest(path.with_suffix(".jpg"))})
-    if counts != batch.STORY_TARGET or len({row["sha256"] for row in receipts}) != 20:
-        raise ValueError("The edition must have 20 distinct story cards")
+    target = {brand: batch.STORY_TARGET[brand] for brand in counts}
+    if not counts or counts != target or len({row["sha256"] for row in receipts}) != sum(target.values()):
+        raise ValueError("Each produced brand must have 10 distinct story cards")
     batch.write(out / "STORIES.json", {"completed": dict(counts), "stories": receipts, "published": False})
     print(json.dumps({"stories": dict(counts), "distinct": len(receipts)}, ensure_ascii=False), flush=True)
 

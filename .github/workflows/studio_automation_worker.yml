@@ -125,7 +125,12 @@ jobs:
           key: editorial-llm-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - id: topics
         run: |
-          python3 -c 'import json; b=json.load(open("output/edition/BRIEFS.json")); print("topics="+json.dumps([r["topic_id"] for rows in b["briefs"].values() for r in rows]))' >> "$GITHUB_OUTPUT"
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          brief = json.load(open("output/edition/BRIEFS.json"))
+          voiced = set(json.load(open("output/edition/voices/VOICED.json"))["brands"])
+          print("topics=" + json.dumps([r["topic_id"] for b, rows in brief["briefs"].items() if b in voiced for r in rows]))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -381,9 +386,9 @@ jobs:
         run: |
           package="output/assembled/editions/$BRAND"
           if [ ! -f "$package/edition.json" ]; then
-            echo "No complete edition for $BRAND. See ASSEMBLY.json:"
-            cat output/assembled/ASSEMBLY.json
-            exit 1
+            reason=$(python3 -c 'import json,sys; print(json.dumps(json.load(open("output/assembled/ASSEMBLY.json"))["brands"].get(sys.argv[1]), ensure_ascii=False))' "$BRAND")
+            echo "::warning title=No $BRAND edition::$reason"
+            exit 0
           fi
           for attempt in 1 2 3 4; do
             # A serving run may checkpoint at the same moment (HTTP 409); ingest is idempotent, so retry.

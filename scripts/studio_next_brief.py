@@ -172,5 +172,12 @@ if __name__ == '__main__':
         voices = narrate(result, args.out / 'voices', args.voice_quota, retry_duration=not args.recover_short_takes)
         print(json.dumps({'verified_free_project': voices['free_project_confirmation'], 'takes': voices['takes']},
                          ensure_ascii=False))
-        if len({row['id'] for row in voices['takes'] if row['status'] == 'recorded'}) != 4:
+        recorded = {row['id'] for row in voices['takes'] if row['status'] == 'recorded'}
+        voiced = sorted(brand for brand, rows in result['briefs'].items()
+                        if all(row['topic_id'] in recorded for row in rows))
+        json_write(args.out / 'voices' / 'VOICED.json', {'edition': result['edition'], 'brands': voiced,
+                                              'missing': sorted(set(result['briefs']) - set(voiced))})
+        print(json.dumps({'voiced_brands': voiced}, ensure_ascii=False))
+        # One brand with both narrations is enough to produce that brand's day; the other is reported.
+        if not voiced:
             raise SystemExit(1)
