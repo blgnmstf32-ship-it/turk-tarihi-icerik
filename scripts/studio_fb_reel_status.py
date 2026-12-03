@@ -1,0 +1,33 @@
+"""Read-only check of the history Page's 1 December Reel that Meta still reports as scheduled."""
+import json
+import os
+
+from scripts.facebook_publish import MetaRequestError
+from scripts.media_studio import target_for
+from scripts.studio_first_facebook_reel import UPLOADS, meta_publish_time
+
+
+def main():
+    page = target_for("tarih", "facebook", os.environ)
+    page.verify()
+    video = UPLOADS["tarih"][0]
+    try:
+        row = page.request("GET", video, "reel_status",
+                           {"fields": "id,from,status,created_time,published,scheduled_publish_time,permalink_url"})
+    except MetaRequestError as exc:
+        print(json.dumps(exc.diagnostic()))
+        return 1
+    if (row.get("from") or {}).get("id") != page.page_id:
+        print(json.dumps({"error": "video_not_on_verified_page"}))
+        return 1
+    phase = (row.get("status") or {}).get("publishing_phase") or {}
+    when = meta_publish_time(phase)
+    print(json.dumps({"video_id": row.get("id"), "created_time": row.get("created_time"),
+                      "published": row.get("published"), "scheduled_publish_time": row.get("scheduled_publish_time"),
+                      "status": row.get("status"), "meta_publish_time": when.isoformat() if when else None,
+                      "has_permalink": bool(row.get("permalink_url"))}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

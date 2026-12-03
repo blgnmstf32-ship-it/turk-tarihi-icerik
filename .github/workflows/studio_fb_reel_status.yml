@@ -1,0 +1,31 @@
+name: 16B history Facebook Reel status (read-only)
+on:
+  push:
+    branches: [stage-15i-cinematic]
+    paths:
+      - scripts/studio_fb_reel_status.py
+      - .github/workflows/studio_fb_reel_status.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  status:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    environment: instagram-tarih
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read the stuck Reel without changing it
+        env:
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+        run: |
+          python3 -m pip install -q 'requests==2.34.2'
+          python3 -m scripts.studio_fb_reel_status
