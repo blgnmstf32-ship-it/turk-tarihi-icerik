@@ -14,7 +14,7 @@ jobs:
   pilot:
     if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.actor == github.repository_owner
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 16
     strategy:
       fail-fast: false
       matrix:

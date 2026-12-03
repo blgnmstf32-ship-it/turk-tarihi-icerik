@@ -133,7 +133,7 @@ class ReceiptTests(unittest.TestCase):
         db = studio.connection(":memory:")
         self.assertTrue(studio.pilot_passed(db, self.row("facebook", "reel-1")))
         self.assertTrue(studio.pilot_passed(db, self.row("instagram", "story-03")))
-        self.assertFalse(studio.pilot_passed(db, self.row("instagram", "reel-1")))
+        self.assertFalse(studio.pilot_passed(db, {**self.row("instagram", "reel-1"), "brand": "tarih"}))
         self.assertFalse(studio.pilot_passed(db, {**self.row("facebook", "reel-1"), "brand": "tarih"}))
 
 

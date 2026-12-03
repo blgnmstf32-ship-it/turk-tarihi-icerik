@@ -63,7 +63,8 @@ def run(brand, stage, bundle, env, *, deadline=None):
         raise PermissionError("The one-time publish window is missing or has closed")
     remote = target.allocate(reel)
     print(json.dumps({**receipt, "container_id": remote["id"], "state": "allocated"}), flush=True)
-    wait_ready(lambda: target.status(remote))
+    # Reels often take several minutes to process; 80 s timed out on 3 Dec.
+    wait_ready(lambda: target.status(remote), attempts=60, interval=10)
     if datetime.now(ISTANBUL) >= deadline or inspect_recent(target, brand) or target.status(remote) != "FINISHED":
         raise PermissionError("The deadline, duplicate check or container readiness changed")
     try:
