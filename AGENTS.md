@@ -34,7 +34,7 @@ Doğru, tarafsız, merak uyandırıcı, özlü. Kökenleri, dönemleri, devletle
 - Varsayılan taslak 60–75 saniye, 9:16, 1080×1920 ve 30 fps olmalı; Remotion sahne/altyazı hareketini, FFmpeg konuşma ve ses miksajını üretmeli.
 - En az 10 ayrı sahne ve her cümleyle ilgisi bulunan görsel gerekir. Mümkünse doğrulanmış açık lisanslı tarihî fotoğraf, eser, alan, harita veya arşiv görseli kullan; canlandırmaları gerçek arşiv görüntüsü gibi gösterme.
 - Altyazı konuşmaya zamanlanmalı ve kelime/ifade vurgusuyla hareket etmelidir. Anlatı Türkçe, coşkulu ama ölçülü belgesel tonunda olmalıdır.
-- Türkçe belgesel anlatıcısı yalnız Gemini Charon'dur. Telaffuz ve doğallık için insan incelemesi gerekir.
+- Türkçe belgesel anlatıcısı Gemini Charon'dur. Proje sahibi 3 Aralık 2026'da tarih markası için yedek anlatıcı olarak yazgı-tts-1 `male-04` sesini onayladı (Apache-2.0); yalnız Charon kaydı alınamadığında kullanılır. Telaffuz ve doğallık için insan incelemesi gerekir.
 - Gerçek kaynak doğrulaması yapılmadan savaş sayıları, komutan alıntıları ve kesin taktik iddiaları ekleme.
 - Ücretli video/ses modeli gerekiyorsa kullanıcı izni olmadan çağrı yapma.
 - `python -m scripts.release_check ...` teknik kontrolleri ve ardından insan görsel/ses kalitesi onayını gerektir.
