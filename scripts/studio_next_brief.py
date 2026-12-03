@@ -11,7 +11,8 @@ from scripts import beauty_production, capacity_15b, content_strategy, daily_edi
 from scripts.daily_15n_access import known_free_key
 from scripts.instagram_publish import json_write
 from scripts.provider_budget import Budget
-from scripts.studio_schedule import ISTANBUL, PILOT_TOPICS, VOICES, slots
+from scripts.studio_schedule import FALLBACK_MODEL, FALLBACK_VOICES, ISTANBUL, PILOT_TOPICS, VOICES, slots
+from scripts import yazgi_voice
 from scripts.voice_capacity_15g import take
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,8 +104,9 @@ def narrate(brief, output, quota, *, retry_duration=True):
             wav = output / f'{key}.wav'
             cached = finished.get(key)
             signature = sha256(reel['script'].encode()).hexdigest()
-            if cached and wav.is_file() and (cached['voice'], cached['script_sha256'], cached['audio_sha256']) == (
-                    VOICES[brand], signature, capacity_15b.digest(wav)):
+            if cached and wav.is_file() and (cached['script_sha256'], cached['audio_sha256']) == (
+                    signature, capacity_15b.digest(wav)) and (cached['voice'] == VOICES[brand] or (
+                    cached.get('model') == FALLBACK_MODEL and cached['voice'] == FALLBACK_VOICES.get(brand))):
                 report['takes'].append({**cached, 'api_calls': 0, 'reused': True})
             elif not approved:
                 report['takes'].append({'id': key, 'status': 'free_project_or_quota_unavailable', 'api_calls': 0})
@@ -119,6 +121,13 @@ def narrate(brief, output, quota, *, retry_duration=True):
                     report['takes'].append(measured)
                 if measured['status'] in {'provider_quota', 'local_quota'} or measured['http_status'] in {401, 403}:
                     approved = False
+            if (brand in FALLBACK_VOICES and not any(row['id'] == key and row['status'] == 'recorded'
+                                                      for row in report['takes'])):
+                # Owner-approved backup narrator: only when Charon could not be recorded for this Reel.
+                if yazgi_voice.available():
+                    report['takes'].append(yazgi_voice.record(key, brand, reel['script'], output))
+                else:
+                    report['takes'].append({'id': key, 'status': 'fallback_unavailable', 'api_calls': 0})
             json_write(path, report)
     return report
 

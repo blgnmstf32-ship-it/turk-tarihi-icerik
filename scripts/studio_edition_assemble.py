@@ -24,7 +24,7 @@ import subprocess
 
 from PIL import Image
 
-from scripts.studio_schedule import QUALITY, TOPIC, VOICES, _caption, slots
+from scripts.studio_schedule import NARRATORS, QUALITY, TOPIC, VOICES, _caption, slots
 
 HOST = "blgnmstf32-ship-it.github.io"
 BASE = f"https://{HOST}/turk-tarihi-icerik/media/"
@@ -188,7 +188,7 @@ def assemble(brief_dir, reel_root, story_root, out):
                 continue
             digest = sha256(video)
             resolution, fps, seconds = probe(video)
-            if digest != status.get("video_sha256") or status.get("voice") != VOICES[brand]:
+            if digest != status.get("video_sha256") or status.get("voice") not in NARRATORS[brand]:
                 problems.append({"topic": topic, "reason": "reel_receipt_mismatch"})
                 topic_ok[topic] = False
                 continue
@@ -215,7 +215,7 @@ def assemble(brief_dir, reel_root, story_root, out):
             topic_ok[topic] = True
             items.append({"slot": row["slot"], "kind": "reel", "sha256": digest, "url": BASE + f"{digest}.mp4",
                           "title": row["title"][:160], "topic_id": topic, "ai_generated": True,
-                          "captions": copy, "voice": VOICES[brand], "resolution": resolution, "fps": 30,
+                          "captions": copy, "voice": status["voice"], "resolution": resolution, "fps": 30,
                           "duration_seconds": round(seconds, 2),
                           "quality": receipt(quality_dir, brand, topic, digest, quality)})
         ordered = [row["topic_id"] for row in sorted(rows, key=lambda r: r["slot"])]

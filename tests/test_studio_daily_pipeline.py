@@ -245,3 +245,66 @@ class CatalogLengthTests(unittest.TestCase):
         memory = json.loads((Path(__file__).resolve().parents[1] / "data/topic_memory.json").read_text())
         self.assertTrue(memory["backlog"])
         self.assertTrue(all(row["status"] in {"needs_research", "idea"} and row["reason"] for row in memory["backlog"]))
+
+
+class BackupNarratorTests(unittest.TestCase):
+    """The owner-approved yazgi-tts-1 male-04 voice steps in only when Charon could not be recorded."""
+
+    class Engine:
+        def __init__(self, seconds):
+            self.seconds = seconds
+
+        def say(self, text, voice):
+            import numpy
+            assert voice == "male-04"
+            return numpy.zeros(int(24000 * self.seconds), dtype="float32")
+
+    def brief(self):
+        script = "\n".join(f"Satır {i} tarih anlatısı." for i in range(10))
+        return {"edition": DAY, "briefs": {
+            "tarih": [{"topic_id": "ani-belgesel", "script": script}],
+            "bakim": [{"topic_id": "nazik-cilt-bakimi", "script": script}]}}
+
+    def run_narrate(self, take_status, seconds=68.0):
+        from scripts import studio_next_brief as nb
+        from scripts import yazgi_voice
+        calls = []
+
+        def fake_take(topic, budget, folder, **kwargs):
+            calls.append(topic["id"])
+            return {"id": topic["id"], "status": take_status, "http_status": 429 if take_status == "provider_quota" else 200,
+                    "voice": "Charon", "api_calls": 1}
+
+        real_record = yazgi_voice.record
+
+        def fake_record(key, brand, script, folder):
+            return real_record(key, brand, script, folder, engine=(self.Engine(seconds), 24000))
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        with mock.patch.object(nb, "take", side_effect=fake_take), \
+             mock.patch.object(nb, "known_free_key", return_value="key"), \
+             mock.patch.object(nb.yazgi_voice, "available", return_value=True), \
+             mock.patch.object(nb.yazgi_voice, "record", side_effect=fake_record):
+            report = nb.narrate(self.brief(), Path(tmp.name) / "voices", Path(tmp.name) / "q.sqlite3")
+        return report, Path(tmp.name) / "voices"
+
+    def test_quota_failure_uses_backup_for_history_only(self):
+        report, folder = self.run_narrate("provider_quota")
+        recorded = {r["id"]: r for r in report["takes"] if r["status"] == "recorded"}
+        self.assertEqual(set(recorded), {"ani-belgesel"})
+        take = recorded["ani-belgesel"]
+        self.assertEqual((take["voice"], take["model"]), ("yazgi-male-04", "yazgi-tts-1"))
+        import wave
+        with wave.open(str(folder / "ani-belgesel.wav"), "rb") as stream:
+            self.assertAlmostEqual(stream.getnframes() / stream.getframerate(), 68.0, places=2)
+            self.assertEqual(stream.getsampwidth(), 2)
+
+    def test_backup_respects_the_reel_duration_rule(self):
+        report, folder = self.run_narrate("provider_error", seconds=81.6)
+        self.assertFalse(any(r["status"] == "recorded" for r in report["takes"]))
+        self.assertFalse((folder / "ani-belgesel.wav").exists())
+
+    def test_queue_and_assembly_accept_only_listed_narrators(self):
+        from scripts.studio_schedule import NARRATORS
+        self.assertEqual(NARRATORS["tarih"], {"Charon", "yazgi-male-04"})
+        self.assertEqual(NARRATORS["bakim"], {"Sulafat"})

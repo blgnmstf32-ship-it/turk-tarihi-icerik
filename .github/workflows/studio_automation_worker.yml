@@ -107,6 +107,12 @@ jobs:
             .cache/gemini-voice
           key: editorial-llm-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: editorial-llm-v1-
+      - name: Install the owner-approved backup narrator (yazgi-tts-1, Apache-2.0)
+        continue-on-error: true
+        run: |
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" \
+            normalizer-tr==0.7.0
       - name: Research the next edition and record four free narration takes
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

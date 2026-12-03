@@ -32,6 +32,12 @@ STORIES = {
     ),
 }
 VOICES = {"tarih": "Charon", "bakim": "Sulafat"}
+# Owner-approved backup narrator (3 Dec 2026): used only when the Gemini take cannot be recorded.
+# yazgi-tts-1 is Apache-2.0 (code and weights); its training data is CC BY / CC0 / Apache-2.0.
+FALLBACK_VOICES = {"tarih": "yazgi-male-04"}
+FALLBACK_MODEL = "yazgi-tts-1"
+NARRATORS = {brand: {voice, *([FALLBACK_VOICES[brand]] if brand in FALLBACK_VOICES else [])}
+             for brand, voice in VOICES.items()}
 QUALITY = {
     "facts", "sources", "rights", "disclosures", "hook", "storytelling", "retention",
     "picture", "audio", "captions", "duplicates", "meta_policy",
@@ -125,7 +131,7 @@ def edition(rows, host, *, pilot=False):
                 _caption(value, platform)
             if item["captions"]["facebook"] == item["captions"]["instagram"]:
                 raise ValueError("Adapt each Reel description to the platform")
-            if (item["voice"] != VOICES[brand] or item["resolution"] != [1080, 1920] or item["fps"] != 30
+            if (item["voice"] not in NARRATORS[brand] or item["resolution"] != [1080, 1920] or item["fps"] != 30
                     or type(item["duration_seconds"]) not in {int, float} or not 60 <= item["duration_seconds"] <= 75):
                 raise ValueError("Reel narration or media format failed the studio policy")
             if pilot:
