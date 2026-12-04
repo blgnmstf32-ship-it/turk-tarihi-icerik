@@ -106,6 +106,7 @@ class AssembleTests(unittest.TestCase):
                 report = self.run_assembly(root)
                 self.assertFalse(report["brands"]["tarih"]["packaged"])
                 self.assertFalse((root / "out" / "editions" / "tarih" / "edition.json").exists())
+                self.assertEqual(json.loads((root / "out" / "TOPICS.json").read_text()), [])
 
 
     def test_unvoiced_brand_is_reported_and_its_topics_stay_available(self):

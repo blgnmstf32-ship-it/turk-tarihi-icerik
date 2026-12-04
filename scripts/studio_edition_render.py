@@ -71,7 +71,11 @@ def spec_for(key, brand, row):
     source_count = max(1, len(sources(row)))
     stories = [(index, motif, position % source_count)
                for position, (index, motif) in enumerate(zip(DEFAULT_STORY_LINES, DEFAULT_MOTIFS[brand]))]
-    spec = {"brand": brand, "hint": row.get("hint") or f"Türkçe anlatım. {row['title']}.",
+    opening = lines[0].strip()
+    names = sorted({w.strip(".,;:!?’'\"()") for line in lines for w in line.split()
+                    if w[:1].isupper() and len(w.strip(".,;:!?’'\"()")) > 3}, key=str.casefold)[:12]
+    spec = {"brand": brand, "hint": row.get("hint") or
+            f"Türkçe {'belgesel' if brand == 'tarih' else 'anlatım'}. {row['title']} {opening} {', '.join(names)}.",
             "headings": headings, "stories": stories}
     if brand == "tarih":
         spec.update(place=row.get("place"), era=row.get("era"))

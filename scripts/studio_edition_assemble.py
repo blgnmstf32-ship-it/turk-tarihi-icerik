@@ -249,9 +249,9 @@ def assemble(brief_dir, reel_root, story_root, out):
             continue
         write(brand_dir / "edition.json", {"brand": brand, "day": day_text, "items": items})
         report["brands"][brand] = {"packaged": True, "items": len(items)}
-    # Only topics that were actually produced are spent; an unvoiced brand's topics stay available.
-    write(out / "TOPICS.json", sorted(row["topic_id"] for brand, rows in briefs.items() if brand in voiced
-                                      for row in rows))
+    # Only topics of a packaged brand are spent; failed or unvoiced brands keep their topics for later.
+    write(out / "TOPICS.json", sorted(row["topic_id"] for brand, rows in briefs.items()
+                                      if report["brands"].get(brand, {}).get("packaged") for row in rows))
     write(out / "ASSEMBLY.json", report)
     return report
 
