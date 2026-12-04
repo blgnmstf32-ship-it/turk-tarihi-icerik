@@ -63,6 +63,33 @@ const views: Record<string, View[]> = {
   ],
 };
 
+// Topics without a hand-made list get a brand sequence. Every scene changes its primary object and
+// layout, so consecutive scenes never look alike (the quality lab rejects near-identical cuts).
+const brandViews: Record<string, View[]> = {
+  tarih: [
+    {primary: 'tablet', secondary: 'seal', layout: 0}, {primary: 'ship', secondary: 'island', layout: 7},
+    {primary: 'seal', secondary: 'envelope', layout: 2}, {primary: 'chart', secondary: 'tablet', layout: 9},
+    {primary: 'island', secondary: 'ship', layout: 4}, {primary: 'envelope', secondary: 'chart', layout: 1},
+    {primary: 'gear', secondary: 'orbit', layout: 6}, {primary: 'shelf', secondary: 'tablet', layout: 3},
+    {primary: 'orbit', secondary: 'gear', layout: 8}, {primary: 'metal', secondary: 'seal', layout: 5},
+  ],
+  bakim: [
+    {primary: 'drop', secondary: 'bottle', layout: 0}, {primary: 'hand', secondary: 'drop', layout: 7},
+    {primary: 'bottle', secondary: 'chart', layout: 2}, {primary: 'brick', secondary: 'drop', layout: 9},
+    {primary: 'towel', secondary: 'hand', layout: 4}, {primary: 'eye', secondary: 'bottle', layout: 1},
+    {primary: 'strand', secondary: 'air', layout: 6}, {primary: 'brush', secondary: 'drop', layout: 3},
+    {primary: 'air', secondary: 'brick', layout: 8}, {primary: 'chart', secondary: 'bottle', layout: 5},
+  ],
+};
+
+const rotation = (topic: string) => Array.from(topic).reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9973, 7) % 10;
+
+// Adjacent scenes alternate between clearly different hues, so every planned cut is visible on screen.
+const palette = {
+  tarih: {bg: ['#2d2823', '#123a46', '#4a1f1a', '#1f3d26', '#3a2448'], fg: ['#e4b479', '#9fd6e0', '#f0a38a', '#bfe3a6', '#e0c3f0']},
+  bakim: {bg: ['#3b2235', '#173540', '#4a2f1a', '#22324a', '#2f3a1e'], fg: ['#edc2ca', '#9fd3e3', '#ffd5b7', '#b9c8ff', '#d6e8a8']},
+};
+
 const forms: Record<ObjectName, React.ReactNode> = {
   gear: <><circle r="117" fill="currentColor" fillOpacity=".23"/><circle r="34"/>{Array.from({length: 14}, (_, n) =>
     <rect key={n} x="-14" y="-146" width="28" height="30" fill="currentColor" transform={`rotate(${n*360/14})`}/>)}
@@ -112,12 +139,13 @@ const composition = [
 
 export const StudioRepairDiagram: React.FC<{topic: string; index: number; progress: number; brand: string; proof: string[]}> =
   ({topic, index, progress, brand, proof}) => {
-    const view = views[topic]?.[index];
+    const fallback = brandViews[brand === 'bakim' ? 'bakim' : 'tarih'];
+    const view = views[topic]?.[index] ?? fallback[(index + rotation(topic)) % fallback.length];
     if (!view) return null;
     const [x, y, scale, angle, otherX, otherY, otherScale] = composition[view.layout];
-    const care = brand === 'bakim';
-    const foreground = (care ? ['#edc2ca', '#d9acb9', '#ffd5b7'] : ['#e4b479', '#efcea0', '#bc8b56'])[index % 3];
-    const background = (care ? ['#3b2235', '#2b1e37', '#46262a', '#242030'] : ['#2d2823', '#403022', '#1d3030', '#332829'])[index % 4];
+    const colours = palette[brand === 'bakim' ? 'bakim' : 'tarih'];
+    const foreground = colours.fg[index % colours.fg.length];
+    const background = colours.bg[index % colours.bg.length];
     const travel = (progress - .5) * 54;
     return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}} aria-hidden>
       <rect width="1080" height="1920" fill={background}/>
