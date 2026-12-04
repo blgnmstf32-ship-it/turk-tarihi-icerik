@@ -27,6 +27,10 @@ MEDIA_FIXTURES = {
     "test_video_render.VideoRenderTests.test_duplicate_scenes_rejected": "image",
     "test_video_render.VideoRenderTests.test_ten_unique_scenes_required": "image",
     "test_voice_lab.VoiceComparisonTests.test_real_take_receipt_is_required_and_tied_to_audio_and_script": "audio",
+    "test_studio_daily_pipeline.AssembleTests.test_complete_brand_passes_the_queue_validator": "image",
+    "test_studio_daily_pipeline.AssembleTests.test_failed_reel_or_low_score_blocks_the_brand": "image",
+    "test_studio_daily_pipeline.AssembleTests.test_unvoiced_brand_is_reported_and_its_topics_stay_available": "image",
+    "test_studio_daily_pipeline.BackupNarratorTests.test_quota_failure_uses_backup_for_history_only": "audio",
 }
 
 
