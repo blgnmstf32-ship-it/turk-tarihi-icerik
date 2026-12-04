@@ -70,6 +70,7 @@ jobs:
     outputs:
       day: ${{ steps.day.outputs.day }}
       topics: ${{ steps.topics.outputs.topics }}
+      skip: ${{ steps.guard.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,7 +86,21 @@ jobs:
           day="${REQUESTED:-$(TZ=Europe/Istanbul date -d tomorrow +%F)}"
           python3 -c 'import sys,datetime; datetime.date.fromisoformat(sys.argv[1])' "$day"
           echo "day=$day" >> "$GITHUB_OUTPUT"
+      - name: Stop if this day's edition was already built
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ steps.day.outputs.day }}
+        run: |
+          if gh release download "studio-edition-$DAY" -R "$GITHUB_REPOSITORY" -p ASSEMBLY.json -O built.json 2>/dev/null \
+             && python3 -c 'import json,sys; sys.exit(0 if any(b.get("packaged") for b in json.load(open("built.json"))["brands"].values()) else 1)'; then
+            echo "Edition $DAY is already built and packaged; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Collect Reel topics already used by earlier editions
+        if: steps.guard.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -100,6 +115,7 @@ jobs:
           print(json.dumps({"previously_used_topics": used}, ensure_ascii=False))
           PY
       - uses: actions/cache/restore@v4
+        if: steps.guard.outputs.skip != 'true'
         with:
           path: |
             .cache/editorial-llm.sqlite3
@@ -108,12 +124,14 @@ jobs:
           key: editorial-llm-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: editorial-llm-v1-
       - name: Install the owner-approved backup narrator (yazgi-tts-1, Apache-2.0)
+        if: steps.guard.outputs.skip != 'true'
         continue-on-error: true
         run: |
           python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
             "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" \
             normalizer-tr==0.7.0
       - name: Research the next edition and record four free narration takes
+        if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_IMAGE_API_KEY: ${{ secrets.GEMINI_IMAGE_API_KEY }}
@@ -122,7 +140,7 @@ jobs:
           python -m scripts.studio_next_brief --date "$DAY" --out output/edition \
             --voice-quota .cache/gemini-quota.sqlite3 --exclude output/exclude.json
       - uses: actions/cache/save@v4
-        if: always() && hashFiles('.cache/gemini-quota.sqlite3') != ''
+        if: always() && steps.guard.outputs.skip != 'true' && hashFiles('.cache/gemini-quota.sqlite3') != ''
         with:
           path: |
             .cache/editorial-llm.sqlite3
@@ -130,6 +148,7 @@ jobs:
             .cache/gemini-voice
           key: editorial-llm-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - id: topics
+        if: steps.guard.outputs.skip != 'true'
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json
@@ -138,7 +157,7 @@ jobs:
           print("topics=" + json.dumps([r["topic_id"] for b, rows in brief["briefs"].items() if b in voiced for r in rows]))
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.guard.outputs.skip != 'true'
         with:
           name: studio-edition-brief
           path: output/edition/
@@ -147,6 +166,7 @@ jobs:
 
   reels:
     needs: brief
+    if: needs.brief.outputs.skip != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
@@ -199,6 +219,27 @@ jobs:
               "$4" -m scripts.studio_edition_render --topic "$5" --browser "$6" --model output/whisper \
               --input output/edition-input --out output/reel
           ' _ "$(id -un)" "$PATH" "$GITHUB_RUN_ID" "$(command -v python)" "$TOPIC" "$browser"
+      - name: Print the quality lab findings when the Reel did not pass
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("output/reel")
+          status = root / "STATUS.json"
+          if status.is_file() and json.loads(status.read_text()).get("passed"):
+              raise SystemExit(0)
+          lab = root / "VIDEO_QUALITY_LAB.json"
+          if not lab.is_file():
+              print("No VIDEO_QUALITY_LAB.json was written."); raise SystemExit(0)
+          qa = json.loads(lab.read_text()); actual = qa.get("actual", {})
+          print(json.dumps({
+              "issues": qa.get("issues"),
+              "bad_cuts": [c for c in actual.get("cut_details", []) if c.get("observed_frame") is None or c.get("error_frames", 0) > 6],
+              "unplanned_cuts": actual.get("unplanned_cuts"),
+              "subtitle": {k: actual.get(k) for k in ("subtitle_max_ms", "subtitle_measured", "caption_count", "mobile_measured")},
+              "repair": json.loads((root / "SCENE_REPAIR.json").read_text()) if (root / "SCENE_REPAIR.json").is_file() else None,
+          }, ensure_ascii=False))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -215,6 +256,7 @@ jobs:
 
   stories:
     needs: brief
+    if: needs.brief.outputs.skip != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
