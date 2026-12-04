@@ -2,10 +2,9 @@ name: 16B isolated studio worker
 # Daily chain (operation=prepare), run once a day for the NEXT Istanbul day:
 #   brief (sources + Charon/Sulafat takes) -> 4 Reels + 20 Stories -> assemble edition.json and
 #   quality receipts -> GitHub Release (durable media) -> Pages (pilot + last 3 editions) ->
-#   HTTPS check -> ingest each brand into its private queue.
-# Delivery (operation=tick): one run per brand stays up to ~5.5 h and publishes every due slot,
-# then the relay job starts the next run, so serving is continuous. Cron lateness does not matter;
-# the scheduler's ticks only restart a broken chain. vars.STUDIO_STOP=1 ends the chain.
+#   HTTPS check. studio_delivery.yml ingests the released editions into each brand's queue.
+# operation=tick only (re)starts studio_delivery.yml when no delivery run is active; serving lives
+# there because jobs in a reusable workflow do not receive environment secrets.
 on:
   workflow_call:
     secrets:
@@ -421,116 +420,30 @@ jobs:
           print(f"https_objects_verified={len(files)}")
           PY
 
-  ingest:
-    needs: [brief, pages]
-    if: always() && needs.pages.result == 'success'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    strategy:
-      fail-fast: false
-      matrix:
-        brand: [tarih, bakim]
-    environment: instagram-${{ matrix.brand }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: python -m pip install 'requests==2.34.2'
-      - name: Fetch the edition packages from the day's release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DAY: ${{ needs.brief.outputs.day }}
-        run: |
-          mkdir -p output/assembled
-          gh release download "studio-edition-$DAY" -R "$GITHUB_REPOSITORY" -p editions.tar.gz -p ASSEMBLY.json -D output/assembled
-          tar -xzf output/assembled/editions.tar.gz -C output/assembled
-      - name: Add the ready edition to the brand queue
-        env:
-          BRAND: ${{ matrix.brand }}
-          STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
-          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
-        run: |
-          package="output/assembled/editions/$BRAND"
-          if [ ! -f "$package/edition.json" ]; then
-            reason=$(python3 -c 'import json,sys; print(json.dumps(json.load(open("output/assembled/ASSEMBLY.json"))["brands"].get(sys.argv[1]), ensure_ascii=False))' "$BRAND")
-            echo "::warning title=No $BRAND edition::$reason"
-            exit 0
-          fi
-          for attempt in 1 2 3 4; do
-            # A serving run may checkpoint at the same moment (HTTP 409); ingest is idempotent, so retry.
-            python -m scripts.studio_cloud_tick --brand "$BRAND" --ingest "$package" && exit 0
-            sleep $((attempt * 15))
-          done
-          exit 1
-
   # ---------------------------------------------------------------- delivery
   tick:
+    # Delivery runs in studio_delivery.yml (it needs environment secrets, which reusable
+    # workflows do not receive). The scheduler's tick only restarts that chain if it stopped.
     if: inputs.operation == 'tick'
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        brand: [tarih, bakim]
-    environment: instagram-${{ matrix.brand }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: python -m pip install 'requests==2.34.2'
-      - name: Serve due slots for up to five and a half hours
-        env:
-          STUDIO_BRAND: ${{ matrix.brand }}
-          STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
-          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
-          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
-          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
-          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
-          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
-          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          META_APP_ID: ${{ vars.META_APP_ID }}
-          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
-          STUDIO_DIRECT_ONLY: ${{ vars.STUDIO_DIRECT_ONLY }}
-          STUDIO_STOP: ${{ vars.STUDIO_STOP }}
-          STUDIO_STOP_INSTAGRAM: ${{ vars.STUDIO_STOP_INSTAGRAM }}
-          STUDIO_STOP_INSTAGRAM_REELS: ${{ vars.STUDIO_STOP_INSTAGRAM_REELS }}
-          STUDIO_STOP_INSTAGRAM_STORIES: ${{ vars.STUDIO_STOP_INSTAGRAM_STORIES }}
-          STUDIO_STOP_FACEBOOK: ${{ vars.STUDIO_STOP_FACEBOOK }}
-          STUDIO_STOP_FACEBOOK_REELS: ${{ vars.STUDIO_STOP_FACEBOOK_REELS }}
-          STUDIO_STOP_FACEBOOK_STORIES: ${{ vars.STUDIO_STOP_FACEBOOK_STORIES }}
-          STUDIO_AUTO_INSTAGRAM_REELS: ${{ vars.STUDIO_AUTO_INSTAGRAM_REELS }}
-          STUDIO_AUTO_INSTAGRAM_STORIES: ${{ vars.STUDIO_AUTO_INSTAGRAM_STORIES }}
-          STUDIO_AUTO_FACEBOOK_REELS: ${{ vars.STUDIO_AUTO_FACEBOOK_REELS }}
-          STUDIO_AUTO_FACEBOOK_STORIES: ${{ vars.STUDIO_AUTO_FACEBOOK_STORIES }}
-          STUDIO_PILOT_INSTAGRAM_REELS: ${{ vars.STUDIO_PILOT_INSTAGRAM_REELS }}
-          STUDIO_PILOT_INSTAGRAM_STORIES: ${{ vars.STUDIO_PILOT_INSTAGRAM_STORIES }}
-          STUDIO_PILOT_FACEBOOK_REELS: ${{ vars.STUDIO_PILOT_FACEBOOK_REELS }}
-          STUDIO_PILOT_FACEBOOK_STORIES: ${{ vars.STUDIO_PILOT_FACEBOOK_STORIES }}
-        run: python -m scripts.studio_cloud_tick --brand "$STUDIO_BRAND" --serve-minutes 330
-
-  relay:
-    needs: tick
-    if: always() && inputs.operation == 'tick'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
+    timeout-minutes: 3
     permissions:
       actions: write
     steps:
-      - name: Start the next serving run so delivery never depends on cron timing
+      - name: Start the delivery chain unless it is already running
         env:
           GH_TOKEN: ${{ github.token }}
           STOPPED: ${{ vars.STUDIO_STOP }}
         run: |
           if [ "$STOPPED" = "1" ]; then
-            echo "STUDIO_STOP=1: the serving chain ends here."
+            echo "STUDIO_STOP=1: delivery stays stopped."
             exit 0
           fi
-          gh workflow run daily_production_15g.yml -R "$GITHUB_REPOSITORY" --ref stage-15i-cinematic -f studio_operation=tick
-          echo "Next serving run requested at $(TZ=Europe/Istanbul date -Is)."
+          active=$(gh run list -R "$GITHUB_REPOSITORY" -w studio_delivery.yml -L 20 --json status \
+            -q '[.[]|select(.status!="completed")]|length')
+          if [ "$active" != "0" ]; then
+            echo "Delivery chain is running ($active active run(s)); nothing to start."
+            exit 0
+          fi
+          gh workflow run studio_delivery.yml -R "$GITHUB_REPOSITORY" --ref stage-15i-cinematic
+          echo "Delivery chain restarted at $(TZ=Europe/Istanbul date -Is)."
