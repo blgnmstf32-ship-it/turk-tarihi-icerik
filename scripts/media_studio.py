@@ -21,6 +21,9 @@ PREPARE_EARLY = timedelta(minutes=10).total_seconds()
 # free time of the same day instead of being lost. Moved slots keep this spacing from other posts
 # of the same brand and platform and must start before CATCH_UP_CUTOFF (Istanbul time).
 CATCH_UP_SPACING = 20 * 60
+# A Reel already uploaded to Meta may still be processing when its slot window closes (Facebook
+# took longer than 12 minutes twice on 5 Dec 2026). It may then still be published this much later.
+REEL_PROCESSING_GRACE = 45 * 60
 CATCH_UP_CUTOFF = (23, 30)
 MAX_ATTEMPTS = 3
 SCHEMA = """
@@ -210,6 +213,12 @@ def backoff(db, row, state, error, instant, attempts):
         save(db, row, state=state, next_try=instant + wait, reason="rate_limited")
 
 
+def window_end(row):
+    """Last moment a row may still go out (an uploaded Reel gets processing time)."""
+    reel = row["slot"].startswith("reel-")
+    return row["deadline"] + (REEL_PROCESSING_GRACE if reel and row["state"] == "preparing" else 0)
+
+
 def process(db, row, target, enabled, now, *, checker=check_media):
     instant = int(now().timestamp())
     item = json.loads(row["item"])
@@ -228,8 +237,10 @@ def process(db, row, target, enabled, now, *, checker=check_media):
                 save(db, row, state="held", reason="publish_result_unknown")
             return  # A request may already have reached Meta. Never submit it again blindly.
 
-    if instant > row["deadline"]:
-        save(db, row, state="expired", reason="slot_elapsed")
+    processing = state == "preparing" and item.get("kind") == "reel"
+    limit = window_end(row)
+    if instant > limit:
+        save(db, row, state="expired", reason="slot_elapsed" if not processing else "reel_processing_too_slow")
         return
     if not enabled or instant < row["due"] - PREPARE_EARLY:
         return
@@ -254,6 +265,7 @@ def process(db, row, target, enabled, now, *, checker=check_media):
             raise
         save(db, row, state="preparing", remote=json.dumps(remote), attempts=0, next_try=0)
         attempts = 0
+        limit = row["deadline"] + (REEL_PROCESSING_GRACE if item.get("kind") == "reel" else 0)
 
     ready = target.ready(item, remote)
     if ready == "needs_upload":
@@ -261,7 +273,7 @@ def process(db, row, target, enabled, now, *, checker=check_media):
         if uploads >= MAX_ATTEMPTS:
             save(db, row, state="held", reason="upload_retry_limit")
             return
-        if int(now().timestamp()) > row["deadline"]:
+        if int(now().timestamp()) > limit:
             save(db, row, state="expired", reason="slot_elapsed")
             return
         remote["upload_attempts"] = uploads + 1
@@ -270,7 +282,7 @@ def process(db, row, target, enabled, now, *, checker=check_media):
         return
     if not ready or int(now().timestamp()) < row["due"]:
         return
-    if int(now().timestamp()) > row["deadline"]:
+    if int(now().timestamp()) > limit:
         save(db, row, state="expired", reason="slot_elapsed")
         return
     save(db, row, state="publishing", attempts=attempts + 1, reason=None)
@@ -343,10 +355,10 @@ def dispatch(db, brand, platform, env, *, now=lambda: datetime.now(timezone.utc)
         return [{"rescheduled": m} for m in moved]
     state_due = {"publishing", "retry_publish"}
     for row in eligible:
-        if instant > row["deadline"] and row["state"] not in state_due:
+        if instant > window_end(row) and row["state"] not in state_due:
             save(db, row, state="expired", reason="slot_elapsed")
     candidates = [row for row in eligible if
-                  (row["state"] in state_due or instant <= row["deadline"] and consent(env, row)
+                  (row["state"] in state_due or instant <= window_end(row) and consent(env, row)
                    and (row["pilot"] or pilot_passed(db, row)))]
     if not candidates:
         return [{"rescheduled": m} for m in moved]
