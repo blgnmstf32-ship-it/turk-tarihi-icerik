@@ -128,6 +128,16 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(self.enqueue(), 0)  # re-ingest accepts the moved slot
         self.assertEqual(self.current("facebook")["state"], "scheduled")
 
+    def test_plainly_expired_never_started_slot_gets_a_second_chance(self):
+        self.enqueue()
+        self.db.execute("UPDATE delivery SET state='expired', reason='slot_elapsed'")
+        self.db.commit()
+        late = int(self.now.timestamp()) + 3600
+        moved = studio.reschedule_missed(self.db, "tarih", "instagram", late)
+        self.assertEqual(moved, [{"slot": "reel-1", "new_due": late + 120}])
+        self.assertEqual(self.current()["state"], "scheduled")
+        self.assertEqual(studio.reschedule_missed(self.db, "tarih", "instagram", late + 60), [])
+
     def test_moved_slots_keep_spacing_from_other_posts(self):
         self.db.execute("INSERT INTO delivery (brand,platform,day,slot,account,sha,due,deadline,item,pilot) "
                         "VALUES ('tarih','instagram',?,?,'220','a',?,?,'{}',0)",
