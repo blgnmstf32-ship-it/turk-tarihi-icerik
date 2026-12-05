@@ -1,0 +1,265 @@
+name: 16B studio edition repair
+# Re-render chosen Reels of an edition whose brand was not packaged, re-assemble it from the
+# original build's artifacts plus the new renders, and republish the release and Pages site.
+# A brand that was already packaged assembles to the same bytes, so its queue is unaffected.
+# studio_delivery.yml ingests the repaired edition at the start of its next run.
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Run id of the original prepare build (artifacts are kept 7 days)
+        required: true
+      day:
+        description: Edition date (YYYY-MM-DD)
+        required: true
+      topics:
+        description: JSON list of Reel topics to re-render
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: studio-worker-stage-production
+  queue: max
+jobs:
+  reels:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/stage-15i-cinematic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: ${{ fromJSON(inputs.topics) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-brief
+          path: output/edition-input
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+      - name: Prepare the pinned CPU renderer and speech model
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python -m pip install -r requirements.txt faster-whisper==1.2.1 ctranslate2==4.9.1 av==17.1.0 \
+            opencv-python-headless==4.13.0.92 scenedetect==0.6.7.1 scipy==1.17.0 psutil==7.2.2
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r requirements-scene-otio.txt
+          npm ci --ignore-scripts --no-audit
+          npx --no-install remotion browser ensure
+          model=output/whisper
+          mkdir -p "$model"
+          base=https://huggingface.co/Systran/faster-whisper-medium/resolve/08e178d48790749d25932bbc082711ddcfdfbc4f
+          for name in model.bin config.json tokenizer.json vocabulary.txt; do
+            curl -fsSL --retry 2 --connect-timeout 15 --max-time 210 "$base/$name" -o "$model/$name"
+          done
+          echo '9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae  output/whisper/model.bin' | sha256sum -c
+      - name: Render the Reel offline, then inspect the actual final MP4
+        env:
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          browser=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -n 1)
+          test -x "$browser"
+          sudo unshare --net -- bash -euc '
+            ip link set lo up
+            test -z "$(ip route show default)"
+            exec runuser -u "$1" -- env -i PATH="$2" HOME="$HOME" LANG=C.UTF-8 DO_NOT_TRACK=1 \
+              HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 GITHUB_RUN_ID="$3" \
+              "$4" -m scripts.studio_edition_render --topic "$5" --browser "$6" --model output/whisper \
+              --input output/edition-input --out output/reel
+          ' _ "$(id -un)" "$PATH" "$GITHUB_RUN_ID" "$(command -v python)" "$TOPIC" "$browser"
+      - name: Print the quality lab findings when the Reel did not pass
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("output/reel")
+          status = root / "STATUS.json"
+          if status.is_file() and json.loads(status.read_text()).get("passed"):
+              raise SystemExit(0)
+          lab = root / "VIDEO_QUALITY_LAB.json"
+          if not lab.is_file():
+              print("No VIDEO_QUALITY_LAB.json was written."); raise SystemExit(0)
+          qa = json.loads(lab.read_text()); actual = qa.get("actual", {})
+          print(json.dumps({
+              "issues": qa.get("issues"),
+              "bad_cuts": [c for c in actual.get("cut_details", []) if c.get("observed_frame") is None or c.get("error_frames", 0) > 6],
+              "unplanned_cuts": actual.get("unplanned_cuts"),
+              "subtitle": {k: actual.get(k) for k in ("subtitle_max_ms", "subtitle_measured", "caption_count", "mobile_measured")},
+              "repair": json.loads((root / "SCENE_REPAIR.json").read_text()) if (root / "SCENE_REPAIR.json").is_file() else None,
+          }, ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-edition-reel-${{ matrix.topic }}
+          path: |
+            output/reel/*.mp4
+            output/reel/*.json
+            output/reel/*.srt
+            output/reel/*.otio
+            output/reel/REMOTION.log
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: warn
+
+  assemble:
+    needs: reels
+    if: always() && needs.reels.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          command -v ffprobe || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-brief
+          path: output/brief
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+      # Reels of the original build first, then the re-rendered ones (a passing new render wins).
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: studio-edition-reel-*
+          path: output/reels/0-original
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: studio-edition-reel-*
+          path: output/reels/1-repaired
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-stories
+          path: output/stories
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+      - name: Build queue packages and content-addressed media
+        run: python -m scripts.studio_edition_assemble --brief output/brief --reels output/reels --stories output/stories --out output/assembled
+      - name: Keep the edition media durable as a GitHub Release
+        if: always() && hashFiles('output/assembled/ASSEMBLY.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ inputs.day }}
+        run: |
+          cd output/assembled
+          (cd site && zip -qr ../media.zip media)
+          tar -czf editions.tar.gz editions
+          tag="studio-edition-$DAY"
+          gh release delete "$tag" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Studio edition $DAY" --notes "Automated studio edition. Media are content-addressed by SHA-256." \
+            media.zip editions.tar.gz TOPICS.json ASSEMBLY.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-edition-assembled
+          path: |
+            output/assembled/editions/
+            output/assembled/ASSEMBLY.json
+            output/assembled/TOPICS.json
+          retention-days: 7
+
+  pages:
+    needs: assemble
+    if: always() && needs.assemble.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild the site from the pilot archive and the last three editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ inputs.day }}
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --connect-timeout 10 --max-time 180 --max-filesize 125000000 \
+            --output pilot.zip 'https://github.com/blgnmstf32-ship-it/turk-tarihi-icerik/releases/download/studio-media-16b-pilot-v1/16B_15N2_Media.zip'
+          echo 'b1c6ab15299696b4f32ce1de89a0e230a8041cbe4c56c57d9100357cf00cb24c  pilot.zip' | sha256sum --check
+          python3 -m zipfile -e pilot.zip site
+          touch site/.nojekyll
+          # Editions stay online for three days so queued slots keep a reachable URL until they publish.
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName -q '.[].tagName' | grep '^studio-edition-' | sort -r | head -n 3); do
+            rm -rf edition && mkdir edition
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p media.zip -D edition
+            python3 -m zipfile -e edition/media.zip edition/
+            mkdir -p site/media
+            for f in edition/media/*; do
+              [ -e "site/media/$(basename "$f")" ] || cp "$f" site/media/
+            done
+          done
+          gh release download "studio-edition-$DAY" -R "$GITHUB_REPOSITORY" -p media.zip -O new-media.zip
+          python3 -m zipfile -e new-media.zip new
+      # One artifact per attempt: "Re-run failed jobs" otherwise finds two "github-pages" artifacts.
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          name: github-pages-${{ github.run_attempt }}
+      - name: Deploy media and attribution pages
+        id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Wait before retrying a failed Pages deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+      - name: Retry the Pages deploy once (artifact metadata lookups fail transiently)
+        id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Verify every new object over HTTPS with its SHA-256
+        env:
+          PAGES_URL: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+        run: |
+          python3 -m pip install 'requests==2.34.2'
+          sleep 20
+          python3 - <<'PY'
+          import os, pathlib, time
+          from scripts.instagram_publish import check_media
+          base = os.environ["PAGES_URL"].rstrip("/") + "/media/"
+          files = sorted(pathlib.Path("new/media").iterdir())
+          for path in files:
+              kind = "reel" if path.suffix == ".mp4" else "story_image"
+              item = {"kind": kind, "url": base + path.name, "sha256": path.stem}
+              for attempt in range(6):
+                  try:
+                      check_media(item)
+                      break
+                  except (RuntimeError, ValueError):
+                      if attempt == 5:
+                          raise
+                      time.sleep(20)
+          print(f"https_objects_verified={len(files)}")
+          PY
