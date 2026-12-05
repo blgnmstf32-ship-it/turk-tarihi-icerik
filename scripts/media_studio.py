@@ -309,8 +309,10 @@ def verify(brand, platform, env):
 
 def reschedule_missed(db, brand, platform, instant):
     """Move never-started slots whose window passed to the next free time of their own day."""
-    missed = db.execute("SELECT * FROM delivery WHERE brand=? AND platform=? AND state='scheduled' "
-                        "AND remote IS NULL AND deadline<? ORDER BY due", (brand, platform, instant)).fetchall()
+    # Rows an older server expired the plain way ("slot_elapsed") get the same second chance.
+    missed = db.execute("SELECT * FROM delivery WHERE brand=? AND platform=? AND remote IS NULL AND deadline<? "
+                        "AND (state='scheduled' OR (state='expired' AND reason='slot_elapsed')) ORDER BY due",
+                        (brand, platform, instant)).fetchall()
     moved = []
     for row in missed:
         day = date.fromisoformat(row["day"])
@@ -325,7 +327,7 @@ def reschedule_missed(db, brand, platform, instant):
         if when > cutoff:
             save(db, row, state="expired", reason="slot_elapsed_no_time_left_today")
             continue
-        save(db, row, due=when, deadline=when + (row["deadline"] - row["due"]), next_try=0,
+        save(db, row, state="scheduled", due=when, deadline=when + (row["deadline"] - row["due"]), next_try=0,
              reason="rescheduled_after_missed_slot")
         moved.append({"slot": row["slot"], "new_due": when})
     return moved
