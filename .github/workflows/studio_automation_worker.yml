@@ -129,7 +129,7 @@ jobs:
           python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
             "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" \
             normalizer-tr==0.7.0
-      - name: Research the next edition and record four free narration takes
+      - name: Research the next edition and record the narration takes (two Reels and a spare per brand)
         if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -152,8 +152,11 @@ jobs:
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json
           brief = json.load(open("output/edition/BRIEFS.json"))
-          voiced = set(json.load(open("output/edition/voices/VOICED.json"))["brands"])
-          print("topics=" + json.dumps([r["topic_id"] for b, rows in brief["briefs"].items() if b in voiced for r in rows]))
+          state = json.load(open("output/edition/voices/VOICED.json"))
+          voiced, recorded = set(state["brands"]), set(state.get("recorded", []))
+          # Spare topics are rendered too (they replace a primary Reel that fails its checks).
+          print("topics=" + json.dumps([r["topic_id"] for b, rows in brief["briefs"].items() if b in voiced
+                                        for r in rows if r["topic_id"] in recorded]))
           PY
       - uses: actions/upload-artifact@v4
         if: always() && steps.guard.outputs.skip != 'true'
@@ -419,6 +422,53 @@ jobs:
                       time.sleep(20)
           print(f"https_objects_verified={len(files)}")
           PY
+
+  report:
+    # Daily owner report after the build: tomorrow's package and today's delivery, as a comment
+    # on the "studio-durum" issue (GitHub forwards it to the owner's phone and e-mail).
+    needs: [brief, reels, stories, assemble, pages]
+    if: always() && inputs.operation == 'prepare'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install 'requests==2.34.2'
+      - name: Collect the release report and the delivery queues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
+          DAY: ${{ needs.brief.outputs.day }}
+        run: |
+          mkdir -p queues
+          [ -n "$DAY" ] && gh release download "studio-edition-$DAY" -R "$GITHUB_REPOSITORY" -p ASSEMBLY.json -O ASSEMBLY.json || true
+          for brand in tarih bakim; do
+            GH_TOKEN="$QUEUE_TOKEN" gh api "repos/blgnmstf32-ship-it/media-studio-automation/contents/queue/delivery-$brand.sqlite3" \
+              -H "Accept: application/vnd.github.raw" > "queues/delivery-$brand.sqlite3" || rm -f "queues/delivery-$brand.sqlite3"
+          done
+      - name: Write the report
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          failed=$(python3 -c 'import json,os; n=json.loads(os.environ["NEEDS"]); print(",".join(k for k,v in n.items() if v["result"]=="failure" and k!="reels"))')
+          python -m scripts.studio_status_report --assembly ASSEMBLY.json --queues queues --failed-jobs "$failed" --out report.md
+      - name: Post it to the status issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One open "studio-durum" issue collects the reports; GitHub notifies the owner of each comment.
+          issue=$(gh issue list -R "$GITHUB_REPOSITORY" --label studio-durum --state open --json number -q '.[0].number')
+          if [ -z "$issue" ]; then
+            gh label create studio-durum -R "$GITHUB_REPOSITORY" --color 0e8a16 --force >/dev/null
+            url=$(gh issue create -R "$GITHUB_REPOSITORY" --label studio-durum --title "Stüdyo durum raporu" \
+              --body "Günlük rapor ve hata uyarıları bu konuya yorum olarak gelir.")
+            issue=${url##*/}
+          fi
+          gh issue comment "$issue" -R "$GITHUB_REPOSITORY" --body-file report.md
 
   # ---------------------------------------------------------------- delivery
   tick:

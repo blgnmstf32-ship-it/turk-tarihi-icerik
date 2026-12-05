@@ -115,7 +115,26 @@ jobs:
     timeout-minutes: 2
     permissions:
       actions: write
+      issues: write
     steps:
+      - name: Warn the owner when a serving run failed
+        if: needs.tick.result == 'failure'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '## ⚠️ Yayın koşusu hata verdi\n\nBir sonraki koşu otomatik başlatıldı. Ayrıntı: %s\n' "$RUN_URL" > report.md
+          # One open "studio-durum" issue collects the reports; GitHub notifies the owner of each comment.
+          issue=$(gh issue list -R "$GITHUB_REPOSITORY" --label studio-durum --state open --json number -q '.[0].number')
+          if [ -z "$issue" ]; then
+            gh label create studio-durum -R "$GITHUB_REPOSITORY" --color 0e8a16 --force >/dev/null
+            url=$(gh issue create -R "$GITHUB_REPOSITORY" --label studio-durum --title "Stüdyo durum raporu" \
+              --body "Günlük rapor ve hata uyarıları bu konuya yorum olarak gelir.")
+            issue=${url##*/}
+          fi
+          gh issue comment "$issue" -R "$GITHUB_REPOSITORY" --body-file report.md
+
       - name: Start the next serving run so delivery never depends on cron timing
         env:
           GH_TOKEN: ${{ github.token }}

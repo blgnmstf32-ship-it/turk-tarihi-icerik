@@ -45,22 +45,27 @@ class RenderSpecTests(unittest.TestCase):
 
 
 class AssembleTests(unittest.TestCase):
-    def build(self, root, *, score=92, passed=True):
+    def build(self, root, *, score=92, passed=True, spare=False, failing=()):
         brief = {"edition": DAY, "briefs": {
             "tarih": [brief_row("tarih", "ani-belgesel", "reel-1", ["Ani", "İpek Yolu", "Orta Çağ kentleri"]),
                       brief_row("tarih", "catalhoyuk-belgesel", "reel-2", ["Çatalhöyük", "Neolitik Anadolu"])]}}
+        topics = ["ani-belgesel", "catalhoyuk-belgesel"]
+        if spare:
+            brief["briefs"]["tarih"].append(brief_row("tarih", "nan-madol-belgesel", "spare",
+                                                      ["Nan Madol", "Pohnpei", "Mikronezya"]))
+            topics.append("nan-madol-belgesel")
         (root / "brief").mkdir()
         (root / "brief" / "BRIEFS.json").write_text(json.dumps(brief, ensure_ascii=False))
-        for topic in ("ani-belgesel", "catalhoyuk-belgesel"):
+        for topic in topics:
             folder = root / "reels" / topic
             folder.mkdir(parents=True)
             video = folder / "REVIEW_REQUIRED_REEL.mp4"
             video.write_bytes(b"mp4" + topic.encode())
             (folder / "STATUS.json").write_text(json.dumps({
-                "topic": topic, "voice": "Charon", "passed": passed, "seconds": 66.0,
+                "topic": topic, "voice": "Charon", "passed": passed and topic not in failing, "seconds": 66.0,
                 "video_sha256": digest(video), "editorial_score": score}))
         stories = []
-        for topic in ("ani-belgesel", "catalhoyuk-belgesel"):
+        for topic in topics:
             for index in (1, 2, 3, 5, 7):
                 folder = root / "stories" / "tarih"
                 folder.mkdir(parents=True, exist_ok=True)
@@ -109,6 +114,30 @@ class AssembleTests(unittest.TestCase):
                 self.assertEqual(json.loads((root / "out" / "TOPICS.json").read_text()), [])
 
 
+    def test_spare_reel_replaces_a_failed_primary_with_its_stories(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root, spare=True, failing={"ani-belgesel"})
+            report = self.run_assembly(root)
+            row = report["brands"]["tarih"]
+            self.assertTrue(row["packaged"], report)
+            self.assertEqual(row["reels"], {"reel-1": "nan-madol-belgesel", "reel-2": "catalhoyuk-belgesel"})
+            self.assertEqual(row["replaced"][0]["slot"], "reel-1")
+            data = json.loads((root / "out" / "editions" / "tarih" / "edition.json").read_text())
+            day, brand, items = edition(data, assemble.HOST)
+            self.assertEqual(items["story-01"]["topic_id"], "nan-madol-belgesel-story-01")
+            self.assertEqual(json.loads((root / "out" / "TOPICS.json").read_text()),
+                             ["catalhoyuk-belgesel", "nan-madol-belgesel"])
+
+    def test_unused_spare_stays_available(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root, spare=True)
+            report = self.run_assembly(root)
+            self.assertEqual(report["brands"]["tarih"]["replaced"], [])
+            self.assertEqual(json.loads((root / "out" / "TOPICS.json").read_text()),
+                             ["ani-belgesel", "catalhoyuk-belgesel"])
+
     def test_unvoiced_brand_is_reported_and_its_topics_stay_available(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -124,6 +153,44 @@ class AssembleTests(unittest.TestCase):
             self.assertEqual(report["brands"]["bakim"]["problems"][0]["reason"], "narration_not_recorded")
             spent = json.loads((root / "out" / "TOPICS.json").read_text())
             self.assertEqual(spent, ["ani-belgesel", "catalhoyuk-belgesel"])
+
+
+class SpareBriefTests(unittest.TestCase):
+    def test_only_a_recorded_spare_is_produced(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = [brief_row("tarih", "ani-belgesel", "reel-1", []),
+                    brief_row("tarih", "catalhoyuk-belgesel", "reel-2", []),
+                    brief_row("tarih", "nan-madol-belgesel", "spare", [])]
+            (root / "BRIEFS.json").write_text(json.dumps({"edition": DAY, "briefs": {"tarih": rows}}))
+            (root / "voices").mkdir()
+            voiced = {"brands": ["tarih"], "recorded": ["ani-belgesel", "catalhoyuk-belgesel"]}
+            (root / "voices" / "VOICED.json").write_text(json.dumps(voiced))
+            self.assertEqual(set(render.reviewed(root)), {"ani-belgesel", "catalhoyuk-belgesel"})
+            voiced["recorded"].append("nan-madol-belgesel")
+            (root / "voices" / "VOICED.json").write_text(json.dumps(voiced))
+            self.assertIn("nan-madol-belgesel", render.reviewed(root))
+
+
+class StatusReportTests(unittest.TestCase):
+    def test_report_flags_missing_package_and_held_posts(self):
+        from scripts import studio_status_report as status
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            db = studio.connection(root / "delivery-bakim.sqlite3")
+            for slot, state, reason in (("story-01", "published", None), ("story-02", "held", "upload_retry_limit"),
+                                        ("story-03", "scheduled", "rescheduled_after_missed_slot")):
+                db.execute("INSERT INTO delivery (brand,platform,day,slot,account,sha,due,deadline,item,pilot,state,reason) "
+                           "VALUES ('bakim','instagram',?,?,'1',?,0,0,'{}',0,?,?)", (DAY, slot, slot, state, reason))
+            db.commit()
+            db.close()
+            assembly = {"brands": {"tarih": {"packaged": True, "items": 12, "replaced": []},
+                                   "bakim": {"packaged": False, "problems": [{"reason": "quality_gate"}]}}}
+            text, alert = status.report(DAY, assembly, root, [])
+            self.assertTrue(alert)
+            self.assertIn("Bakım Instagram: 1/3 yayında, 1 sırada, 1 kaçan paylaşım ileri alındı", text)
+            self.assertIn("Bakım için yarın paylaşım yok", text)
+            self.assertIn("Tarih: kuyruk okunamadı", text)
 
 
 class ReceiptTests(unittest.TestCase):

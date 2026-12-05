@@ -11,7 +11,7 @@ from scripts import beauty_production, capacity_15b, content_strategy, daily_edi
 from scripts.daily_15n_access import known_free_key
 from scripts.instagram_publish import json_write
 from scripts.provider_budget import Budget
-from scripts.studio_schedule import FALLBACK_MODEL, FALLBACK_VOICES, ISTANBUL, PILOT_TOPICS, VOICES, slots
+from scripts.studio_schedule import FALLBACK_MODEL, FALLBACK_VOICES, ISTANBUL, PILOT_TOPICS, SPARE, VOICES, slots
 from scripts import yazgi_voice
 from scripts.voice_capacity_15g import take
 
@@ -44,12 +44,13 @@ def pick_rows(day, research, exclusions, previous):
     beauty.sort(key=lambda row: -len(terms & set(daily_editorial.normalized(row['title']).split())))
     briefs = {}
     for brand, rows in (('tarih', history), ('bakim', beauty)):
-        selected = [row for row in rows if row['id'] not in exclusions][:2]
-        if len(selected) != 2:
+        # Two Reels plus a spare that replaces a primary Reel failing its checks.
+        selected = [row for row in rows if row['id'] not in exclusions][:3]
+        if len(selected) < 2:
             raise ValueError(f'{brand}: two distinct source-backed candidates are required')
         briefs[brand] = []
         for index, row in enumerate(selected, 1):
-            slot = f'reel-{index}'
+            slot = f'reel-{index}' if index <= 2 else SPARE
             extra = {}
             if brand == 'bakim':
                 beauty_production.make_plan(row)  # Validates every beat against its approved source list.
@@ -65,7 +66,7 @@ def pick_rows(day, research, exclusions, previous):
             briefs[brand].append({'topic_id': row['id'], 'title': row['title'], 'voice': VOICES[brand],
                                   'sources': row['sources'], 'script': script, 'slot': slot, **extra,
                                   'planned': {platform: slots(day, brand, platform)[slot][0].isoformat()
-                                              for platform in ('instagram', 'facebook')}})
+                                              for platform in ('instagram', 'facebook')} if slot != SPARE else {}})
     return briefs
 
 
@@ -98,37 +99,39 @@ def narrate(brief, output, quota, *, retry_duration=True):
     report = {'edition': brief['edition'], 'free_project_confirmation':
               'owner_verified_and_runner_matched' if approved else 'unverified', 'takes': []}
     budget = Budget(quota)
-    for brand, reels in brief['briefs'].items():
-        for reel in reels:
-            key = reel['topic_id']
-            wav = output / f'{key}.wav'
-            cached = finished.get(key)
-            signature = sha256(reel['script'].encode()).hexdigest()
-            if cached and wav.is_file() and (cached['script_sha256'], cached['audio_sha256']) == (
-                    signature, capacity_15b.digest(wav)) and (cached['voice'] == VOICES[brand] or (
-                    cached.get('model') == FALLBACK_MODEL and cached['voice'] == FALLBACK_VOICES.get(brand))):
-                report['takes'].append({**cached, 'api_calls': 0, 'reused': True})
-            elif not approved:
-                report['takes'].append({'id': key, 'status': 'free_project_or_quota_unavailable', 'api_calls': 0})
-            else:
-                topic = {'id': key, 'brand': brand, 'beats': [{'text': line} for line in reel['script'].splitlines()]}
-                tempo = max(95, min(158, round(len(reel['script'].split()) * 60 / 68)))
-                measured = take(topic, budget, output, target_seconds=68, tempo_wpm=tempo)
+    # Every primary narration is recorded before any spare, so spares never take a primary's quota.
+    queue = sorted(((brand, reel) for brand, reels in brief['briefs'].items() for reel in reels),
+                   key=lambda pair: pair[1].get('slot') == SPARE)
+    for brand, reel in queue:
+        key = reel['topic_id']
+        wav = output / f'{key}.wav'
+        cached = finished.get(key)
+        signature = sha256(reel['script'].encode()).hexdigest()
+        if cached and wav.is_file() and (cached['script_sha256'], cached['audio_sha256']) == (
+                signature, capacity_15b.digest(wav)) and (cached['voice'] == VOICES[brand] or (
+                cached.get('model') == FALLBACK_MODEL and cached['voice'] == FALLBACK_VOICES.get(brand))):
+            report['takes'].append({**cached, 'api_calls': 0, 'reused': True})
+        elif not approved:
+            report['takes'].append({'id': key, 'status': 'free_project_or_quota_unavailable', 'api_calls': 0})
+        else:
+            topic = {'id': key, 'brand': brand, 'beats': [{'text': line} for line in reel['script'].splitlines()]}
+            tempo = max(95, min(158, round(len(reel['script'].split()) * 60 / 68)))
+            measured = take(topic, budget, output, target_seconds=68, tempo_wpm=tempo)
+            report['takes'].append(measured)
+            if retry_duration and 'rejected_seconds' in measured:
+                revised = max(95, min(158, round(tempo * measured['rejected_seconds'] / 68)))
+                measured = take(topic, budget, output, target_seconds=68, tempo_wpm=revised)
                 report['takes'].append(measured)
-                if retry_duration and 'rejected_seconds' in measured:
-                    revised = max(95, min(158, round(tempo * measured['rejected_seconds'] / 68)))
-                    measured = take(topic, budget, output, target_seconds=68, tempo_wpm=revised)
-                    report['takes'].append(measured)
-                if measured['status'] in {'provider_quota', 'local_quota'} or measured['http_status'] in {401, 403}:
-                    approved = False
-            if (brand in FALLBACK_VOICES and not any(row['id'] == key and row['status'] == 'recorded'
-                                                      for row in report['takes'])):
-                # Owner-approved backup narrator: only when Charon could not be recorded for this Reel.
-                if yazgi_voice.available():
-                    report['takes'].append(yazgi_voice.record(key, brand, reel['script'], output))
-                else:
-                    report['takes'].append({'id': key, 'status': 'fallback_unavailable', 'api_calls': 0})
-            json_write(path, report)
+            if measured['status'] in {'provider_quota', 'local_quota'} or measured['http_status'] in {401, 403}:
+                approved = False
+        if (brand in FALLBACK_VOICES and not any(row['id'] == key and row['status'] == 'recorded'
+                                                  for row in report['takes'])):
+            # Owner-approved backup narrator: only when Charon could not be recorded for this Reel.
+            if yazgi_voice.available():
+                report['takes'].append(yazgi_voice.record(key, brand, reel['script'], output))
+            else:
+                report['takes'].append({'id': key, 'status': 'fallback_unavailable', 'api_calls': 0})
+        json_write(path, report)
     return report
 
 
@@ -182,10 +185,12 @@ if __name__ == '__main__':
         print(json.dumps({'verified_free_project': voices['free_project_confirmation'], 'takes': voices['takes']},
                          ensure_ascii=False))
         recorded = {row['id'] for row in voices['takes'] if row['status'] == 'recorded'}
+        # Two recorded narrations (a spare may stand in for a primary) are enough for a brand's day.
         voiced = sorted(brand for brand, rows in result['briefs'].items()
-                        if all(row['topic_id'] in recorded for row in rows))
+                        if sum(row['topic_id'] in recorded for row in rows) >= 2)
         json_write(args.out / 'voices' / 'VOICED.json', {'edition': result['edition'], 'brands': voiced,
-                                              'missing': sorted(set(result['briefs']) - set(voiced))})
+                                              'missing': sorted(set(result['briefs']) - set(voiced)),
+                                              'recorded': sorted(recorded)})
         print(json.dumps({'voiced_brands': voiced}, ensure_ascii=False))
         # One brand with both narrations is enough to produce that brand's day; the other is reported.
         if not voiced:

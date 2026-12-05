@@ -196,3 +196,9 @@ Teslim `studio_delivery.yml` adlı üst düzey iş akışında çalışır, çü
 Pilot kapısı: [config/studio_live_receipts.json](config/studio_live_receipts.json) içinde Actions'ta doğrulanmış gerçek yayınlar kayıtlıdır. Bir hat (marka, platform, Reels/Hikâye) burada veya kuyrukta yayımlanmış pilot kaydı varsa `STUDIO_AUTO_*` ile açılabilir. Şu an iki markada Instagram Reels ve Tarih Facebook Reels için gerçek yayın kaydı yoktur.
 
 İlk kurulum: `initialize` bir kez çalıştırılır (iki marka kuyruğu oluşur).
+
+### Otonom telafi ve bildirim (5 Aralık 2026)
+
+- **Yedek konu:** Her marka için iki Reel konusuna ek bir yedek konu seçilir ve seslendirilir (önce dört ana kayıt, sonra yedekler; tarih yedeği Gemini kotası biterse yazgı male-04 ile kaydedilir). Bir ana Reel kalite kontrolünden geçemezse montaj aynı gün yedek Reel'i ve onun beş Story kartını o yuvaya koyar. Kullanılmayan yedek konu sonraki günlere kalır.
+- **Kaçan paylaşım:** Hiç başlamamış ve penceresi geçmiş yuva kaybolmaz; aynı marka ve platformdaki diğer paylaşımlardan en az 20 dakika uzakta, aynı günün 23:30'una kadar ilk boş zamana taşınır (`rescheduled_after_missed_slot`). 23:30'dan sonra `slot_elapsed_no_time_left_today` ile düşer.
+- **Rapor ve uyarı:** Her günlük üretimden sonra `report` işi yarının paketini ve bugünün yayın durumunu açık `studio-durum` konusuna yorum olarak yazar; GitHub bunu sahibine bildirir. Bir yayın koşusu hata verirse `studio_delivery.yml` aynı konuya uyarı yazar ve zinciri yeniden başlatır.
