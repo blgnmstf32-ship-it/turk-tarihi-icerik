@@ -106,6 +106,7 @@ jobs:
           mkdir -p output/used
           for tag in $(gh release list -R "$GITHUB_REPOSITORY" -L 200 --json tagName -q '.[].tagName' | grep '^studio-edition-' || true); do
             gh release download "$tag" -R "$GITHUB_REPOSITORY" -p TOPICS.json -O "output/used/$tag.json" || true
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p ASSEMBLY.json -O "output/used/$tag.assembly" || true
           done
           python3 - <<'PY'
           import json, pathlib
@@ -113,6 +114,14 @@ jobs:
           # Topics published outside a daily edition (one-off pilots) are spent too.
           used = sorted(used | set(json.loads(pathlib.Path("data/used_outside_editions.json").read_text())))
           pathlib.Path("output/exclude.json").write_text(json.dumps(used))
+          failed = set()
+          for f in pathlib.Path("output/used").glob("*.assembly"):
+              for b in json.loads(f.read_text())["brands"].values():
+                  failed.update(b.get("failed_reels", []))
+                  failed.update(p["topic"] for p in b.get("problems", []) if p.get("topic"))
+          failed = sorted(failed - set(used))
+          pathlib.Path("output/failed.json").write_text(json.dumps(failed))
+          print(json.dumps({"previously_failed_topics": failed}, ensure_ascii=False))
           print(json.dumps({"previously_used_topics": used}, ensure_ascii=False))
           PY
       - uses: actions/cache/restore@v4
@@ -139,7 +148,7 @@ jobs:
           DAY: ${{ steps.day.outputs.day }}
         run: |
           python -m scripts.studio_next_brief --date "$DAY" --out output/edition \
-            --voice-quota .cache/gemini-quota.sqlite3 --exclude output/exclude.json
+            --voice-quota .cache/gemini-quota.sqlite3 --exclude output/exclude.json --deprioritize output/failed.json
       - uses: actions/cache/save@v4
         if: always() && steps.guard.outputs.skip != 'true' && hashFiles('.cache/gemini-quota.sqlite3') != ''
         with:
