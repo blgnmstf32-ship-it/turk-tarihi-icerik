@@ -208,6 +208,25 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(self.current("facebook")["state"], "held")
 
 
+    def test_uploaded_reel_still_processing_gets_extra_time_after_its_window(self):
+        self.enqueue()
+        self.target.ready.return_value = False
+        studio.process(self.db, self.current("facebook"), self.target, True, lambda: local_time(DAY, "12:40"),
+                       checker=Mock())
+        self.assertEqual(self.current("facebook")["state"], "preparing")
+        late = local_time(DAY, "13:20")  # past the 12-minute window, inside the processing grace
+        self.assertTrue(self.current("facebook")["deadline"] < late.timestamp())
+        self.target.ready.return_value = True
+        studio.process(self.db, self.current("facebook"), self.target, True, lambda: late, checker=Mock())
+        self.target.publish.assert_called_once()
+        row = self.current("facebook")
+        studio.save(self.db, row, state="preparing")
+        too_late = local_time(DAY, "14:30")
+        studio.process(self.db, self.current("facebook"), self.target, True, lambda: too_late, checker=Mock())
+        self.assertEqual((self.current("facebook")["state"], self.current("facebook")["reason"]),
+                         ("expired", "reel_processing_too_slow"))
+
+
 class FacebookTests(unittest.TestCase):
     def setUp(self):
         self.session = Mock()
