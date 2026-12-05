@@ -24,7 +24,7 @@ import subprocess
 
 from PIL import Image
 
-from scripts.studio_schedule import NARRATORS, QUALITY, TOPIC, VOICES, _caption, slots
+from scripts.studio_schedule import NARRATORS, QUALITY, SPARE, TOPIC, VOICES, _caption, slots
 
 HOST = "blgnmstf32-ship-it.github.io"
 BASE = f"https://{HOST}/turk-tarihi-icerik/media/"
@@ -177,49 +177,62 @@ def assemble(brief_dir, reel_root, story_root, out):
         problems, items, story_slots = [], [], [s for s in slots(day, brand, "instagram") if s.startswith("story-")]
         brand_dir = out / "editions" / brand
         quality_dir = brand_dir / "quality"
-        topic_ok = {}
+        topic_ok, passed, failures = {}, {}, {}
         for row in sorted(rows, key=lambda r: r["slot"]):
             topic = row["topic_id"]
             status, video = reels.get(topic, (None, None))
             if not status or not video:
-                problems.append({"topic": topic, "reason": "reel_missing_or_failed_quality_gate",
-                                 "status": (status or {}).get("passed")})
-                topic_ok[topic] = False
+                failures[topic] = {"topic": topic, "reason": "reel_missing_or_failed_quality_gate",
+                                   "status": (status or {}).get("passed")}
                 continue
             digest = sha256(video)
             resolution, fps, seconds = probe(video)
             if digest != status.get("video_sha256") or status.get("voice") not in NARRATORS[brand]:
-                problems.append({"topic": topic, "reason": "reel_receipt_mismatch"})
-                topic_ok[topic] = False
+                failures[topic] = {"topic": topic, "reason": "reel_receipt_mismatch"}
                 continue
             try:
                 copy = captions(brand, row)
-                caption_ok = True
             except ValueError as exc:
-                problems.append({"topic": topic, "reason": "caption_policy", "detail": str(exc)})
-                topic_ok[topic] = False
+                failures[topic] = {"topic": topic, "reason": "caption_policy", "detail": str(exc)}
                 continue
-            quality = reel_quality(row, status, caption_ok)
+            quality = reel_quality(row, status, True)
             failed = [key for key in QUALITY if quality[key] is not True]
             if failed or quality["curiosity"] < CURIOSITY_MIN:
-                problems.append({"topic": topic, "reason": "quality_gate", "failed": failed,
-                                 "curiosity": quality["curiosity"]})
-                topic_ok[topic] = False
+                failures[topic] = {"topic": topic, "reason": "quality_gate", "failed": failed,
+                                   "curiosity": quality["curiosity"]}
                 continue
             if resolution != [1080, 1920] or fps != "30/1" or not 60 <= seconds <= 75:
-                problems.append({"topic": topic, "reason": "format", "resolution": resolution, "fps": fps,
-                                 "seconds": seconds})
-                topic_ok[topic] = False
+                failures[topic] = {"topic": topic, "reason": "format", "resolution": resolution, "fps": fps,
+                                   "seconds": seconds}
                 continue
+            passed[topic] = (row, video, digest, copy, quality, status, resolution, seconds)
+        # A spare topic takes the place of a primary Reel that failed, so one bad render does not
+        # cost the brand its day.
+        primaries = sorted((row for row in rows if row["slot"] != SPARE), key=lambda r: r["slot"])
+        spares = [row for row in rows if row["slot"] == SPARE and row["topic_id"] in passed]
+        chosen, replaced = [], []
+        for row in primaries:
+            if row["topic_id"] in passed:
+                chosen.append((row["slot"], row["topic_id"]))
+            elif spares:
+                spare = spares.pop(0)
+                chosen.append((row["slot"], spare["topic_id"]))
+                replaced.append({"slot": row["slot"], "failed": failures.get(row["topic_id"]),
+                                 "replacement": spare["topic_id"]})
+            else:
+                problems.append(failures.get(row["topic_id"]) or {"topic": row["topic_id"],
+                                                                  "reason": "reel_missing_or_failed_quality_gate"})
+        for slot, topic in chosen:
+            row, video, digest, copy, quality, status, resolution, seconds = passed[topic]
             shutil.copyfile(video, media_dir / f"{digest}.mp4")
             topic_ok[topic] = True
-            items.append({"slot": row["slot"], "kind": "reel", "sha256": digest, "url": BASE + f"{digest}.mp4",
+            items.append({"slot": slot, "kind": "reel", "sha256": digest, "url": BASE + f"{digest}.mp4",
                           "title": row["title"][:160], "topic_id": topic, "ai_generated": True,
                           "captions": copy, "voice": status["voice"], "resolution": resolution, "fps": 30,
                           "duration_seconds": round(seconds, 2),
                           "quality": receipt(quality_dir, brand, topic, digest, quality)})
-        ordered = [row["topic_id"] for row in sorted(rows, key=lambda r: r["slot"])]
-        brand_stories = [s for s in stories if s.get("brand") == brand]
+        ordered = [topic for _, topic in chosen]
+        brand_stories = [s for s in stories if s.get("brand") == brand and s.get("topic_id") in ordered]
         brand_stories.sort(key=lambda s: (ordered.index(s["topic_id"]) if s.get("topic_id") in ordered else 99, s["id"]))
         if len(brand_stories) != len(story_slots):
             problems.append({"reason": "story_count", "found": len(brand_stories), "expected": len(story_slots)})
@@ -244,14 +257,16 @@ def assemble(brief_dir, reel_root, story_root, out):
                           "quality": receipt(quality_dir, brand, story["id"], digest, quality)})
         expected = set(slots(day, brand, "instagram"))
         if problems or {item["slot"] for item in items} != expected:
-            report["brands"][brand] = {"packaged": False, "problems": problems,
+            report["brands"][brand] = {"packaged": False, "problems": problems, "replaced": replaced,
                                        "ready_slots": sorted(item["slot"] for item in items)}
             continue
         write(brand_dir / "edition.json", {"brand": brand, "day": day_text, "items": items})
-        report["brands"][brand] = {"packaged": True, "items": len(items)}
+        report["brands"][brand] = {"packaged": True, "items": len(items), "replaced": replaced,
+                                   "reels": dict(chosen)}
     # Only topics of a packaged brand are spent; failed or unvoiced brands keep their topics for later.
-    write(out / "TOPICS.json", sorted(row["topic_id"] for brand, rows in briefs.items()
-                                      if report["brands"].get(brand, {}).get("packaged") for row in rows))
+    # An unused spare stays available too.
+    write(out / "TOPICS.json", sorted(topic for row in report["brands"].values() if row.get("packaged")
+                                      for topic in row["reels"].values()))
     write(out / "ASSEMBLY.json", report)
     return report
 

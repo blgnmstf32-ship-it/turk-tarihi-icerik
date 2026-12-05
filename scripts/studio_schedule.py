@@ -57,6 +57,10 @@ def local_time(day, hhmm):
     return datetime.combine(day, time.fromisoformat(hhmm), ISTANBUL)
 
 
+# Brief slot of the extra, fully produced Reel that replaces a primary Reel failing its checks.
+SPARE = "spare"
+
+
 def slots(day, brand, platform):
     delay = timedelta(minutes=15 if platform == "facebook" else 0)
     result = {}

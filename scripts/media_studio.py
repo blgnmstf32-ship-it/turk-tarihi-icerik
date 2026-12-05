@@ -13,10 +13,15 @@ import sys
 from scripts.facebook_publish import FacebookPage, IG_SCOPES, MetaRequestError, inspect_token, meta_id, send
 from scripts.instagram_brand import profiles
 from scripts.instagram_publish import BRANDS, MetaClient, check_media, numeric_id
-from scripts.studio_schedule import GRACE, PLATFORMS, edition, plan, slots
+from scripts.studio_schedule import GRACE, ISTANBUL, PLATFORMS, edition, plan, slots
 from scripts.studio_insights import capture, observations
 
 PREPARE_EARLY = timedelta(minutes=10).total_seconds()
+# A slot that was never started (no Meta container) and missed its window is moved to the next
+# free time of the same day instead of being lost. Moved slots keep this spacing from other posts
+# of the same brand and platform and must start before CATCH_UP_CUTOFF (Istanbul time).
+CATCH_UP_SPACING = 20 * 60
+CATCH_UP_CUTOFF = (23, 30)
 MAX_ATTEMPTS = 3
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS delivery (
@@ -156,7 +161,8 @@ def enqueue(db, data, host, accounts, *, evidence_dir, pilot=False):
                     current = db.execute("SELECT brand,platform,day,slot,account,sha,due,deadline,item,pilot "
                                          "FROM delivery WHERE brand=? AND platform=? AND day=? AND slot=?",
                                          values[:4]).fetchone()
-                    if tuple(current) != values:
+                    # due/deadline may differ when a missed slot was moved later the same day.
+                    if tuple(current)[:6] + tuple(current)[8:] != values[:6] + values[8:]:
                         raise ValueError("The slot is already bound to another delivery")
                 created += count
     if created and db.checkpoint is not None:
@@ -301,13 +307,38 @@ def verify(brand, platform, env):
     return {"brand": brand, "platform": platform, **result}
 
 
+def reschedule_missed(db, brand, platform, instant):
+    """Move never-started slots whose window passed to the next free time of their own day."""
+    missed = db.execute("SELECT * FROM delivery WHERE brand=? AND platform=? AND state='scheduled' "
+                        "AND remote IS NULL AND deadline<? ORDER BY due", (brand, platform, instant)).fetchall()
+    moved = []
+    for row in missed:
+        day = date.fromisoformat(row["day"])
+        cutoff = int(datetime(day.year, day.month, day.day, *CATCH_UP_CUTOFF,
+                              tzinfo=ISTANBUL).timestamp())
+        busy = [r["due"] for r in db.execute(
+            "SELECT due FROM delivery WHERE brand=? AND platform=? AND state IN (?,?,?,?,?) "
+            "AND NOT (day=? AND slot=?)", (brand, platform, *ACTIVE, row["day"], row["slot"]))]
+        when = instant + 120
+        while any(abs(when - other) < CATCH_UP_SPACING for other in busy):
+            when = min(other for other in busy if abs(when - other) < CATCH_UP_SPACING) + CATCH_UP_SPACING
+        if when > cutoff:
+            save(db, row, state="expired", reason="slot_elapsed_no_time_left_today")
+            continue
+        save(db, row, due=when, deadline=when + (row["deadline"] - row["due"]), next_try=0,
+             reason="rescheduled_after_missed_slot")
+        moved.append({"slot": row["slot"], "new_due": when})
+    return moved
+
+
 def dispatch(db, brand, platform, env, *, now=lambda: datetime.now(timezone.utc)):
     instant = int(now().timestamp())
+    moved = reschedule_missed(db, brand, platform, instant)
     eligible = db.execute("SELECT * FROM delivery WHERE brand=? AND platform=? AND "
                           "state IN (?,?,?,?,?) AND due<=? AND next_try<=? ORDER BY due",
                           (brand, platform, *ACTIVE, instant + PREPARE_EARLY, instant)).fetchall()
     if not eligible:
-        return []
+        return [{"rescheduled": m} for m in moved]
     state_due = {"publishing", "retry_publish"}
     for row in eligible:
         if instant > row["deadline"] and row["state"] not in state_due:
@@ -316,13 +347,13 @@ def dispatch(db, brand, platform, env, *, now=lambda: datetime.now(timezone.utc)
                   (row["state"] in state_due or instant <= row["deadline"] and consent(env, row)
                    and (row["pilot"] or pilot_passed(db, row)))]
     if not candidates:
-        return []
+        return [{"rescheduled": m} for m in moved]
     target = target_for(brand, platform, env)
     checked = target.verify()
     account = checked.get("account_id") if platform == "instagram" else checked["page_id"]
     if any(row["account"] != account for row in candidates):
         raise PermissionError("Queued destination does not match the live account")
-    reports = []
+    reports = [{"rescheduled": m} for m in moved]
     remaining = checked.get("available_api_posts") or 0
     for row in candidates:
         story = row["slot"].startswith("story-")

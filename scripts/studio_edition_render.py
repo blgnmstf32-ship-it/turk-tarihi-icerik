@@ -8,6 +8,7 @@ from PIL import Image
 
 from scripts import beauty_studio, capacity_15b as batch, render_capacity_15g as reel
 from scripts.skill_registry import registry_view
+from scripts.studio_schedule import SPARE
 
 
 # Ten original visual beats per approved voice take. Story cards use five concise facts from each take.
@@ -87,8 +88,10 @@ def reviewed(input_dir):
     brief = read(path if path.is_file() else input_dir / "BRIEFS.json")
     voiced_path = input_dir / "voices" / "VOICED.json"
     voiced = set(read(voiced_path)["brands"]) if voiced_path.is_file() else set(brief["briefs"])
+    recorded = set(read(voiced_path).get("recorded", [])) if voiced_path.is_file() else None
+    # A spare topic is produced only when its narration was recorded.
     rows = {row["topic_id"]: (brand, row) for brand, items in brief["briefs"].items() if brand in voiced
-            for row in items}
+            for row in items if row.get("slot") != SPARE or recorded is None or row["topic_id"] in recorded}
     if brief["edition"] == "2026-12-03" and (rows.keys() != TOPICS.keys()
             or any(brand != TOPICS[key]["brand"] for key, (brand, _) in rows.items())):
         raise ValueError("The commissioning edition changed")
@@ -123,9 +126,12 @@ def render_stories(input_dir, out):
                 image.convert("RGB").save(path.with_suffix(".jpg"), quality=92, optimize=True)
             receipts.append({**item, **report, "file": f"{brand}/{path.name}", "production": "rendered",
                              "jpeg_sha256": batch.digest(path.with_suffix(".jpg"))})
-    target = {brand: batch.STORY_TARGET[brand] for brand in counts}
-    if not counts or counts != target or len({row["sha256"] for row in receipts}) != sum(target.values()):
-        raise ValueError("Each produced brand must have 10 distinct story cards")
+    # Five cards per Reel topic: ten for the two primaries, five more when a spare topic was voiced.
+    per_topic = Counter(brand for brand, _ in rows.values())
+    target = {brand: batch.STORY_TARGET[brand] // 2 * per_topic[brand] for brand in counts}
+    if (not counts or counts != target or any(per_topic[b] < 2 for b in counts)
+            or len({row["sha256"] for row in receipts}) != sum(target.values())):
+        raise ValueError("Each produced brand must have five distinct story cards per Reel topic")
     batch.write(out / "STORIES.json", {"completed": dict(counts), "stories": receipts, "published": False})
     print(json.dumps({"stories": dict(counts), "distinct": len(receipts)}, ensure_ascii=False), flush=True)
 
