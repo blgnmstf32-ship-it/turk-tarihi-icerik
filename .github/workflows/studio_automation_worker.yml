@@ -109,7 +109,9 @@ jobs:
           done
           python3 - <<'PY'
           import json, pathlib
-          used = sorted({t for p in pathlib.Path("output/used").glob("*.json") for t in json.loads(p.read_text())})
+          used = {t for p in pathlib.Path("output/used").glob("*.json") for t in json.loads(p.read_text())}
+          # Topics published outside a daily edition (one-off pilots) are spent too.
+          used = sorted(used | set(json.loads(pathlib.Path("data/used_outside_editions.json").read_text())))
           pathlib.Path("output/exclude.json").write_text(json.dumps(used))
           print(json.dumps({"previously_used_topics": used}, ensure_ascii=False))
           PY

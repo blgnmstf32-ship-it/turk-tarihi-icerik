@@ -1,0 +1,51 @@
+name: 16B history Facebook Reel live pilot (owner-approved, one time)
+# Owner approved on 5 Dec 2026: publish the quality-passed "Pig War 1859" Reel (built in run
+# 47296239518) on the history Facebook Page now, read it back, and print the receipt.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: studio-history-fb-reel-pilot
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/stage-15i-cinematic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: instagram-tarih
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-reel-pig-war-1859
+          path: reel
+          run-id: 47296239518
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-edition-brief
+          path: brief
+          run-id: 47296239518
+          github-token: ${{ github.token }}
+      - name: Publish once and read it back
+        env:
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+          STUDIO_STOP: ${{ vars.STUDIO_STOP }}
+          STUDIO_STOP_FACEBOOK: ${{ vars.STUDIO_STOP_FACEBOOK }}
+          STUDIO_STOP_FACEBOOK_REELS: ${{ vars.STUDIO_STOP_FACEBOOK_REELS }}
+        run: |
+          dir=$(dirname "$(find reel -name STATUS.json | head -1)")
+          python -m scripts.studio_history_fb_reel_pilot --reel "$dir" --brief brief/BRIEFS.json --topic pig-war-1859
