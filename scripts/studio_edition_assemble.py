@@ -258,10 +258,12 @@ def assemble(brief_dir, reel_root, story_root, out):
         expected = set(slots(day, brand, "instagram"))
         if problems or {item["slot"] for item in items} != expected:
             report["brands"][brand] = {"packaged": False, "problems": problems, "replaced": replaced,
+                                       "failed_reels": sorted(failures),
                                        "ready_slots": sorted(item["slot"] for item in items)}
             continue
         write(brand_dir / "edition.json", {"brand": brand, "day": day_text, "items": items})
         report["brands"][brand] = {"packaged": True, "items": len(items), "replaced": replaced,
+                                   "failed_reels": sorted(failures),
                                    "reels": dict(chosen)}
     # Only topics of a packaged brand are spent; failed or unvoiced brands keep their topics for later.
     # An unused spare stays available too.

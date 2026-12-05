@@ -34,14 +34,16 @@ def excluded_topics(ledger, extra=()):
     return ids
 
 
-def pick_rows(day, research, exclusions, previous):
+def pick_rows(day, research, exclusions, previous, failed=()):
     history = [row for row in read(ROOT / 'data/topics.json') if row.get('narration') and row.get('sources')]
     score = content_strategy.score_ideas(research, previous)
     ranking = {row['id']: i for i, row in enumerate(score)}
-    history.sort(key=lambda row: ranking.get(row['id'], len(ranking)))
+    # Topics whose Reel already failed its checks in an earlier edition go to the back of the line.
+    history.sort(key=lambda row: (row['id'] in failed, ranking.get(row['id'], len(ranking))))
     beauty = [beauty_production.load_topic(key) for key in read(beauty_production.CATALOG)['topics']]
     terms = set(daily_editorial.normalized(' '.join(row['title'] for row in research['trends'])).split())
-    beauty.sort(key=lambda row: -len(terms & set(daily_editorial.normalized(row['title']).split())))
+    beauty.sort(key=lambda row: (row['id'] in failed,
+                                 -len(terms & set(daily_editorial.normalized(row['title']).split()))))
     briefs = {}
     for brand, rows in (('tarih', history), ('bakim', beauty)):
         # Two Reels plus a spare that replaces a primary Reel failing its checks.
@@ -70,7 +72,7 @@ def pick_rows(day, research, exclusions, previous):
     return briefs
 
 
-def prepare(day, output, ledger, exclude=()):
+def prepare(day, output, ledger, exclude=(), failed=()):
     output.mkdir(parents=True, exist_ok=True)
     path = output / 'BRIEFS.json'
     if path.exists():
@@ -80,7 +82,7 @@ def prepare(day, output, ledger, exclude=()):
         return prior
     research = editorial_research.collect_public_research(read(ROOT / 'config/research_sources.json'))
     previous = content_strategy.load_learning(ROOT / 'data/performance.jsonl')
-    briefs = pick_rows(day, research, excluded_topics(ledger, exclude), previous)
+    briefs = pick_rows(day, research, excluded_topics(ledger, exclude), previous, set(failed))
     json_write(output / 'RESEARCH.json', research)
     receipt = {'edition': day.isoformat(), 'prepared_at': datetime.now(ISTANBUL).isoformat(), 'briefs': briefs,
                'research_counts': research['evidence_counts'], 'research_failures': len(research['errors']),
@@ -170,9 +172,11 @@ if __name__ == '__main__':
     parser.add_argument('--voice-quota', type=Path, help='Opt into the verified free narrator project and use this persistent quota ledger')
     parser.add_argument('--recover-short-takes', action='store_true')
     parser.add_argument('--exclude', type=Path, help='JSON list of topic IDs already used by earlier editions')
+    parser.add_argument('--deprioritize', type=Path, help='JSON list of topic IDs whose Reel failed in an earlier edition')
     args = parser.parse_args()
     exclude = read(args.exclude) if args.exclude and args.exclude.is_file() else []
-    result = prepare(args.date, args.out, args.ledger, exclude)
+    failed = read(args.deprioritize) if args.deprioritize and args.deprioritize.is_file() else []
+    result = prepare(args.date, args.out, args.ledger, exclude, failed)
     if args.recover_short_takes:
         if not args.voice_quota or not args.voice_quota.is_file():
             parser.error('Recovery requires the original persistent voice quota ledger')

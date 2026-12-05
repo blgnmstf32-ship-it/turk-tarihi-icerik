@@ -134,8 +134,15 @@ def pixel_samples(path, plan, cues, *, caption_measure=_caption_pixels):
         for cue in cues:
             start = round(cue["start"] * fps)
             end = min(duration, round(cue["end"] * fps))
-            at = (start + end) // 2
-            measured = caption_measure(frame_at(at), plan["brand"], cv2)
+            # A very short caption can still be animating in at its midpoint; try later frames of the
+            # same caption before calling it unmeasurable.
+            middle = (start + end) // 2
+            candidates = [middle, max(start, end - 1), start + 3 * (end - start) // 4, min(end - 1, start + 1)]
+            measured = None
+            for at in dict.fromkeys(f for f in candidates if start <= f < max(end, start + 1)):
+                measured = caption_measure(frame_at(at), plan["brand"], cv2)
+                if measured:
+                    break
             mobile.append({"frame": at, "cue_frames": [start, end], "sampled_phone_pixels": measured})
     finally:
         capture.release()
