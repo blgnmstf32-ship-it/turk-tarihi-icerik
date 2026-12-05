@@ -202,7 +202,9 @@ class ReceiptTests(unittest.TestCase):
         self.assertTrue(studio.pilot_passed(db, self.row("facebook", "reel-1")))
         self.assertTrue(studio.pilot_passed(db, self.row("instagram", "story-03")))
         self.assertTrue(studio.pilot_passed(db, {**self.row("instagram", "reel-1"), "brand": "tarih"}))
-        self.assertFalse(studio.pilot_passed(db, {**self.row("facebook", "reel-1"), "brand": "tarih"}))
+        self.assertTrue(studio.pilot_passed(db, {**self.row("facebook", "reel-1"), "brand": "tarih"}))
+        with mock.patch.object(studio, "LIVE_RECEIPTS", Path("/nonexistent/receipts.json")):
+            self.assertFalse(studio.pilot_passed(db, {**self.row("facebook", "reel-1"), "brand": "tarih"}))
 
 
 class FakeLedger:
