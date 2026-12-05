@@ -97,15 +97,21 @@ def build_lines(assembly):
 
 def report(today, assembly, queues, failed_jobs):
     tomorrow = (date.fromisoformat(today) + timedelta(days=1)).isoformat()
-    delivered, alerts = delivery_lines(queues, today)
+    # The build report cannot read the private queues (their token is an environment secret);
+    # the delivery chain's end-of-day report covers them.
+    if queues is not None and any(queues.glob("delivery-*.sqlite3")):
+        delivered, alerts = delivery_lines(queues, today)
+    else:
+        delivered, alerts = None, []
     built, build_alerts = build_lines(assembly)
     alerts += build_alerts + [f"İş hatası: {job}" for job in failed_jobs]
     head = "⚠️ Dikkat gereken durum var" if alerts else "✅ Her şey yolunda"
     parts = [f"## Stüdyo durumu — {today}", "", head, ""]
     if alerts:
         parts += [f"- {text}" for text in alerts] + [""]
-    parts += [f"**Bugünün paylaşımları ({today})**", *delivered, "",
-              f"**Yarının paketi ({tomorrow})**", *built]
+    if delivered is not None:
+        parts += [f"**Bugünün paylaşımları ({today})**", *delivered, ""]
+    parts += [f"**Yarının paketi ({tomorrow})**", *built]
     return "\n".join(parts) + "\n", bool(alerts)
 
 

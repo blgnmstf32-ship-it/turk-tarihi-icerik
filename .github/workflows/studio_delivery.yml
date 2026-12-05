@@ -108,6 +108,67 @@ jobs:
           STUDIO_PILOT_FACEBOOK_STORIES: ${{ vars.STUDIO_PILOT_FACEBOOK_STORIES }}
         run: python -m scripts.studio_cloud_tick --brand "$STUDIO_BRAND" --serve-minutes 330
 
+  daily_report:
+    # End-of-day report (queues need the environment's STUDIO_QUEUE_TOKEN, so it lives here).
+    # The first serving run that ends between 21:00 and 04:00 Istanbul time posts it once.
+    needs: tick
+    if: always() && needs.tick.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: instagram-tarih
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Decide whether today's report is due
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hour=$(TZ=Europe/Istanbul date +%H)
+          day=$(TZ=Europe/Istanbul date -d '4 hours ago' +%F)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          if [ "$hour" -lt 21 ] && [ "$hour" -ge 4 ]; then echo "due=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          issue=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=studio-durum&state=open" -q '.[0].number')
+          if [ -n "$issue" ] && gh api "repos/$GITHUB_REPOSITORY/issues/$issue/comments?per_page=100" \
+               -q '.[].body' | grep -q "Bugünün paylaşımları ($day)"; then
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Collect queues and tomorrow's package
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
+          DAY: ${{ steps.due.outputs.day }}
+        run: |
+          mkdir -p queues
+          next=$(date -d "$DAY + 1 day" +%F)
+          gh release download "studio-edition-$next" -R "$GITHUB_REPOSITORY" -p ASSEMBLY.json -O ASSEMBLY.json || true
+          for brand in tarih bakim; do
+            GH_TOKEN="$QUEUE_TOKEN" gh api "repos/blgnmstf32-ship-it/media-studio-automation/contents/queue/delivery-$brand.sqlite3" \
+              -H "Accept: application/vnd.github.raw" > "queues/delivery-$brand.sqlite3" || rm -f "queues/delivery-$brand.sqlite3"
+          done
+          python3 -m scripts.studio_status_report --today "$DAY" --assembly ASSEMBLY.json --queues queues --out report.md
+      - name: Post it to the status issue
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One open "studio-durum" issue collects the reports; GitHub notifies the owner of each comment.
+          issue=$(gh issue list -R "$GITHUB_REPOSITORY" --label studio-durum --state open --json number -q '.[0].number')
+          if [ -z "$issue" ]; then
+            gh label create studio-durum -R "$GITHUB_REPOSITORY" --color 0e8a16 --force >/dev/null
+            url=$(gh issue create -R "$GITHUB_REPOSITORY" --label studio-durum --title "Stüdyo durum raporu" \
+              --body "Günlük rapor ve hata uyarıları bu konuya yorum olarak gelir.")
+            issue=${url##*/}
+          fi
+          gh issue comment "$issue" -R "$GITHUB_REPOSITORY" --body-file report.md
+
   relay:
     needs: tick
     if: always() && needs.tick.result != 'skipped'
