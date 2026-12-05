@@ -1,4 +1,4 @@
-"""Read-only check of the history Page's 1 December Reel that Meta still reports as scheduled."""
+"""Read-only check of the history Page's 1 December Reel and of the Page's most recent Reels."""
 import json
 import os
 
@@ -20,6 +20,16 @@ def main():
     if (row.get("from") or {}).get("id") != page.page_id:
         print(json.dumps({"error": "video_not_on_verified_page"}))
         return 1
+    try:
+        recent = page.request("GET", f"{page.page_id}/video_reels", "recent_reels",
+                              {"fields": "id,created_time,published,status", "limit": 6})
+    except MetaRequestError as exc:
+        recent = {"error": exc.diagnostic()}
+    print(json.dumps({"recent_page_reels": [
+        {"id": r.get("id"), "created_time": r.get("created_time"), "published": r.get("published"),
+         "video_status": (r.get("status") or {}).get("video_status"),
+         "publish_status": ((r.get("status") or {}).get("publishing_phase") or {}).get("publish_status")}
+        for r in recent.get("data", [])] or recent}, ensure_ascii=False))
     phase = (row.get("status") or {}).get("publishing_phase") or {}
     when = meta_publish_time(phase)
     print(json.dumps({"video_id": row.get("id"), "created_time": row.get("created_time"),
