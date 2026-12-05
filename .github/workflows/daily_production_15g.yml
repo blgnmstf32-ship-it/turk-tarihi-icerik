@@ -37,6 +37,7 @@ jobs:
       actions: write
       pages: write
       id-token: write
+      issues: write
     uses: ./.github/workflows/studio_automation_worker.yml
     with:
       operation: ${{ inputs.studio_operation }}
