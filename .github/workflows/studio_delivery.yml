@@ -1,0 +1,129 @@
+name: 16B studio delivery
+# Serving chain for both brands. It is a top-level workflow (not the reusable worker) because
+# GitHub only gives a job its environment secrets (IG/FB IDs and tokens) when the job runs in a
+# workflow started directly; inside a reusable workflow they arrive empty.
+# Each run first ingests today's and tomorrow's released editions (idempotent), then serves due
+# slots for ~5.5 h, and the relay job starts the next run. vars.STUDIO_STOP=1 ends the chain.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-delivery
+  cancel-in-progress: false
+jobs:
+  tick:
+    if: >-
+      github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' &&
+      github.ref == 'refs/heads/stage-15i-cinematic' &&
+      (github.actor == github.repository_owner || github.actor == 'github-actions[bot]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        brand: [tarih, bakim]
+    environment: instagram-${{ matrix.brand }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install 'requests==2.34.2'
+      - name: Check that the environment secrets reached this job
+        env:
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
+        run: |
+          missing=""
+          for name in IG_PAGE_ID IG_USER_ID STUDIO_QUEUE_TOKEN; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error title=Missing secrets in instagram-${{ matrix.brand }}::$missing"
+            exit 1
+          fi
+      - name: Ingest today's and tomorrow's released editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STUDIO_BRAND: ${{ matrix.brand }}
+          STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+        run: |
+          for day in $(TZ=Europe/Istanbul date +%F) $(TZ=Europe/Istanbul date -d tomorrow +%F); do
+            dir="releases/$day"
+            mkdir -p "$dir"
+            if ! gh release download "studio-edition-$day" -R "$GITHUB_REPOSITORY" -p editions.tar.gz -D "$dir" 2>/dev/null; then
+              echo "No edition released for $day yet."
+              continue
+            fi
+            tar -xzf "$dir/editions.tar.gz" -C "$dir"
+            package="$dir/editions/$STUDIO_BRAND"
+            if [ ! -f "$package/edition.json" ]; then
+              echo "::warning title=No $STUDIO_BRAND edition for $day::the brand was not packaged"
+              continue
+            fi
+            ok=""
+            for attempt in 1 2 3 4; do
+              # A parallel checkpoint may answer HTTP 409; ingest is idempotent, so retry.
+              python -m scripts.studio_cloud_tick --brand "$STUDIO_BRAND" --ingest "$package" && { ok=1; break; }
+              sleep $((attempt * 15))
+            done
+            [ -n "$ok" ] || echo "::error title=Ingest failed::$STUDIO_BRAND $day"
+          done
+      - name: Serve due slots for up to five and a half hours
+        env:
+          STUDIO_BRAND: ${{ matrix.brand }}
+          STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
+          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+          STUDIO_DIRECT_ONLY: ${{ vars.STUDIO_DIRECT_ONLY }}
+          STUDIO_STOP: ${{ vars.STUDIO_STOP }}
+          STUDIO_STOP_INSTAGRAM: ${{ vars.STUDIO_STOP_INSTAGRAM }}
+          STUDIO_STOP_INSTAGRAM_REELS: ${{ vars.STUDIO_STOP_INSTAGRAM_REELS }}
+          STUDIO_STOP_INSTAGRAM_STORIES: ${{ vars.STUDIO_STOP_INSTAGRAM_STORIES }}
+          STUDIO_STOP_FACEBOOK: ${{ vars.STUDIO_STOP_FACEBOOK }}
+          STUDIO_STOP_FACEBOOK_REELS: ${{ vars.STUDIO_STOP_FACEBOOK_REELS }}
+          STUDIO_STOP_FACEBOOK_STORIES: ${{ vars.STUDIO_STOP_FACEBOOK_STORIES }}
+          STUDIO_AUTO_INSTAGRAM_REELS: ${{ vars.STUDIO_AUTO_INSTAGRAM_REELS }}
+          STUDIO_AUTO_INSTAGRAM_STORIES: ${{ vars.STUDIO_AUTO_INSTAGRAM_STORIES }}
+          STUDIO_AUTO_FACEBOOK_REELS: ${{ vars.STUDIO_AUTO_FACEBOOK_REELS }}
+          STUDIO_AUTO_FACEBOOK_STORIES: ${{ vars.STUDIO_AUTO_FACEBOOK_STORIES }}
+          STUDIO_PILOT_INSTAGRAM_REELS: ${{ vars.STUDIO_PILOT_INSTAGRAM_REELS }}
+          STUDIO_PILOT_INSTAGRAM_STORIES: ${{ vars.STUDIO_PILOT_INSTAGRAM_STORIES }}
+          STUDIO_PILOT_FACEBOOK_REELS: ${{ vars.STUDIO_PILOT_FACEBOOK_REELS }}
+          STUDIO_PILOT_FACEBOOK_STORIES: ${{ vars.STUDIO_PILOT_FACEBOOK_STORIES }}
+        run: python -m scripts.studio_cloud_tick --brand "$STUDIO_BRAND" --serve-minutes 330
+
+  relay:
+    needs: tick
+    if: always() && needs.tick.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next serving run so delivery never depends on cron timing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STOPPED: ${{ vars.STUDIO_STOP }}
+        run: |
+          if [ "$STOPPED" = "1" ]; then
+            echo "STUDIO_STOP=1: the serving chain ends here."
+            exit 0
+          fi
+          gh workflow run studio_delivery.yml -R "$GITHUB_REPOSITORY" --ref stage-15i-cinematic
+          echo "Next serving run requested at $(TZ=Europe/Istanbul date -Is)."
