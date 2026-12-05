@@ -256,15 +256,18 @@ def assemble(brief_dir, reel_root, story_root, out):
                           "ai_generated": False,
                           "quality": receipt(quality_dir, brand, story["id"], digest, quality)})
         expected = set(slots(day, brand, "instagram"))
-        if problems or {item["slot"] for item in items} != expected:
+        complete = not problems and {item["slot"] for item in items} == expected
+        # A brand with at least one passing Reel still publishes what passed (that Reel and its five
+        # Story cards) instead of losing the whole day; every published item passed every check.
+        if not complete and not chosen:
             report["brands"][brand] = {"packaged": False, "problems": problems, "replaced": replaced,
                                        "failed_reels": sorted(failures),
                                        "ready_slots": sorted(item["slot"] for item in items)}
             continue
         write(brand_dir / "edition.json", {"brand": brand, "day": day_text, "items": items})
         report["brands"][brand] = {"packaged": True, "items": len(items), "replaced": replaced,
-                                   "failed_reels": sorted(failures),
-                                   "reels": dict(chosen)}
+                                   "failed_reels": sorted(failures), "reels": dict(chosen),
+                                   **({} if complete else {"partial": True, "problems": problems})}
     # Only topics of a packaged brand are spent; failed or unvoiced brands keep their topics for later.
     # An unused spare stays available too.
     write(out / "TOPICS.json", sorted(topic for row in report["brands"].values() if row.get("packaged")

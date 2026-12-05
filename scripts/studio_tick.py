@@ -33,8 +33,11 @@ def ingest_edition(db, directory, day, brand, env):
         raise ValueError("The package path does not match its brand and date")
     expected = slots(day, brand, "instagram").keys()
     items = data.get("items") or []
-    if len(items) != len(expected) or {item["slot"] for item in items} != set(expected):
-        raise ValueError("The day requires two Reels and ten distinct Stories per brand")
+    found = [item["slot"] for item in items]
+    # A partial day (a Reel failed and had no spare) carries a subset of the twelve slots.
+    if (len(found) != len(set(found)) or not set(found) <= set(expected)
+            or not any(slot.startswith("reel-") for slot in found)):
+        raise ValueError("A day needs distinct known slots and at least one Reel per brand")
     return studio.enqueue(db, data, env.get("IG_MEDIA_HOST"),
                           {"instagram": env.get("IG_USER_ID"), "facebook": env.get("IG_PAGE_ID")},
                           evidence_dir=directory / "quality")

@@ -32,6 +32,7 @@ MEDIA_FIXTURES = {
     "test_studio_daily_pipeline.AssembleTests.test_unvoiced_brand_is_reported_and_its_topics_stay_available": "image",
     "test_studio_daily_pipeline.AssembleTests.test_spare_reel_replaces_a_failed_primary_with_its_stories": "image",
     "test_studio_daily_pipeline.AssembleTests.test_unused_spare_stays_available": "image",
+    "test_studio_daily_pipeline.AssembleTests.test_one_passing_reel_without_spare_publishes_a_partial_day": "image",
     "test_studio_daily_pipeline.BackupNarratorTests.test_quota_failure_uses_backup_for_history_only": "audio",
 }
 

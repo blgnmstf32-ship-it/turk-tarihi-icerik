@@ -82,6 +82,9 @@ def build_lines(assembly):
             alerts.append(f"{label} için yarın paylaşım yok")
         elif row.get("packaged"):
             text = f"- {label}: hazır ({row['items']} paylaşım)"
+            if row.get("partial"):
+                text = f"- {label}: KISMEN hazır ({row['items']}/12 paylaşım; bir Reel geçemedi, yedek de yoktu)"
+                alerts.append(f"{label} yarın eksik paylaşımla çıkacak")
             for swap in row.get("replaced", []):
                 text += f"; {swap['slot']} yedek konuyla değişti ({swap['replacement']})"
             lines.append(text)

@@ -129,6 +129,24 @@ class AssembleTests(unittest.TestCase):
             self.assertEqual(json.loads((root / "out" / "TOPICS.json").read_text()),
                              ["catalhoyuk-belgesel", "nan-madol-belgesel"])
 
+    def test_one_passing_reel_without_spare_publishes_a_partial_day(self):
+        from scripts import studio_tick
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root, failing={"ani-belgesel"})
+            report = self.run_assembly(root)
+            row = report["brands"]["tarih"]
+            self.assertTrue(row["packaged"] and row["partial"], report)
+            package = root / "out" / "editions" / "tarih"
+            data = json.loads((package / "edition.json").read_text())
+            day, brand, items = edition(data, assemble.HOST)
+            self.assertEqual(set(items), {"reel-2", "story-01", "story-02", "story-03", "story-04", "story-05"})
+            self.assertEqual(items["story-01"]["topic_id"], "catalhoyuk-belgesel-story-01")
+            with mock.patch.object(studio_tick.studio, "enqueue", return_value=12) as enqueue:
+                studio_tick.ingest_edition(None, package, day, "tarih", {})
+            enqueue.assert_called_once()
+            self.assertEqual(json.loads((root / "out" / "TOPICS.json").read_text()), ["catalhoyuk-belgesel"])
+
     def test_unused_spare_stays_available(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
