@@ -202,7 +202,7 @@ def adopted_plan(key, lines, cuts):
     return plan
 
 
-DELIVERY_VIDEO = ['-c:v','libx264','-crf','16','-maxrate','9M','-bufsize','18M','-preset','medium',
+DELIVERY_VIDEO = ['-c:v','libx264','-crf','16','-maxrate','11M','-bufsize','22M','-preset','medium',
                   '-pix_fmt','yuv420p','-threads','4']
 
 
@@ -422,7 +422,7 @@ def compose_scenes(original, clips, output, total_frames):
         ['ffmpeg','-nostdin','-v','error','-max_alloc','400000000',*inputs,'-filter_complex_threads','1',
          '-filter_complex',';'.join(filters),'-map','[video]','-map','0:a:0','-c:a','copy',
          # Visually lossless but deliverable: lossless output made photo Reels ~400 MB, above the
-         # 100 MB GitHub Pages file limit; 9 Mbit/s caps a 75 s Reel near 85 MB.
+         # 100 MB GitHub Pages file limit; the cap keeps a 75 s Reel near 100 MB at worst.
          *DELIVERY_VIDEO,'-r','30','-fps_mode','cfr','-movflags','+faststart',str(output)],
         check=True, timeout=350,
     )
@@ -710,7 +710,7 @@ def run(opts, *, profile=None):
             command = audio_mix_command(visual,dry,bed,final)
             at = command.index('-c:v')
             # Re-encode instead of copying: photo scenes otherwise leave a file far above the 100 MB
-            # GitHub Pages limit. CRF 16 is visually lossless; 9 Mbit/s caps 75 s near 85 MB.
+            # GitHub Pages limit. CRF 16 is visually lossless; 11 Mbit/s caps 75 s near 100 MB.
             command[at:at+2] = DELIVERY_VIDEO
             subprocess.run(command,check=True,timeout=400)
 
