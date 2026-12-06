@@ -20,7 +20,7 @@ def fake_fetch(count):
                         draw.rectangle((col * 120, row * 240, col * 120 + 119, row * 240 + 239), fill=(230, 230, 230))
             name = f"{index + 1:02d}_commons.jpg"
             image.save(folder / name)
-            found.append({"file": name, "title": f"Photo {index}", "artist": "Example Author",
+            found.append({"file": name, "title": f"Ani archaeological ruins {index}", "artist": "Example Author",
                           "license": "CC BY-SA 4.0", "description_url": f"https://commons.wikimedia.org/wiki/File:{index}.jpg",
                           "query": "Ani archaeological site", "framing": "portrait_crop"})
         return found
@@ -54,6 +54,16 @@ class ScenePhotoTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "diverged"):
                 scene_media.load_prepared(folder, "ani-belgesel", 10)
             self.assertEqual(scene_media.load_prepared(Path(tmp) / "none", "x", 10), ([None] * 10, {}, {}))
+
+    def test_homonyms_are_not_used(self):
+        def entry(title, page):
+            return {"title": title, "description_url": "https://commons.wikimedia.org/wiki/File:" + page,
+                    "query": "Ani archaeological site"}
+        self.assertFalse(scene_media.relevant(entry("Smooth-billed ani (Crotophaga ani) GC", "Crotophaga_ani.jpg")))
+        self.assertFalse(scene_media.relevant(entry("Aat Ani Zamindar Bari notice (4)", "Aat_Ani.jpg")))
+        self.assertTrue(scene_media.relevant({**entry("Cathedral of Ani", "Ani_cathedral.jpg"),
+                                              "query": "Ani Cathedral Turkey"}))
+        self.assertTrue(scene_media.relevant(entry("Ani ruins, archaeological site", "Ani_site.jpg")))
 
     def test_unknown_topic_keeps_every_diagram(self):
         with TemporaryDirectory() as tmp:

@@ -9,6 +9,8 @@ anything but what it is (a site, object or archive photograph from Commons).
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
+from urllib.parse import unquote
 
 from scripts import commons_media
 
@@ -19,6 +21,17 @@ KEEP_DIAGRAM_LAST = 1
 MIN_DISTANCE = 12
 # Camera moves cycled over photo scenes so consecutive shots never move the same way.
 MOTIONS = ("push", "track", "reveal", "drift", "macro", "wide")
+
+
+def tokens(text):
+    return {word for word in re.findall(r"[^\W\d_]{3,}", unquote(text).casefold())}
+
+
+def relevant(entry):
+    """A photo must name at least two words of the query that found it (the Ani cathedral, not the
+    ani bird or an unrelated "Aat Ani" house)."""
+    found = tokens(entry["title"]) | tokens(entry["description_url"].rsplit("/", 1)[-1].replace("_", " "))
+    return len(tokens(entry["query"]) & found) >= 2
 
 
 def queries_for(topic_id):
@@ -45,10 +58,12 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
     if not queries:
         return [None] * scene_count, {}, {}
     pool = Path(folder) / "commons"
-    found = fetch({"visual_search_queries": queries}, pool, limit=scene_count + 4)
+    found = fetch({"visual_search_queries": queries}, pool, limit=scene_count * 2 + 4)
     from PIL import Image
     chosen, prints = [], []
     for entry in found:
+        if not relevant(entry):
+            continue
         with Image.open(pool / entry["file"]) as image:
             mark = commons_media._fingerprint(image)
         if any((mark ^ other).bit_count() < MIN_DISTANCE for other in prints):
