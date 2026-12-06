@@ -8,6 +8,7 @@ from PIL import Image
 
 from scripts import beauty_studio, capacity_15b as batch, render_capacity_15g as reel
 from scripts.skill_registry import registry_view
+from scripts import studio_scene_media as scene_media
 from scripts.studio_schedule import SPARE
 
 
@@ -147,6 +148,15 @@ def render_reel(args):
     if len(lines) != len(descriptions) or len(lines) != 10:
         raise ValueError("The recorded script must match all ten scene briefs")
     boundary = "Altyazı ve özgün temsili çizimler doğrulanmış anlatım metnine bağlıdır. Görseller arşiv fotoğrafı değildir."
+    args.assets = args.out / "original-diagrams"
+    args.assets.mkdir(parents=True, exist_ok=True)
+    # Cinematic mode: a networked step before this offline render may have placed licensed Commons
+    # photographs for the scenes (studio_scene_media); scenes without one keep the diagram.
+    assets, motions, receipts = scene_media.load_prepared(args.assets, args.topic, len(lines))
+    batch.write(args.assets / "ATTRIBUTION.json", receipts)
+    if any(assets):
+        boundary = ("Altyazı doğrulanmış anlatım metnine bağlıdır. Fotoğraflar Wikimedia Commons'tan açık lisanslıdır "
+                    "ve ekranda yazar ile lisansıyla gösterilir; diğer görseller özgün temsilî çizimdir.")
     topic = {"id": args.topic, "title": row["title"], "brand": brand, "hint": spec["hint"],
              "hook": lines[0], "context": boundary, "boundary": boundary, "sources": references,
              "narration": lines, "script": lines,
@@ -155,14 +165,11 @@ def render_reel(args):
     if len(registry_view()["entries"]) != 175:
         raise ValueError("The existing media registry must remain available")
     args.voices = args.input / "voices"
-    args.assets = args.out / "original-diagrams"
-    args.assets.mkdir(parents=True, exist_ok=True)
-    batch.write(args.assets / "ATTRIBUTION.json", {})
     args.depth_model = args.presentation = args.resume_inspection = None
     look = {"ink": "#2d2117", "accent": "#be934f", "light": "#f4ddad"} if brand == "tarih" else {
         "ink": "#321c2d", "accent": "#cda3b1", "light": "#ffdfdf"}
     profile = {"topic": topic, "presentation": {"look": look, "language": "tr"}, "original_diagrams": True,
-               "assets": [None] * len(lines), "overrides": overrides, "reference": None}
+               "assets": assets, "motions": motions, "overrides": overrides, "reference": None}
     return reel.run(args, profile=profile)
 
 
