@@ -64,6 +64,12 @@ jobs:
             curl -fsSL --retry 2 --connect-timeout 15 --max-time 210 "$base/$name" -o "$model/$name"
           done
           echo '9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae  output/whisper/model.bin' | sha256sum -c
+      - name: Fetch licensed Commons photographs for history scenes (networked; owner-approved 7 Dec 2026)
+        env:
+          TOPIC: ${{ matrix.topic }}
+        # A failed search only means the Reel keeps its diagrams.
+        continue-on-error: true
+        run: python -m scripts.studio_scene_media --topic "$TOPIC" --out output/reel/original-diagrams
       - name: Render the Reel offline, then inspect the actual final MP4
         env:
           TOPIC: ${{ matrix.topic }}
@@ -99,6 +105,9 @@ jobs:
               "repair": json.loads((root / "SCENE_REPAIR.json").read_text()) if (root / "SCENE_REPAIR.json").is_file() else None,
           }, ensure_ascii=False))
           PY
+      - name: Keep the photo credits next to the Reel
+        if: always()
+        run: cp output/reel/original-diagrams/ATTRIBUTION.json output/reel/PHOTO_ATTRIBUTION.json 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

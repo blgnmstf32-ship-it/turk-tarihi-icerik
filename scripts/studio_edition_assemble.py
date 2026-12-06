@@ -33,6 +33,8 @@ FALLBACK_TAGS = {"tarih": ("Tarih", "Arkeoloji", "TarihBilgisi"), "bakim": ("Cil
 EDITORIAL_THRESHOLD = 85
 CURIOSITY_MIN = 9
 DISCLOSURE = "Görseller özgün temsilî çizimdir, arşiv fotoğrafı değildir. Anlatım yapay zekâ sesiyle hazırlandı."
+PHOTO_DISCLOSURE = ("Fotoğraflar Wikimedia Commons'tan açık lisanslıdır; yazar ve lisans videoda yazılıdır. "
+                    "Diğer görseller temsilî çizimdir. Anlatım yapay zekâ sesiyle hazırlandı.")
 
 
 def read(path):
@@ -80,15 +82,16 @@ def tags_for(brand, row, count):
     return chosen + [BRAND_TAGS[brand]]
 
 
-def captions(brand, row):
+def captions(brand, row, photos=False):
     lines = [line.strip() for line in row["script"].splitlines() if line.strip()]
     sources = source_list(row)
     names = "; ".join(source["title"] for source in sources[:3])
     links = "\n".join(source["url"] for source in sources[:2])
+    disclosure = PHOTO_DISCLOSURE if photos else DISCLOSURE
     instagram = (f"{lines[0]}\n\n{lines[1] if len(lines) > 1 else ''}\n\n"
-                 f"Kaynak: {names}.\n{DISCLOSURE}\n\n" + " ".join("#" + t for t in tags_for(brand, row, 3)))
+                 f"Kaynak: {names}.\n{disclosure}\n\n" + " ".join("#" + t for t in tags_for(brand, row, 3)))
     facebook = (f"{row['title']}\n\n{lines[0]} {lines[2] if len(lines) > 2 else ''}\n\n"
-                f"Kaynaklar: {names}\n{links}\n{DISCLOSURE}\n\n" + " ".join("#" + t for t in tags_for(brand, row, 1)))
+                f"Kaynaklar: {names}\n{links}\n{disclosure}\n\n" + " ".join("#" + t for t in tags_for(brand, row, 1)))
     result = {"instagram": instagram.strip(), "facebook": facebook.strip()}
     for platform, value in result.items():
         _caption(value, platform)
@@ -115,20 +118,24 @@ def receipt(quality_dir, brand, topic_id, media_sha, quality):
     return {**quality, "receipt_sha256": digest}
 
 
-def reel_quality(row, status, caption_ok):
+def reel_quality(row, status, caption_ok, photos=None):
     score = status.get("editorial_score")
     editorial = isinstance(score, (int, float)) and score >= EDITORIAL_THRESHOLD
     media = status.get("passed") is True
     https_sources = bool(source_list(row)) and all(s.get("url", "").startswith("https://") for s in source_list(row))
     basis = {
         "facts": "script_from_reviewed_source_bound_catalog", "sources": "every_source_https",
-        "rights": "original_project_diagrams_no_third_party_images", "disclosures": "on_media_boundary_and_ai_voice_label",
+        "rights": ("openly_licensed_commons_photos_credited_on_screen" if photos
+                   else "original_project_diagrams_no_third_party_images"), "disclosures": "on_media_boundary_and_ai_voice_label",
         "hook": f"editorial_score>={EDITORIAL_THRESHOLD}", "storytelling": f"editorial_score>={EDITORIAL_THRESHOLD}",
         "retention": f"editorial_score>={EDITORIAL_THRESHOLD}", "picture": "video_quality_lab_passed",
         "audio": "video_quality_lab_passed", "captions": "asr_aligned_subtitles_passed",
         "duplicates": "visual_repeat_gate_passed", "meta_policy": "caption_policy_and_ai_label",
     }
-    gates = {"facts": True, "sources": https_sources, "rights": True, "disclosures": True,
+    # Every photo must carry an open license and an on-screen credit.
+    open_license = all(r.get("license") and r.get("attribution") and r.get("source", "").startswith("https://")
+                       for r in (photos or {}).values())
+    gates = {"facts": True, "sources": https_sources, "rights": open_license, "disclosures": True,
              "hook": editorial, "storytelling": editorial, "retention": editorial,
              "picture": media, "audio": media, "captions": media, "duplicates": media, "meta_policy": caption_ok}
     return {**gates, "curiosity": round(score / 10, 1) if isinstance(score, (int, float)) else 0,
@@ -190,12 +197,14 @@ def assemble(brief_dir, reel_root, story_root, out):
             if digest != status.get("video_sha256") or status.get("voice") not in NARRATORS[brand]:
                 failures[topic] = {"topic": topic, "reason": "reel_receipt_mismatch"}
                 continue
+            credits = video.parent / "PHOTO_ATTRIBUTION.json"
+            photos = read(credits) if credits.is_file() else {}
             try:
-                copy = captions(brand, row)
+                copy = captions(brand, row, bool(photos))
             except ValueError as exc:
                 failures[topic] = {"topic": topic, "reason": "caption_policy", "detail": str(exc)}
                 continue
-            quality = reel_quality(row, status, True)
+            quality = reel_quality(row, status, True, photos)
             failed = [key for key in QUALITY if quality[key] is not True]
             if failed or quality["curiosity"] < CURIOSITY_MIN:
                 failures[topic] = {"topic": topic, "reason": "quality_gate", "failed": failed,
