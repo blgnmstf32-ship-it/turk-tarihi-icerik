@@ -201,7 +201,9 @@ def assemble(brief_dir, reel_root, story_root, out):
                 failures[topic] = {"topic": topic, "reason": "quality_gate", "failed": failed,
                                    "curiosity": quality["curiosity"]}
                 continue
-            if resolution != [1080, 1920] or fps != "30/1" or not 60 <= seconds <= 75:
+            # GitHub Pages serves files up to 100 MB; Meta fetches the Reel from there.
+            if (resolution != [1080, 1920] or fps != "30/1" or not 60 <= seconds <= 75
+                    or video.stat().st_size > 95_000_000):
                 failures[topic] = {"topic": topic, "reason": "format", "resolution": resolution, "fps": fps,
                                    "seconds": seconds}
                 continue

@@ -44,13 +44,14 @@ const defaultArea = {left: 108, right: 122, titleTop: 286, captionTop: 1468};
 
 const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea; brand: string}> = ({shot: s, theme: palette, safe, brand}) => {
   const frame = useCurrentFrame();
-  const motion = s.motion ?? 'push';
+  // A still photo never stands frozen: 'native' only means "no camera" for footage.
+  const motion = s.motion === 'native' && !s.footage && !s.diagram ? 'wide' : s.motion ?? 'push';
   const focus = s.focus ?? [50, 50];
   const fraction = frame / Math.max(1, s.end - s.start - 1);
   const t = motion === 'drift' ? fraction : ease(fraction);
   const zoom = {
     push: 1.12 + t * .34, reveal: 1.26 - t * .17, track: 1.18 + t * .14,
-    wide: 1.03 + t * .04, macro: 2.22 + t * .35, native: 1, drift: 1.20 + t * .15,
+    wide: 1.04 + t * .10, macro: 2.22 + t * .35, native: 1, drift: 1.20 + t * .15,
   }[motion];
   const slide = motion === 'track' ? -42 + 84 * t : motion === 'macro' ? 145 - 160 * t : motion === 'drift' ? -76 + 152 * t : 0;
   const rise = motion === 'macro' ? -120 + 105 * t : 0;
