@@ -1,0 +1,120 @@
+"""Licensed Wikimedia Commons photographs for the scenes of a daily history Reel.
+
+Each topic in data/topics.json carries English Commons search queries. Openly licensed photos
+(public domain, CC0, CC BY, CC BY-SA) are fetched, deduplicated, cropped to 9:16 and assigned to
+the Reel's scenes; scenes without a good photo keep the original diagram. Every photo carries its
+author, license and Commons page on screen and in ATTRIBUTION.json, and is never presented as
+anything but what it is (a site, object or archive photograph from Commons).
+"""
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from scripts import commons_media
+
+ROOT = Path(__file__).resolve().parents[1]
+# Scenes whose sentence is about method or sources keep the diagram; the photo goes elsewhere.
+KEEP_DIAGRAM_LAST = 1
+# Different enough from every other picked photo (the render QA wants dhash distance >= 6).
+MIN_DISTANCE = 12
+# Camera moves cycled over photo scenes so consecutive shots never move the same way.
+MOTIONS = ("push", "track", "reveal", "drift", "macro", "wide")
+
+
+def queries_for(topic_id):
+    for row in json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8")):
+        if row["id"] == topic_id:
+            return list(row.get("visual_search_queries") or [])
+    return []
+
+
+def digest(path):
+    return sha256(Path(path).read_bytes()).hexdigest()
+
+
+def credit(entry):
+    author = " ".join(entry["artist"].split())
+    if len(author) > 38:
+        author = author[:37].rstrip() + "…"
+    return f"{author} · {entry['license']} · Wikimedia Commons"
+
+
+def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_visuals):
+    """Return per-scene file names (None keeps the diagram), shot motions and receipts."""
+    queries = queries_for(topic_id)
+    if not queries:
+        return [None] * scene_count, {}, {}
+    pool = Path(folder) / "commons"
+    found = fetch({"visual_search_queries": queries}, pool, limit=scene_count + 4)
+    from PIL import Image
+    chosen, prints = [], []
+    for entry in found:
+        with Image.open(pool / entry["file"]) as image:
+            mark = commons_media._fingerprint(image)
+        if any((mark ^ other).bit_count() < MIN_DISTANCE for other in prints):
+            continue
+        prints.append(mark)
+        chosen.append(entry)
+    usable = scene_count - KEEP_DIAGRAM_LAST
+    names, motions, receipts = [None] * scene_count, {}, {}
+    # Spread photos over the Reel (hook first) and keep diagrams in between when photos are few.
+    if chosen:
+        step = max(1, usable // len(chosen)) if len(chosen) < usable else 1
+        slots = list(range(0, usable, step))[:len(chosen)]
+        for count, (index, entry) in enumerate(zip(slots, chosen)):
+            name = f"scene-{index + 1:02d}.jpg"
+            target = Path(folder) / name
+            target.write_bytes((pool / entry["file"]).read_bytes())
+            names[index] = name
+            motions[index] = MOTIONS[count % len(MOTIONS)]
+            receipts[name] = {
+                "label": "ALAN / ESER FOTOĞRAFI", "attribution": credit(entry), "title": entry["title"],
+                "license": entry["license"], "license_url": entry.get("license_url", ""),
+                "source": entry["description_url"], "query": entry["query"], "framing": entry["framing"],
+                "delivered_sha256": digest(target), "preview_frame_reviewed": False,
+            }
+    return names, motions, receipts
+
+
+def prepare(topic_id, scene_count, folder, **kwargs):
+    """Networked step: fetch, assign and record the photos (SCENES.json + ATTRIBUTION.json)."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    names, motions, receipts = scene_photos(topic_id, scene_count, folder, **kwargs)
+    (folder / "ATTRIBUTION.json").write_text(json.dumps(receipts, ensure_ascii=False, indent=2), encoding="utf-8")
+    (folder / "SCENES.json").write_text(json.dumps({"topic": topic_id, "names": names,
+                                                     "motions": {str(k): v for k, v in motions.items()}}, indent=2))
+    return names
+
+
+def load_prepared(folder, topic_id, scene_count):
+    """Offline render step: use prepared photos only when every receipt still matches its file."""
+    folder = Path(folder)
+    manifest = folder / "SCENES.json"
+    if not manifest.is_file():
+        return [None] * scene_count, {}, {}
+    plan = json.loads(manifest.read_text())
+    receipts = json.loads((folder / "ATTRIBUTION.json").read_text(encoding="utf-8"))
+    names = plan["names"]
+    if plan["topic"] != topic_id or len(names) != scene_count:
+        raise ValueError("Prepared scene photos belong to another Reel")
+    for name in filter(None, names):
+        if name not in receipts or digest(folder / name) != receipts[name]["delivered_sha256"]:
+            raise ValueError("A prepared scene photo diverged from its attribution receipt")
+    return names, {int(k): v for k, v in plan["motions"].items()}, {n: receipts[n] for n in filter(None, names)}
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--topic", required=True)
+    parser.add_argument("--scenes", type=int, default=10)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    names = prepare(args.topic, args.scenes, args.out)
+    print(json.dumps({"topic": args.topic, "photo_scenes": [i + 1 for i, n in enumerate(names) if n]}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

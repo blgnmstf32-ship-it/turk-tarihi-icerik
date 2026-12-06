@@ -1,0 +1,65 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from PIL import Image, ImageDraw
+
+from scripts import studio_scene_media as scene_media
+
+
+def fake_fetch(count):
+    def fetch(topic, folder, limit):
+        folder.mkdir(parents=True, exist_ok=True)
+        found = []
+        for index in range(count):
+            image = Image.new("RGB", (1080, 1920), (20, 20, 20))
+            draw = ImageDraw.Draw(image)
+            for row in range(8):
+                for col in range(9):
+                    if (index >> ((row + col) % 6)) & 1 or (row * 3 + col * index) % 5 == 0:
+                        draw.rectangle((col * 120, row * 240, col * 120 + 119, row * 240 + 239), fill=(230, 230, 230))
+            name = f"{index + 1:02d}_commons.jpg"
+            image.save(folder / name)
+            found.append({"file": name, "title": f"Photo {index}", "artist": "Example Author",
+                          "license": "CC BY-SA 4.0", "description_url": f"https://commons.wikimedia.org/wiki/File:{index}.jpg",
+                          "query": "Ani archaeological site", "framing": "portrait_crop"})
+        return found
+    return fetch
+
+
+class ScenePhotoTests(unittest.TestCase):
+    def test_photos_spread_over_scenes_with_credits_and_last_scene_kept(self):
+        with TemporaryDirectory() as tmp:
+            names, motions, receipts = scene_media.scene_photos("ani-belgesel", 10, Path(tmp), fetch=fake_fetch(4))
+            used = [i for i, name in enumerate(names) if name]
+            self.assertEqual(used[0], 0)
+            self.assertIsNone(names[-1])
+            self.assertEqual(set(receipts), {name for name in names if name})
+            for index in used:
+                receipt = receipts[names[index]]
+                self.assertIn("CC BY-SA 4.0 · Wikimedia Commons", receipt["attribution"])
+                self.assertEqual(receipt["delivered_sha256"], scene_media.digest(Path(tmp) / names[index]))
+            self.assertEqual(len({motions[i] for i in used}), len(used))
+
+    def test_prepared_photos_load_offline_and_tampering_is_refused(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            names = scene_media.prepare("ani-belgesel", 10, folder, fetch=fake_fetch(3))
+            loaded, motions, receipts = scene_media.load_prepared(folder, "ani-belgesel", 10)
+            self.assertEqual(loaded, names)
+            self.assertEqual(set(motions), {i for i, n in enumerate(names) if n})
+            with self.assertRaisesRegex(ValueError, "another Reel"):
+                scene_media.load_prepared(folder, "uluburun-batigi", 10)
+            (folder / names[0]).write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "diverged"):
+                scene_media.load_prepared(folder, "ani-belgesel", 10)
+            self.assertEqual(scene_media.load_prepared(Path(tmp) / "none", "x", 10), ([None] * 10, {}, {}))
+
+    def test_unknown_topic_keeps_every_diagram(self):
+        with TemporaryDirectory() as tmp:
+            self.assertEqual(scene_media.scene_photos("yok", 10, Path(tmp), fetch=fake_fetch(3)),
+                             ([None] * 10, {}, {}))
+
+
+if __name__ == "__main__":
+    unittest.main()

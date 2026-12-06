@@ -647,8 +647,10 @@ def run(opts, *, profile=None):
             'label':(item['label'] if profile and item else
                      'STOK · TEMSİLÎ UYGULAMA' if video else 'ARŞİV GÖRÜNTÜSÜ' if item else 'TEMSİLÎ ŞEMA'),
             'credit':item['attribution'] if item else 'Özgün çizim · Kaynaklar ekte'})
-        if profile and profile.get('original_diagrams'):
+        if profile and profile.get('original_diagrams') and not name:
             shots[-1]['diagram'] = key
+        if profile and i in profile.get('motions', {}):
+            shots[-1]['motion'] = profile['motions'][i]
     screen_opening = verdict["viewer_retention"]["selected"]
     if screen_opening and not (baseline or recheck):
         shots[0]["title"] = screen_opening["line"]
