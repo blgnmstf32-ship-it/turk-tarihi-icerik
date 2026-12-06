@@ -151,7 +151,10 @@ def prepare(plan, shots, assets, licenses, public, meter, *, browser=None, depth
     paths = {name for shot in shots for name in (shot["image"], shot["footage"], shot.get("collagePhoto")) if name}
     for name in paths:
         row = licenses.get(name)
-        if (Path(name).name != name or not row or not row.get("preview_frame_reviewed")
+        # Human-reviewed archive stills, or daily Commons photos whose license and fingerprint were
+        # checked automatically (labelled as such; the owner reviews the trial video itself).
+        reviewed = row and (row.get("preview_frame_reviewed") or row.get("review") == "automated_commons_license")
+        if (Path(name).name != name or not reviewed
                 or capacity_15b.digest(assets / name) != row.get("delivered_sha256")):
             raise ValueError("Cinematic layer does not match the reviewed media")
         shutil.copyfile(assets / name, public / name)

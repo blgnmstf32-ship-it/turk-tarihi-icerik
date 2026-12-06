@@ -72,6 +72,7 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
                 "license": entry["license"], "license_url": entry.get("license_url", ""),
                 "source": entry["description_url"], "query": entry["query"], "framing": entry["framing"],
                 "delivered_sha256": digest(target), "preview_frame_reviewed": False,
+                "review": "automated_commons_license",
             }
     return names, motions, receipts
 
