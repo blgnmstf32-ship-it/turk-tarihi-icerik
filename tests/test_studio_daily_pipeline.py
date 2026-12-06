@@ -45,7 +45,7 @@ class RenderSpecTests(unittest.TestCase):
 
 
 class AssembleTests(unittest.TestCase):
-    def build(self, root, *, score=92, passed=True, spare=False, failing=()):
+    def build(self, root, *, score=92, passed=True, spare=False, failing=(), photos=None):
         brief = {"edition": DAY, "briefs": {
             "tarih": [brief_row("tarih", "ani-belgesel", "reel-1", ["Ani", "İpek Yolu", "Orta Çağ kentleri"]),
                       brief_row("tarih", "catalhoyuk-belgesel", "reel-2", ["Çatalhöyük", "Neolitik Anadolu"])]}}
@@ -59,6 +59,8 @@ class AssembleTests(unittest.TestCase):
         for topic in topics:
             folder = root / "reels" / topic
             folder.mkdir(parents=True)
+            if photos is not None and topic == "ani-belgesel":
+                (folder / "PHOTO_ATTRIBUTION.json").write_text(json.dumps(photos))
             video = folder / "REVIEW_REQUIRED_REEL.mp4"
             video.write_bytes(b"mp4" + topic.encode())
             (folder / "STATUS.json").write_text(json.dumps({
@@ -146,6 +148,25 @@ class AssembleTests(unittest.TestCase):
                 studio_tick.ingest_edition(None, package, day, "tarih", {})
             enqueue.assert_called_once()
             self.assertEqual(json.loads((root / "out" / "TOPICS.json").read_text()), ["catalhoyuk-belgesel"])
+
+    def test_photo_reel_gets_photo_disclosure_and_needs_licensed_credits(self):
+        good = {"scene-01.jpg": {"license": "CC BY-SA 2.0", "attribution": "A · CC BY-SA 2.0 · Wikimedia Commons",
+                                 "source": "https://commons.wikimedia.org/wiki/File:Ani.jpg"}}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root, photos=good)
+            report = self.run_assembly(root)
+            self.assertTrue(report["brands"]["tarih"]["packaged"], report)
+            data = json.loads((root / "out" / "editions" / "tarih" / "edition.json").read_text())
+            reel = next(item for item in data["items"] if item["topic_id"] == "ani-belgesel")
+            self.assertIn("Wikimedia Commons", reel["captions"]["instagram"])
+            other = next(item for item in data["items"] if item["topic_id"] == "catalhoyuk-belgesel")
+            self.assertIn("arşiv fotoğrafı değildir", other["captions"]["instagram"])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root, photos={"scene-01.jpg": {"license": "", "attribution": "", "source": ""}})
+            report = self.run_assembly(root)
+            self.assertEqual(report["brands"]["tarih"]["reels"], {"reel-2": "catalhoyuk-belgesel"})
 
     def test_unused_spare_stays_available(self):
         with TemporaryDirectory() as tmp:
