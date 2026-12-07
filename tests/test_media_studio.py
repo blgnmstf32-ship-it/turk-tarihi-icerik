@@ -208,6 +208,20 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(self.current("facebook")["state"], "held")
 
 
+    def test_facebook_reel_is_uploaded_right_after_allocation(self):
+        self.enqueue()
+        self.target.allocate.return_value = {"id": "77", "upload_url": "https://rupload.facebook.com/video-upload/v27.0/77"}
+        self.target.ready.return_value = False  # what Meta answers before any upload
+        studio.process(self.db, self.current("facebook"), self.target, True, lambda: local_time(DAY, "12:40"),
+                       checker=Mock())
+        self.target.upload.assert_called_once()
+        self.target.ready.assert_not_called()
+        self.assertEqual(json.loads(self.current("facebook")["remote"])["upload_attempts"], 1)
+        studio.process(self.db, self.current("facebook"), self.target, True, lambda: local_time(DAY, "12:42"),
+                       checker=Mock())
+        self.target.ready.assert_called_once()
+        self.target.upload.assert_called_once()
+
     def test_uploaded_reel_still_processing_gets_extra_time_after_its_window(self):
         self.enqueue()
         self.target.ready.return_value = False

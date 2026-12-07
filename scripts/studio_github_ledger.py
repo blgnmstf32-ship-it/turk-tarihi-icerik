@@ -2,6 +2,7 @@
 import base64
 from contextlib import closing
 import hashlib
+import time
 import os
 import sqlite3
 from uuid import uuid4
@@ -35,13 +36,19 @@ class RepositoryLedger:
         self.sha = None
         self.loaded = False
 
-    def request(self, method, endpoint="", **kwargs):
-        try:
-            response = self.session.request(method, f"{API}/{endpoint}" if endpoint else API,
-                                            headers=self.headers, timeout=(8, 25), allow_redirects=False, **kwargs)
-        except requests.RequestException:
-            raise QueueUnavailable("Private queue request outcome is unknown") from None
-        return response
+    def request(self, method, endpoint="", *, wait=time.sleep, **kwargs):
+        for attempt in range(3):
+            try:
+                response = self.session.request(method, f"{API}/{endpoint}" if endpoint else API,
+                                                headers=self.headers, timeout=(8, 25), allow_redirects=False,
+                                                **kwargs)
+            except requests.RequestException:
+                raise QueueUnavailable("Private queue request outcome is unknown") from None
+            # Reads are safe to repeat when GitHub answers with a transient 5xx (a 504 ended a
+            # serving run on 6 Dec 2026); writes are never repeated here.
+            if method != "GET" or response.status_code not in {500, 502, 503, 504} or attempt == 2:
+                return response
+            wait(5 * (attempt + 1))
 
     @staticmethod
     def blob_sha(data):
