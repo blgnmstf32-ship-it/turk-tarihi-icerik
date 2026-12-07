@@ -27,8 +27,15 @@ DAILY_TARGET = {"reels_total": 2, "stories": STORY_TARGET}
 FPS = director.FPS
 
 
+def plain(value):
+    """NumPy scalars (numpy.bool, float64, int64) leak out of measurements; store them as plain JSON."""
+    if hasattr(value, "item") and callable(value.item):
+        return value.item()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def write(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, default=plain) + "\n", encoding="utf-8")
 
 
 def digest(path):
