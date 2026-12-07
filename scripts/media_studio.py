@@ -322,7 +322,7 @@ def verify(brand, platform, env):
     return {"brand": brand, "platform": platform, **result}
 
 
-def reschedule_missed(db, brand, platform, instant):
+def reschedule_missed(db, brand, platform, instant, env=None):
     """Move never-started slots whose window passed to the next free time of their own day."""
     # Rows an older server expired the plain way ("slot_elapsed") get the same second chance.
     missed = db.execute("SELECT * FROM delivery WHERE brand=? AND platform=? AND remote IS NULL AND deadline<? "
@@ -330,6 +330,11 @@ def reschedule_missed(db, brand, platform, instant):
                         (brand, platform, instant)).fetchall()
     moved = []
     for row in missed:
+        # A channel that is switched off would only be moved again and again; leave it to expire.
+        if env is not None and not consent(env, row):
+            if row["state"] == "scheduled":
+                save(db, row, state="expired", reason="slot_elapsed_channel_off")
+            continue
         day = date.fromisoformat(row["day"])
         cutoff = int(datetime(day.year, day.month, day.day, *CATCH_UP_CUTOFF,
                               tzinfo=ISTANBUL).timestamp())
@@ -350,7 +355,7 @@ def reschedule_missed(db, brand, platform, instant):
 
 def dispatch(db, brand, platform, env, *, now=lambda: datetime.now(timezone.utc)):
     instant = int(now().timestamp())
-    moved = reschedule_missed(db, brand, platform, instant)
+    moved = reschedule_missed(db, brand, platform, instant, env)
     eligible = db.execute("SELECT * FROM delivery WHERE brand=? AND platform=? AND "
                           "state IN (?,?,?,?,?) AND due<=? AND next_try<=? ORDER BY due",
                           (brand, platform, *ACTIVE, instant + PREPARE_EARLY, instant)).fetchall()
