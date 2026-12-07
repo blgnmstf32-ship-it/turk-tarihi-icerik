@@ -799,7 +799,7 @@ def run(opts, *, profile=None):
                              ('motion:depth-small', 'Depth Anything V2 Small')):
             if engine in executed:
                 renderers.append(name)
-    outcome={'topic':key,'voice':take['voice'],'seconds':media['seconds'],'video_sha256':media['sha256'],'passed':checked,
+    outcome={'topic':key,'voice':take['voice'],'seconds':media['seconds'],'video_sha256':media['sha256'],'passed':bool(checked),
              'editorial_score':verdict['best']['total'],'renderers_executed':renderers,'api_calls_in_render':0,
              'instagram_published':False, 'human_approval_required':True,'repair_status':repair_report['status'],
              'viewer_retention': {'opening': screen_opening if not (baseline or recheck) else None,
@@ -811,7 +811,7 @@ def run(opts, *, profile=None):
         outcome['initial_video_sha256'] = observed['sha256']
         outcome['initial_render_reused'] = True
     batch.write(out/'STATUS.json',outcome)
-    print(json.dumps(outcome,ensure_ascii=False), flush=True)
+    print(json.dumps(outcome,ensure_ascii=False,default=batch.plain), flush=True)
     actual = qa['actual']
     diagnostic = {'pass': checked, 'subtitle_max_ms': actual['subtitle_max_ms'],
                   'timed_subtitles': actual['subtitle_measured'], 'caption_count': actual['caption_count'],
