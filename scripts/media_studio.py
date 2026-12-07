@@ -267,7 +267,10 @@ def process(db, row, target, enabled, now, *, checker=check_media):
         attempts = 0
         limit = row["deadline"] + (REEL_PROCESSING_GRACE if item.get("kind") == "reel" else 0)
 
-    ready = target.ready(item, remote)
+    # A Facebook Reel allocation must be uploaded once before Meta reports any upload phase; asking
+    # first only ever answered "not ready", and every Facebook Reel expired on 5-6 Dec 2026.
+    fresh_upload = "upload_url" in remote and not remote.get("upload_attempts")
+    ready = "needs_upload" if fresh_upload else target.ready(item, remote)
     if ready == "needs_upload":
         uploads = remote.get("upload_attempts", 0)
         if uploads >= MAX_ATTEMPTS:
