@@ -117,14 +117,15 @@ class StudioTests(unittest.TestCase):
     def test_missed_slot_moves_to_the_next_free_time_of_the_same_day(self):
         self.enqueue()
         late = self.now + timedelta(hours=1)
-        stop = self.env | {"STUDIO_STOP_INSTAGRAM": "1"}
-        with patch.object(studio, "target_for", side_effect=AssertionError("no network")):
-            report = studio.dispatch(self.db, "tarih", "instagram", stop, now=lambda: late)
+        with patch.object(studio, "target_for", return_value=self.target), \
+                patch.object(studio, "process") as process:
+            report = studio.dispatch(self.db, "tarih", "instagram", self.env, now=lambda: late)
+        process.assert_called_once()
         row = self.current()
         self.assertEqual((row["state"], row["reason"]), ("scheduled", "rescheduled_after_missed_slot"))
         self.assertEqual(row["due"], int(late.timestamp()) + 120)
         self.assertEqual(row["deadline"] - row["due"], int(studio.GRACE.total_seconds()))
-        self.assertEqual(report, [{"rescheduled": {"slot": "reel-1", "new_due": row["due"]}}])
+        self.assertEqual(report[0], {"rescheduled": {"slot": "reel-1", "new_due": row["due"]}})
         self.assertEqual(self.enqueue(), 0)  # re-ingest accepts the moved slot
         self.assertEqual(self.current("facebook")["state"], "scheduled")
 
@@ -137,6 +138,13 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(moved, [{"slot": "reel-1", "new_due": late + 120}])
         self.assertEqual(self.current()["state"], "scheduled")
         self.assertEqual(studio.reschedule_missed(self.db, "tarih", "instagram", late + 60), [])
+
+    def test_switched_off_channel_is_not_moved_again_and_again(self):
+        self.enqueue()
+        late = int(self.now.timestamp()) + 3600
+        off = {**self.env, "STUDIO_PILOT_INSTAGRAM_REELS": ""}
+        self.assertEqual(studio.reschedule_missed(self.db, "tarih", "instagram", late, off), [])
+        self.assertEqual((self.current()["state"], self.current()["reason"]), ("expired", "slot_elapsed_channel_off"))
 
     def test_moved_slots_keep_spacing_from_other_posts(self):
         self.db.execute("INSERT INTO delivery (brand,platform,day,slot,account,sha,due,deadline,item,pilot) "
