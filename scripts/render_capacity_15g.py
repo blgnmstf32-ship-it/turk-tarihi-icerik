@@ -733,6 +733,11 @@ def run(opts, *, profile=None):
                 plan, shots, assets, licenses, public, meter, browser=opts.browser.resolve(),
                 depth_model=opts.depth_model, evidence=scene_root,
             )
+            # The daily photo scenes keep their own varied camera moves; the scene plan's
+            # 'native' (no camera) move left stills nearly frozen.
+            for i, item in enumerate(props['shots']):
+                if profile and i in profile.get('motions', {}) and item['image'] and not item.get('layers'):
+                    item['motion'] = profile['motions'][i]
             assets = public
             execution = {'scenes': routed, 'artifact_root': scene_root.name, 'api_calls': 0,
                          'scope': 'scene_preparation'}

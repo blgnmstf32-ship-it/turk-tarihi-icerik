@@ -50,14 +50,16 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea; brand: string}>
   const fraction = frame / Math.max(1, s.end - s.start - 1);
   const t = motion === 'drift' ? fraction : ease(fraction);
   const zoom = {
-    push: 1.12 + t * .34, reveal: 1.26 - t * .17, track: 1.18 + t * .14,
+    push: 1.12 + t * .34, reveal: 1.30 - t * .20, track: 1.26 + t * .10,
     wide: 1.04 + t * .10, macro: 2.22 + t * .35, native: 1, drift: 1.20 + t * .15,
   }[motion];
-  const slide = motion === 'track' ? -42 + 84 * t : motion === 'macro' ? 145 - 160 * t : motion === 'drift' ? -76 + 152 * t : 0;
+  const slide = motion === 'track' ? -110 + 220 * t : motion === 'macro' ? 145 - 160 * t : motion === 'drift' ? -76 + 152 * t : 0;
   const rise = motion === 'macro' ? -120 + 105 * t : 0;
   const media: React.CSSProperties = {
     width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${focus[0]}% ${focus[1]}%`,
     transform: `translate(${slide}px,${rise}px) scale(${zoom})`,
+    // Photographs get a gentle film grade; diagrams and footage keep their own colors.
+    ...(s.image ? {filter: 'contrast(1.12) saturate(1.14) brightness(1.03) sepia(.08)'} : {}),
   };
   const opening = motionPresets['lines-reveal'];
   const titleProgress = ease(Math.min(1, frame / (s.openingEffect ? opening.duration_ms * fps / 1000 : 14)));
@@ -86,11 +88,23 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea; brand: string}>
           opacity: Math.min(1, Math.max(0, (frame - i * 11) / 12)), textShadow: '0 4px 19px #191012',
         }}>{point}</div>)}
       </AbsoluteFill>}
+    {s.image && <AbsoluteFill style={{
+      background: 'radial-gradient(ellipse 78% 62% at 50% 42%, transparent 55%, #0a0706b8 100%)', pointerEvents: 'none',
+    }}/>}
+    {s.image && <svg aria-hidden width="1080" height="1920" style={{position: 'absolute', inset: 0, opacity: .07,
+      mixBlendMode: 'overlay', pointerEvents: 'none'}}>
+      <filter id={`grain-${s.id}`}><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"
+        seed={frame % 17}/></filter>
+      <rect width="1080" height="1920" filter={`url(#grain-${s.id})`}/>
+    </svg>}
     {motion === 'drift' && <AbsoluteFill style={{
       background: `radial-gradient(ellipse 90% 105% at ${-32 + 164 * t}% 38%, ${palette.light}62, transparent 72%)`,
       mixBlendMode: 'screen', pointerEvents: 'none',
     }}/>}
-    <AbsoluteFill style={{background: 'linear-gradient(to bottom,#0b0909a8 0%,transparent 22%,transparent 56%,#0b0909a0 70%,#0b0909f8 80%,#0b0909e8 89%,#0b09097a 100%)'}}/>
+    <AbsoluteFill style={{background: s.image
+      // Photos: a narrower caption band so the picture stays visible below the subtitles.
+      ? 'linear-gradient(to bottom,#0b0909a0 0%,transparent 20%,transparent 62%,#0b0909b0 71%,#0b0909f4 76%,#0b0909e0 84%,#0b090940 95%,transparent 100%)'
+      : 'linear-gradient(to bottom,#0b0909a8 0%,transparent 22%,transparent 56%,#0b0909a0 70%,#0b0909f8 80%,#0b0909e8 89%,#0b09097a 100%)'}}/>
     {s.captionShade && <AbsoluteFill style={{background: 'linear-gradient(to bottom,transparent 63%,#100c0cb8 73%,#100c0ce8 84%,transparent 100%)'}}/>}
     {s.contextTitle && s.footage && <div dir="auto" style={{
       position: 'absolute', top: 434, left: safe.left, right: safe.right,

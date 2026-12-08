@@ -58,10 +58,14 @@ def _fingerprint(image):
     return result
 
 
-def _portrait(image):
+def _portrait(image, fill=False):
     width, height = image.size
     if width / height <= 0.72:
         return ImageOps.fit(image, TARGET_SIZE, method=Image.Resampling.LANCZOS), 'portrait_crop'
+    # Cinematic mode fills the frame with a 9:16 crop when the photo is sharp enough for it (the crop
+    # is upscaled at most ~1.35x); a small photo on a blurred matte looks like a slideshow.
+    if fill and height >= 1420:
+        return ImageOps.fit(image, TARGET_SIZE, method=Image.Resampling.LANCZOS), 'landscape_crop'
     matte = ImageOps.fit(image, (270,480)).filter(ImageFilter.GaussianBlur(16))
     canvas = ImageEnhance.Brightness(matte.resize(TARGET_SIZE)).enhance(0.40)
     foreground = ImageOps.contain(image, (1000, 1460), method=Image.Resampling.LANCZOS)
@@ -69,7 +73,7 @@ def _portrait(image):
     return canvas, 'full_image_on_matte'
 
 
-def fetch_visuals(topic, output_dir, session=requests, limit=10):
+def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=False, width=1200):
     """Search curated topic terms, save diverse licensed images and attribution.
 
     Returns an empty list on network/API problems; callers must use a labelled
@@ -81,7 +85,7 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10):
     for query in queries[:6]:
         try:
             params={'action':'query','generator':'search','gsrsearch':f'filetype:bitmap {query}','gsrnamespace':6,'gsrlimit':12,
-                    'prop':'imageinfo','iiprop':'url|extmetadata|mime|mediatype','iiurlwidth':1200,'format':'json'}
+                    'prop':'imageinfo','iiprop':'url|extmetadata|mime|mediatype','iiurlwidth':width,'format':'json'}
             response=session.get(API,params=params,headers={'User-Agent':'TurkTarihiDocumentary/0.6 (attribution and license review)'},timeout=(8,15))
             response.raise_for_status()
             pages=response.json().get('query',{}).get('pages',{})
@@ -119,7 +123,7 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10):
                 fingerprint = _fingerprint(image)
                 if any((fingerprint ^ previous).bit_count() <= 4 for previous in fingerprints):
                     continue
-                portrait, framing = _portrait(image)
+                portrait, framing = _portrait(image, fill)
             except (requests.RequestException, OSError, ValueError, Image.DecompressionBombError):
                 continue
             filename = output_dir / f'{len(found)+1:02d}_commons.jpg'
