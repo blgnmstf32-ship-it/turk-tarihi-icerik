@@ -84,6 +84,38 @@ def spec_for(key, brand, row):
     return spec
 
 
+# Pace: long recorded lines become two shorter scenes so a picture changes every ~3-4 seconds.
+MAX_SCENES = 14
+MIN_SPLIT_WORDS = 12
+MIN_PART_WORDS = 5
+
+
+def paced(lines, headings):
+    """Split the longest lines (never the hook or the closing line) into two scenes each."""
+    words = [line.split() for line in lines]
+    budget = MAX_SCENES - len(lines)
+    candidates = sorted((i for i in range(1, len(lines) - 1) if len(words[i]) >= MIN_SPLIT_WORDS),
+                        key=lambda i: -len(words[i]))[:max(0, budget)]
+    out_lines, out_headings = [], []
+    for i, (line, heading) in enumerate(zip(lines, headings, strict=True)):
+        if i not in candidates:
+            out_lines.append(line)
+            out_headings.append(heading)
+            continue
+        parts = words[i]
+        middle = len(parts) / 2
+        # Prefer a sentence end, then a clause boundary, near the middle; else the middle word.
+        def bounds(marks):
+            return [k + 1 for k, word in enumerate(parts[:-1]) if word.endswith(marks)
+                    and MIN_PART_WORDS <= k + 1 <= len(parts) - MIN_PART_WORDS]
+        options = bounds((".", "?", "!")) or bounds((",", ";", ":"))
+        cut = min(options, key=lambda k: abs(k - middle)) if options else round(middle)
+        first, second = " ".join(parts[:cut]), " ".join(parts[cut:])
+        out_lines += [first, second]
+        out_headings += [heading, heading_for(second)]
+    return out_lines, out_headings
+
+
 def reviewed(input_dir):
     path = input_dir / "BRIEFS_REVISED.json"
     brief = read(path if path.is_file() else input_dir / "BRIEFS.json")
@@ -147,6 +179,8 @@ def render_reel(args):
                  for index in range(len(descriptions))}
     if len(lines) != len(descriptions) or len(lines) != 10:
         raise ValueError("The recorded script must match all ten scene briefs")
+    recorded = lines
+    lines, descriptions = paced(lines, descriptions)
     boundary = "Altyazı ve özgün temsili çizimler doğrulanmış anlatım metnine bağlıdır. Görseller arşiv fotoğrafı değildir."
     args.assets = args.out / "original-diagrams"
     args.assets.mkdir(parents=True, exist_ok=True)
@@ -159,7 +193,7 @@ def render_reel(args):
                     "ve ekranda yazar ile lisansıyla gösterilir; diğer görseller özgün temsilî çizimdir.")
     topic = {"id": args.topic, "title": row["title"], "brand": brand, "hint": spec["hint"],
              "hook": lines[0], "context": boundary, "boundary": boundary, "sources": references,
-             "narration": lines, "script": lines,
+             "narration": lines, "script": lines, "recorded_lines": recorded,
              "beats": [{"text": text, "heading": heading, "visual_proof": heading}
                        for text, heading in zip(lines, descriptions, strict=True)]}
     if len(registry_view()["entries"]) != 175:

@@ -561,7 +561,11 @@ def run(opts, *, profile=None):
         raise ValueError('Free project receipt is missing')
     voice=(opts.voices/f'{key}.wav').resolve()
     if (not backup and (take['voice']!=director.VOICES[topic['brand']] or take['model']!=gemini_tts.MODEL)) or (
-        sha256('\n'.join(lines).encode()).hexdigest()!=take['script_sha256'] or batch.digest(voice)!=take['audio_sha256']):
+        # Daily Reels may cut one recorded line into two shorter scenes; the take still covers the
+        # recorded lines exactly.
+        sha256('\n'.join(topic.get('recorded_lines', lines)).encode()).hexdigest()!=take['script_sha256']
+        or ' '.join(' '.join(topic.get('recorded_lines', lines)).split())!=' '.join(' '.join(lines).split())
+        or batch.digest(voice)!=take['audio_sha256']):
         raise ValueError('Source, script, narrator or WAV fingerprint changed')
     with wave.open(str(voice),'rb') as stream:
         duration=stream.getnframes()/stream.getframerate()

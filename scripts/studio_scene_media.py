@@ -37,10 +37,20 @@ def relevant(entry):
     return len(tokens(entry["query"]) & found) >= 2
 
 
+# Extra angles on the topic's first (main) query: more distinct, relevant photos for 12-14 scenes.
+ANGLES = ("excavation", "detail", "aerial view", "museum", "relief", "landscape")
+
+
 def queries_for(topic_id):
     for row in json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8")):
         if row["id"] == topic_id:
-            return list(row.get("visual_search_queries") or [])
+            base = list(row.get("visual_search_queries") or [])
+            if not base:
+                return []
+            # The main subject is the first query's leading words (e.g. "Gobekli Tepe").
+            subject = " ".join(base[0].split()[:2])
+            extra = [f"{subject} {angle}" for angle in ANGLES]
+            return list(dict.fromkeys(base + extra))
     return []
 
 
@@ -61,7 +71,9 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
     if not queries:
         return [None] * scene_count, {}, {}
     pool = Path(folder) / "commons"
-    found = fetch({"visual_search_queries": queries}, pool, limit=scene_count * 2 + 4, fill=True, width=2560)
+    found = fetch({"visual_search_queries": queries}, pool, limit=scene_count * 2 + 4, fill=True, width=2560,
+                  max_queries=len(queries), max_pages=60)
+    used_by_author = {}
     # Spread the photos over the queries so one object does not fill the whole Reel.
     per_query = -(-(scene_count - KEEP_DIAGRAM_LAST) // max(1, len(queries))) + 1
     used_by_query = {}
@@ -70,7 +82,8 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
     for entry in found:
         if not relevant(entry) or entry.get("framing") not in FILLED:
             continue
-        if used_by_query.get(entry["query"], 0) >= per_query:
+        # Two photos at most per query and per photographer (near-identical frames of one visit).
+        if used_by_query.get(entry["query"], 0) >= per_query or used_by_author.get(entry["artist"], 0) >= 2:
             continue
         with Image.open(pool / entry["file"]) as image:
             mark = commons_media._fingerprint(image)
@@ -78,6 +91,7 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
             continue
         prints.append(mark)
         used_by_query[entry["query"]] = used_by_query.get(entry["query"], 0) + 1
+        used_by_author[entry["artist"]] = used_by_author.get(entry["artist"], 0) + 1
         chosen.append(entry)
     usable = scene_count - KEEP_DIAGRAM_LAST
     names, motions, receipts = [None] * scene_count, {}, {}
@@ -134,9 +148,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--topic", required=True)
     parser.add_argument("--scenes", type=int, default=10)
+    parser.add_argument("--input", type=Path, help="Edition brief folder: count the paced scenes of the topic")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    names = prepare(args.topic, args.scenes, args.out)
+    scenes = args.scenes
+    if args.input:
+        from scripts import studio_edition_render as render
+        brand, row = render.reviewed(args.input)[args.topic]
+        lines = row["script"].splitlines()
+        scenes = len(render.paced(lines, render.spec_for(args.topic, brand, row)["headings"])[0])
+    names = prepare(args.topic, scenes, args.out)
     print(json.dumps({"topic": args.topic, "photo_scenes": [i + 1 for i, n in enumerate(names) if n]}))
     return 0
 
