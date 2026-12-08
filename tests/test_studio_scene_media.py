@@ -73,3 +73,22 @@ class ScenePhotoTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PaceTests(unittest.TestCase):
+    def test_long_lines_become_two_scenes_without_changing_the_words(self):
+        from scripts.studio_edition_render import MAX_SCENES, paced
+        lines = ["Kanca cümlesi burada duruyor."] + [
+            f"Bu uzun cümle {i} numaralı sahnede anlatılıyor. Sonra ikinci cümle de biraz daha devam ediyor."
+            for i in range(8)] + ["Kaynaklar açıklamada yer alıyor ve okunabilir."]
+        out, headings = paced(lines, [f"h{i}" for i in range(len(lines))])
+        self.assertEqual(len(out), MAX_SCENES)
+        self.assertEqual(len(out), len(headings))
+        self.assertEqual(" ".join(out), " ".join(lines))
+        self.assertEqual((out[0], out[-1]), (lines[0], lines[-1]))
+        self.assertTrue(any(part.endswith("anlatılıyor.") for part in out))
+
+    def test_queries_gain_extra_angles_on_the_main_subject(self):
+        queries = scene_media.queries_for("gobeklitepe-belgesel")
+        self.assertGreater(len(queries), 6)
+        self.assertEqual(len(queries), len(set(queries)))

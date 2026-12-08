@@ -73,7 +73,8 @@ def _portrait(image, fill=False):
     return canvas, 'full_image_on_matte'
 
 
-def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=False, width=1200):
+def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=False, width=1200, max_queries=6,
+                  max_pages=32):
     """Search curated topic terms, save diverse licensed images and attribution.
 
     Returns an empty list on network/API problems; callers must use a labelled
@@ -82,7 +83,7 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=False, 
     queries=topic.get('visual_search_queries') or [f"{topic.get('title','')} {topic.get('era','')} historical artifact landscape"]
     output_dir=Path(output_dir);output_dir.mkdir(parents=True,exist_ok=True)
     found, seen_pages, fingerprints, search_results = [], set(), [], []
-    for query in queries[:6]:
+    for query in queries[:max_queries]:
         try:
             params={'action':'query','generator':'search','gsrsearch':f'filetype:bitmap {query}','gsrnamespace':6,'gsrlimit':12,
                     'prop':'imageinfo','iiprop':'url|extmetadata|mime|mediatype','iiurlwidth':width,'format':'json'}
@@ -102,7 +103,7 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=False, 
             page = entry['description_url']
             if page in seen_pages:
                 continue
-            if len(seen_pages) >= 32:
+            if len(seen_pages) >= max_pages:
                 return found
             seen_pages.add(page)
             try:

@@ -223,7 +223,7 @@ jobs:
           TOPIC: ${{ matrix.topic }}
         # A failed search only means the Reel keeps its diagrams.
         continue-on-error: true
-        run: python -m scripts.studio_scene_media --topic "$TOPIC" --out output/reel/original-diagrams
+        run: python -m scripts.studio_scene_media --topic "$TOPIC" --input output/edition-input --out output/reel/original-diagrams
       - name: Render the Reel offline, then inspect the actual final MP4
         env:
           TOPIC: ${{ matrix.topic }}
