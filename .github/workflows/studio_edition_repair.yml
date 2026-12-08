@@ -24,7 +24,7 @@ jobs:
   reels:
     if: github.actor == github.repository_owner && github.ref == 'refs/heads/stage-15i-cinematic'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 95
     permissions:
       contents: read
       actions: read

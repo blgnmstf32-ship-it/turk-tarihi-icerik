@@ -49,7 +49,7 @@ def search(session, key, query, wait=time.sleep):
 
 
 def convert(source, target, poster):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-t", str(CLIP_SECONDS), "-an",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", str(CLIP_SECONDS), "-i", str(source), "-an",
                     "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p",
                     "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-movflags", "+faststart", str(target)],
                    check=True, timeout=300)
