@@ -8,7 +8,7 @@ from scripts import studio_scene_media as scene_media
 
 
 def fake_fetch(count):
-    def fetch(topic, folder, limit):
+    def fetch(topic, folder, limit, **kwargs):
         folder.mkdir(parents=True, exist_ok=True)
         found = []
         for index in range(count):

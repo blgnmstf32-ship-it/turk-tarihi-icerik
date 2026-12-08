@@ -20,7 +20,10 @@ KEEP_DIAGRAM_LAST = 1
 # Different enough from every other picked photo (the render QA wants dhash distance >= 6).
 MIN_DISTANCE = 12
 # Camera moves cycled over photo scenes so consecutive shots never move the same way.
-MOTIONS = ("push", "track", "reveal", "drift", "macro", "wide")
+# No extreme macro zoom (it blurs a photo) and no near-static wide move.
+MOTIONS = ("push", "drift", "reveal", "track")
+# Only frame-filling photos; a small photo on a blurred matte reads as a slideshow.
+FILLED = {"portrait_crop", "landscape_crop"}
 
 
 def tokens(text):
@@ -58,17 +61,23 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
     if not queries:
         return [None] * scene_count, {}, {}
     pool = Path(folder) / "commons"
-    found = fetch({"visual_search_queries": queries}, pool, limit=scene_count * 2 + 4)
+    found = fetch({"visual_search_queries": queries}, pool, limit=scene_count * 2 + 4, fill=True, width=2560)
+    # Spread the photos over the queries so one object does not fill the whole Reel.
+    per_query = -(-(scene_count - KEEP_DIAGRAM_LAST) // max(1, len(queries))) + 1
+    used_by_query = {}
     from PIL import Image
     chosen, prints = [], []
     for entry in found:
-        if not relevant(entry):
+        if not relevant(entry) or entry.get("framing") not in FILLED:
+            continue
+        if used_by_query.get(entry["query"], 0) >= per_query:
             continue
         with Image.open(pool / entry["file"]) as image:
             mark = commons_media._fingerprint(image)
         if any((mark ^ other).bit_count() < MIN_DISTANCE for other in prints):
             continue
         prints.append(mark)
+        used_by_query[entry["query"]] = used_by_query.get(entry["query"], 0) + 1
         chosen.append(entry)
     usable = scene_count - KEEP_DIAGRAM_LAST
     names, motions, receipts = [None] * scene_count, {}, {}
