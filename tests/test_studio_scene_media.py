@@ -95,6 +95,19 @@ class ScenePhotoTests(unittest.TestCase):
             self.assertTrue(any(f.startswith("second_crop_") for f in framings), framings)
             self.assertEqual(len(framings), sum(1 for name in names if name))
 
+    def test_crops_of_one_photo_are_never_neighbours(self):
+        with TemporaryDirectory() as tmp:
+            pool = Path(tmp)
+            entries = []
+            for name, color, full in (("a.jpg", (200, 40, 40), "A"), ("a_left.jpg", (190, 50, 40), "A"),
+                                      ("b.jpg", (30, 60, 200), "B"), ("c.jpg", (40, 200, 60), "C")):
+                Image.new("RGB", (1080, 1920), color).save(pool / name)
+                entries.append({"file": name, "full": full})
+            ordered = scene_media.contrast_order(entries, pool)
+            self.assertEqual(ordered[0]["file"], "a.jpg")
+            for first, second in zip(ordered, ordered[1:]):
+                self.assertNotEqual(first["full"], second["full"])
+
     def test_unknown_topic_keeps_every_diagram(self):
         with TemporaryDirectory() as tmp:
             self.assertEqual(scene_media.scene_photos("yok", 10, Path(tmp), fetch=fake_fetch(3)),

@@ -146,6 +146,7 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
                 if len(chosen) + len(extra) >= usable:
                     break
     chosen += extra[:max(0, usable - len(chosen))]
+    chosen = contrast_order(chosen, pool)
     names, motions, receipts = [None] * scene_count, {}, {}
     history = any(row["id"] == topic_id for row in
                   json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8")))
@@ -169,6 +170,39 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
                 "review": "automated_commons_license",
             }
     return names, motions, receipts
+
+
+def contrast_order(entries, pool):
+    """Order photos so neighbours look clearly different.
+
+    Every scene change is a planned cut that the render QA must see; two similar neighbours (or two
+    crops of one photo) hide the cut and fail the Reel. The hook photo stays first; each next photo is
+    the remaining one from another source photo that differs most from the previous one.
+    """
+    if len(entries) < 3:
+        return entries
+    from PIL import Image, ImageStat
+    looks = {}
+    for entry in entries:
+        with Image.open(pool / entry["file"]) as image:
+            small = image.convert("RGB").resize((27, 48))
+            looks[entry["file"]] = (commons_media._fingerprint(image), ImageStat.Stat(small).mean)
+
+    def distance(a, b):
+        (mark_a, mean_a), (mark_b, mean_b) = looks[a["file"]], looks[b["file"]]
+        return (mark_a ^ mark_b).bit_count() + sum(abs(x - y) for x, y in zip(mean_a, mean_b)) / 12
+
+    def source(entry):
+        return entry.get("full") or entry["file"]
+
+    ordered, rest = [entries[0]], entries[1:]
+    while rest:
+        last = ordered[-1]
+        others = [e for e in rest if source(e) != source(last)] or rest
+        best = max(others, key=lambda e: distance(last, e))
+        ordered.append(best)
+        rest.remove(best)
+    return ordered
 
 
 def prepare(topic_id, scene_count, folder, **kwargs):
