@@ -183,7 +183,7 @@ jobs:
     needs: brief
     if: needs.brief.outputs.skip != 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 95
     permissions:
       contents: read
     strategy:

@@ -85,11 +85,13 @@ def both_collections(topic, folder, limit, **kwargs):
     """History: Commons photos of the real site first, then Pixabay clips, then Openverse.
     Beauty: Pixabay stock video first (product, texture, application), then the photo collections."""
     found = []
+    # Clips are heavy to download, convert and render: take only as many as the Reel can use.
+    clips = max(1, (limit - 4) // 2)
     if topic.get("brand") == "bakim":
-        found += pixabay_media.fetch_visuals(topic, folder, limit=limit, start=len(found))
+        found += pixabay_media.fetch_visuals(topic, folder, limit=clips, start=len(found))
     found += commons_media.fetch_visuals(topic, folder, limit=limit, **kwargs)
-    if topic.get("brand") != "bakim":
-        found += pixabay_media.fetch_visuals(topic, folder, limit=limit, start=len(found))
+    if topic.get("brand") != "bakim" and len(found) < clips:
+        found += pixabay_media.fetch_visuals(topic, folder, limit=min(6, clips - len(found)), start=len(found))
     found += openverse_media.fetch_visuals(topic, folder, limit=limit, start=len(found))
     return found
 
