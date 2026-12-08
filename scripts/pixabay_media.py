@@ -1,0 +1,105 @@
+"""Stock video clips from Pixabay (free API key, Pixabay Content License).
+
+The license allows free commercial use and modification without attribution; we still credit the
+creator and Pixabay on screen. Clips are converted to 1080x1920, 30 fps, silent H.264 and trimmed,
+so the render treats them like any other licensed footage. Tags that point to brands or logos are
+skipped (depicted trademarks stay protected).
+"""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+import requests
+
+API = "https://pixabay.com/api/videos/"
+LICENSE = "Pixabay Content License"
+LICENSE_URL = "https://pixabay.com/service/license-summary/"
+BLOCKED_TAGS = {"logo", "brand", "trademark", "advertisement", "nude", "naked", "erotic", "sexy", "lingerie", "bikini"}
+MAX_BYTES = 150_000_000
+CLIP_SECONDS = 10
+
+
+def rendition(hit):
+    """Prefer a vertical clip at least 1920 tall, else a 4K landscape clip (cropped without upscaling)."""
+    options = [v for v in (hit.get("videos") or {}).values() if v.get("url") and (v.get("size") or 0) <= MAX_BYTES]
+    vertical = [v for v in options if v.get("height", 0) > v.get("width", 0) and v.get("height", 0) >= 1900]
+    if vertical:
+        return min(vertical, key=lambda v: v["height"])
+    wide = [v for v in options if v.get("height", 0) >= 2000]
+    return min(wide, key=lambda v: v["height"]) if wide else None
+
+
+def search(session, key, query, wait=time.sleep):
+    for attempt in range(3):
+        try:
+            response = session.get(API, params={"key": key, "q": query[:100], "safesearch": "true", "per_page": 20},
+                                   timeout=(8, 25))
+            if response.status_code in {429, 500, 502, 503, 504} and attempt < 2:
+                wait(5 * (attempt + 1))
+                continue
+            response.raise_for_status()
+            return response.json().get("hits", [])
+        except (requests.RequestException, ValueError) as exc:
+            print(json.dumps({"pixabay": query, "error": type(exc).__name__}), file=sys.stderr)
+            wait(5 * (attempt + 1))
+    return []
+
+
+def convert(source, target, poster):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-t", str(CLIP_SECONDS), "-an",
+                    "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p",
+                    "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-movflags", "+faststart", str(target)],
+                   check=True, timeout=300)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(target), "-frames:v", "1", str(poster)],
+                   check=True, timeout=60)
+
+
+def probe(path):
+    output = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
+                            check=True, capture_output=True, text=True, timeout=60).stdout
+    return json.loads(output)
+
+
+def fetch_visuals(topic, output_dir, session=requests, limit=10, *, start=0, max_queries=12, wait=time.sleep):
+    key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not key:
+        return []
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    found, seen = [], set()
+    for query in (topic.get("visual_search_queries") or [])[:max_queries]:
+        hits = search(session, key, query, wait)
+        print(json.dumps({"pixabay": query, "results": len(hits)}), file=sys.stderr)
+        for hit in hits:
+            tags = {t.strip().casefold() for t in (hit.get("tags") or "").split(",")}
+            choice = rendition(hit)
+            if hit.get("id") in seen or not choice or tags & BLOCKED_TAGS:
+                continue
+            seen.add(hit.get("id"))
+            number = start + len(found) + 1
+            raw = output_dir / f"{number:02d}_pixabay_raw.mp4"
+            clip = output_dir / f"{number:02d}_pixabay.mp4"
+            poster = output_dir / f"{number:02d}_pixabay.jpg"
+            try:
+                with session.get(choice["url"], stream=True, timeout=(8, 120)) as response:
+                    response.raise_for_status()
+                    with raw.open("wb") as handle:
+                        for chunk in response.iter_content(1 << 20):
+                            handle.write(chunk)
+                convert(raw, clip, poster)
+            except (requests.RequestException, subprocess.SubprocessError, OSError):
+                continue
+            finally:
+                raw.unlink(missing_ok=True)
+            found.append({
+                "file": poster.name, "video": clip.name, "title": " ".join(sorted(tags)),
+                "artist": hit.get("user") or "Pixabay", "license": LICENSE, "license_url": LICENSE_URL,
+                "description_url": hit.get("pageURL") or "https://pixabay.com/videos/", "query": query,
+                "framing": "stock_video", "source_collection": "pixabay",
+            })
+            if len(found) >= limit:
+                return found
+    return found
