@@ -12,11 +12,12 @@ from pathlib import Path
 import re
 from urllib.parse import unquote
 
-from scripts import commons_media
+from scripts import commons_media, openverse_media
 
 ROOT = Path(__file__).resolve().parents[1]
 # Scenes whose sentence is about method or sources keep the diagram; the photo goes elsewhere.
-KEEP_DIAGRAM_LAST = 1
+# The owner wants no drawn visuals in the Reels (8 Dec 2026): every scene gets a photo.
+KEEP_DIAGRAM_LAST = 0
 # Different enough from every other picked photo (the render QA wants dhash distance >= 6).
 MIN_DISTANCE = 12
 # Camera moves cycled over photo scenes so consecutive shots never move the same way.
@@ -46,6 +47,9 @@ ANGLES = ("excavation", "detail", "aerial view", "museum", "relief", "landscape"
 
 
 def queries_for(topic_id):
+    beauty = json.loads((ROOT / "data" / "beauty_visual_queries.json").read_text(encoding="utf-8"))
+    if topic_id in beauty:
+        return list(beauty[topic_id])
     for row in json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8")):
         if row["id"] == topic_id:
             base = list(row.get("visual_search_queries") or [])
@@ -62,14 +66,28 @@ def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
+def collection(entry):
+    source = entry.get("source_collection")
+    if not source or source in {"wikimedia", "commons"}:
+        return "Wikimedia Commons"
+    return {"flickr": "Flickr"}.get(source, source.replace("_", " ").title())
+
+
 def credit(entry):
     author = " ".join(entry["artist"].split())
     if len(author) > 38:
         author = author[:37].rstrip() + "…"
-    return f"{author} · {entry['license']} · Wikimedia Commons"
+    return f"{author} · {entry['license']} · {collection(entry)}"
 
 
-def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_visuals):
+def both_collections(topic, folder, limit, **kwargs):
+    """Wikimedia Commons first, then Openverse (Flickr and other CC collections)."""
+    found = commons_media.fetch_visuals(topic, folder, limit=limit, **kwargs)
+    found += openverse_media.fetch_visuals(topic, folder, limit=limit, start=len(found))
+    return found
+
+
+def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
     """Return per-scene file names (None keeps the diagram), shot motions and receipts."""
     queries = queries_for(topic_id)
     if not queries:
@@ -105,10 +123,19 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
             continue
         with Image.open(pool / entry["full"]) as image:
             image = image.convert("RGB")
-            if image.width / image.height < 1.2 or image.height < 1420:
+            if image.height < 1420:
                 continue
-            for side, centering in (("left", (0.0, 0.5)), ("right", (1.0, 0.5))):
-                crop = ImageOps.fit(image, (1080, 1920), method=Image.Resampling.LANCZOS, centering=centering)
+            for side, centering in (("left", (0.0, 0.5)), ("right", (1.0, 0.5)), ("detail", None)):
+                if centering is None:
+                    # A closer look at the middle of a large photo (no upscaling beyond ~1.35x).
+                    box_h = int(image.height * 0.72)
+                    box_w = int(box_h * 9 / 16)
+                    if box_h < 1420:
+                        continue
+                    left, top = (image.width - box_w) // 2, (image.height - box_h) // 2
+                    crop = image.crop((left, top, left + box_w, top + box_h)).resize((1080, 1920), Image.Resampling.LANCZOS)
+                else:
+                    crop = ImageOps.fit(image, (1080, 1920), method=Image.Resampling.LANCZOS, centering=centering)
                 mark = commons_media._fingerprint(crop)
                 if any((mark ^ other).bit_count() < MIN_DISTANCE for other in prints):
                     continue
@@ -116,9 +143,13 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
                 crop.save(pool / name, quality=92, optimize=True)
                 prints.append(mark)
                 extra.append({**entry, "file": name, "framing": f"second_crop_{side}"})
-                break
+                if len(chosen) + len(extra) >= usable:
+                    break
     chosen += extra[:max(0, usable - len(chosen))]
     names, motions, receipts = [None] * scene_count, {}, {}
+    history = any(row["id"] == topic_id for row in
+                  json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8")))
+    label = "ALAN / ESER FOTOĞRAFI" if history else "FOTOĞRAF"
     # Spread photos over the Reel (hook first) and keep diagrams in between when photos are few.
     if chosen:
         step = max(1, usable // len(chosen)) if len(chosen) < usable else 1
@@ -130,8 +161,9 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
             names[index] = name
             motions[index] = MOTIONS[count % len(MOTIONS)]
             receipts[name] = {
-                "label": "ALAN / ESER FOTOĞRAFI", "attribution": credit(entry), "title": entry["title"],
+                "label": label, "attribution": credit(entry), "title": entry["title"],
                 "license": entry["license"], "license_url": entry.get("license_url", ""),
+                "collection": collection(entry),
                 "source": entry["description_url"], "query": entry["query"], "framing": entry["framing"],
                 "delivered_sha256": digest(target), "preview_frame_reviewed": False,
                 "review": "automated_commons_license",

@@ -188,9 +188,13 @@ def render_reel(args):
     # photographs for the scenes (studio_scene_media); scenes without one keep the diagram.
     assets, motions, receipts = scene_media.load_prepared(args.assets, args.topic, len(lines))
     batch.write(args.assets / "ATTRIBUTION.json", receipts)
-    if any(assets):
-        boundary = ("Altyazı doğrulanmış anlatım metnine bağlıdır. Fotoğraflar Wikimedia Commons'tan açık lisanslıdır "
-                    "ve ekranda yazar ile lisansıyla gösterilir; diğer görseller özgün temsilî çizimdir.")
+    # Owner decision (8 Dec 2026): no drawn visuals in the Reels. A Reel without a licensed photo for
+    # every scene is not produced; the spare topic or a partial day covers it.
+    if not all(assets):
+        raise ValueError(f"Licensed photos cover {sum(1 for a in assets if a)} of {len(assets)} scenes; "
+                         "a Reel needs a photo on every scene")
+    boundary = ("Altyazı doğrulanmış anlatım metnine bağlıdır. Fotoğraflar açık lisanslıdır (Wikimedia Commons, "
+                "Openverse) ve ekranda yazar ile lisansıyla gösterilir.")
     topic = {"id": args.topic, "title": row["title"], "brand": brand, "hint": spec["hint"],
              "hook": lines[0], "context": boundary, "boundary": boundary, "sources": references,
              "narration": lines, "script": lines, "recorded_lines": recorded,
