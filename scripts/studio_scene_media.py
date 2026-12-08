@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote
 
-from scripts import commons_media, openverse_media
+from scripts import commons_media, openverse_media, pixabay_media
 
 ROOT = Path(__file__).resolve().parents[1]
 # Scenes whose sentence is about method or sources keep the diagram; the photo goes elsewhere.
@@ -71,7 +71,7 @@ def collection(entry):
     source = entry.get("source_collection")
     if not source or source in {"wikimedia", "commons"}:
         return "Wikimedia Commons"
-    return {"flickr": "Flickr"}.get(source, source.replace("_", " ").title())
+    return {"flickr": "Flickr", "pixabay": "Pixabay"}.get(source, source.replace("_", " ").title())
 
 
 def credit(entry):
@@ -82,8 +82,14 @@ def credit(entry):
 
 
 def both_collections(topic, folder, limit, **kwargs):
-    """Wikimedia Commons first, then Openverse (Flickr and other CC collections)."""
-    found = commons_media.fetch_visuals(topic, folder, limit=limit, **kwargs)
+    """History: Commons photos of the real site first, then Pixabay clips, then Openverse.
+    Beauty: Pixabay stock video first (product, texture, application), then the photo collections."""
+    found = []
+    if topic.get("brand") == "bakim":
+        found += pixabay_media.fetch_visuals(topic, folder, limit=limit, start=len(found))
+    found += commons_media.fetch_visuals(topic, folder, limit=limit, **kwargs)
+    if topic.get("brand") != "bakim":
+        found += pixabay_media.fetch_visuals(topic, folder, limit=limit, start=len(found))
     found += openverse_media.fetch_visuals(topic, folder, limit=limit, start=len(found))
     return found
 
@@ -94,7 +100,9 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
     if not queries:
         return [None] * scene_count, {}, {}
     pool = Path(folder) / "commons"
-    found = fetch({"visual_search_queries": queries}, pool, limit=scene_count * 2 + 4, fill=True, width=2560,
+    history = any(row["id"] == topic_id for row in
+                  json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8")))
+    found = fetch({"visual_search_queries": queries, "brand": "tarih" if history else "bakim"}, pool, limit=scene_count * 2 + 4, fill=True, width=2560,
                   max_queries=len(queries), max_pages=60)
     pool.mkdir(parents=True, exist_ok=True)
     (pool / "FOUND.json").write_text(json.dumps(found, ensure_ascii=False))
@@ -151,26 +159,28 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
     chosen += extra[:max(0, usable - len(chosen))]
     chosen = contrast_order(chosen, pool)
     names, motions, receipts = [None] * scene_count, {}, {}
-    history = any(row["id"] == topic_id for row in
-                  json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8")))
     label = "ALAN / ESER FOTOĞRAFI" if history else "FOTOĞRAF"
     # Spread photos over the Reel (hook first) and keep diagrams in between when photos are few.
     if chosen:
         step = max(1, usable // len(chosen)) if len(chosen) < usable else 1
         slots = list(range(0, usable, step))[:len(chosen)]
         for count, (index, entry) in enumerate(zip(slots, chosen)):
-            name = f"scene-{index + 1:02d}.jpg"
+            video = entry.get("video")
+            name = f"scene-{index + 1:02d}.mp4" if video else f"scene-{index + 1:02d}.jpg"
             target = Path(folder) / name
-            target.write_bytes((pool / entry["file"]).read_bytes())
+            target.write_bytes((pool / (video or entry["file"])).read_bytes())
             names[index] = name
             motions[index] = MOTIONS[count % len(MOTIONS)]
             receipts[name] = {
-                "label": label, "attribution": credit(entry), "title": entry["title"],
+                # Stock clips are representative, never the actual site or event.
+                "label": ("TEMSİLÎ STOK GÖRÜNTÜ" if history else "STOK VİDEO") if video else label,
+                "attribution": credit(entry), "title": entry["title"],
                 "license": entry["license"], "license_url": entry.get("license_url", ""),
                 "collection": collection(entry),
                 "source": entry["description_url"], "query": entry["query"], "framing": entry["framing"],
                 "delivered_sha256": digest(target), "preview_frame_reviewed": False,
                 "review": "automated_commons_license",
+                **({"probe": pixabay_media.probe(target)} if video else {}),
             }
     return names, motions, receipts
 

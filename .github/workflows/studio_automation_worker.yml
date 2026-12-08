@@ -14,6 +14,8 @@ on:
         required: false
       STUDIO_QUEUE_TOKEN:
         required: false
+      PIXABAY_API_KEY:
+        required: false
     inputs:
       operation:
         required: true
@@ -221,6 +223,7 @@ jobs:
       - name: Fetch licensed Commons photographs for history scenes (networked; owner-approved 7 Dec 2026)
         env:
           TOPIC: ${{ matrix.topic }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         # A failed search only means the Reel keeps its diagrams.
         continue-on-error: true
         run: python -m scripts.studio_scene_media --topic "$TOPIC" --input output/edition-input --out output/reel/original-diagrams
