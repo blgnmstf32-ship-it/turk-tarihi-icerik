@@ -30,11 +30,15 @@ def tokens(text):
     return {word for word in re.findall(r"[^\W\d_]{3,}", unquote(text).casefold())}
 
 
+# Ancient art can be explicit; such photos are not used on Instagram/Facebook.
+BLOCKED = {"phallus", "phallic", "ithyphallic", "penis", "nude", "naked", "erotic", "nudity", "genitals"}
+
+
 def relevant(entry):
     """A photo must name at least two words of the query that found it (the Ani cathedral, not the
     ani bird or an unrelated "Aat Ani" house)."""
     found = tokens(entry["title"]) | tokens(entry["description_url"].rsplit("/", 1)[-1].replace("_", " "))
-    return len(tokens(entry["query"]) & found) >= 2
+    return len(tokens(entry["query"]) & found) >= 2 and not found & BLOCKED
 
 
 # Extra angles on the topic's first (main) query: more distinct, relevant photos for 12-14 scenes.
@@ -77,7 +81,7 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
     # Spread the photos over the queries so one object does not fill the whole Reel.
     per_query = -(-(scene_count - KEEP_DIAGRAM_LAST) // max(1, len(queries))) + 1
     used_by_query = {}
-    from PIL import Image
+    from PIL import Image, ImageOps
     chosen, prints = [], []
     for entry in found:
         if not relevant(entry) or entry.get("framing") not in FILLED:
@@ -94,6 +98,26 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=commons_media.fetch_vis
         used_by_author[entry["artist"]] = used_by_author.get(entry["artist"], 0) + 1
         chosen.append(entry)
     usable = scene_count - KEEP_DIAGRAM_LAST
+    # Too few distinct photos: wide photos give a second, different crop (left or right part).
+    extra = []
+    for entry in list(chosen):
+        if len(chosen) + len(extra) >= usable or not entry.get("full"):
+            continue
+        with Image.open(pool / entry["full"]) as image:
+            image = image.convert("RGB")
+            if image.width / image.height < 1.2 or image.height < 1420:
+                continue
+            for side, centering in (("left", (0.0, 0.5)), ("right", (1.0, 0.5))):
+                crop = ImageOps.fit(image, (1080, 1920), method=Image.Resampling.LANCZOS, centering=centering)
+                mark = commons_media._fingerprint(crop)
+                if any((mark ^ other).bit_count() < MIN_DISTANCE for other in prints):
+                    continue
+                name = f"{Path(entry['file']).stem}_{side}.jpg"
+                crop.save(pool / name, quality=92, optimize=True)
+                prints.append(mark)
+                extra.append({**entry, "file": name, "framing": f"second_crop_{side}"})
+                break
+    chosen += extra[:max(0, usable - len(chosen))]
     names, motions, receipts = [None] * scene_count, {}, {}
     # Spread photos over the Reel (hook first) and keep diagrams in between when photos are few.
     if chosen:

@@ -35,6 +35,7 @@ MEDIA_FIXTURES = {
     "test_studio_daily_pipeline.AssembleTests.test_photo_reel_gets_photo_disclosure_and_needs_licensed_credits": "image",
     "test_studio_scene_media.ScenePhotoTests.test_photos_spread_over_scenes_with_credits_and_last_scene_kept": "image",
     "test_studio_scene_media.ScenePhotoTests.test_prepared_photos_load_offline_and_tampering_is_refused": "image",
+    "test_studio_scene_media.ScenePhotoTests.test_wide_photos_give_second_crops_when_photos_are_few": "image",
     "test_studio_daily_pipeline.AssembleTests.test_one_passing_reel_without_spare_publishes_a_partial_day": "image",
     "test_studio_daily_pipeline.BackupNarratorTests.test_quota_failure_uses_backup_for_history_only": "audio",
 }

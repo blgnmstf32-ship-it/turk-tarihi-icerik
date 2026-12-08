@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 from scripts import studio_scene_media as scene_media
 
@@ -64,6 +64,36 @@ class ScenePhotoTests(unittest.TestCase):
         self.assertTrue(scene_media.relevant({**entry("Cathedral of Ani", "Ani_cathedral.jpg"),
                                               "query": "Ani Cathedral Turkey"}))
         self.assertTrue(scene_media.relevant(entry("Ani ruins, archaeological site", "Ani_site.jpg")))
+
+    def test_explicit_photos_are_never_used(self):
+        self.assertFalse(scene_media.relevant({"title": "Gobekli Tepe ithyphallic statue", "query": "Gobekli Tepe museum",
+                                               "description_url": "https://commons.wikimedia.org/wiki/File:x.jpg"}))
+
+    def test_wide_photos_give_second_crops_when_photos_are_few(self):
+        def fetch(topic, folder, limit, **kwargs):
+            folder.mkdir(parents=True, exist_ok=True)
+            found = []
+            for index in range(2):
+                wide = Image.new("RGB", (2560, 1600), (30, 30, 30))
+                draw = ImageDraw.Draw(wide)
+                for k in range(16):
+                    shade = (k * 37 + index * 90) % 255
+                    draw.rectangle((k * 160, (k * 97) % 1400, k * 160 + 150, (k * 97) % 1400 + 200 + 40 * index),
+                                   fill=(shade, 255 - shade, (shade * 3) % 255))
+                full = f"{index + 1:02d}_commons_full.jpg"
+                wide.save(folder / full)
+                crop = ImageOps.fit(wide, (1080, 1920))
+                name = f"{index + 1:02d}_commons.jpg"
+                crop.save(folder / name)
+                found.append({"file": name, "full": full, "title": f"Ani ruins site {index}", "artist": f"A{index}",
+                              "license": "CC BY 4.0", "description_url": f"https://commons.wikimedia.org/wiki/File:{index}.jpg",
+                              "query": "Ani archaeological site", "framing": "landscape_crop"})
+            return found
+        with TemporaryDirectory() as tmp:
+            names, _, receipts = scene_media.scene_photos("ani-belgesel", 10, Path(tmp), fetch=fetch)
+            framings = [receipt["framing"] for receipt in receipts.values()]
+            self.assertTrue(any(f.startswith("second_crop_") for f in framings), framings)
+            self.assertEqual(len(framings), sum(1 for name in names if name))
 
     def test_unknown_topic_keeps_every_diagram(self):
         with TemporaryDirectory() as tmp:
