@@ -8,6 +8,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import sys
+import time
 
 import requests
 from PIL import Image, ImageOps
@@ -27,22 +28,34 @@ def license_name(row):
     return f"{name} {version}".strip() if name.startswith("CC BY") else name
 
 
-def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=True, max_queries=12, start=0):
+def search(session, query, wait=time.sleep):
+    """One search; the public API often answers 504 under load, so retry a few times."""
+    for attempt in range(4):
+        try:
+            response = session.get(API, params={"q": query, "license_type": "commercial,modification",
+                                                "page_size": 20, "mature": "false"},
+                                   headers=HEADERS, timeout=(8, 25))
+            if response.status_code in {429, 500, 502, 503, 504} and attempt < 3:
+                wait(4 * (attempt + 1))
+                continue
+            response.raise_for_status()
+            return response.json().get("results", [])
+        except (requests.RequestException, ValueError) as exc:
+            print(json.dumps({"openverse": query, "error": type(exc).__name__}), file=sys.stderr)
+            if attempt == 3:
+                return []
+            wait(4 * (attempt + 1))
+    return []
+
+
+def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=True, max_queries=12, start=0,
+                  wait=time.sleep):
     """Same entry format as commons_media.fetch_visuals; files are numbered from start + 1."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     found, seen, fingerprints = [], set(), []
     for query in (topic.get("visual_search_queries") or [])[:max_queries]:
-        try:
-            response = session.get(API, params={"q": query, "license_type": "commercial,modification",
-                                                "page_size": 12, "mature": "false"},
-                                   headers=HEADERS, timeout=(8, 20))
-            response.raise_for_status()
-            results = response.json().get("results", [])
-        except (requests.RequestException, ValueError) as exc:
-            status = getattr(getattr(exc, "response", None), "status_code", None)
-            print(json.dumps({"openverse": query, "error": type(exc).__name__, "status": status}), file=sys.stderr)
-            continue
+        results = search(session, query, wait)
         print(json.dumps({"openverse": query, "results": len(results)}), file=sys.stderr)
         for row in results:
             name = license_name(row)

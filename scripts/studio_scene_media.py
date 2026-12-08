@@ -96,6 +96,8 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
     pool = Path(folder) / "commons"
     found = fetch({"visual_search_queries": queries}, pool, limit=scene_count * 2 + 4, fill=True, width=2560,
                   max_queries=len(queries), max_pages=60)
+    pool.mkdir(parents=True, exist_ok=True)
+    (pool / "FOUND.json").write_text(json.dumps(found, ensure_ascii=False))
     used_by_author = {}
     # Spread the photos over the queries so one object does not fill the whole Reel.
     per_query = -(-(scene_count - KEEP_DIAGRAM_LAST) // max(1, len(queries))) + 1
@@ -206,15 +208,25 @@ def contrast_order(entries, pool):
     return ordered
 
 
-def prepare(topic_id, scene_count, folder, **kwargs):
+def prepare(topic_id, scene_count, folder, reuse=False, **kwargs):
     """Networked step: fetch, assign and record the photos (SCENES.json + ATTRIBUTION.json)."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
+    if reuse and "fetch" not in kwargs:
+        cached = json.loads((folder / "commons" / "FOUND.json").read_text())
+        kwargs["fetch"] = lambda topic, pool, limit, **_: cached
+    for old in folder.glob("scene-*.jpg"):
+        old.unlink()
     names, motions, receipts = scene_photos(topic_id, scene_count, folder, **kwargs)
     (folder / "ATTRIBUTION.json").write_text(json.dumps(receipts, ensure_ascii=False, indent=2), encoding="utf-8")
     (folder / "SCENES.json").write_text(json.dumps({"topic": topic_id, "names": names,
                                                      "motions": {str(k): v for k, v in motions.items()}}, indent=2))
     return names
+
+
+def planned_scenes(folder):
+    manifest = Path(folder) / "SCENES.json"
+    return len(json.loads(manifest.read_text())["names"]) if manifest.is_file() else None
 
 
 def load_prepared(folder, topic_id, scene_count):
@@ -242,13 +254,18 @@ def main():
     parser.add_argument("--input", type=Path, help="Edition brief folder: count the paced scenes of the topic")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    scenes = args.scenes
+    scenes, minimum = args.scenes, args.scenes
     if args.input:
         from scripts import studio_edition_render as render
         brand, row = render.reviewed(args.input)[args.topic]
         lines = row["script"].splitlines()
+        minimum = len(lines)
         scenes = len(render.paced(lines, render.spec_for(args.topic, brand, row)["headings"])[0])
     names = prepare(args.topic, scenes, args.out)
+    found = sum(1 for name in names if name)
+    if found < scenes and found >= minimum:
+        # Fewer photos than paced scenes: use fewer (still >= the recorded lines) scenes instead.
+        names = prepare(args.topic, found, args.out, reuse=True)
     print(json.dumps({"topic": args.topic, "photo_scenes": [i + 1 for i, n in enumerate(names) if n]}))
     return 0
 

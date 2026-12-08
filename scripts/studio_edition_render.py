@@ -90,10 +90,10 @@ MIN_SPLIT_WORDS = 12
 MIN_PART_WORDS = 5
 
 
-def paced(lines, headings):
+def paced(lines, headings, max_scenes=MAX_SCENES):
     """Split the longest lines (never the hook or the closing line) into two scenes each."""
     words = [line.split() for line in lines]
-    budget = MAX_SCENES - len(lines)
+    budget = max_scenes - len(lines)
     candidates = sorted((i for i in range(1, len(lines) - 1) if len(words[i]) >= MIN_SPLIT_WORDS),
                         key=lambda i: -len(words[i]))[:max(0, budget)]
     out_lines, out_headings = [], []
@@ -180,7 +180,9 @@ def render_reel(args):
     if len(lines) != len(descriptions) or len(lines) != 10:
         raise ValueError("The recorded script must match all ten scene briefs")
     recorded = lines
-    lines, descriptions = paced(lines, descriptions)
+    # The photo step may have found photos for fewer scenes; pace only as far as the photos go.
+    planned = scene_media.planned_scenes(args.out / "original-diagrams")
+    lines, descriptions = paced(lines, descriptions, planned or MAX_SCENES)
     boundary = "Altyazı ve özgün temsili çizimler doğrulanmış anlatım metnine bağlıdır. Görseller arşiv fotoğrafı değildir."
     args.assets = args.out / "original-diagrams"
     args.assets.mkdir(parents=True, exist_ok=True)
