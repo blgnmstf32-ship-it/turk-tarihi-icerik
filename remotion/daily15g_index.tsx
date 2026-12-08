@@ -101,10 +101,9 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea; brand: string}>
       background: `radial-gradient(ellipse 90% 105% at ${-32 + 164 * t}% 38%, ${palette.light}62, transparent 72%)`,
       mixBlendMode: 'screen', pointerEvents: 'none',
     }}/>}
-    <AbsoluteFill style={{background: s.image
-      // Photos: a narrower caption band so the picture stays visible below the subtitles.
-      ? 'linear-gradient(to bottom,#0b0909a0 0%,transparent 20%,transparent 62%,#0b0909b0 71%,#0b0909f4 76%,#0b0909e0 84%,#0b090940 95%,transparent 100%)'
-      : 'linear-gradient(to bottom,#0b0909a8 0%,transparent 22%,transparent 56%,#0b0909a0 70%,#0b0909f8 80%,#0b0909e8 89%,#0b09097a 100%)'}}/>
+    {/* One caption band for every scene: the narrower photo band (8 Dec) made phone-size caption
+        checks miss captions over bright photos (33/34, 30/33 measured), so it was withdrawn. */}
+    <AbsoluteFill style={{background: 'linear-gradient(to bottom,#0b0909a8 0%,transparent 22%,transparent 56%,#0b0909a0 70%,#0b0909f8 80%,#0b0909e8 89%,#0b09097a 100%)'}}/>
     {s.captionShade && <AbsoluteFill style={{background: 'linear-gradient(to bottom,transparent 63%,#100c0cb8 73%,#100c0ce8 84%,transparent 100%)'}}/>}
     {s.contextTitle && s.footage && <div dir="auto" style={{
       position: 'absolute', top: 434, left: safe.left, right: safe.right,
