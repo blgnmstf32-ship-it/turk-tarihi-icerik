@@ -33,8 +33,8 @@ FALLBACK_TAGS = {"tarih": ("Tarih", "Arkeoloji", "TarihBilgisi"), "bakim": ("Cil
 EDITORIAL_THRESHOLD = 85
 CURIOSITY_MIN = 9
 DISCLOSURE = "Görseller özgün temsilî çizimdir, arşiv fotoğrafı değildir. Anlatım yapay zekâ sesiyle hazırlandı."
-PHOTO_DISCLOSURE = ("Fotoğraflar Wikimedia Commons'tan açık lisanslıdır; yazar ve lisans videoda yazılıdır. "
-                    "Diğer görseller temsilî çizimdir. Anlatım yapay zekâ sesiyle hazırlandı.")
+PHOTO_DISCLOSURE = ("Fotoğraflar açık lisanslıdır (Wikimedia Commons, Openverse); yazar ve lisans videoda "
+                    "yazılıdır. Anlatım yapay zekâ sesiyle hazırlandı.")
 
 
 def read(path):
