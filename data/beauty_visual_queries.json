@@ -1,14 +1,122 @@
 {
-  "nazik-cilt-bakimi": ["moisturizing cream texture", "shower gel bottle", "body lotion hands", "bathroom towel skincare", "dry skin moisturizer", "bath products"],
-  "lazer-on-gorusme": ["laser hair removal device", "dermatology clinic consultation", "laser epilation treatment", "dermatologist clinic room", "skin laser treatment", "medical laser clinic"],
-  "cilt-bariyeri-katmanlari": ["human skin microscopy", "skin cross section", "epidermis histology", "moisturizer cream texture", "skin cells microscope", "skin layers diagram photo"],
-  "kozmetik-parfum-etiketi": ["cosmetic product label", "fragrance free lotion", "skincare bottles shelf", "cosmetics ingredients label", "perfume bottles", "lotion bottles"],
-  "nazik-sac-bakimi": ["hair washing shampoo", "hair dryer", "wet hair towel", "hair brush comb", "shampoo bottles", "hair conditioner"],
-  "gunes-koruyucu-etiketi": ["sunscreen bottle", "sunscreen lotion beach", "sun cream application", "sunscreen label spf", "beach umbrella sun", "sunblock lotion"],
-  "yagli-cilt-nemlendirici": ["moisturizer cream jar", "face cream texture", "skincare routine products", "gel moisturizer", "facial cleanser bottle", "skincare products bathroom"],
-  "sivilce-sikmak": ["acne skin closeup", "acne treatment cream", "facial cleanser", "dermatology acne", "skin pores closeup", "pimple cream"],
-  "kepek-sampuani": ["dandruff shampoo bottle", "dandruff scalp", "shampoo foam hair", "scalp closeup", "hair washing", "shampoo bottles shower"],
-  "peeling-sikligi": ["facial scrub exfoliation", "exfoliating scrub texture", "chemical peel skincare", "skincare serum bottle", "face mask skincare", "body scrub"],
-  "bulutlu-gunes-kremi": ["cloudy sky sun", "sunscreen bottle", "sunlight through clouds", "overcast sky", "sun cream application", "uv index sunlight"],
-  "dudak-yalamak": ["lip balm", "dry lips", "lip balm stick", "chapped lips", "lips closeup", "lip care"]
+  "nazik-cilt-bakimi": [
+    "moisturizing cream",
+    "body lotion bottle",
+    "shower gel bottle",
+    "moisturizer jar",
+    "lotion hands",
+    "bath towel",
+    "cream texture",
+    "skin cream"
+  ],
+  "lazer-on-gorusme": [
+    "laser hair removal",
+    "dermatology clinic",
+    "laser epilation",
+    "dermatologist",
+    "laser treatment clinic",
+    "beauty clinic",
+    "medical laser",
+    "skin clinic"
+  ],
+  "cilt-bariyeri-katmanlari": [
+    "skin histology",
+    "epidermis microscope",
+    "skin cells microscopy",
+    "skin cross section",
+    "moisturizer cream",
+    "cream texture",
+    "dermis histology",
+    "skin layers"
+  ],
+  "kozmetik-parfum-etiketi": [
+    "cosmetic label",
+    "cosmetics ingredients",
+    "lotion bottles",
+    "perfume bottle",
+    "skincare bottles",
+    "cosmetic products",
+    "fragrance bottle",
+    "cosmetics shelf"
+  ],
+  "nazik-sac-bakimi": [
+    "shampoo bottle",
+    "hair dryer",
+    "hair brush",
+    "wet hair",
+    "hair washing",
+    "hair conditioner",
+    "comb hair",
+    "hair towel"
+  ],
+  "gunes-koruyucu-etiketi": [
+    "sunscreen bottle",
+    "sunscreen lotion",
+    "sun cream",
+    "sunblock lotion",
+    "sunscreen tube",
+    "applying sunscreen",
+    "sunscreen spf",
+    "sun protection lotion"
+  ],
+  "yagli-cilt-nemlendirici": [
+    "moisturizer jar",
+    "face cream",
+    "facial moisturizer",
+    "gel moisturizer",
+    "skincare products",
+    "facial cleanser",
+    "cream jar",
+    "skincare routine"
+  ],
+  "sivilce-sikmak": [
+    "acne skin",
+    "acne cream",
+    "facial cleanser",
+    "acne treatment",
+    "skin pores",
+    "pimple skin",
+    "acne face wash",
+    "skin closeup"
+  ],
+  "kepek-sampuani": [
+    "dandruff shampoo",
+    "shampoo bottle",
+    "shampoo foam",
+    "scalp closeup",
+    "hair washing",
+    "dandruff scalp",
+    "shampoo hair",
+    "shampoo shower"
+  ],
+  "peeling-sikligi": [
+    "facial scrub",
+    "exfoliating scrub",
+    "body scrub",
+    "face mask skincare",
+    "skincare serum",
+    "exfoliation skin",
+    "scrub texture",
+    "chemical peel"
+  ],
+  "bulutlu-gunes-kremi": [
+    "sunscreen bottle",
+    "sun cream",
+    "sunscreen lotion",
+    "cloudy sky",
+    "ultraviolet light",
+    "sunblock lotion",
+    "applying sunscreen",
+    "overcast sky"
+  ],
+  "dudak-yalamak": [
+    "lip balm",
+    "lip balm stick",
+    "dry lips",
+    "chapped lips",
+    "lip care",
+    "lips closeup",
+    "lip balm tube",
+    "lipstick balm"
+  ]
 }

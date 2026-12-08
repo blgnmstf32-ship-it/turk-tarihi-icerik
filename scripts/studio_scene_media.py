@@ -39,7 +39,8 @@ def relevant(entry):
     """A photo must name at least two words of the query that found it (the Ani cathedral, not the
     ani bird or an unrelated "Aat Ani" house)."""
     found = tokens(entry["title"]) | tokens(entry["description_url"].rsplit("/", 1)[-1].replace("_", " "))
-    return len(tokens(entry["query"]) & found) >= 2 and not found & BLOCKED
+    wanted = tokens(entry["query"])
+    return len(wanted & found) >= min(2, len(wanted)) and not found & BLOCKED
 
 
 # Extra angles on the topic's first (main) query: more distinct, relevant photos for 12-14 scenes.
@@ -143,8 +144,8 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
                 crop.save(pool / name, quality=92, optimize=True)
                 prints.append(mark)
                 extra.append({**entry, "file": name, "framing": f"second_crop_{side}"})
-                if len(chosen) + len(extra) >= usable:
-                    break
+                # One extra crop per photo: more makes the Reel feel like one picture on repeat.
+                break
     chosen += extra[:max(0, usable - len(chosen))]
     chosen = contrast_order(chosen, pool)
     names, motions, receipts = [None] * scene_count, {}, {}
