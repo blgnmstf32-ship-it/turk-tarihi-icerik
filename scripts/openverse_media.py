@@ -5,7 +5,9 @@ CC BY, CC BY-SA); NC and ND works are never fetched. Every entry keeps author, l
 and the landing page so the Reel can credit the photo on screen.
 """
 from io import BytesIO
+import json
 from pathlib import Path
+import sys
 
 import requests
 from PIL import Image, ImageOps
@@ -37,8 +39,11 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=True, m
                                    headers=HEADERS, timeout=(8, 20))
             response.raise_for_status()
             results = response.json().get("results", [])
-        except (requests.RequestException, ValueError):
+        except (requests.RequestException, ValueError) as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            print(json.dumps({"openverse": query, "error": type(exc).__name__, "status": status}), file=sys.stderr)
             continue
+        print(json.dumps({"openverse": query, "results": len(results)}), file=sys.stderr)
         for row in results:
             name = license_name(row)
             if not name or row.get("id") in seen or (row.get("height") or 0) < 1000:
