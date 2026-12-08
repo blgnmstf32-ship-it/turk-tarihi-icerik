@@ -129,6 +129,11 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, fill=False, 
                 continue
             filename = output_dir / f'{len(found)+1:02d}_commons.jpg'
             portrait.save(filename, quality=92, optimize=True)
+            if fill:
+                # Keep the whole photo too: a second, different 9:16 crop can serve another scene.
+                full = output_dir / f'{len(found)+1:02d}_commons_full.jpg'
+                image.save(full, quality=92, optimize=True)
+                entry['full'] = full.name
             entry.update({'file': filename.name, 'query': query, 'framing': framing,
                           'attribution': f"{entry['artist']} — {entry['license']}"})
             fingerprints.append(fingerprint)
