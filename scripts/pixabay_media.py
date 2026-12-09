@@ -17,7 +17,10 @@ import requests
 API = "https://pixabay.com/api/videos/"
 LICENSE = "Pixabay Content License"
 LICENSE_URL = "https://pixabay.com/service/license-summary/"
-BLOCKED_TAGS = {"logo", "brand", "trademark", "advertisement", "nude", "naked", "erotic", "sexy", "lingerie", "bikini"}
+BLOCKED_TAGS = {"logo", "brand", "trademark", "advertisement", "nude", "naked", "erotic", "sexy", "lingerie", "bikini",
+                # Never in a health or history Reel: smoking, drinking, weapons, injury.
+                "cigarette", "smoking", "smoke", "smoker", "tobacco", "cigar", "vape", "alcohol", "wine", "beer",
+                "whiskey", "cocktail", "drunk", "drugs", "weapon", "gun", "blood", "injury", "wound"}
 MAX_BYTES = 150_000_000
 CLIP_SECONDS = 10
 
