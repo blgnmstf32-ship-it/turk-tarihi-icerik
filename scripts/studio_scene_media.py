@@ -35,12 +35,16 @@ def tokens(text):
 BLOCKED = {"phallus", "phallic", "ithyphallic", "penis", "nude", "naked", "erotic", "nudity", "genitals"}
 
 
-def relevant(entry):
+def relevant(entry, loose=False):
     """A photo must name at least two words of the query that found it (the Ani cathedral, not the
     ani bird or an unrelated "Aat Ani" house)."""
     found = tokens(entry["title"]) | tokens(entry["description_url"].rsplit("/", 1)[-1].replace("_", " "))
     wanted = tokens(entry["query"])
-    return len(wanted & found) >= min(2, len(wanted)) and not found & BLOCKED
+    # Stock-video search already ranks by the query; one shared word is enough there.
+    need = 1 if loose else min(2, len(wanted))
+    # Singular/plural and suffixes count as the same word ("lip" ~ "lips").
+    shared = sum(1 for w in wanted if any(f.startswith(w) or w.startswith(f) for f in found if len(f) >= 3))
+    return shared >= need and not found & BLOCKED
 
 
 # Extra angles on the topic's first (main) query: more distinct, relevant photos for 12-14 scenes.
@@ -117,10 +121,12 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections, locat
     from PIL import Image, ImageOps
     chosen, prints = [], []
     for entry in found:
-        if not relevant(entry) or entry.get("framing") not in FILLED:
+        clip = entry.get("framing", "").startswith("stock_video")
+        if not relevant(entry, loose=clip) or not (clip or entry.get("framing") in FILLED):
             continue
         # Two photos at most per query and per photographer (near-identical frames of one visit).
-        if used_by_query.get(entry["query"], 0) >= per_query or used_by_author.get(entry["artist"], 0) >= 2:
+        # (Stock clips are scarce and already varied by the search; only the photographer cap applies.)
+        if (not clip and used_by_query.get(entry["query"], 0) >= per_query) or used_by_author.get(entry["artist"], 0) >= 2:
             continue
         with Image.open(pool / entry["file"]) as image:
             mark = commons_media._fingerprint(image)
