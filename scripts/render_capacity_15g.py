@@ -916,7 +916,7 @@ def run(opts, *, profile=None):
                   'issues': qa['issues'], 'repair_status': repair_report['status'],
                   'repair_reason': repair_report.get('reason'),
                   'remaining_candidate_issues': repair_report.get('after', {}).get('issues', [])}
-    print('VIDEO_QA_SUMMARY ' + json.dumps(diagnostic, ensure_ascii=False), flush=True)
+    print('VIDEO_QA_SUMMARY ' + json.dumps(diagnostic, ensure_ascii=False, default=batch.plain), flush=True)
     return checked
 
 
