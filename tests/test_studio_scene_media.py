@@ -135,3 +135,23 @@ class PaceTests(unittest.TestCase):
         queries = scene_media.queries_for("gobeklitepe-belgesel")
         self.assertGreater(len(queries), 6)
         self.assertEqual(len(queries), len(set(queries)))
+
+
+class SpeechAnchorTests(unittest.TestCase):
+    def test_recogniser_spelling_and_joined_words_still_anchor(self):
+        from scripts.render_capacity_15g import matches, tokens
+        expected = tokens("Kahvehaneler İstanbul'da yasaklandı ama halk vazgeçmedi")
+        heard = {"words": [{"text": t, "start": i * .4, "end": i * .4 + .35} for i, t in
+                           enumerate(["Kahvehanaler", "İstanbulda", "yasaklandı", "ama", "halk", "vazgeçmedi"])]}
+        found = matches(expected, heard)
+        self.assertIn(0, found)
+        self.assertEqual(found[3], (.8, 1.15))
+
+    def test_missing_first_word_is_estimated_from_its_neighbour(self):
+        from scripts.render_capacity_15g import estimate_anchor
+        words = ["Sonra", "padişah", "yasağı", "kaldırdı."]
+        start, end = estimate_anchor(words, [0, 1, 2, 3], {1: (10.0, 10.5), 2: (10.5, 11.0)}, floor=8.0)
+        self.assertLess(start, 10.0)
+        self.assertGreaterEqual(start, 9.4)
+        self.assertLessEqual(end, 10.0)
+        self.assertIsNone(estimate_anchor(words, [0, 1, 2, 3], {}, floor=0))
