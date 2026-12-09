@@ -35,7 +35,7 @@ def rendition(hit):
 def search(session, key, query, wait=time.sleep):
     for attempt in range(3):
         try:
-            response = session.get(API, params={"key": key, "q": query[:100], "safesearch": "true", "per_page": 20},
+            response = session.get(API, params={"key": key, "q": query[:100], "safesearch": "true", "per_page": 50},
                                    timeout=(8, 25))
             if response.status_code in {429, 500, 502, 503, 504} and attempt < 2:
                 wait(5 * (attempt + 1))
@@ -48,9 +48,12 @@ def search(session, key, query, wait=time.sleep):
     return []
 
 
-def convert(source, target, poster):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", str(CLIP_SECONDS), "-i", str(source), "-an",
-                    "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p",
+def convert(source, target, poster, *, part="center", offset=0):
+    """9:16 clip; a wide 4K clip can give a left and a right part (different moments) as two shots."""
+    x = {"center": "(iw-1080)/2", "left": "0", "right": "iw-1080"}[part]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(offset), "-t", str(CLIP_SECONDS), "-i", str(source),
+                    "-an", "-vf", f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:{x}:0,"
+                    "fps=30,format=yuv420p",
                     "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-movflags", "+faststart", str(target)],
                    check=True, timeout=300)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(target), "-frames:v", "1", str(poster)],
@@ -79,27 +82,32 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, start=0, max
             if hit.get("id") in seen or not choice or tags & BLOCKED_TAGS:
                 continue
             seen.add(hit.get("id"))
-            number = start + len(found) + 1
-            raw = output_dir / f"{number:02d}_pixabay_raw.mp4"
-            clip = output_dir / f"{number:02d}_pixabay.mp4"
-            poster = output_dir / f"{number:02d}_pixabay.jpg"
+            raw = output_dir / f"{start + len(found) + 1:02d}_pixabay_raw.mp4"
+            wide = choice.get("width", 0) > choice.get("height", 0)
+            long_enough = (hit.get("duration") or 0) >= 2 * CLIP_SECONDS
+            parts = [("left", 0), ("right", CLIP_SECONDS if long_enough else 0)] if wide else [("center", 0)]
             try:
                 with session.get(choice["url"], stream=True, timeout=(8, 120)) as response:
                     response.raise_for_status()
                     with raw.open("wb") as handle:
                         for chunk in response.iter_content(1 << 20):
                             handle.write(chunk)
-                convert(raw, clip, poster)
+                for part, offset in parts:
+                    number = start + len(found) + 1
+                    clip = output_dir / f"{number:02d}_pixabay.mp4"
+                    poster = output_dir / f"{number:02d}_pixabay.jpg"
+                    convert(raw, clip, poster, part=part, offset=offset)
+                    found.append({
+                        "file": poster.name, "video": clip.name, "title": " ".join(sorted(tags)),
+                        "artist": hit.get("user") or "Pixabay", "license": LICENSE, "license_url": LICENSE_URL,
+                        "description_url": hit.get("pageURL") or "https://pixabay.com/videos/", "query": query,
+                        "framing": f"stock_video_{part}", "source_collection": "pixabay",
+                        "full": raw.name if wide else None,
+                    })
+                    if len(found) >= limit:
+                        return found
             except (requests.RequestException, subprocess.SubprocessError, OSError):
                 continue
             finally:
                 raw.unlink(missing_ok=True)
-            found.append({
-                "file": poster.name, "video": clip.name, "title": " ".join(sorted(tags)),
-                "artist": hit.get("user") or "Pixabay", "license": LICENSE, "license_url": LICENSE_URL,
-                "description_url": hit.get("pageURL") or "https://pixabay.com/videos/", "query": query,
-                "framing": "stock_video", "source_collection": "pixabay",
-            })
-            if len(found) >= limit:
-                return found
     return found
