@@ -106,7 +106,48 @@ def matches(expected, transcript):
                 found[a] = heard[c][1], heard[d-1][2]
         if tag == 'replace' and b-a == 2 and d-c == 1 and ''.join(expected[a:b]) == actual[c]:
             found.update({i:heard[c][1:] for i in range(a,b)})
+        # Same number of words but spelled differently by the recogniser (Turkish suffixes, foreign
+        # names): pair them one to one when they are clearly the same word.
+        if tag == 'replace':
+            found.update(fuzzy_pairs(expected, a, b, actual, heard, c, d))
     return found
+
+
+def fuzzy_pairs(expected, a, b, actual, heard, c, d):
+    """Walk a mismatched stretch in order and pair words the recogniser spelled differently, split
+    or joined ("istanbul da" / "istanbulda"); anything unsure stays unmatched."""
+    def close(x, y, limit=.78):
+        return min(len(x), len(y)) >= 3 and SequenceMatcher(None, x, y).ratio() >= limit
+    pairs, i, j = {}, a, c
+    while i < b and j < d:
+        if close(expected[i], actual[j]):
+            pairs[i] = heard[j][1:]
+            i, j = i + 1, j + 1
+        elif i + 1 < b and close(expected[i] + expected[i + 1], actual[j], .85):
+            pairs[i] = pairs[i + 1] = heard[j][1:]
+            i, j = i + 2, j + 1
+        elif j + 1 < d and close(expected[i], actual[j] + actual[j + 1], .85):
+            pairs[i] = (heard[j][1], heard[j + 1][2])
+            i, j = i + 1, j + 2
+        elif d - j > b - i:
+            j += 1
+        else:
+            i += 1
+    return pairs
+
+
+# Turkish narration runs at roughly 14-16 characters a second.
+SECONDS_PER_CHAR = .066
+
+
+def estimate_anchor(words, indices, mapped, floor):
+    """Place a line's unheard first word just before the first heard word of its first four words."""
+    for k in range(1, min(4, len(words))):
+        if indices[k] in mapped:
+            before = sum(len(w) + 1 for w in words[:k])
+            start = max(floor, mapped[indices[k]][0] - before * SECONDS_PER_CHAR)
+            return start, min(mapped[indices[k]][0], start + .2)
+    return None
 
 
 def align(lines, speech, duration):
@@ -122,6 +163,13 @@ def align(lines, speech, duration):
             indices.append(offset)
             offset+=len(tokens(word))
         hits=[mapped[i] for i in indices if i in mapped]
+        if indices[0] not in mapped and len(hits) >= .60*len(words):
+            # The recogniser missed only the first word: estimate it from its neighbours rather than
+            # dropping a Reel whose speech is otherwise measured.
+            floor = cues[-1]['start'] + .36 if cues else 0
+            guess = estimate_anchor(words, indices, mapped, floor)
+            if guess:
+                mapped[indices[0]] = guess
         if indices[0] not in mapped or len(hits) < .60*len(words):
             raise ValueError(f'Scene {len(cuts)+1} lacks a measured speech anchor')
 
