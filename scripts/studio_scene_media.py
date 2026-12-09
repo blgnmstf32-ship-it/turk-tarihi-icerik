@@ -88,7 +88,9 @@ def both_collections(topic, folder, limit, **kwargs):
     # Clips are heavy to download, convert and render: take only as many as the Reel can use.
     clips = max(1, (limit - 4) // 2)
     if topic.get("brand") == "bakim":
-        found += pixabay_media.fetch_visuals(topic, folder, limit=clips, start=len(found))
+        # Owner decision (9 Dec 2026): beauty uses Pixabay stock video only - open photo archives
+        # brought unrelated people and product logos into skincare Reels.
+        return pixabay_media.fetch_visuals(topic, folder, limit=clips + 2, start=0)
     found += commons_media.fetch_visuals(topic, folder, limit=limit, **kwargs)
     if topic.get("brand") != "bakim" and len(found) < clips:
         found += pixabay_media.fetch_visuals(topic, folder, limit=min(6, clips - len(found)), start=len(found))
@@ -132,7 +134,7 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
     # Too few distinct photos: wide photos give a second, different crop (left or right part).
     extra = []
     for entry in list(chosen):
-        if len(chosen) + len(extra) >= usable or not entry.get("full"):
+        if len(chosen) + len(extra) >= usable or not entry.get("full") or entry.get("video"):
             continue
         with Image.open(pool / entry["full"]) as image:
             image = image.convert("RGB")
