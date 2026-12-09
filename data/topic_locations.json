@@ -1,0 +1,23 @@
+{
+  "antikythera-disli": {"lat": 35.87, "lon": 23.30, "label": "ANTİKYTHERA · M.Ö. 1. YY"},
+  "piri-reis-kayip-kaynak": {"lat": 40.41, "lon": 26.67, "label": "GELİBOLU · 1513"},
+  "pig-war-1859": {"lat": 48.53, "lon": -123.03, "label": "SAN JUAN ADASI · 1859"},
+  "malazgirt-1071": {"lat": 39.14, "lon": 42.53, "label": "MALAZGİRT · 1071"},
+  "malazgirt-belgesel": {"lat": 39.14, "lon": 42.53, "label": "MALAZGİRT · 1071"},
+  "istanbul-1453": {"lat": 41.01, "lon": 28.98, "label": "İSTANBUL · 1453"},
+  "samsun-1919": {"lat": 41.29, "lon": 36.33, "label": "SAMSUN · 1919"},
+  "tbmm-1920": {"lat": 39.94, "lon": 32.85, "label": "ANKARA · 1920"},
+  "cumhuriyet-1923": {"lat": 39.93, "lon": 32.86, "label": "ANKARA · 1923"},
+  "ani-belgesel": {"lat": 40.51, "lon": 43.57, "label": "ANİ · KARS"},
+  "catalhoyuk-belgesel": {"lat": 37.67, "lon": 32.83, "label": "ÇATALHÖYÜK · KONYA"},
+  "nan-madol-belgesel": {"lat": 6.84, "lon": 158.33, "label": "NAN MADOL · POHNPEI"},
+  "safranbolu-belgesel": {"lat": 41.25, "lon": 32.69, "label": "SAFRANBOLU · KARABÜK"},
+  "shushtar-belgesel": {"lat": 32.05, "lon": 48.85, "label": "ŞUŞTER · İRAN"},
+  "gobeklitepe-belgesel": {"lat": 37.22, "lon": 38.92, "label": "GÖBEKLİTEPE · ŞANLIURFA"},
+  "vindolanda-davetiye": {"lat": 54.99, "lon": -2.36, "label": "VINDOLANDA · BRİTANYA"},
+  "ur-oyunu-kurallari": {"lat": 30.96, "lon": 46.10, "label": "UR · MEZOPOTAMYA"},
+  "uluburun-batigi": {"lat": 36.13, "lon": 29.68, "label": "ULUBURUN · KAŞ"},
+  "kahvehane-yasagi": {"lat": 41.01, "lon": 28.96, "label": "İSTANBUL · 1633"},
+  "zanzibar-1896": {"lat": -6.16, "lon": 39.19, "label": "ZANZİBAR · 1896"},
+  "zeugma-cingene-kizi": {"lat": 37.06, "lon": 37.87, "label": "ZEUGMA · GAZİANTEP"}
+}
