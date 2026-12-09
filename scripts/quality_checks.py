@@ -37,6 +37,7 @@ MEDIA_FIXTURES = {
     "test_studio_scene_media.ScenePhotoTests.test_prepared_photos_load_offline_and_tampering_is_refused": "image",
     "test_studio_scene_media.ScenePhotoTests.test_wide_photos_give_second_crops_when_photos_are_few": "image",
     "test_studio_scene_media.ScenePhotoTests.test_crops_of_one_photo_are_never_neighbours": "image",
+    "test_cinematic_audio.CinematicAudioTests.test_score_and_effects_fit_the_reel_and_mark_the_cuts": "audio",
     "test_studio_daily_pipeline.AssembleTests.test_one_passing_reel_without_spare_publishes_a_partial_day": "image",
     "test_studio_daily_pipeline.BackupNarratorTests.test_quota_failure_uses_backup_for_history_only": "audio",
 }

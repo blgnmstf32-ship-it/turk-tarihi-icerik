@@ -17,7 +17,7 @@ import wave
 
 import numpy as np
 
-from scripts import audio_bed, capacity_15b as batch, cinematic_visuals, gemini_tts, scene_director as director
+from scripts import audio_bed, capacity_15b as batch, cinematic_audio, cinematic_visuals, gemini_tts, scene_director as director
 from scripts import pilot_media_measure as measure, pilot_scene_repair as repair, video_quality_lab as lab
 from scripts.approved_pilot_replay import _timeline
 from scripts.auto_produce import audio_mix_command
@@ -248,6 +248,18 @@ def adopted_plan(key, lines, cuts):
         scene['render']['illustration_frames']=min(scene['render']['illustration_frames'],end-start)
     plan.update(duration_frames=cuts[-1], transitions=director._cuts(plan['scenes']))
     return plan
+
+
+def cinematic_mix_command(rendered_video, narration, music, effects, final):
+    """Narration on top; the score ducks under the voice; the effects stay quiet and unducked."""
+    return ['ffmpeg','-v','error','-y','-i',str(rendered_video),'-i',str(narration),'-i',str(music),'-i',str(effects),
+        '-filter_complex',
+        '[1:a]aformat=sample_rates=48000:channel_layouts=mono,asplit=2[voice][key];'
+        '[2:a]aformat=sample_rates=48000:channel_layouts=mono,volume=0.16[bed];'
+        '[bed][key]sidechaincompress=threshold=0.02:ratio=9:attack=12:release=450[duck];'
+        '[3:a]aformat=sample_rates=48000:channel_layouts=mono,volume=0.35[fx];'
+        '[voice][duck][fx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.89:level=0:latency=1[a]',
+        '-map','0:v:0','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',str(final)]
 
 
 DELIVERY_VIDEO = ['-c:v','libx264','-crf','16','-maxrate','11M','-bufsize','22M','-preset','medium',
@@ -757,9 +769,17 @@ def run(opts, *, profile=None):
                             '-ar','48000','-c:a','pcm_s16le',str(dry)],check=True,timeout=90)
 
         def mix():
-            audio_bed.create(duration,bed)
             normalize()
-            command = audio_mix_command(visual,dry,bed,final)
+            if profile:
+                # Daily Reels: original cinematic score plus cut whooshes, impact and riser.
+                effects = work / 'sfx.wav'
+                cuts = [shot['start'] / FPS for shot in props['shots'][1:]]
+                cinematic_audio.music(duration, bed, topic['brand'])
+                cinematic_audio.sfx(duration, effects, cuts, topic['brand'])
+                command = cinematic_mix_command(visual, dry, bed, effects, final)
+            else:
+                audio_bed.create(duration,bed)
+                command = audio_mix_command(visual,dry,bed,final)
             at = command.index('-c:v')
             # Re-encode instead of copying: photo scenes otherwise leave a file far above the 100 MB
             # GitHub Pages limit. CRF 16 is visually lossless; 11 Mbit/s caps 75 s near 100 MB.
