@@ -173,11 +173,15 @@ def align(lines, speech, duration):
         if indices[0] not in mapped or len(hits) < .60*len(words):
             raise ValueError(f'Scene {len(cuts)+1} lacks a measured speech anchor')
 
+        # One-word captions flash by and phone-size checks cannot read them ("kurur."); allow them
+        # only when no other division of the line fits the speech.
+        sizes=(5,6,4,7,3,8,2)
+
         @lru_cache(maxsize=None)
         def split(at):
             if at==len(words):
                 return ()
-            for size in (5,6,4,7,3,8,2,1):
+            for size in sizes:
                 next_index=at+size
                 if next_index>len(words) or len(' '.join(words[at:next_index]))>48:
                     continue
@@ -190,6 +194,10 @@ def align(lines, speech, duration):
             return None
 
         divisions=split(0)
+        if not divisions:
+            sizes=(5,6,4,7,3,8,2,1)
+            split.cache_clear()
+            divisions=split(0)
         if not divisions:
             raise ValueError('No in-bounds subtitle division matches the recorded speech')
         start=0
