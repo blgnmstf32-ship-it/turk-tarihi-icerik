@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote
 
-from scripts import commons_media, openverse_media, pixabay_media
+from scripts import commons_media, openverse_media, pixabay_media, satellite_locator
 
 ROOT = Path(__file__).resolve().parents[1]
 # Scenes whose sentence is about method or sources keep the diagram; the photo goes elsewhere.
@@ -71,7 +71,7 @@ def collection(entry):
     source = entry.get("source_collection")
     if not source or source in {"wikimedia", "commons"}:
         return "Wikimedia Commons"
-    return {"flickr": "Flickr", "pixabay": "Pixabay"}.get(source, source.replace("_", " ").title())
+    return {"flickr": "Flickr", "pixabay": "Pixabay", "nasa": "NASA"}.get(source, source.replace("_", " ").title())
 
 
 def credit(entry):
@@ -98,7 +98,7 @@ def both_collections(topic, folder, limit, **kwargs):
     return found
 
 
-def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
+def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections, locator=None):
     """Return per-scene file names (None keeps the diagram), shot motions and receipts."""
     queries = queries_for(topic_id)
     if not queries:
@@ -162,6 +162,17 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
                 break
     chosen += extra[:max(0, usable - len(chosen))]
     chosen = contrast_order(chosen, pool)
+    # History: the second scene is a real satellite descent onto the place (NASA Blue Marble).
+    if locator is None and (fetch is both_collections or (pool / "locator.json").is_file()):
+        locator = satellite_locator.make
+    if history and locator and scene_count >= 3:
+        try:
+            place = locator(topic_id, pool)
+        except Exception as exc:  # the locator is a bonus shot; a failure keeps the photos
+            print(json.dumps({"satellite_locator": type(exc).__name__}))
+            place = None
+        if place:
+            chosen = (chosen[:1] + [place] + chosen[1:])[:max(len(chosen), 2)]
     names, motions, receipts = [None] * scene_count, {}, {}
     label = "ALAN / ESER FOTOĞRAFI" if history else "FOTOĞRAF"
     # Spread photos over the Reel (hook first) and keep diagrams in between when photos are few.
@@ -177,7 +188,8 @@ def scene_photos(topic_id, scene_count, folder, *, fetch=both_collections):
             motions[index] = MOTIONS[count % len(MOTIONS)]
             receipts[name] = {
                 # Stock clips are representative, never the actual site or event.
-                "label": ("TEMSİLÎ STOK GÖRÜNTÜ" if history else "STOK VİDEO") if video else label,
+                "label": ("UYDU GÖRÜNTÜSÜ" if entry.get("framing") == "satellite_locator" else
+                          "TEMSİLÎ STOK GÖRÜNTÜ" if history else "STOK VİDEO") if video else label,
                 "attribution": credit(entry), "title": entry["title"],
                 "license": entry["license"], "license_url": entry.get("license_url", ""),
                 "collection": collection(entry),
