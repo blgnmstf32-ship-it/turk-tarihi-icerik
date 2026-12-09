@@ -147,17 +147,18 @@ jobs:
           path: output/brief
           run-id: ${{ inputs.source_run }}
           github-token: ${{ github.token }}
-      # Reels of the original build first, then the re-rendered ones (a passing new render wins).
+      # A Reel that already passed in the original build keeps its bytes (its brand may already be
+      # queued with that media); a re-render only fills a Reel that had failed.
       - uses: actions/download-artifact@v4
         with:
           pattern: studio-edition-reel-*
-          path: output/reels/0-original
+          path: output/reels/1-original
           run-id: ${{ inputs.source_run }}
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           pattern: studio-edition-reel-*
-          path: output/reels/1-repaired
+          path: output/reels/0-repaired
       - uses: actions/download-artifact@v4
         with:
           name: studio-edition-stories
