@@ -1,6 +1,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest import mock
 
 from PIL import Image, ImageDraw, ImageOps
 
@@ -64,6 +65,28 @@ class ScenePhotoTests(unittest.TestCase):
         self.assertTrue(scene_media.relevant({**entry("Cathedral of Ani", "Ani_cathedral.jpg"),
                                               "query": "Ani Cathedral Turkey"}))
         self.assertTrue(scene_media.relevant(entry("Ani ruins, archaeological site", "Ani_site.jpg")))
+
+    def test_stock_clips_pass_the_filters(self):
+        def fetch(topic, folder, limit, **kwargs):
+            folder.mkdir(parents=True, exist_ok=True)
+            found = []
+            for index in range(3):
+                frame = Image.new("RGB", (1080, 1920), (20, 20, 20))
+                draw = ImageDraw.Draw(frame)
+                for k in range(12):
+                    if (k * (index + 3)) % 5 < 2:
+                        draw.rectangle(((k % 4) * 270, (k // 4) * 640, (k % 4) * 270 + 269, (k // 4) * 640 + 639),
+                                       fill=(240, 240, 240))
+                frame.save(folder / f"{index}.jpg")
+                (folder / f"{index}.mp4").write_bytes(b"clip")
+                found.append({"file": f"{index}.jpg", "video": f"{index}.mp4", "title": "lips cosmetics",
+                              "artist": f"P{index}", "license": "Pixabay Content License",
+                              "description_url": "https://pixabay.com/videos/x", "query": "lip balm",
+                              "framing": "stock_video_center", "source_collection": "pixabay"})
+            return found
+        with TemporaryDirectory() as tmp, mock.patch.object(scene_media.pixabay_media, "probe", return_value={}):
+            names, _, receipts = scene_media.scene_photos("dudak-yalamak", 10, Path(tmp), fetch=fetch, locator=False)
+            self.assertEqual(sum(1 for n in names if n and n.endswith(".mp4")), 3)
 
     def test_explicit_photos_are_never_used(self):
         self.assertFalse(scene_media.relevant({"title": "Gobekli Tepe ithyphallic statue", "query": "Gobekli Tepe museum",
