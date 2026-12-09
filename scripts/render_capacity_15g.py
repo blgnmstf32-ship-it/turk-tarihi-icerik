@@ -489,9 +489,10 @@ def compose_scenes(original, clips, output, total_frames):
     subprocess.run(
         ['ffmpeg','-nostdin','-v','error','-max_alloc','400000000',*inputs,'-filter_complex_threads','1',
          '-filter_complex',';'.join(filters),'-map','[video]','-map','0:a:0','-c:a','copy',
-         # Visually lossless but deliverable: lossless output made photo Reels ~400 MB, above the
-         # 100 MB GitHub Pages file limit; the cap keeps a 75 s Reel near 100 MB at worst.
-         *DELIVERY_VIDEO,'-r','30','-fps_mode','cfr','-movflags','+faststart',str(output)],
+         # Lossless: the repair check compares frame hashes of every replaced span. (A lossy splice
+         # on 8 Dec made every automatic subtitle repair fail; size is handled at delivery instead.)
+         '-c:v','libx264','-qp','0','-threads','4','-pix_fmt','yuv420p',
+         '-r','30','-fps_mode','cfr','-movflags','+faststart',str(output)],
         check=True, timeout=350,
     )
 
@@ -866,6 +867,17 @@ def run(opts, *, profile=None):
     batch.write(out/'CAPTION_ALIGNMENT.json',cues)
     batch.write(out/'VIDEO_QUALITY_LAB.json',qa)
     batch.write(out/'SCENE_REPAIR.json',repair_report)
+    if profile and final.stat().st_size > 90_000_000:
+        # A repaired (lossless) Reel is re-encoded once for delivery: GitHub Pages serves files up to
+        # 100 MB. Same frames and audio, visually lossless CRF 16.
+        delivery = out / 'delivery.mp4'
+        subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(final),'-map','0:v:0','-map','0:a:0',
+                        *DELIVERY_VIDEO,'-c:a','copy','-movflags','+faststart',str(delivery)],check=True,timeout=600)
+        if checked_frame_video(delivery)['video_frames'] != checked_frame_video(final)['video_frames']:
+            raise ValueError('The delivery encode changed the frame count')
+        delivery.replace(final)
+        repair_report['delivery_encode'] = 'crf16_maxrate11M'
+        batch.write(out/'SCENE_REPAIR.json',repair_report)
     media=checked_frame_video(final,length=duration)
     checked=passes(qa) and media['audio_codec']=='aac' and media['video_frames']==cuts[-1]
     if checked:
