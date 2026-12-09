@@ -63,6 +63,23 @@ def convert(source, target, poster, *, part="center", offset=0):
                    check=True, timeout=60)
 
 
+def lively(clip):
+    """Reject clips that are mostly dark or barely move: the render checks flag black and frozen frames."""
+    from PIL import Image, ImageChops, ImageStat
+    frames = []
+    for second in (1, 4, 7):
+        still = clip.with_suffix(f".{second}.jpg")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(second), "-i", str(clip), "-frames:v", "1",
+                        "-vf", "scale=270:480", str(still)], check=True, timeout=60)
+        with Image.open(still) as image:
+            frames.append(image.convert("L").copy())
+        still.unlink(missing_ok=True)
+    if min(ImageStat.Stat(f).mean[0] for f in frames) < 35:
+        return False
+    change = max(ImageStat.Stat(ImageChops.difference(a, b)).mean[0] for a, b in zip(frames, frames[1:]))
+    return change >= 3
+
+
 def probe(path):
     output = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
                             check=True, capture_output=True, text=True, timeout=60).stdout
@@ -82,7 +99,8 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, start=0, max
         for hit in hits:
             tags = {t.strip().casefold() for t in (hit.get("tags") or "").split(",")}
             choice = rendition(hit)
-            if hit.get("id") in seen or not choice or tags & BLOCKED_TAGS:
+            # Short clips get slowed down to fill a scene and then read as frozen frames.
+            if hit.get("id") in seen or not choice or tags & BLOCKED_TAGS or (hit.get("duration") or 0) < 9:
                 continue
             seen.add(hit.get("id"))
             raw = output_dir / f"{start + len(found) + 1:02d}_pixabay_raw.mp4"
@@ -100,6 +118,10 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, start=0, max
                     clip = output_dir / f"{number:02d}_pixabay.mp4"
                     poster = output_dir / f"{number:02d}_pixabay.jpg"
                     convert(raw, clip, poster, part=part, offset=offset)
+                    if not lively(clip):
+                        clip.unlink(missing_ok=True)
+                        poster.unlink(missing_ok=True)
+                        continue
                     found.append({
                         "file": poster.name, "video": clip.name, "title": " ".join(sorted(tags)),
                         "artist": hit.get("user") or "Pixabay", "license": LICENSE, "license_url": LICENSE_URL,
