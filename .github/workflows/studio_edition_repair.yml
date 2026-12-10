@@ -22,7 +22,8 @@ concurrency:
   queue: max
 jobs:
   reels:
-    if: github.actor == github.repository_owner && github.ref == 'refs/heads/stage-15i-cinematic'
+    # The owner, or the daily build's automatic same-day retry (github-actions[bot]).
+    if: (github.actor == github.repository_owner || github.actor == 'github-actions[bot]') && github.ref == 'refs/heads/stage-15i-cinematic'
     runs-on: ubuntu-24.04
     timeout-minutes: 95
     permissions:
@@ -73,15 +74,17 @@ jobs:
         run: python -m scripts.studio_scene_media --topic "$TOPIC" --input output/edition-input --out output/reel/original-diagrams
       - name: Render the Reel offline, then inspect the actual final MP4
         env:
+          STUDIO_SUBTITLE_LIMIT_MS: "400"
           TOPIC: ${{ matrix.topic }}
         run: |
           browser=$(find node_modules/.remotion -name chrome-headless-shell -type f | head -n 1)
           test -x "$browser"
-          sudo unshare --net -- bash -euc '
+          sudo --preserve-env=STUDIO_SUBTITLE_LIMIT_MS unshare --net -- bash -euc '
             ip link set lo up
             test -z "$(ip route show default)"
             exec runuser -u "$1" -- env -i PATH="$2" HOME="$HOME" LANG=C.UTF-8 DO_NOT_TRACK=1 \
               HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 GITHUB_RUN_ID="$3" \
+              STUDIO_SUBTITLE_LIMIT_MS="$STUDIO_SUBTITLE_LIMIT_MS" \
               "$4" -m scripts.studio_edition_render --topic "$5" --browser "$6" --model output/whisper \
               --input output/edition-input --out output/reel
           ' _ "$(id -un)" "$PATH" "$GITHUB_RUN_ID" "$(command -v python)" "$TOPIC" "$browser"
