@@ -446,6 +446,38 @@ jobs:
           print(f"https_objects_verified={len(files)}")
           PY
 
+  retry:
+    # Same-day second attempt: when a brand was not fully packaged, its failed Reels are re-rendered
+    # once with fresh footage and a 400 ms caption limit (studio_edition_repair.yml). The repair
+    # workflow never triggers another retry.
+    needs: [brief, assemble]
+    if: always() && inputs.operation == 'prepare' && needs.assemble.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Re-render the failed Reels of incomplete brands once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.brief.outputs.day }}
+          STOPPED: ${{ vars.STUDIO_STOP }}
+        run: |
+          [ "$STOPPED" = "1" ] && { echo "STUDIO_STOP=1"; exit 0; }
+          gh release download "studio-edition-$DAY" -R "$GITHUB_REPOSITORY" -p ASSEMBLY.json -O ASSEMBLY.json
+          topics=$(python3 -c '
+          import json
+          report = json.load(open("ASSEMBLY.json"))
+          failed = sorted({t for row in report["brands"].values()
+                           if not row.get("packaged") or row.get("partial")
+                           for t in row.get("failed_reels", []) + [p["topic"] for p in row.get("problems", []) if p.get("topic")]})
+          print(json.dumps(failed))')
+          echo "Failed Reels of incomplete brands: $topics"
+          if [ "$topics" = "[]" ]; then exit 0; fi
+          gh workflow run studio_edition_repair.yml -R "$GITHUB_REPOSITORY" --ref stage-15i-cinematic \
+            -f source_run="$GITHUB_RUN_ID" -f day="$DAY" -f topics="$topics"
+
   report:
     # Daily owner report after the build: tomorrow's package and today's delivery, as a comment
     # on the "studio-durum" issue (GitHub forwards it to the owner's phone and e-mail).

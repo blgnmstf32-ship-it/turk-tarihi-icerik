@@ -182,7 +182,10 @@ def render_reel(args):
     recorded = lines
     # The photo step may have found photos for fewer scenes; pace only as far as the photos go.
     planned = scene_media.planned_scenes(args.out / "original-diagrams")
-    lines, descriptions = paced(lines, descriptions, planned or MAX_SCENES)
+    # Beauty stays at its ten recorded lines: every extra stock clip is another cut, caption and
+    # frozen/black-frame risk, and longer scenes let clips play at normal speed.
+    limit = (planned or MAX_SCENES) if brand == "tarih" else len(lines)
+    lines, descriptions = paced(lines, descriptions, limit)
     boundary = "Altyazı ve özgün temsili çizimler doğrulanmış anlatım metnine bağlıdır. Görseller arşiv fotoğrafı değildir."
     args.assets = args.out / "original-diagrams"
     args.assets.mkdir(parents=True, exist_ok=True)

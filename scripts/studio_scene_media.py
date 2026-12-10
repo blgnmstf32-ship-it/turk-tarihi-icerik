@@ -292,7 +292,8 @@ def main():
         brand, row = render.reviewed(args.input)[args.topic]
         lines = row["script"].splitlines()
         minimum = len(lines)
-        scenes = len(render.paced(lines, render.spec_for(args.topic, brand, row)["headings"])[0])
+        scenes = (len(render.paced(lines, render.spec_for(args.topic, brand, row)["headings"])[0])
+                  if brand == "tarih" else len(lines))
     names = prepare(args.topic, scenes, args.out)
     found = sum(1 for name in names if name)
     if found < scenes and found >= minimum:

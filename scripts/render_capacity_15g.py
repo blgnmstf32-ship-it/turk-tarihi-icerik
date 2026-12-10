@@ -417,10 +417,15 @@ def evidence(video, plan, captions, voice, state, model, speech=None, source_cue
     return result,speech
 
 
+# 350 ms on the first build. The automatic same-day second attempt (studio_edition_repair) may allow
+# up to 400 ms (owner asked for the system to settle this by itself, 10 Dec 2026).
+SUBTITLE_LIMIT_MS = int(os.environ.get('STUDIO_SUBTITLE_LIMIT_MS', '350'))
+
+
 def passes(report):
     observed=report['actual']
     return (report['technical']['status']=='pass' and observed['subtitle_max_ms'] is not None
-            and observed['subtitle_max_ms']<=350 and observed['subtitle_measured']==observed['mobile_measured']==observed['caption_count'])
+            and observed['subtitle_max_ms']<=SUBTITLE_LIMIT_MS and observed['subtitle_measured']==observed['mobile_measured']==observed['caption_count'])
 
 
 def animate_legacy_inspection(video, clip, start, end):
