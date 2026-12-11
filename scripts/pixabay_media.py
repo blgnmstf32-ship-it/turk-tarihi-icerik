@@ -92,8 +92,14 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, start=0, max
         return []
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    found, seen = [], set()
-    for query in (topic.get("visual_search_queries") or [])[:max_queries]:
+    found, seen, authors = [], set(), {}
+    queries = (topic.get("visual_search_queries") or [])[:max_queries]
+    # Spread the clips over the queries (and so the fallback footage): on 11 Dec the first query
+    # alone filled the whole quota and the scene picker's photographer and look-alike checks then
+    # left 9 of 10 scenes. The picker allows two clips per photographer; so does the download.
+    per_query = max(2, -(-limit // max(1, min(len(queries), 6))))
+    for query in queries:
+        taken = 0
         hits = search(session, key, query, wait)
         print(json.dumps({"pixabay": query, "results": len(hits)}), file=sys.stderr)
         for hit in hits:
@@ -101,6 +107,10 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, start=0, max
             choice = rendition(hit)
             # Short clips get slowed down to fill a scene and then read as frozen frames.
             if hit.get("id") in seen or not choice or tags & BLOCKED_TAGS or (hit.get("duration") or 0) < 9:
+                continue
+            if taken >= per_query:
+                break
+            if authors.get(hit.get("user") or "Pixabay", 0) >= 2:
                 continue
             seen.add(hit.get("id"))
             raw = output_dir / f"{start + len(found) + 1:02d}_pixabay_raw.mp4"
@@ -122,6 +132,8 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, start=0, max
                         clip.unlink(missing_ok=True)
                         poster.unlink(missing_ok=True)
                         continue
+                    taken += 1
+                    authors[hit.get("user") or "Pixabay"] = authors.get(hit.get("user") or "Pixabay", 0) + 1
                     found.append({
                         "file": poster.name, "video": clip.name, "title": " ".join(sorted(tags)),
                         "artist": hit.get("user") or "Pixabay", "license": LICENSE, "license_url": LICENSE_URL,
