@@ -51,10 +51,16 @@ def relevant(entry, loose=False):
 ANGLES = ("excavation", "detail", "aerial view", "museum", "relief", "landscape")
 
 
+BEAUTY_FALLBACK = ["skincare routine", "applying face cream", "face cream jar", "skin care woman",
+                   "spa facial treatment", "water drops skin", "cosmetic bottles", "washing face"]
+
+
 def queries_for(topic_id):
     beauty = json.loads((ROOT / "data" / "beauty_visual_queries.json").read_text(encoding="utf-8"))
     if topic_id in beauty:
-        return list(beauty[topic_id])
+        # Narrow topics (peeling, laser) found only 5-8 usable clips for ten scenes (11 Dec); general
+        # skincare footage that fits any beauty narration fills the rest after the topic's own queries.
+        return list(dict.fromkeys(list(beauty[topic_id]) + BEAUTY_FALLBACK))
     for row in json.loads((ROOT / "data" / "topics.json").read_text(encoding="utf-8")):
         if row["id"] == topic_id:
             base = list(row.get("visual_search_queries") or [])
@@ -94,7 +100,9 @@ def both_collections(topic, folder, limit, **kwargs):
     if topic.get("brand") == "bakim":
         # Owner decision (9 Dec 2026): beauty uses Pixabay stock video only - open photo archives
         # brought unrelated people and product logos into skincare Reels.
-        return pixabay_media.fetch_visuals(topic, folder, limit=clips + 2, start=0)
+        # Every scene needs its own clip, and the relevance, photographer and look-alike checks
+        # drop a few: fetch ten scenes' worth plus spares (5-8 of 10 passed with only 12 on 11 Dec).
+        return pixabay_media.fetch_visuals(topic, folder, limit=max(clips + 2, (limit - 4) // 2 + 6), start=0)
     found += commons_media.fetch_visuals(topic, folder, limit=limit, **kwargs)
     if topic.get("brand") != "bakim" and len(found) < clips:
         found += pixabay_media.fetch_visuals(topic, folder, limit=min(6, clips - len(found)), start=len(found))
