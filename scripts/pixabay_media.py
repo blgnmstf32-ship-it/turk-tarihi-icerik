@@ -80,6 +80,24 @@ def lively(clip):
     return change >= 3
 
 
+def has_cut(clip):
+    """Stock clips are often edited montages. A cut inside a clip is a cut the Reel did not plan, and
+    the render's quality check fails it (lazer-on-gorusme, 11 Dec: five in-clip cuts). Same detector
+    and settings as the final check."""
+    try:
+        from scenedetect import SceneManager, open_video
+        from scenedetect.detectors import ContentDetector
+    except ImportError:
+        output = subprocess.run(["ffmpeg", "-v", "info", "-i", str(clip), "-vf",
+                                 "scale=270:480,select='gt(scene,0.30)',showinfo", "-f", "null", "-"],
+                                capture_output=True, text=True, timeout=120).stderr
+        return "pts_time" in output
+    manager = SceneManager()
+    manager.add_detector(ContentDetector(threshold=24, min_scene_len=8))
+    manager.detect_scenes(open_video(str(clip)))
+    return len(manager.get_scene_list()) > 1
+
+
 def probe(path):
     output = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(path)],
                             check=True, capture_output=True, text=True, timeout=60).stdout
@@ -128,7 +146,7 @@ def fetch_visuals(topic, output_dir, session=requests, limit=10, *, start=0, max
                     clip = output_dir / f"{number:02d}_pixabay.mp4"
                     poster = output_dir / f"{number:02d}_pixabay.jpg"
                     convert(raw, clip, poster, part=part, offset=offset)
-                    if not lively(clip):
+                    if not lively(clip) or has_cut(clip):
                         clip.unlink(missing_ok=True)
                         poster.unlink(missing_ok=True)
                         continue
