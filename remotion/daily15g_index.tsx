@@ -46,20 +46,26 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea; brand: string}>
   const frame = useCurrentFrame();
   // A still photo never stands frozen: 'native' only means "no camera" for footage.
   const motion = s.motion === 'native' && !s.footage && !s.diagram ? 'wide' : s.motion ?? 'push';
+  // Footage gets a slow camera push of its own (1.03 → 1.09) so stock clips read as one graded film.
+  const filmed = Boolean(s.footage) && !s.diagram;
+  const beauty = brand === 'bakim';
   const focus = s.focus ?? [50, 50];
   const fraction = frame / Math.max(1, s.end - s.start - 1);
   const t = motion === 'drift' ? fraction : ease(fraction);
   const zoom = {
     push: 1.12 + t * .34, reveal: 1.30 - t * .20, track: 1.26 + t * .10,
-    wide: 1.04 + t * .10, macro: 2.22 + t * .35, native: 1, drift: 1.20 + t * .15,
+    wide: 1.04 + t * .10, macro: 2.22 + t * .35, native: filmed ? 1.03 + t * .06 : 1, drift: 1.20 + t * .15,
   }[motion];
   const slide = motion === 'track' ? -110 + 220 * t : motion === 'macro' ? 145 - 160 * t : motion === 'drift' ? -76 + 152 * t : 0;
   const rise = motion === 'macro' ? -120 + 105 * t : 0;
   const media: React.CSSProperties = {
     width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${focus[0]}% ${focus[1]}%`,
     transform: `translate(${slide}px,${rise}px) scale(${zoom})`,
-    // Photographs get a gentle film grade; diagrams and footage keep their own colors.
-    ...(s.image ? {filter: 'contrast(1.12) saturate(1.14) brightness(1.03) sepia(.08)'} : {}),
+    // Photographs get a gentle film grade. Footage is graded too: beauty gets a soft, warm, glossy
+    // look; history clips share the photo grade so every scene belongs to one film.
+    ...(s.image || filmed ? {filter: beauty
+      ? 'contrast(1.05) saturate(1.10) brightness(1.04) sepia(.06) hue-rotate(-4deg)'
+      : 'contrast(1.12) saturate(1.14) brightness(1.03) sepia(.08)'} : {}),
   };
   const opening = motionPresets['lines-reveal'];
   const titleProgress = ease(Math.min(1, frame / (s.openingEffect ? opening.duration_ms * fps / 1000 : 14)));
@@ -88,8 +94,14 @@ const Scene: React.FC<{shot: Shot; theme: Theme; safe: SafeArea; brand: string}>
           opacity: Math.min(1, Math.max(0, (frame - i * 11) / 12)), textShadow: '0 4px 19px #191012',
         }}>{point}</div>)}
       </AbsoluteFill>}
-    {s.image && <AbsoluteFill style={{
-      background: 'radial-gradient(ellipse 78% 62% at 50% 42%, transparent 55%, #0a0706b8 100%)', pointerEvents: 'none',
+    {(s.image || filmed) && <AbsoluteFill style={{
+      background: beauty ? 'radial-gradient(ellipse 82% 66% at 50% 42%, transparent 60%, #1d0f168f 100%)'
+        : 'radial-gradient(ellipse 78% 62% at 50% 42%, transparent 55%, #0a0706b8 100%)', pointerEvents: 'none',
+    }}/>}
+    {beauty && filmed && <AbsoluteFill style={{
+      // A slow rose light leak drifting across the upper frame, kept clear of the caption band.
+      background: `radial-gradient(ellipse 70% 38% at ${18 + 64 * t}% 14%, #ffc9d633, transparent 70%)`,
+      mixBlendMode: 'screen', pointerEvents: 'none',
     }}/>}
     {s.image && <svg aria-hidden width="1080" height="1920" style={{position: 'absolute', inset: 0, opacity: .07,
       mixBlendMode: 'overlay', pointerEvents: 'none'}}>
