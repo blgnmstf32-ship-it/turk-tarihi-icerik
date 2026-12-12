@@ -74,6 +74,27 @@ jobs:
             done
             [ -n "$ok" ] || echo "::error title=Ingest failed::$STUDIO_BRAND $day"
           done
+      - name: Record views, reach and watch time of recent posts
+        # Read-only Insights snapshots (24-48 h, 72-120 h, 168-216 h after each Reel) kept in the
+        # private queue, so the owner's "why so few views" has real numbers. Never blocks delivery.
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          STUDIO_BRAND: ${{ matrix.brand }}
+          STUDIO_QUEUE_TOKEN: ${{ secrets.STUDIO_QUEUE_TOKEN }}
+          IG_PAGE_ID: ${{ secrets.IG_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_MEDIA_HOST: ${{ vars.IG_MEDIA_HOST }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FACEBOOK_USER_TOKEN: ${{ secrets.IG_FACEBOOK_USER_TOKEN }}
+          IG_AUTH_MODE: ${{ vars.IG_AUTH_MODE }}
+          IG_ACCOUNT_TYPE: ${{ vars.IG_ACCOUNT_TYPE }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_APP_ACCESS_TOKEN: ${{ secrets.META_APP_ACCESS_TOKEN || secrets.IG_FACEBOOK_USER_TOKEN }}
+        run: python -m scripts.studio_cloud_tick --brand "$STUDIO_BRAND" --insights
       - name: Serve due slots for up to five and a half hours
         env:
           STUDIO_BRAND: ${{ matrix.brand }}
