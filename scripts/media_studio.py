@@ -143,7 +143,7 @@ def enqueue(db, data, host, accounts, *, evidence_dir, pilot=False):
         if hashlib.sha256(raw).hexdigest() != evidence_sha or json.loads(raw) != {
                 "brand": brand, "topic_id": item["topic_id"], "media_sha256": item["sha256"], "quality": quality}:
             raise PermissionError("The verdict receipt does not match the exact media and checks")
-    created = 0
+    created, kept = 0, []
     with db:
         for platform in PLATFORMS:
             for slot, item in items.items():
@@ -165,8 +165,19 @@ def enqueue(db, data, host, accounts, *, evidence_dir, pilot=False):
                                          "FROM delivery WHERE brand=? AND platform=? AND day=? AND slot=?",
                                          values[:4]).fetchone()
                     # due/deadline may differ when a missed slot was moved later the same day.
+                    # A same-day repair re-releases the edition with a recovered Reel and may deal the
+                    # story cards out differently. A bound slot is never rebound: it keeps its delivery,
+                    # and the rest of the edition (the recovered Reel) is still added (12 Dec: the whole
+                    # re-ingest was refused and the repaired lazer Reel never went out).
                     if tuple(current)[:6] + tuple(current)[8:] != values[:6] + values[8:]:
-                        raise ValueError("The slot is already bound to another delivery")
+                        kept.append(slot)
+                    continue
+                if db.execute("SELECT 1 FROM delivery WHERE brand=? AND platform=? AND day=? AND sha=? AND slot<>?",
+                              (brand, platform, day.isoformat(), item["sha256"], slot)).fetchone():
+                    # The same media already holds another slot of this day: never post it twice.
+                    db.execute("DELETE FROM delivery WHERE brand=? AND platform=? AND day=? AND slot=?", values[:4])
+                    kept.append(slot)
+                    continue
                 created += count
     if created and db.checkpoint is not None:
         db.checkpoint(db)

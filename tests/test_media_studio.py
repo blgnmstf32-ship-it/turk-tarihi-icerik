@@ -81,9 +81,10 @@ class StudioTests(unittest.TestCase):
             self.enqueue()
         self.data["day"] = DAY.isoformat()
         self.item["title"] = "Değiştirilmiş başlık"
-        with self.assertRaisesRegex(ValueError, "already bound"):
-            self.enqueue()
+        # A bound slot is never rebound; a re-released edition only adds what is new.
+        self.assertEqual(self.enqueue(), 0)
         self.assertEqual(self.db.execute("SELECT count(*) FROM delivery").fetchone()[0], 2)
+        self.assertNotIn("Değiştirilmiş", self.current()["item"])
 
     def test_missing_proof_or_quality_threshold_stops_enrollment(self):
         with self.assertRaisesRegex(ValueError, "curiosity"):

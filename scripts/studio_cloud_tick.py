@@ -7,6 +7,7 @@ Modes
   --initialize           create the brand queue if it is missing
   --ingest DIR           add a ready edition package (DIR/edition.json + DIR/quality/) and stop
   --observe              print queue state counts and stop
+  --insights             store views/reach/watch-time snapshots of recent posts and print them
   --serve-minutes N      stay on the runner and deliver every due slot for up to N minutes
                          (optionally stop earlier at --serve-until HH:MM Istanbul time)
   (default)              one short pass around the next slot window (legacy behaviour)
@@ -117,6 +118,29 @@ def pulse(brand, env, *, package=None, initialize=False, observe=False,
     return with_queue(brand, env, work, allow_create=initialize)
 
 
+def insights(brand, env):
+    """Capture the Insights windows that are due (24-48 h, 72-120 h, 168-216 h after a Reel)."""
+    def work(db, ledger):
+        out = {}
+        for platform in PLATFORMS:
+            try:
+                target = studio.target_for(brand, platform, env)
+                checked = target.verify()
+                scope = "instagram_manage_insights" if platform == "instagram" else "read_insights"
+                if scope not in checked["credential"]["granted_scopes"]:
+                    out[platform] = {"error": f"missing_scope:{scope}"}
+                    continue
+                account = checked.get("account_id") or checked.get("page_id")
+                out[platform] = {"snapshots": studio.capture(db, brand, platform, account, target),
+                                 "learning": studio.observations(db, brand, platform)}
+            except (studio.MetaRequestError, PermissionError, KeyError, ValueError) as exc:
+                out[platform] = {"error": type(exc).__name__, "detail": str(exc)[:200]}
+        if any(row.get("snapshots") for row in out.values()):
+            ledger.checkpoint(db)
+        return {"brand": brand, "mode": "insights", **out}
+    return with_queue(brand, env, work)
+
+
 def serve(brand, env, minutes, until, *, owner, clock=lambda: datetime.now(ISTANBUL), wait=time.sleep,
           period=45):
     """Deliver due slots until the time budget or the daily stop time, restoring fresh state each pass."""
@@ -180,12 +204,15 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--initialize", action="store_true")
     group.add_argument("--observe", action="store_true")
+    group.add_argument("--insights", action="store_true")
     args = parser.parse_args()
     if not args.brand:
         parser.error("--brand is required")
     env = os.environ
     try:
-        if args.serve_minutes:
+        if args.insights:
+            receipt = insights(args.brand, env)
+        elif args.serve_minutes:
             owner = f"{env.get('GITHUB_RUN_ID', 'local')}-{env.get('GITHUB_RUN_ATTEMPT', '1')}-{args.brand}"
             receipt = serve(args.brand, env, args.serve_minutes, args.serve_until, owner=owner)
         else:
