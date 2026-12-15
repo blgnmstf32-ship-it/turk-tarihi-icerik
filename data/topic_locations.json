@@ -19,5 +19,8 @@
   "uluburun-batigi": {"lat": 36.13, "lon": 29.68, "label": "ULUBURUN · KAŞ"},
   "kahvehane-yasagi": {"lat": 41.01, "lon": 28.96, "label": "İSTANBUL · 1633"},
   "zanzibar-1896": {"lat": -6.16, "lon": 39.19, "label": "ZANZİBAR · 1896"},
-  "zeugma-cingene-kizi": {"lat": 37.06, "lon": 37.87, "label": "ZEUGMA · GAZİANTEP"}
+  "zeugma-cingene-kizi": {"lat": 37.06, "lon": 37.87, "label": "ZEUGMA · GAZİANTEP"},
+  "nemrut-dagi-tanrilar": {"lat": 37.98, "lon": 38.74, "label": "NEMRUT DAĞI · ADIYAMAN"},
+  "hattusa-hitit-baskenti": {"lat": 40.02, "lon": 34.62, "label": "HATTUŞA · ÇORUM"},
+  "efes-yer-degistiren-kent": {"lat": 37.94, "lon": 27.34, "label": "EFES · SELÇUK"}
 }
