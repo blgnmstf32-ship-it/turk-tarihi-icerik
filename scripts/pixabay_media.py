@@ -77,7 +77,13 @@ def lively(clip):
     if min(ImageStat.Stat(f).mean[0] for f in frames) < 35:
         return False
     change = max(ImageStat.Stat(ImageChops.difference(a, b)).mean[0] for a, b in zip(frames, frames[1:]))
-    return change >= 3
+    if change < 3:
+        return False
+    # Three samples can miss a pause: kivircik-sac-bakimi (15 Dec) failed twice on a clip that stood
+    # still for its first seconds. Same filter and settings as the render's frozen-frame check.
+    log = subprocess.run(["ffmpeg", "-v", "info", "-i", str(clip), "-vf", "freezedetect=n=-60dB:d=1",
+                          "-an", "-f", "null", "-"], capture_output=True, text=True, timeout=120).stderr
+    return "freeze_start" not in log
 
 
 def has_cut(clip):
