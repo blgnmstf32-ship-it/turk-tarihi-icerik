@@ -982,5 +982,164 @@
       }
     ],
     "image_prompt": "Zeugma, Gaziantep, Türkiye — Roma Dönemi; temsilî belgesel illüstrasyonu, tarihî arşiv iddiası yok."
+  },
+  {
+    "id": "nemrut-dagi-tanrilar",
+    "story_group": "nemrut",
+    "title": "Nemrut Dağı'ndaki dev heykelleri kim yaptırdı?",
+    "hook": "Bir kral, kendini tanrıların yanına oturttu.",
+    "category": "tarihi_gizem",
+    "color": "gold",
+    "visual_mode": "2d",
+    "date": "M.Ö. 69–34",
+    "era": "Helenistik dönem",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Nemrut Dağı",
+      "Kommagene",
+      "Adıyaman"
+    ],
+    "visual_search_queries": [
+      "Mount Nemrut statues",
+      "Nemrut Dagi heads",
+      "Mount Nemrut tumulus",
+      "Nemrut east terrace",
+      "Commagene relief",
+      "Nemrut sunrise"
+    ],
+    "context": "Kommagene Krallığı, Büyük İskender'in imparatorluğu dağıldıktan sonra Fırat'ın batısında kuruldu.",
+    "evidence_boundary": "Alanın kim tarafından ve ne zaman keşfedildiği UNESCO sayfasında yer almıyor; anlatıya eklenmedi.",
+    "facts": [
+      "I. Antiokhos (M.Ö. 69–34) alanı kendisi için tapınak-mezar olarak yaptırdı.",
+      "Tümülüs yaklaşık 50 m yüksek, 145 m çaplıdır; özgün yüksekliği 60 m tahmin edilir.",
+      "Doğu ve batı teraslarında beş dev oturan heykel vardır; başları alt seviyeye düşmüştür.",
+      "Bazı taş bloklar dokuz tona kadar çıkar.",
+      "1987'de Dünya Mirası Listesi'ne girdi."
+    ],
+    "narration": [
+      "Bir kral, kendini tanrıların yanına oturttu.",
+      "Adıyaman'da, Doğu Toroslar'ın yüksek bir zirvesinde, taştan dev bir tepe yükseliyor.",
+      "Burayı Kommagene Kralı Birinci Antiokhos yaptırdı. Milattan önce altmış dokuz ile otuz dört arasında hüküm sürdü.",
+      "Tepe aslında bir mezar. Bugün yaklaşık elli metre yüksekliğinde ve yüz kırk beş metre çapında. Başlangıçta altmış metre olduğu tahmin ediliyor.",
+      "Doğu ve batı teraslarında beş dev heykel oturuyor. Yazıtlar onları tanrı olarak tanıtıyor. İki yanlarında aslan ve kartal bekçiler duruyor.",
+      "Kral, Yunan ve Pers tanrılarını birleştirdi. Zeus, Oromasdes ile; Herakles, Artagnes ile aynı heykelde buluştu.",
+      "Alt sırada iki dizi taş levha var. Biri kralın Pers babasının atalarını, diğeri Makedon annesinin atalarını gösteriyor.",
+      "Batı terasındaki aslan burçlu levhanın, alanın yapım tarihini verdiği düşünülüyor. Bazı taş blokların ağırlığı dokuz tona ulaşıyor.",
+      "Zamanla heykellerin başları gövdelerinden düşüp alt seviyeye yuvarlandı. Alan 1987'de UNESCO Dünya Mirası Listesi'ne girdi.",
+      "Sence bir kral, kendini tanrılarla yan yana koyarak neyi ölümsüz kılmak istedi?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Dünya Mirası Merkezi · Nemrut Dağı",
+        "url": "https://whc.unesco.org/en/list/448/"
+      }
+    ],
+    "image_prompt": "Nemrut Dağı, Adıyaman — Helenistik dönem; belgesel fotoğraf."
+  },
+  {
+    "id": "hattusa-hitit-baskenti",
+    "story_group": "hattusa",
+    "title": "Hititlerin başkenti Hattuşa nasıl bulundu?",
+    "hook": "Bir antlaşma, kayıp bir başkenti ele verdi.",
+    "category": "kayip_sehir",
+    "color": "teal",
+    "visual_mode": "2d",
+    "date": "M.Ö. 2. binyıl",
+    "era": "Hitit dönemi",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Hattuşa",
+      "Hititler",
+      "Çorum"
+    ],
+    "visual_search_queries": [
+      "Hattusa Lion Gate",
+      "Hattusa ruins",
+      "Yazilikaya reliefs",
+      "Hattusa city walls",
+      "Hattusa Great Temple",
+      "Bogazkale Hattusa"
+    ],
+    "context": "Hattuşa, Hitit İmparatorluğu'nun başkentiydi ve Çorum'un Boğazkale ilçesinde yer alır.",
+    "evidence_boundary": "Kuruluş tarihi UNESCO sayfasının farklı dil sürümlerinde farklı veriliyor; anlatıda yalnız 'M.Ö. ikinci binyıl' kullanıldı.",
+    "facts": [
+      "Kent 1834'te keşfedildi, kazılar 1906'da başladı.",
+      "III. Hattuşili ile II. Ramses arasındaki barış antlaşmasının bir kopyası bulundu.",
+      "Kazılarda yaklaşık 20.000 kil tablet çıktı.",
+      "Kenti 8 km'yi aşan bir sur çevreler.",
+      "1986'da Dünya Mirası Listesi'ne girdi."
+    ],
+    "narration": [
+      "Bir antlaşma, kayıp bir başkenti ele verdi.",
+      "Çorum'un Boğazkale ilçesinde, milattan önce ikinci binyılın en güçlü devletlerinden birinin başkenti yatıyor: Hattuşa.",
+      "Kalıntılar 1834'te fark edildi. Ama kazılar ancak 1906'da başladı.",
+      "Kazılarda Hitit Kralı Üçüncü Hattuşili ile Mısır firavunu İkinci Ramses arasındaki barış antlaşmasının bir kopyası çıktı. Bu buluntu, kentin kimliğini doğrulamaya yardım etti.",
+      "Yirminci yüzyılın başından beri yaklaşık yirmi bin kil tablet bulundu. Saray ve tapınaklar da gün ışığına çıktı.",
+      "Kenti sekiz kilometreyi aşan bir sur çevreliyordu. Yukarı Şehir'in çift surunda yüzden fazla kule vardı.",
+      "Güneybatıda Aslanlı Kapı, güneydoğuda Kral Kapısı, güneyde ise altında taş bir tünel olan Sfenksli Kapı yükseliyordu.",
+      "Aşağı Şehir'deki Büyük Tapınak, en iyi korunmuş Hitit tapınağı. Milattan önce on üçüncü yüzyıldan kalıyor.",
+      "Kentin iki kilometre kuzeydoğusunda, Yazılıkaya'nın kaya duvarlarında tanrılar ve Büyük Kral Dördüncü Tuthaliya sıra sıra yürüyor.",
+      "Sence yirmi bin tabletin içinde hâlâ okunmayı bekleyen hangi hikâyeler var?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Dünya Mirası Merkezi · Hattuşa: Hitit Başkenti",
+        "url": "https://whc.unesco.org/en/list/377/"
+      }
+    ],
+    "image_prompt": "Hattuşa, Çorum — Hitit dönemi; belgesel fotoğraf."
+  },
+  {
+    "id": "efes-yer-degistiren-kent",
+    "story_group": "efes",
+    "title": "Efes neden defalarca yer değiştirdi?",
+    "hook": "Bu kenti deniz değil, nehir taşıdı.",
+    "category": "kayip_sehir",
+    "color": "gold",
+    "visual_mode": "2d",
+    "date": "M.Ö. 4. yüzyıl – M.S. 5. yüzyıl",
+    "era": "Antik çağ",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Efes",
+      "Selçuk",
+      "Celsus Kütüphanesi"
+    ],
+    "visual_search_queries": [
+      "Library of Celsus Ephesus",
+      "Ephesus ruins",
+      "Ephesus theatre",
+      "Ephesus terrace houses",
+      "Temple of Hadrian Ephesus",
+      "Ayasuluk hill Selcuk"
+    ],
+    "context": "Efes, Küçük Menderes'in (Kaystros) eski haliç bölgesinde kuruldu; yerleşim tarihi bugünkü Selçuk'a kadar uzanır.",
+    "evidence_boundary": "UNESCO sayfası Celsus Kütüphanesi ve tiyatro için tarih vermiyor; anlatıya yapım yılı eklenmedi.",
+    "facts": [
+      "Nehrin taşıdığı alüvyon kıyıyı batıya itti; kent ve limanları birkaç kez taşındı.",
+      "Lysimakhos M.Ö. 4. yüzyılda yeni kenti kurdu.",
+      "M.Ö. 133'te Roma'ya geçti ve Asya eyaletinin başkenti oldu.",
+      "Artemis Tapınağı yedi harikadan biriydi; 431 ve 449'da konsiller toplandı.",
+      "2015'te Dünya Mirası Listesi'ne girdi."
+    ],
+    "narration": [
+      "Bu kenti deniz değil, nehir taşıdı.",
+      "Efes, Küçük Menderes'in denize döküldüğü eski bir halicin kıyısında kuruldu.",
+      "Nehrin getirdiği alüvyon kıyı çizgisini yavaş yavaş batıya itti. Bu yüzden kent ve limanları birkaç kez yer değiştirdi.",
+      "En eski merkez, Artemis tapınağının çevresiydi. Bu kutsal alan, antik dünyanın en büyük ve en güçlü kutsal alanlarından biri oldu.",
+      "Milattan önce dördüncü yüzyılda Büyük İskender'in generallerinden Lysimakhos, yeni bir kent kurdu ve eski kenti geride bıraktı.",
+      "Milattan önce yüz otuz üçte bölge Roma'ya geçti. Efes, Asya eyaletinin başkenti oldu.",
+      "Eski tören yolu boyunca Celsus Kütüphanesi, yamaç evleri ve Hadrian Tapınağı yükseldi.",
+      "Artemis Tapınağı, dünyanın yedi harikasından biriydi. Bugün ondan geriye çok az şey kaldı.",
+      "Kentte 431 ve 449 yıllarında iki önemli kilise konsili toplandı. Efes 2015'te UNESCO Dünya Mirası Listesi'ne girdi.",
+      "Sence bir nehir, bir kentin kaderini insanlardan daha çok mu belirler?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Dünya Mirası Merkezi · Efes",
+        "url": "https://whc.unesco.org/en/list/1018/"
+      }
+    ],
+    "image_prompt": "Efes, İzmir — Antik çağ; belgesel fotoğraf."
   }
 ]

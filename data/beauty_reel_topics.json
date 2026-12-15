@@ -169,6 +169,54 @@
       ["context", "Yeterince su için. Geceleri ağızdan nefes alıyorsanız oda nemlendiricisi işe yarayabilir.", "Su ve nem", "aad-lips"],
       ["safety", "Bir ürün yanma ya da batma yaparsa bırakın. İki üç haftada düzelmezse alerji ya da enfeksiyon için dermatoloğa görünün.", "Ne zaman danışmalı?", "aad-lips"],
       ["sources", "Yalamayın, doğru balmı seçin, sık yenileyin. Ayrıntılar Amerikan Dermatoloji Akademisi’nin kuru ve çatlak dudak rehberinde.", "Özet ve kaynaklar", "aad-lips"]
+    ]},
+    "kuru-cilt-dus": {"category": "cilt-bakimi", "title": "Kuru cilt için duşta yapılan 5 hata", "beats": [
+      ["hook", "Cildin kuruyorsa, suçlu duşun olabilir.", "Duş hatası", "aad-dry"],
+      ["context", "Amerikan Dermatoloji Akademisi’ne göre kuru ciltte bakım duşta başlıyor. Küçük alışkanlıklar büyük fark yaratıyor.", "Duşta başlar", "aad-dry"],
+      ["application", "Duşu beş ile on dakikayla sınırlayın ve sıcak değil, ılık su kullanın. Duş sırasında banyo kapısını kapalı tutun.", "Beş-on dakika", "aad-dry"],
+      ["application", "Temizleyiciyi yalnızca gereken yerlere, örneğin koltuk altlarına sürün. Bol köpük oluşturmayın. Tıraş olacaksanız bunu duşun sonuna bırakın.", "Az temizleyici", "aad-dry"],
+      ["application", "Kurulanırken havluyla ovmayın. Temiz bir havluyla cildinize hafifçe bastırarak kurulayın.", "Ovmadan kurula", "aad-dry"],
+      ["mechanism", "Nemlendiriciyi cilt hâlâ nemliyken, duştan hemen sonra sürün. Gün içinde el yıkadıktan sonra ve cilt kuruduğunda tekrarlayın.", "Nemliyken sür", "aad-dry"],
+      ["product", "Losyon yerine krem ya da merhem seçin. Gliserin, hiyalüronik asit, shea yağı ve vazelin gibi içeriklere bakın.", "Krem ya da merhem", "aad-dry"],
+      ["label", "Parfümsüz ürün seçin. Kokusuz yazan ürünlerde bile kokuyu gizleyen kimyasallar olabilir. Özellikle yatak odasında oda nemlendiricisi de işe yarar.", "Parfümsüz", "aad-dry"],
+      ["safety", "Kuruluk geçmiyorsa ya da nemlendirici yanma, batma veya tahriş yapıyorsa bir dermatoloğa görünün.", "Dermatoloğa git", "aad-dry"],
+      ["sources", "Kısa, ılık duş; nemliyken krem; parfümsüz ürün. Ayrıntılar Amerikan Dermatoloji Akademisi’nin kuru cilt rehberinde.", "Özet ve kaynak", "aad-dry"]
+    ]},
+    "kivircik-sac-bakimi": {"category": "sac-bakimi", "title": "Kıvırcık saç her gün yıkanmalı mı?", "beats": [
+      ["hook", "Kıvırcık saçı her gün yıkamayın.", "Her gün değil", "aad-curly"],
+      ["context", "Dermatologlara göre kıvırcık saç kolay kurur, bu yüzden farklı bir bakım ister.", "Farklı bakım", "aad-curly"],
+      ["application", "Saçı yalnızca gerektiğinde, ama en az iki üç haftada bir yıkayın. Uzun ya da gür saçı bölümlere ayırarak yıkayın.", "İki üç haftada bir", "aad-curly"],
+      ["product", "Kıvırcık saç için yapılmış nemlendirici şampuan kullanın. Jel, yağ ya da krem kullanıyorsanız önce arındırıcı şampuanla başlayın.", "Doğru şampuan", "aad-curly"],
+      ["mechanism", "Saç kremini yalnız uçlara değil, saçın tamamına sürün. Ardından yağ ya da durulanmayan bakım kremi ekleyin. Argan yağı ve gliserin iyi seçeneklerdir.", "Tamamına krem", "aad-curly"],
+      ["application", "Saçı iyice ıslatın, durulanmayan krem sürün ve parmaklarınızla ya da geniş dişli tarakla bölüm bölüm açın.", "Islakken aç", "aad-curly"],
+      ["safety", "Kuru saçı fırçalamayın. Kepek şampuanını yalnız saç derisine sürün ve etiketteki süre kadar bekletin.", "Kuru fırçalama yok", "aad-curly"],
+      ["application", "Güneşte geniş kenarlı bir şapka takın. Uyurken saçı başın üstünde gevşek bir at kuyruğu ya da gevşek bir örgüyle toplayın; yastık sürtünmesi azalır.", "Gece bakımı", "aad-curly"],
+      ["recap", "Kısacası: seyrek yıkayın, bol nemlendirin, ıslakken açın ve gece toplayın.", "Özet", "aad-curly"],
+      ["sources", "Bu öneriler Amerikan Dermatoloji Akademisi’nin kıvırcık saç bakımı rehberinden.", "Kaynak", "aad-curly"]
+    ]},
+    "derin-sivilce": {"category": "cilt-bakimi", "title": "Derin ve ağrılı sivilceye ne yapmalı?", "beats": [
+      ["hook", "Derin sivilceyi sakın sıkmayın.", "Sıkma", "aad-deep-pimple"],
+      ["context", "Derin ve ağrılı bir sivilce çıktığında ilk istek onu sıkmak oluyor. Ama dermatologlar başka bir yol öneriyor.", "İlk istek", "aad-deep-pimple"],
+      ["safety", "Sıkmak, koparmak ya da kurcalamak sivilceyi daha belirgin yapabilir. Enfeksiyon, renk değişikliği ve iz riskini artırır.", "İz riski", "aad-deep-pimple"],
+      ["application", "Temiz bir bezi sıcak suya batırın ve sivilcenin üzerinde on ile on beş dakika tutun. Bunu günde üç kez yapın, her seferinde temiz bez kullanın.", "Sıcak kompres", "aad-deep-pimple"],
+      ["product", "Adapalen, azelaik asit, benzoil peroksit ya da salisilik asit içeren reçetesiz bir ürün kullanılabilir.", "Etken maddeler", "aad-deep-pimple"],
+      ["mechanism", "Ürünü ince bir kat hâlinde sürün. Fazlası cildi tahriş edebilir.", "İnce kat", "aad-deep-pimple"],
+      ["product", "Hidrokolloid sivilce bandı cildi korur ve iyileşmeye yardımcı olabilir.", "Sivilce bandı", "aad-deep-pimple"],
+      ["label", "Bazı sivilce tedavileri güneş hassasiyetini artırır. Gölgede kalın ve SPF otuz ya da üstü, gözenek tıkamayan bir güneş kremi seçin.", "Güneş koruması", "aad-deep-pimple"],
+      ["safety", "Sivilce bu adımlarla geçmiyorsa ya da birden fazla derin sivilce çıkıyorsa bir dermatoloğa görünün. Dermatolog daha güçlü tedavi verebilir.", "Dermatolog", "aad-deep-pimple"],
+      ["sources", "Sıkmayın, sıcak kompres yapın, ince kat sürün. Ayrıntılar Amerikan Dermatoloji Akademisi’nin derin sivilce rehberinde.", "Özet ve kaynak", "aad-deep-pimple"]
+    ]},
+    "nemlendirici-dokusu": {"category": "kozmetik-icerikler", "title": "Jel, losyon, krem: hangi nemlendirici sana uygun?", "beats": [
+      ["hook", "Jel mi, losyon mu, krem mi?", "Hangisi?", "aad-pick-moist"],
+      ["context", "Amerikan Dermatoloji Akademisi’ne göre nemlendiricinin dokusu cilt tipine göre seçilmeli.", "Doku seçimi", "aad-pick-moist"],
+      ["mechanism", "Jel su bazlıdır ve losyondan hafiftir. Krem daha yağlıdır ve daha çok nem verir. Merhem en kalın olanıdır ve kuru ciltte en etkilisidir.", "Üç doku", "aad-pick-moist"],
+      ["application", "Kuru ciltte losyonu atlayın; krem ya da merhem kullanın. Duştan hemen sonra, cilt nemliyken sürün.", "Kuru cilt", "aad-pick-moist"],
+      ["application", "Yağlı cilt nemlendiriciye hiç ihtiyaç duymayabilir. Kullanacaksanız hafif bir jel seçin.", "Yağlı cilt", "aad-pick-moist"],
+      ["application", "Karma ciltte kuru bölgeleri nemlendirin; alın, burun ve çeneden oluşan yağlı T bölgesini atlayın.", "Karma cilt", "aad-pick-moist"],
+      ["product", "Seramid ve hiyalüronik asit içeren ürünlere bakın. Gözenek tıkamaz anlamına gelen non-komedojenik etiketini arayın.", "İçerik", "aad-pick-moist"],
+      ["label", "Kuru ciltte alkol, AHA ve parfüm içeren ürünlerden kaçının. Doğal ya da organik yazan ürünler de alerji yapabilir.", "Kaçınılacaklar", "aad-pick-moist"],
+      ["safety", "Kuruluk ağrılı, çatlak, kanamalı ya da çok tahriş ediciyse bir dermatoloğa görünün.", "Dermatolog", "aad-pick-moist"],
+      ["sources", "Her gün SPF otuz ya da üstü güneş kremini de unutmayın. Ayrıntılar Amerikan Dermatoloji Akademisi’nin nemlendirici seçimi rehberinde.", "Özet ve kaynak", "aad-pick-moist"]
     ]}
   }
 }

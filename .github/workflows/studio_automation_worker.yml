@@ -451,7 +451,8 @@ jobs:
     # once with fresh footage and a 400 ms caption limit (studio_edition_repair.yml). The repair
     # workflow never triggers another retry.
     needs: [brief, assemble]
-    if: always() && inputs.operation == 'prepare' && needs.assemble.result == 'success'
+    # Also when no Reel passed at all (13 Dec: assemble failed, nothing was released, no retry ran).
+    if: always() && inputs.operation == 'prepare' && needs.brief.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -463,8 +464,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DAY: ${{ needs.brief.outputs.day }}
           STOPPED: ${{ vars.STUDIO_STOP }}
+          ASSEMBLED: ${{ needs.assemble.result }}
+          ALL_TOPICS: ${{ needs.brief.outputs.topics }}
         run: |
           [ "$STOPPED" = "1" ] && { echo "STUDIO_STOP=1"; exit 0; }
+          if [ "$ASSEMBLED" != "success" ]; then
+            topics=$(printf '%s' "$ALL_TOPICS" | python3 -c 'import json,sys; print(json.dumps(sorted(set(json.load(sys.stdin)))))')
+            echo "No edition was assembled; re-rendering every Reel once: $topics"
+            [ "$topics" = "[]" ] && exit 0
+            gh workflow run studio_edition_repair.yml -R "$GITHUB_REPOSITORY" --ref stage-15i-cinematic \
+              -f source_run="$GITHUB_RUN_ID" -f day="$DAY" -f topics="$topics"
+            exit 0
+          fi
           gh release download "studio-edition-$DAY" -R "$GITHUB_REPOSITORY" -p ASSEMBLY.json -O ASSEMBLY.json
           topics=$(python3 -c '
           import json
