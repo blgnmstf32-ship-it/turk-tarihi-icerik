@@ -1141,5 +1141,111 @@
       }
     ],
     "image_prompt": "Efes, İzmir — Antik çağ; belgesel fotoğraf."
+  },
+  {
+    "id": "truva-katmanlari",
+    "story_group": "truva",
+    "title": "Truva'nın altında kaç kent yatıyor?",
+    "hook": "Bir tepenin içinde, üst üste kurulmuş kentler var.",
+    "category": "kayip_sehir",
+    "color": "teal",
+    "visual_mode": "2d",
+    "date": "M.Ö. 3. binyıl – Roma dönemi",
+    "era": "Tunç çağı – Roma",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Truva",
+      "Troya",
+      "Çanakkale"
+    ],
+    "visual_search_queries": [
+      "Troy archaeological site",
+      "Troy walls Hisarlik",
+      "Troy ruins Canakkale",
+      "Troy south gate",
+      "Troy ramp",
+      "Troy excavation"
+    ],
+    "context": "Truva, Çanakkale'de Hisarlık höyüğünde, Çanakkale Boğazı'nın güney girişinden 4,8 km uzaklıktadır.",
+    "evidence_boundary": "UNESCO sayfası Schliemann'ın kazı başlangıcı için dil sürümlerinde farklı yıllar veriyor; anlatıda çoğunluğun verdiği 1870 kullanıldı. Savaşın tarihi 'M.Ö. 13. ya da 12. yüzyıl' diye aktarıldı.",
+    "facts": [
+      "Alanın yaklaşık 4.000 yıllık geçmişi vardır; bölgede 8.000 yıllık yerleşim olduğu söylenir.",
+      "Schliemann ilk kazıları 1870'te başlattı.",
+      "Yaklaşık 140 yılda 24 kazı sezonu yapıldı.",
+      "Kaleyi 23 sur bölümü çevreler; on bir kapı vardır.",
+      "1998'de Dünya Mirası Listesi'ne girdi."
+    ],
+    "narration": [
+      "Bir tepenin içinde, üst üste kurulmuş kentler var.",
+      "Çanakkale'de, Boğaz'ın güney girişine beş kilometre uzaklıkta Hisarlık höyüğü yükseliyor.",
+      "Burası Truva. Alanın yaklaşık dört bin yıllık bir geçmişi var. Bölgede sekiz bin yıl önce de yaşandığı söyleniyor.",
+      "Her yeni kent, bir öncekinin kalıntıları üzerine kuruldu. Bugün en iyi korunan katmanlar, Truva İki ve Truva Altı.",
+      "Heinrich Schliemann ilk kazıları 1870'te başlattı. UNESCO bu kazıları modern arkeolojinin başlangıç noktalarından biri sayıyor.",
+      "O günden bu yana, yaklaşık yüz kırk yılda yirmi dört kazı sezonu yapıldı.",
+      "Kaleyi yirmi üç sur bölümü çevreliyor. On bir kapı, taş döşeli bir rampa ve beş savunma burcunun alt kısımları ayakta.",
+      "Yunan savaşçılarının kuşatması, milattan önce on üçüncü ya da on ikinci yüzyıla tarihleniyor. Homeros bu kuşatmayı İlyada'da ölümsüzleştirdi.",
+      "Daha sonra aynı tepede Yunan ve Roma kenti İlion kuruldu. Truva 1998'de UNESCO Dünya Mirası Listesi'ne girdi.",
+      "Sence efsaneler mi arkeologlara yol gösterir, yoksa arkeologlar mı efsaneleri sınar?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Dünya Mirası Merkezi · Truva Arkeolojik Alanı",
+        "url": "https://whc.unesco.org/en/list/849/"
+      }
+    ],
+    "image_prompt": "Truva, Çanakkale — Tunç çağı; belgesel fotoğraf."
+  },
+  {
+    "id": "kapadokya-kaya-kiliseleri",
+    "story_group": "kapadokya",
+    "title": "Kapadokya'da kayalar neden oyuldu?",
+    "hook": "İki volkan bir vadi yarattı, insanlar onu oydu.",
+    "category": "kesif",
+    "color": "gold",
+    "visual_mode": "2d",
+    "date": "4. yüzyıl – 1071",
+    "era": "Bizans dönemi",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Kapadokya",
+      "Göreme",
+      "Peri bacaları"
+    ],
+    "visual_search_queries": [
+      "Goreme fairy chimneys",
+      "Cappadocia rock churches",
+      "Goreme open air museum",
+      "Tokali church fresco",
+      "Derinkuyu underground city",
+      "Cappadocia valley"
+    ],
+    "context": "Göreme ve Kapadokya kaya alanları, Nevşehir, Ürgüp ve Avanos arasındaki volkanik bölgeyi kapsar.",
+    "evidence_boundary": "UNESCO sayfası yeraltı kentlerinin derinliği ve nüfusu için sayı vermiyor; anlatıya eklenmedi.",
+    "facts": [
+      "Bölgeyi Erciyes (3.916 m) ve Hasan Dağı (3.253 m) sınırlar.",
+      "İlk manastır izleri 4. yüzyıla tarihlenir.",
+      "Tasvir kırıcılık döneminde (725–842) süsleme çoğunlukla haçlardan ibaretti.",
+      "Alanda 200'den fazla kayıtlı kaya kilisesi vardır.",
+      "1985'te Dünya Mirası Listesi'ne girdi."
+    ],
+    "narration": [
+      "İki volkan bir vadi yarattı, insanlar onu oydu.",
+      "Nevşehir, Ürgüp ve Avanos arasındaki bu bölgeyi Erciyes ve Hasan Dağı adlı iki sönmüş volkan çevreliyor.",
+      "Rüzgâr ve su, volkanik tüfü vadilere ve peri bacası denen sivri kulelere dönüştürdü.",
+      "Dördüncü yüzyılda küçük keşiş toplulukları, Kayserili Aziz Basil'in öğretisiyle kayalara oyulmuş hücrelerde yaşamaya başladı.",
+      "Tasvir kırıcılık döneminde, yedi yüz yirmi beş ile sekiz yüz kırk iki arasında, kiliseler çoğunlukla yalnızca haçlarla süslendi.",
+      "Sekiz yüz kırk ikiden sonra pek çok kilise oyuldu ve renkli figürlü resimlerle bezendi. Tokalı Kilise onuncu yüzyıldan kalıyor.",
+      "Alanda iki yüzden fazla kayıtlı kaya kilisesi var. Elmalı ve Karanlık kiliseleri on ikinci yüzyılın sonu ile on üçüncü yüzyılın başına tarihleniyor.",
+      "Arap akınlarına karşı topluluklar, Kaymaklı ve Derinkuyu gibi yeraltı kentlerine sığındı.",
+      "Bu yerleşimler, 1071'de Selçuklu Türklerinin gelişine kadar uzanan bir Bizans eyaletini yansıtıyor. Alan 1985'te UNESCO listesine girdi.",
+      "Sence bir manzarayı daha çok kim şekillendirdi: doğa mı, insan mı?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Dünya Mirası Merkezi · Göreme Milli Parkı ve Kapadokya Kaya Alanları",
+        "url": "https://whc.unesco.org/en/list/357/"
+      }
+    ],
+    "image_prompt": "Göreme, Nevşehir — Bizans dönemi; belgesel fotoğraf."
   }
 ]
