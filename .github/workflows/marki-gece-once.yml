@@ -1,0 +1,75 @@
+name: Marki Gece • Puck • Tek kayıt
+on:
+  push:
+    branches: [marki-gece-puck-20261216]
+    paths: [.github/workflows/marki-gece-once.yml]
+permissions:
+  contents: read
+jobs:
+  audio:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Record one take per clip on the free project only
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY != secrets.GEMINI_IMAGE_API_KEY && secrets.GEMINI_API_KEY || '' }}
+        shell: bash
+        run: |
+          python3 -u - --voice-provider gemini_tts --confirm-gemini-free-project <<'PY'
+          import base64, io, json, os, sys, time, urllib.request, urllib.error, wave
+          from pathlib import Path
+          # Use the same owner-confirmed free-project check as voice_capacity_15g.yml.
+          import hashlib
+          import hmac
+          import os
+
+          key = os.environ.get("GEMINI_API_KEY", "").strip()
+          allowed = (bytes.fromhex("321374e22a95c757e359ab60730947f991f5c83f20d742cb9cba2b035703aa9ddaa98228bc9b2fe248852b994e358622ae317ada67a62aded8350df96c64244b"), bytes.fromhex("3a95c38c531b50816ced81247cf00481ca8564d05691d7432d7f4858ea664183cd3b5830c70475cc875248b71badbe6e33669f3960ec03e4533de6da70bff89c"))
+          candidate = hashlib.scrypt(
+              key[-4:].encode(), salt=bytes.fromhex("a574df2261b967d6b81b6d944fce51c8e18999938b4e548fb4cf9d014236aed7"), n=2**17, r=8, p=1, maxmem=250_000_000)
+          if len(key) < 24 or not any(hmac.compare_digest(candidate, digest) for digest in allowed):
+              raise SystemExit("FREE_PROJECT_KEY_MATCH=false")
+          print("FREE_PROJECT_KEY_MATCH=true")
+          os.environ.pop('GEMINI_API_KEY', None)
+          if not key or sys.argv[1:] != ['--voice-provider','gemini_tts','--confirm-gemini-free-project']:
+              sys.exit('Separate free voice project required. No requests made.')
+          takes = [
+              ["Gece","Puck","Doğal İstanbul Türkçesiyle konuşan, genç, zeki, enerjik ve çok sevimli bir erkek sesi. Bir animasyon filminin komik, hafif muzip, iyi kalpli küçük kahramanısın. İnsan gibi doğal, sıcak, gülümseyerek konuş. Sesin kesinlikle mekanik ya da robotik olmasın. İlk iki satırda uykudan yeni uyanmış gibi mahmur ve şaşkınsın. Alınır tabii derken birden canlan, kahkaha atacak gibi neşelen. Ortadaki satırlarda arkadaşına heyecanla bir şey gösteriyorsun. Siz uyuyun derken sesini kıs, esner gibi yap. Bir tane daha mı derken komik ve şaşkın ol. Finalde Marki halleder derken güvenle gülümse. Her satır kısa ve ayrı bir replik, satırlar arasında yarım saniyelik sessiz duraklama bırak. Reklam spikeri gibi okuma.","Ya arkadaş...\nGece üçte de mi randevu alınır?\nAlınır tabii!\nBeni niye yaptılar sanıyorsun?\nBak, güzellik salonu kapalı.\nAma randevu takvimi açık.\nÖnce işlemi seçiyorsun.\nCilt bakımı. Tamam.\nYarın saat on bir... Boş!\nBir dokunuş...\nVe randevun hazır!\nSiz uyuyun, ben buradayım.\nBir tane daha mı?\nMarkivra. Marki halleder!"]
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(NoRedirect())
+          Path('recordings').mkdir()
+          for i,(name,voice,style,script) in enumerate(takes):
+              if i:
+                  time.sleep(32)
+              body = dict(model='gemini-3.8-flash-tts',store=False,
+                          input=[dict(type='user_input',content=[dict(type='text',text=script,
+                                 annotations=[dict(type='speech_metadata',style=style)])])],
+                          response_format=dict(type='audio'),generation_config=dict(speech_config=[dict(voice=voice)]))
+              req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions',
+                        data=json.dumps(body).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key})
+              try:
+                  with client.open(req,timeout=85) as resp:
+                      result = json.load(resp)
+              except urllib.error.HTTPError as err:
+                  sys.exit(f'{name}: Google HTTP {err.code}. Stopped without retries.')
+              parts = [part for step in result['steps'] if step['type']=='model_output'
+                       for part in step['content'] if part['type']=='audio']
+              audio = base64.b64decode(parts[-1]['data'])
+              with wave.open(io.BytesIO(audio),'rb') as f:
+                  duration = f.getnframes()/f.getframerate()
+                  if not 6 < duration < 55 or f.getsampwidth()!=2:
+                      sys.exit('Unexpected audio format or duration')
+              Path('recordings',name+'.wav').write_bytes(audio)
+              print(name,voice,round(duration,2),'seconds')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Marki-Gece-Puck
+          path: recordings/*.wav
+          if-no-files-found: ignore
+          retention-days: 1
