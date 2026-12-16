@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Composition, Img, OffthreadVideo, Sequence, registerRoot, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Composition, Img, interpolate, OffthreadVideo, Sequence, registerRoot, staticFile, useCurrentFrame} from 'remotion';
 import gsap from 'gsap';
 import {z} from 'zod';
 import motionPresets from '../media_pilot/motion_presets.json';
@@ -145,16 +145,29 @@ const Reel: React.FC<Props> = ({brand, shots, captions, look, language = 'tr', s
   const caption = captions.find(item => item.start <= at && at < item.end);
   const palette = look ?? (Object.hasOwn(themes, brand) ? themes[brand] : themes.tarih);
   const active = caption?.wordStarts.reduce((index, start, i) => start <= at ? i : index, -1);
+  const total = shots.length ? Math.max(...shots.map(s => s.end)) : 1;
+  // Retention edit (owner, 16 Dec: "dopamin kurgusu"): a punch-in on the opening hook, a fill bar that
+  // shows how much is left, and captions that pop word by word. Cuts and the caption band stay put,
+  // so the quality gates measure exactly as before.
+  const punch = interpolate(frame, [0, 14], [1.10, 1], {extrapolateRight: 'clamp'});
+  const born = caption ? frame - Math.round(caption.start * fps) : 0;
+  const pop = interpolate(born, [0, 2], [0.92, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return <AbsoluteFill lang={language}>
+    <AbsoluteFill style={{transform: `scale(${punch})`}}>
     {shots.map(s => <Sequence key={s.id} from={s.start} durationInFrames={s.end - s.start} premountFor={12}>
       <Scene theme={palette} safe={safe} shot={s} brand={brand}/>
     </Sequence>)}
+    </AbsoluteFill>
+    <div style={{position: 'absolute', top: 0, left: 0, height: 9, width: `${Math.min(100, 100 * frame / total)}%`,
+      background: palette.light, boxShadow: '0 0 10px #0008'}}/>
     {caption && <div dir="auto" style={{
       position: 'absolute', top: safe.captionTop, left: safe.left, right: safe.right, color: '#fff9ed',
       textShadow: '0 3px 5px #100c0d, 0 1px 13px #100c0d', fontFamily: 'DejaVu Sans,sans-serif',
-      fontWeight: 700, fontSize: 44, lineHeight: 1.16, textAlign: 'center',
+      fontWeight: 700, fontSize: 48, lineHeight: 1.16, textAlign: 'center',
+      transform: `scale(${pop})`, transformOrigin: '50% 50%',
     }}>{caption.text.split(' ').map((word, i) => <React.Fragment key={i}>
-      <span style={{color: i === active ? palette.light : '#fff9ed'}}>{word}</span>{' '}
+      <span style={{color: i === active ? palette.light : '#fff9ed', display: 'inline-block',
+        transform: i === active ? 'scale(1.1)' : 'none'}}>{word}</span>{' '}
     </React.Fragment>)}</div>}
   </AbsoluteFill>;
 };
