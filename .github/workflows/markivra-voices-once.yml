@@ -1,0 +1,77 @@
+name: Markivra • Rakip, Menü, Paralel Evren
+on:
+  push:
+    branches: [markivra-film-voices-20261216]
+    paths: [.github/workflows/markivra-voices-once.yml]
+permissions:
+  contents: read
+jobs:
+  audio:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Record one take per clip on the free project only
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY != secrets.GEMINI_IMAGE_API_KEY && secrets.GEMINI_API_KEY || '' }}
+        shell: bash
+        run: |
+          python3 -u - --voice-provider gemini_tts --confirm-gemini-free-project <<'PY'
+          import base64, io, json, os, sys, time, urllib.request, urllib.error, wave
+          from pathlib import Path
+          # Use the same owner-confirmed free-project check as voice_capacity_15g.yml.
+          import hashlib
+          import hmac
+          import os
+
+          key = os.environ.get("GEMINI_API_KEY", "").strip()
+          allowed = (bytes.fromhex("321374e22a95c757e359ab60730947f991f5c83f20d742cb9cba2b035703aa9ddaa98228bc9b2fe248852b994e358622ae317ada67a62aded8350df96c64244b"), bytes.fromhex("3a95c38c531b50816ced81247cf00481ca8564d05691d7432d7f4858ea664183cd3b5830c70475cc875248b71badbe6e33669f3960ec03e4533de6da70bff89c"))
+          candidate = hashlib.scrypt(
+              key[-4:].encode(), salt=bytes.fromhex("a574df2261b967d6b81b6d944fce51c8e18999938b4e548fb4cf9d014236aed7"), n=2**17, r=8, p=1, maxmem=250_000_000)
+          if len(key) < 24 or not any(hmac.compare_digest(candidate, digest) for digest in allowed):
+              raise SystemExit("FREE_PROJECT_KEY_MATCH=false")
+          print("FREE_PROJECT_KEY_MATCH=true")
+          os.environ.pop('GEMINI_API_KEY', None)
+          if not key or sys.argv[1:] != ['--voice-provider','gemini_tts','--confirm-gemini-free-project']:
+              sys.exit('Separate free voice project required. No requests made.')
+          takes = [
+              ["Rakip","Charon","İstanbul Türkçesi. Şık bir kafenin sahibi olarak karşındaki rakibine kahve içerken gizli bir itirafta bulun. Başta sakin, tok, hafif alaycı bir gülümsemeyle tek kişiye konuş. Merakı artır. Benim kafemde derken zevkine var. Kahvesi de benden derken gülümse. Son üç cümlede dinleyiciye dön, kararlı ve samimi ol. Her satır arasında kısa bir nefes bırak. Acele etme, spiker gibi okuma.","Sana bir teşekkür borçluyum.\nNe için mi?\nWeb siteni hâlâ yaptırmadığın için.\nGoogle’daki soruları cevapsız bıraktığın için.\nBir de şu eski çalışma saatlerin var ya...\nDün biri seni kapalı sanmış.\nBil bakalım, şimdi nerede?\nBenim kafemde.\nKahvesi de benden!\nRakibini daha fazla mutlu etme.\nMarkivra ile web siteni kur, Google İşletme Profilini güncel tut.\nProfilini şimdi ücretsiz test et."],
+              ["Menu","Puck","Doğal İstanbul Türkçesi. Bir lokantanın çok komik, hafif huysuz, kendi kendine konuşan basılı menüsüsün. Patronuna söyleniyorsun. Canlı, kıvrak, oyuncu bir çizgi film dublajı gibi. İlk cümleye enerjik gir. Silgi değilim sözünde tatlı bir isyan, ketçapta ani telaş ve şaşkınlık, en sonda keyifli bir tatil sevinci. Her satır ayrı bir komedi anı. Cümle aralarında belirgin kısa boşluk bırak, anlaşılır söyle.","Patron! İstifa ediyorum!\nDaha geçen hafta bastırdın beni.\nYine mi fiyat değişti?\nYa, ben menüyüm, silgi değilim!\nDur! O ketçabı yavaş...\nHah! Tam gözüme!\nNeyse, yerime birini buldum.\nMarkivra karekod menü.\nSen fiyatı değiştir, müşterin telefondan görsün.\nBen mi? Ben tatildeyim!\nHadi, sen de menünü emekli et!"],
+              ["Evren","Sulafat","Doğal İstanbul Türkçesi. Bir kuaför salonunun sahibi olarak, başına gelen ilginç bir olayı yakın bir arkadaşına anlat. Başlangıç gizemli ve merak uyandırıcı. Müşterinin sorusunu genç, kibar bir sesle canlandır. Çok geç derken hafif hayal kırıklığı, diğer evrende de uyuyorum derken içten bir gülümseme. Sonunu sıcak ve kendinden emin söyle. Her satırda kısa bir durak ver. Reklam spikeri gibi okuma.","Bu iki kadından hangisi benim?\nİkisi de.\nAynı salon, aynı gece.\nSaat gece yarısını on iki geçiyor.\nBir müşteri yazıyor. Yarın onda yeriniz var mı?\nBu evrende ben uykudayım.\nSabah mesajı görüyorum ama... çok geç.\nPeki ya diğer evrende? Orada da uyuyorum!\nAma müşterim siteme girip boş saati kendi seçiyor.\nSabah saat on. İşte, buradayız!\nİki evren arasındaki tek fark mı?\nMarkivra online randevu sistemi.\nSen de şimdi demoyu dene."]
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(NoRedirect())
+          Path('recordings').mkdir()
+          for i,(name,voice,style,script) in enumerate(takes):
+              if i:
+                  time.sleep(32)
+              body = dict(model='gemini-3.8-flash-tts',store=False,
+                          input=[dict(type='user_input',content=[dict(type='text',text=script,
+                                 annotations=[dict(type='speech_metadata',style=style)])])],
+                          response_format=dict(type='audio'),generation_config=dict(speech_config=[dict(voice=voice)]))
+              req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions',
+                        data=json.dumps(body).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key})
+              try:
+                  with client.open(req,timeout=85) as resp:
+                      result = json.load(resp)
+              except urllib.error.HTTPError as err:
+                  sys.exit(f'{name}: Google HTTP {err.code}. Stopped without retries.')
+              parts = [part for step in result['steps'] if step['type']=='model_output'
+                       for part in step['content'] if part['type']=='audio']
+              audio = base64.b64decode(parts[-1]['data'])
+              with wave.open(io.BytesIO(audio),'rb') as f:
+                  duration = f.getnframes()/f.getframerate()
+                  if not 6 < duration < 55 or f.getsampwidth()!=2:
+                      sys.exit('Unexpected audio format or duration')
+              Path('recordings',name+'.wav').write_bytes(audio)
+              print(name,voice,round(duration,2),'seconds')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Markivra-Films-TR
+          path: recordings/*.wav
+          if-no-files-found: ignore
+          retention-days: 1
