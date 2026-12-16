@@ -1247,5 +1247,164 @@
       }
     ],
     "image_prompt": "Göreme, Nevşehir — Bizans dönemi; belgesel fotoğraf."
+  },
+  {
+    "id": "pamukkale-hierapolis",
+    "story_group": "pamukkale",
+    "title": "Pamukkale'nin beyaz terasları nasıl oluştu?",
+    "hook": "Bu beyaz tepeyi kar değil, sıcak su yaptı.",
+    "category": "kesif",
+    "color": "teal",
+    "visual_mode": "2d",
+    "date": "M.Ö. 2. yüzyıl – M.S. 6. yüzyıl",
+    "era": "Helenistik ve Roma dönemi",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Pamukkale",
+      "Hierapolis",
+      "Denizli"
+    ],
+    "visual_search_queries": [
+      "Pamukkale travertines",
+      "Pamukkale terraces",
+      "Hierapolis theatre",
+      "Hierapolis necropolis",
+      "Pamukkale white terraces",
+      "Hierapolis ruins"
+    ],
+    "context": "Hierapolis-Pamukkale, Denizli'de travertenleri ve antik kentiyle 1988'de Dünya Mirası Listesi'ne girdi.",
+    "evidence_boundary": "Aziz Philippos Martyrionu'nun yapım tarihi UNESCO sayfasında iki farklı biçimde veriliyor; anlatıya tarih eklenmedi.",
+    "facts": [
+      "Kalsiyum yüklü sular, yaklaşık 200 m'lik bir yarın üstündeki kaynaklardan gelir.",
+      "Teraslar 6 m'ye kadar yükselir.",
+      "Hierapolis'i M.Ö. 2. yüzyıl sonunda Bergama'nın Attalos kralları kurdu.",
+      "M.S. 60'taki depremde yıkıldı ve yeniden kuruldu.",
+      "Nekropol 2 km'den uzundur."
+    ],
+    "narration": [
+      "Bu beyaz tepeyi kar değil, sıcak su yaptı.",
+      "Denizli'de, ovaya bakan yaklaşık iki yüz metrelik bir yarın üstünde kalsiyum yüklü sıcak su kaynakları var.",
+      "Bu sular aşağı akarken taşlaşmış şelaleler ve basamak basamak havuzlar bıraktı. Bazı teraslar altı metreye kadar yükseliyor.",
+      "Yeni biriken kireç terasları bembeyaz kaplıyor. Pamukkale adı da buradan geliyor: pamuktan bir kale.",
+      "Milattan önce ikinci yüzyılın sonunda Bergama'nın Attalos kralları, eski bir kült alanının üzerine Hierapolis kentini kurdu.",
+      "Kent, milattan önce yüz otuz üçte Roma'ya bırakıldı. Milattan sonra altmış yılında bir depremle yıkıldı ve yeniden inşa edildi.",
+      "Sıcak sular, büyük havuzlu hamamları besliyordu. Burada şifa arayışı ile yerel inançlar iç içe geçmişti.",
+      "Apollon Tapınağı, zehirli gaz çıkaran bir fay hattının üzerine kurulmuştu. Kentin mezarlığı iki kilometreden uzun.",
+      "Bugün terasların üstünde yürümek yasak; suyun akışı ve rengi korunuyor. Alan 1988'de UNESCO listesine girdi.",
+      "Sence doğa mı daha büyük bir mimar, yoksa insan mı?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Dünya Mirası Merkezi · Hierapolis-Pamukkale",
+        "url": "https://whc.unesco.org/en/list/485/"
+      }
+    ],
+    "image_prompt": "Pamukkale, Denizli — Roma dönemi; belgesel fotoğraf."
+  },
+  {
+    "id": "bergama-kutuphane-kenti",
+    "story_group": "bergama",
+    "title": "Bergama neden antik dünyanın parlayan kenti oldu?",
+    "hook": "Bir tepenin yamacına kurulmuş bir başkent.",
+    "category": "kayip_sehir",
+    "color": "gold",
+    "visual_mode": "2d",
+    "date": "M.Ö. 3. yüzyıl – Osmanlı dönemi",
+    "era": "Helenistik dönem",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Bergama",
+      "Pergamon",
+      "Asklepion"
+    ],
+    "visual_search_queries": [
+      "Pergamon acropolis",
+      "Pergamon theatre",
+      "Pergamon Trajan temple",
+      "Asklepion Pergamon",
+      "Red Basilica Bergama",
+      "Pergamon ruins"
+    ],
+    "context": "Bergama, Ege'de Bakırçay Ovası'na bakan Kale Tepesi'nde kuruldu.",
+    "evidence_boundary": "UNESCO sayfası kütüphanenin kitap sayısını vermiyor; anlatıya sayı eklenmedi.",
+    "facts": [
+      "Pergamon M.Ö. 3. yüzyılda Attalos hanedanının başkenti olarak kuruldu.",
+      "Hanedan antik dünyanın en büyük kütüphanelerinden birini kurdu.",
+      "Helenistik tiyatro son derece diktir.",
+      "M.Ö. 133'te Roma'ya geçti ve Asya eyaletinin başkenti oldu.",
+      "2014'te Dünya Mirası Listesi'ne girdi."
+    ],
+    "narration": [
+      "Bir tepenin yamacına kurulmuş bir başkent.",
+      "İzmir'in Bergama ilçesinde, Bakırçay Ovası'na bakan Kale Tepesi'nde antik Pergamon yükseliyor.",
+      "Kent, milattan önce üçüncü yüzyılda Attalos hanedanının başkenti olarak kuruldu. Yapılar, dik yamaçlara oyulan teraslara yerleştirildi.",
+      "Attaloslar döneminde Pergamon önemli bir kültür, bilim ve siyaset merkezi oldu.",
+      "Hanedan, antik dünyanın en büyük kütüphanelerinden birini kurdu. Kentin heykel okulu, Pergamon üslubu diye anılan bir tarz yarattı.",
+      "Yamaçta son derece dik bir Helenistik tiyatro, üç teraslı bir gimnazyum ve uzun bir sütunlu galeri var. Büyük Pergamon Sunağı da bu akropolde yer alıyordu.",
+      "Milattan önce yüz otuz üçte kent Roma'ya geçti ve Asya eyaletinin başkenti oldu.",
+      "Roma döneminde Asklepion şifa merkezi öne çıktı. Kutsal pınarı hâlâ akıyor. Trajan Tapınağı da bu dönemden.",
+      "Bizans'ta kent küçüldü. Serapis tapınağı önce kiliseye, sonra camiye dönüştü. Bergama 2014'te UNESCO listesine girdi.",
+      "Sence bir kenti asıl ölümsüz yapan şey kütüphanesi mi, yoksa taşları mı?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Dünya Mirası Merkezi · Bergama ve Çok Katmanlı Kültürel Peyzajı",
+        "url": "https://whc.unesco.org/en/list/1457/"
+      }
+    ],
+    "image_prompt": "Bergama, İzmir — Helenistik dönem; belgesel fotoğraf."
+  },
+  {
+    "id": "divrigi-ulu-cami",
+    "story_group": "divrigi",
+    "title": "Divriği Ulu Camii'nin kapıları neden birbirine benzemez?",
+    "hook": "Bir caminin her kapısı ayrı bir dünya.",
+    "category": "mimari",
+    "color": "gold",
+    "visual_mode": "2d",
+    "date": "1228–1229",
+    "era": "Mengücekliler dönemi",
+    "scope": "anadolu",
+    "instagram_keywords": [
+      "Divriği",
+      "Ulu Cami",
+      "Sivas"
+    ],
+    "visual_search_queries": [
+      "Divrigi Great Mosque portal",
+      "Divrigi mosque",
+      "Divrigi hospital",
+      "Divrigi Ulu Cami",
+      "Divrigi portal stone carving",
+      "Divriği"
+    ],
+    "context": "Divriği Ulu Camii ve Darüşşifası, Sivas'ın Divriği ilçesindedir.",
+    "evidence_boundary": "UNESCO sayfası caminin mimarını belirtmiyor; anlatıda yalnız darüşşifanın mimarı anıldı.",
+    "facts": [
+      "Mengücekli Emir Ahmet Şah 1228-29'da camiyi ve darüşşifayı kurdu.",
+      "Darüşşifayı eşi Turan Melek kurdu; mimarı Hürrem Şah'tır.",
+      "Kuzey ve batı taç kapıları ayrıntılı oymalıdır; her biri eşsizdir.",
+      "Harim dört sıra dört payeyle beş nefe ayrılır.",
+      "1985'te Dünya Mirası Listesi'ne girdi."
+    ],
+    "narration": [
+      "Bir caminin her kapısı ayrı bir dünya.",
+      "Sivas'ın Divriği ilçesinde, bir cami ile bir şifahane yan yana duruyor.",
+      "Mengücekli hanedanından Emir Ahmet Şah, bu camiyi bin iki yüz yirmi sekiz ile yirmi dokuz yıllarında kurdu.",
+      "Yanındaki şifahaneyi, yani Darüşşifa'yı, eşi Turan Melek yaptırdı. Şifahanenin mimarı Hürrem Şah'tı.",
+      "Caminin kuzey ve batısındaki anıtsal taş kapılar, taşın dantel gibi işlendiği inanılmaz ayrıntılarla oyulmuş.",
+      "UNESCO'ya göre oymalardaki çeşitlilik, farklı usta gruplarının çalıştığını düşündürüyor. Her kapının tasarımı eşsiz.",
+      "İçeride, dört sıra halinde dizilen dört paye harimi beş nefe ayırıyor. Mihrabın üstünde altıgen, sivri çatılı bir kubbe yükseliyor. Abdest havuzunu ise küçük bir kubbe örtüyor.",
+      "Kitabeler, yapının on beşinci ve on dokuzuncu yüzyıllar arasında yoğun onarımlar gördüğünü kaydediyor.",
+      "Divriği Ulu Camii ve Darüşşifası, bin dokuz yüz seksen beşte UNESCO Dünya Mirası Listesi'ne girdi.",
+      "Sence taşa bu kadar emek veren ustalar, bize ne anlatmak istedi?"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Dünya Mirası Merkezi · Divriği Ulu Camii ve Darüşşifası",
+        "url": "https://whc.unesco.org/en/list/358/"
+      }
+    ],
+    "image_prompt": "Divriği, Sivas — Mengücekliler dönemi; belgesel fotoğraf."
   }
 ]

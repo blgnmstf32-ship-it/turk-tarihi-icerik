@@ -217,6 +217,30 @@
       ["label", "Kuru ciltte alkol, AHA ve parfüm içeren ürünlerden kaçının. Doğal ya da organik yazan ürünler de alerji yapabilir.", "Kaçınılacaklar", "aad-pick-moist"],
       ["safety", "Kuruluk ağrılı, çatlak, kanamalı ya da çok tahriş ediciyse bir dermatoloğa görünün.", "Dermatolog", "aad-pick-moist"],
       ["sources", "Her gün SPF otuz ya da üstü güneş kremini de unutmayın. Ayrıntılar Amerikan Dermatoloji Akademisi’nin nemlendirici seçimi rehberinde.", "Özet ve kaynak", "aad-pick-moist"]
+    ]},
+    "sivilce-aliskanliklari": {"category": "cilt-bakimi", "title": "Sivilceyi kötüleştiren 6 alışkanlık", "beats": [
+      ["hook", "Sivilcen geçmiyorsa, sebep alışkanlıkların olabilir.", "Alışkanlıklar", "aad-acne-habits"],
+      ["context", "Amerikan Dermatoloji Akademisi, sivilceyi kötüleştirebilen on alışkanlık sayıyor. İşte en sık görülenleri.", "On alışkanlık", "aad-acne-habits"],
+      ["application", "Ürünü her hafta değiştirmeyin. Karar vermeden önce altı ile sekiz hafta kullanın. Tam temizlenme genelde üç dört ay sürer.", "Altı-sekiz hafta", "aad-acne-habits"],
+      ["application", "İlacı yalnızca görünen sivilceye sürmeyin. Alın, burun ve çene gibi sivilceye yatkın bölgelerin tamamına ince bir kat sürün.", "Tüm bölgeye", "aad-acne-habits"],
+      ["product", "Makyaj, güneş kremi ve saç ürünlerinde gözenek tıkamaz anlamına gelen non-komedojenik etiketini arayın.", "Non-komedojenik", "aad-acne-habits"],
+      ["application", "Makyajla uyumayın, her gece temizleyin. Makyaj malzemesini ve fırçalarını kimseyle paylaşmayın.", "Makyajla uyuma", "aad-acne-habits"],
+      ["mechanism", "Yüzünüzü gün boyu yıkamayın. Sabah, yatmadan önce ve terledikten sonra yıkamak yeterli.", "Günde iki kez", "aad-acne-habits"],
+      ["safety", "Cildi ovalamayın ve alkollü tonik kullanmayın. Hafif bir temizleyiciyi parmak uçlarıyla dairesel hareketlerle sürün, ılık suyla durulayın.", "Ovalama yok", "aad-acne-habits"],
+      ["safety", "Sivilceleri sıkmayın. Derin ya da ağrılı sivilceler için bir dermatoloğa görünün.", "Dermatolog", "aad-acne-habits"],
+      ["sources", "Sabırlı olun, tüm bölgeye sürün, nazik davranın. Ayrıntılar Amerikan Dermatoloji Akademisi'nin sivilce rehberinde.", "Özet ve kaynak", "aad-acne-habits"]
+    ]},
+    "yirmili-yaslarda-cilt": {"category": "cilt-bakimi", "title": "20'li yaşlarda cilt bakımı: 6 temel adım", "beats": [
+      ["hook", "Yirmili yaşlarda cildine yatırım yap.", "Yirmili yaşlar", "aad-20s"],
+      ["context", "Amerikan Dermatoloji Akademisi'ne göre bu yaşlarda kurulan basit bir rutin uzun vadede fark yaratıyor.", "Basit rutin", "aad-20s"],
+      ["application", "Cilt tipinize uygun hafif bir temizleyiciyle günde iki kez, sabah ve yatmadan önce yıkayın. Terledikten sonra da yıkayın.", "Günde iki kez", "aad-20s"],
+      ["label", "Her gün SPF otuz ya da üstü, geniş spektrumlu ve suya dayanıklı güneş kremi kullanın. Dışarı çıkmadan on beş dakika önce sürün.", "SPF otuz", "aad-20s"],
+      ["product", "Sabah yüzünüzü yıkadıktan sonra, güneş kreminden önce C vitamini serumu ya da kremi kullanabilirsiniz.", "C vitamini", "aad-20s"],
+      ["mechanism", "Gece retinoid ya da retinol kullanın. Yıkadıktan yirmi otuz dakika sonra sürün. Kurutursa önce nemlendirici sürün.", "Gece retinol", "aad-20s"],
+      ["application", "Bir ürünü değerlendirmeden önce en az otuz gün kullanın; tahriş yapıyorsa hemen bırakın.", "Otuz gün", "aad-20s"],
+      ["safety", "Solaryuma girmeyin, cildinizi ovalamayın ve makyajla uyumayın. Sosyal medyadaki peeling ürünlerinin aşırı kullanımı cilt bariyerine zarar verebilir.", "Kaçınılacaklar", "aad-20s"],
+      ["safety", "Egzama ya da rozasea gibi yaşam kalitenizi etkileyen bir cilt sorununuz varsa bir dermatoloğa görünün.", "Dermatolog", "aad-20s"],
+      ["sources", "Temizle, güneşten koru, düzenli ol. Ayrıntılar Amerikan Dermatoloji Akademisi'nin yirmili yaşlar rehberinde.", "Özet ve kaynak", "aad-20s"]
     ]}
   }
 }

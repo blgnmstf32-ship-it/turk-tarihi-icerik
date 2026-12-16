@@ -24,5 +24,8 @@
   "hattusa-hitit-baskenti": {"lat": 40.02, "lon": 34.62, "label": "HATTUŞA · ÇORUM"},
   "efes-yer-degistiren-kent": {"lat": 37.94, "lon": 27.34, "label": "EFES · SELÇUK"},
   "truva-katmanlari": {"lat": 39.96, "lon": 26.24, "label": "TRUVA · ÇANAKKALE"},
-  "kapadokya-kaya-kiliseleri": {"lat": 38.64, "lon": 34.83, "label": "GÖREME · NEVŞEHİR"}
+  "kapadokya-kaya-kiliseleri": {"lat": 38.64, "lon": 34.83, "label": "GÖREME · NEVŞEHİR"},
+  "pamukkale-hierapolis": {"lat": 37.92, "lon": 29.12, "label": "PAMUKKALE · DENİZLİ"},
+  "bergama-kutuphane-kenti": {"lat": 39.13, "lon": 27.18, "label": "BERGAMA · İZMİR"},
+  "divrigi-ulu-cami": {"lat": 39.37, "lon": 38.12, "label": "DİVRİĞİ · SİVAS"}
 }
