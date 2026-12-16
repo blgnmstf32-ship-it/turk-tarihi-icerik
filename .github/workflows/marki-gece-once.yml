@@ -51,11 +51,16 @@ jobs:
                           response_format=dict(type='audio'),generation_config=dict(speech_config=[dict(voice=voice)]))
               req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions',
                         data=json.dumps(body).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key})
-              try:
-                  with client.open(req,timeout=85) as resp:
-                      result = json.load(resp)
-              except urllib.error.HTTPError as err:
-                  sys.exit(f'{name}: Google HTTP {err.code}. Stopped without retries.')
+              for delay in (0, 20, 45, 75):
+                  time.sleep(delay)
+                  try:
+                      with client.open(req,timeout=85) as resp:
+                          result = json.load(resp)
+                      break
+                  except urllib.error.HTTPError as err:
+                      if err.code != 503 or delay==75:
+                          sys.exit(f'{name}: Google HTTP {err.code}. Stopped.')
+                      print('Service unavailable, no recording yet.')
               parts = [part for step in result['steps'] if step['type']=='model_output'
                        for part in step['content'] if part['type']=='audio']
               audio = base64.b64decode(parts[-1]['data'])
