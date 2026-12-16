@@ -1,0 +1,79 @@
+name: Markivra • three Turkish voiceovers (one time)
+on:
+  push:
+    branches: [markivra-tts-20261216-once]
+    paths: [.github/workflows/markivra-voices-once.yml]
+permissions:
+  contents: read
+jobs:
+  audio:
+    if: github.repository == 'blgnmstf32-ship-it/turk-tarihi-icerik' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Require the repository's free project confirmation
+        env:
+          CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: |
+          if [ "$CONFIRMED" != "1" ]; then
+            echo "Free project not confirmed. No requests made."
+            exit 1
+          fi
+      - name: Record one take per clip on the free project only
+        env:
+          GEMINI_API_KEY: ${{ vars.GEMINI_FREE_TIER_CONFIRMED == '1' && secrets.GEMINI_API_KEY != secrets.GEMINI_IMAGE_API_KEY && secrets.GEMINI_API_KEY || '' }}
+        shell: bash
+        run: |
+          python3 -u - --voice-provider gemini_tts --confirm-gemini-free-project <<'PY'
+          import base64, io, json, os, sys, time, urllib.request, urllib.error, wave
+          from pathlib import Path
+          key = os.environ.pop('GEMINI_API_KEY', '').strip()
+          if not key or sys.argv[1:] != ['--voice-provider','gemini_tts','--confirm-gemini-free-project']:
+              sys.exit('Separate free voice project required. No requests made.')
+          takes = [
+              ('Simit', 'Callirrhoe',
+               'Doğal İstanbul Türkçesi. Sanki arkadaşına az önce gördüğün tuhaf bir şeyi anlatıyorsun. İlk soruda içten merak, fırın açık derken hafif şaşkınlık, kapalı sözcüğünde ironi. Akıcı ve canlı söyle. Sonunu sıcak bir öneri gibi bitir. Spiker tonu kullanma.',
+               'Bu simit neden satılmadı?\nFırın açık.\nAma Google’da kapalı görünüyor.\nMüşteri başka bir fırına gitti bile!\nMarkivra, Google İşletme Profilinizi güncel tutar.\nProfilinizi hemen ücretsiz test edin.'),
+              ('Yildiz', 'Sulafat',
+               'Doğal İstanbul Türkçesiyle bir kafede arkadaşınla sohbet et. İlk soruyu gülümseyerek sor. Bir yıldız mı derken gerçekten şaşır. Müşterinin alıntısında hafif sitem, işletmenin yanıtında içten bir özür duyulsun. Finali dinleyiciye merakla sor. Akıcı, sıcak ve canlı, reklam spikeri gibi değil.',
+               'Sizce bu kahve kaç yıldız eder?\nBir yıldız mı?\n“Kahvem buz gibiydi.”\nPeki, sizin cevabınız kaç yıldız eder?\n“Çok üzgünüz. Kahvenizi yeniden hazırlamak isteriz.”\nMarkivra, işletmeniz adına yorumları yanıtlar.\nSiz olsanız ne yazardınız?'),
+              ('Gece', 'Puck',
+               'Doğal İstanbul Türkçesi. Gece olan şaşırtıcı bir olayı yakın arkadaşına anlat. Başta hafif gizemli ol, kasa nasıl çaldı sorusundan sonra kısa dur. Alışveriş adımlarında heyecanı artır, siparişi verdi derken gülümse. Son cümleyi rahat ve güvenle söyle. Abartma.',
+               'Dükkân kapalı.\nPeki, kasa nasıl çaldı?\nGece üçü on yedi geçiyor.\nBiri numarasını seçti,\nsepete ekledi...\nve siparişi verdi!\nSiz uyurken bile mağazanız açık.\nMarkivra ile kendi online mağazanızı açın.')
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(NoRedirect())
+          Path('recordings').mkdir()
+          for i,(name,voice,style,script) in enumerate(takes):
+              if i:
+                  time.sleep(32)
+              body = dict(model='gemini-3.8-flash-tts',store=False,
+                          input=[dict(type='user_input',content=[dict(type='text',text=script,
+                                 annotations=[dict(type='speech_metadata',style=style)])])],
+                          response_format=dict(type='audio'),generation_config=dict(speech_config=[dict(voice=voice)]))
+              req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions',
+                        data=json.dumps(body).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key})
+              try:
+                  with client.open(req,timeout=85) as resp:
+                      result = json.load(resp)
+              except urllib.error.HTTPError as err:
+                  sys.exit(f'{name}: Google HTTP {err.code}. Stopped without retries.')
+              parts = [part for step in result['steps'] if step['type']=='model_output'
+                       for part in step['content'] if part['type']=='audio']
+              audio = base64.b64decode(parts[-1]['data'])
+              with wave.open(io.BytesIO(audio),'rb') as f:
+                  duration = f.getnframes()/f.getframerate()
+                  if not 6 < duration < 45 or f.getsampwidth()!=2:
+                      sys.exit('Unexpected audio format or duration')
+              Path('recordings',name+'.wav').write_bytes(audio)
+              print(name,voice,round(duration,2),'seconds')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Markivra-Turkish
+          path: recordings/*.wav
+          if-no-files-found: ignore
+          retention-days: 1
