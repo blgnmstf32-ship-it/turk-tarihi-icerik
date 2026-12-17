@@ -12,6 +12,7 @@ from scripts.daily_15n_access import known_free_key
 from scripts.instagram_publish import json_write
 from scripts.provider_budget import Budget
 from scripts.studio_schedule import FALLBACK_MODEL, FALLBACK_VOICES, ISTANBUL, PILOT_TOPICS, SPARE, VOICES, slots
+from scripts import studio_schedule
 from scripts import yazgi_voice
 from scripts.voice_capacity_15g import take
 
@@ -46,6 +47,8 @@ def pick_rows(day, research, exclusions, previous, failed=()):
                                  -len(terms & set(daily_editorial.normalized(row['title']).split()))))
     briefs = {}
     for brand, rows in (('tarih', history), ('bakim', beauty)):
+        if brand in studio_schedule.paused_brands():
+            continue  # Stopped by the owner (config/studio_paused_brands.json): no scripts, no voices.
         # Two Reels plus a spare that replaces a primary Reel failing its checks.
         selected = [row for row in rows if row['id'] not in exclusions][:3]
         if len(selected) < 2:

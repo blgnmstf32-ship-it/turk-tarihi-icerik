@@ -29,6 +29,7 @@ import time
 from scripts import media_studio as studio
 from scripts.studio_github_ledger import BRAND_QUEUES, QueueUnavailable, RepositoryLedger
 from scripts.studio_schedule import BRANDS, GRACE, ISTANBUL, PLATFORMS, slots
+from scripts import studio_schedule
 from scripts.studio_tick import ingest_edition
 
 LEASE_SECONDS = 30 * 60
@@ -209,6 +210,10 @@ def main():
     if not args.brand:
         parser.error("--brand is required")
     env = os.environ
+    if args.brand in studio_schedule.paused_brands():
+        # Stopped by the owner: nothing is ingested or published for this brand.
+        print(json.dumps({"brand": args.brand, "paused": True, "reason": "config/studio_paused_brands.json"}))
+        return 0
     try:
         if args.insights:
             receipt = insights(args.brand, env)
