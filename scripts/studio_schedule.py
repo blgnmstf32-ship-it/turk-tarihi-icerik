@@ -3,6 +3,8 @@ from datetime import date, datetime, time, timedelta, timezone
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 import re
+import json
+from pathlib import Path
 
 from scripts.instagram_publish import BRANDS, TYPES, hex_sha, safe_public_url
 
@@ -32,6 +34,15 @@ STORIES = {
     ),
 }
 VOICES = {"tarih": "Charon", "bakim": "Sulafat"}
+PAUSED_FILE = Path(__file__).resolve().parents[1] / "config" / "studio_paused_brands.json"
+
+
+def paused_brands():
+    """Brands the owner has stopped: no new Reels are produced and nothing queued is published."""
+    try:
+        return set(json.loads(PAUSED_FILE.read_text(encoding="utf-8")).get("paused", []))
+    except FileNotFoundError:
+        return set()
 # Owner-approved backup narrator (3 Dec 2026): used only when the Gemini take cannot be recorded.
 # yazgi-tts-1 is Apache-2.0 (code and weights); its training data is CC BY / CC0 / Apache-2.0.
 FALLBACK_VOICES = {"tarih": "yazgi-male-04"}
