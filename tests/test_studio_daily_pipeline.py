@@ -105,6 +105,21 @@ class AssembleTests(unittest.TestCase):
             self.assertEqual(items["story-01"]["topic_id"], "ani-belgesel-story-01")
             self.assertEqual(items["story-06"]["topic_id"], "catalhoyuk-belgesel-story-01")
 
+    def test_captions_name_the_topic_and_ask_for_a_share_without_engagement_bait(self):
+        row = brief_row("tarih", "ani-belgesel", "reel-1", ["Ani", "İpek Yolu"])
+        copy = assemble.captions("tarih", row)
+        for platform, text in copy.items():
+            with self.subTest(platform=platform):
+                self.assertIn(assemble.SHARE_LINES["tarih"], text)
+                self.assertLessEqual(len(text), 2200)
+        self.assertIn("ani-belgesel başlığı hakkında kaynaklı kısa anlatım.", copy["instagram"])
+        self.assertNotEqual(copy["instagram"], copy["facebook"])
+        # The share line comes before the long source and disclosure block, so it is not cut off.
+        self.assertLess(copy["instagram"].index(assemble.SHARE_LINES["tarih"]), copy["instagram"].index("Kaynak:"))
+        lowered = " ".join(copy.values()).casefold()
+        for bait in ("yorum yaz", "beğen", "takip et", "etiketle"):
+            self.assertNotIn(bait, lowered)
+
     def test_failed_reel_or_low_score_blocks_the_brand(self):
         for kwargs in ({"passed": False}, {"score": 86}):
             with self.subTest(**kwargs), TemporaryDirectory() as tmp:

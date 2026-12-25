@@ -82,15 +82,27 @@ def tags_for(brand, row, count):
     return chosen + [BRAND_TAGS[brand]]
 
 
+# Instagram ranks Reels for people who do not follow the page mostly by how often a Reel is sent to
+# someone else. One plain sentence names a person who would want it; it asks for no comment, like or
+# follow, so it is not engagement bait.
+SHARE_LINES = {
+    "tarih": "Bunu tarih meraklısı bir arkadaşına gönder.",
+    "bakim": "Bunu cilt bakımını merak eden birine gönder.",
+}
+
+
 def captions(brand, row, photos=False):
     lines = [line.strip() for line in row["script"].splitlines() if line.strip()]
     sources = source_list(row)
     names = "; ".join(source["title"] for source in sources[:3])
     links = "\n".join(source["url"] for source in sources[:2])
     disclosure = PHOTO_DISCLOSURE if photos else DISCLOSURE
-    instagram = (f"{lines[0]}\n\n{lines[1] if len(lines) > 1 else ''}\n\n"
+    share = SHARE_LINES[brand]
+    # Search reads the caption as plain text: name the topic in a natural sentence, not only in tags.
+    topic_line = f"{row['title']} hakkında kaynaklı kısa anlatım."
+    instagram = (f"{lines[0]}\n\n{lines[1] if len(lines) > 1 else ''}\n\n{topic_line} {share}\n\n"
                  f"Kaynak: {names}.\n{disclosure}\n\n" + " ".join("#" + t for t in tags_for(brand, row, 3)))
-    facebook = (f"{row['title']}\n\n{lines[0]} {lines[2] if len(lines) > 2 else ''}\n\n"
+    facebook = (f"{row['title']}\n\n{lines[0]} {lines[2] if len(lines) > 2 else ''}\n\n{share}\n\n"
                 f"Kaynaklar: {names}\n{links}\n{disclosure}\n\n" + " ".join("#" + t for t in tags_for(brand, row, 1)))
     result = {"instagram": instagram.strip(), "facebook": facebook.strip()}
     for platform, value in result.items():
